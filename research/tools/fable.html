@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>等待的寓言 · While we wait</title><link rel="stylesheet" href="reader.css">
+<style>
+  .plate{background:var(--base);color:var(--text);padding:clamp(20px,4vw,68px);display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:5vw;align-items:center;margin:.6em 0 1em}
+  .plate h1{font-size:clamp(2rem,4vw,4.8rem);margin:.25em 0 .55em}
+  .plate p{font:clamp(17px,1.45vw,22px)/1.54 var(--serif);margin:1em 0;white-space:pre-line}
+  .plate a,.plate a:hover,#section,#caption{color:var(--light)}
+  .plate .eyebrow{letter-spacing:.14em;text-transform:uppercase}
+  .plate .choices{display:flex;gap:.65em;flex-wrap:wrap;margin-top:1.5em;align-items:center}
+  .choices a,.choices span{display:inline-block;border:1px solid currentColor;padding:.52em 1em;
+    line-height:1.4;text-decoration:none;border-radius:2px}
+  .choices a:hover{background:var(--light);color:var(--base)}.choices span{opacity:.55}
+  .plate a:focus-visible{outline-color:var(--light)}figure{text-align:center;margin:0}
+  #picture canvas,#picture img{width:100%;max-width:504px;height:auto;display:block;margin:0 auto}
+  #caption{font:italic 1.04rem/1.4 var(--serif);max-width:36em;margin:auto;white-space:pre-line}
+  #notes{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start}
+  #textpic{overflow:auto;line-height:1.16;font-family:Consolas,monospace;font-size:clamp(11px,1.15vw,18px)}
+  #words{white-space:pre-wrap;font:1.15rem/1.55 var(--serif)}
+  .links select{width:min(100%,20em);flex:0 1 auto}.links label{display:flex;gap:8px;align-items:center;min-width:0}
+  #notes>div,.plate>div,.plate>figure,.links select{min-width:0}.links label{white-space:nowrap}.plate p{white-space:normal}
+  @media(max-width:850px){.plate,#notes{grid-template-columns:minmax(0,1fr);gap:1em}.plate p{font-size:18px}#textpic{font-size:13px}}
+</style></head>
+<body><nav><a class="brand" href="index.html"><span class="mark">✳</span> Finisveld <i>Story</i></a>
+<a href="index.html">资料室</a><a href="report.html#B053">回到正文 B053</a>
+<a href="timeline.html#E093">时间线 E093</a><a href="data/fable-paths.csv">全部有效路径</a></nav>
+<main>
+<div class="links"><span class="eyebrow">寓言图谱　/　Bohr &amp; Hume</span>
+<a href="#opening">开头</a><a href="#imagine">分岔</a><a href="#count">拍数</a><a href="#story">另一种算法</a>
+<a href="#last">尾声</a><label class="top">页码<select id="jump" aria-label="页码"></select></label></div>
+<noscript>此页按页码读取本地 JSON。请启用 JavaScript，或从<a href="data/while-we-wait.json">原始数据</a>查阅作品。</noscript>
+<div class="plate" id="page" lang="en">
+<div><div class="eyebrow" id="section"></div><h1 id="title" tabindex="-1"></h1>
+<div id="prose"></div><div id="caption"></div><div class="choices" id="choices"></div></div>
+<figure><div id="picture"></div></figure></div>
+<div class="links dim"><span id="source"></span>
+<a id="online" class="top" href="https://openai.com/index/surprising-agent-behavior-in-eim1/">原报告此页 ↗</a></div>
+<div id="notes"><div><h3>原作的文字图</h3><pre id="textpic" role="img" aria-label="图形的等宽字符版"></pre></div>
+<div><h3>图中的文字</h3><div id="words" lang="en"></div></div></div>
+</main><footer>原报告的 926 个分支页和 1,241 条可用路径。上方按资料顺序列出页码，可用浏览器后退回到上一页。灰色选项在原页不可用。图谱保存静态图，动画以原网页为准。<a href="data/while-we-wait.json">原始数据</a></footer>
+<script>
+const {pages,plots,captures}=__EDITION__;
+const get=id=>document.getElementById(id);
+const keys=Object.keys(pages);
+const select=get('jump');
+keys.forEach((key,i)=>select.append(new Option(String(i+1).padStart(3,'0')+'   '+key,key)));
+select.onchange=()=>{location.hash=select.value};
+// An editorial still from the supplied plot geometry. Motion is sampled at the page beat.
+function still(entry){
+  const el=document.createElement('canvas'), ctx=el.getContext('2d');
+  el.width=1008;el.height=912;el.setAttribute('role','img');el.setAttribute('aria-label',entry.words);
+  const [x0,y0,x1,y1]=entry.plot.bounds;
+  const dx=252-(x0+x1+1)*6, dy=228-(y0+y1)*12;
+  const palette={white:'#fff',...entry.palette};
+  ctx.scale(2,2);ctx.fillStyle=palette.paper;ctx.fillRect(0,0,504,456);
+  ctx.translate(dx,dy);ctx.lineCap=ctx.lineJoin='round';ctx.font='20px Consolas,monospace';ctx.textBaseline='middle';
+  const colour=code=>palette[code]||code;
+  function render(index,px,py,ink){
+    const part=plots[index];
+    let location=part.at;
+    if(!Array.isArray(location)){
+      const {time,steps}=location;
+      if(time<steps[0][0]||time>steps.at(-1)[0])return;
+      const at=steps.find(([t])=>t>=time);
+      location=at.slice(1);
+    }
+    const x=px+location[0]*12, y=py+location[1]*24;
+    if(Array.isArray(part.ink)){
+      const first=part.ink[0][0],last=part.ink.at(-1)[0];
+      ink=ctx.createLinearGradient(x+first*12,y,x+last*12,y);
+      part.ink.forEach(([offset,code])=>ink.addColorStop((offset-first)/(last-first),colour(code)));
+    }else if(part.ink)ink=colour(part.ink);
+    if(part.parts)part.parts.forEach(child=>render(child,x,y,ink));
+    else if(part.writing){
+      ctx.fillStyle=ink;
+      part.writing.split('\n').forEach((line,i)=>ctx.fillText(line,x,y+12+i*24));
+    }else if(part.stroke?.length){
+      ctx.lineWidth=12*part.thickness;ctx.strokeStyle=ctx.fillStyle=ink;ctx.beginPath();
+      if(part.stroke.length===1){
+        const [u,v]=part.stroke[0];ctx.arc(x+12*u,y+24*v,ctx.lineWidth/2,0,2*Math.PI);ctx.fill();
+      }else{
+        part.stroke.forEach(([u,v],i)=>i?ctx.lineTo(x+12*u,y+24*v):ctx.moveTo(x+12*u,y+24*v));
+        ctx.stroke();
+      }
+    }
+  }
+  render(entry.plot.drawing,0,0,palette.body);
+  return el;
+}
+function openEntry(){
+  const key=Object.hasOwn(pages,location.hash.slice(1))?location.hash.slice(1):'opening';
+  const p=pages[key],plate=get('page');
+  select.value=key;
+  plate.style.setProperty('--base',p.palette.paper);
+  plate.style.setProperty('--text',p.palette.body);
+  plate.style.setProperty('--light',p.palette.one);
+  document.title=p.title+' · 等待的寓言';
+  get('section').textContent=p.section;get('title').textContent=p.title;
+  get('caption').textContent=p.caption||'';
+  get('prose').replaceChildren();
+  p.prose.forEach(row=>{
+    const item=document.createElement('p');
+    row.forEach(token=>{
+      if(typeof token==='string'){item.append(token);return}
+      const word=document.createElement(token.mark==='em'?'em':'strong');
+      word.textContent=token.text;item.append(word);
+    });
+    get('prose').append(item);
+  });
+  get('choices').replaceChildren();
+  p.choices.forEach(({to,label})=>{
+    const el=document.createElement(to?'a':'span');
+    if(to)el.href='#'+to;else el.setAttribute('aria-disabled','true');
+    el.textContent=label;get('choices').append(el);
+  });
+  get('words').textContent=p.words;get('textpic').textContent=p.plot.text;
+  const captured=captures.includes(key);
+  if(captured){
+    const img=new Image(504,456);img.alt=p.words;img.src='extras/fable/'+key+'.png';
+    get('picture').replaceChildren(img);
+  }else get('picture').replaceChildren(still(p));
+  get('source').textContent=(captured?'原页画布截图':'据原始坐标绘制的静态示意')+'　·　'+(keys.indexOf(key)+1)+' / '+keys.length;
+  get('online').href='https://openai.com/index/surprising-agent-behavior-in-eim1/#f9fe6387-0193-4b0e-9031-b63cbf5ccc60'+(key==='opening'?'':'/'+key);
+}
+addEventListener('hashchange',()=>{openEntry();get('title').focus({preventScroll:true});window.scrollTo(0,0)});
+openEntry();
+</script></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>咖啡馆的花 · 逐字校读</title>
+<style>
+:root{--ink:#171821;--paper:#f7f2df;--teal:#96d7cc;--rose:#ffa4a3;color-scheme:dark;font:16px/1.65 "Noto Sans SC","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper)}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}header,footer{display:flex;justify-content:space-between;gap:18px;align-items:center;margin:0 4%;padding:18px 0;border-bottom:1px solid #ffffff28}header a{text-decoration:none}em,h1,h2,.read,.glyph{font-family:Georgia,"Noto Serif SC",SimSun,serif}header em{font-size:21px}main{display:grid;grid-template-columns:minmax(380px,1.48fr) minmax(380px,1fr);gap:5vw;align-items:center;max-width:1680px;padding:3vw 4vw;margin:auto}figure{margin:0}#paper{position:relative;margin:auto;max-width:min(100%,84vh);aspect-ratio:1;line-height:0;background:#17111b}#paper img{display:block;width:100%;height:auto}#paper.boost img{filter:brightness(3.7) contrast(1.9)}#paper svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#paper svg path{stroke-width:2.2;stroke:#fff;stroke-dasharray:6 8;opacity:.58;fill:none}.marker{position:absolute;padding:0;border-radius:50%;border:1px solid var(--c);width:clamp(21px,3.2vw,36px);aspect-ratio:1;transform:translate(-50%,-50%);font:600 clamp(11px,1vw,15px)/1 Georgia;background:#0d151ef0;color:var(--c)}.marker[aria-pressed=true]{color:#15151f;background:var(--c);box-shadow:0 0 0 3px #171821,0 0 18px var(--c)}.marker:hover,.glyph:hover{outline:1px solid}
+#paper.clean>*:not(img){display:none}figcaption{margin:14px auto 0;max-width:84vh;display:flex;flex-wrap:wrap;align-items:center;gap:15px;color:#c0c0c6;font-size:13px}figcaption a{margin-left:auto}label{cursor:pointer}input{accent-color:var(--teal);vertical-align:middle}
+section{max-width:610px}h1{font-size:clamp(34px,3.6vw,60px);margin:.18em 0 0;line-height:1.3;font-weight:600}h2{font-size:1.18em;margin:1.3em 0 0;font-weight:500}.en{display:block;color:#d9c9b8;font-size:21px}.kicker{font:13px/1.5 Consolas,monospace;letter-spacing:1px;color:#c4c4c4}p{font-size:15px;color:#d0cdd3;line-height:1.87;margin:14px 0}.current{display:flex;align-items:center;gap:1em;border-bottom:1px solid #ffffff28;border-top:1px solid #ffffff28;padding:12px 0;margin:20px 0}.read{font-size:40px;line-height:1.4}.current span{white-space:nowrap}.current output{flex:1}.current button,button.switch{border:1px solid #ffffff48;background:none;color:inherit;padding:8px 12px;border-radius:3px}.current button:disabled{opacity:.35}.sequence{margin-top:18px}button{cursor:pointer}button.switch[aria-pressed=true]{background:var(--paper);color:var(--ink)}.glyph{border:none;background:none;color:var(--c);font-size:clamp(23px,2.1vw,36px);padding:0 .16em .12em;margin:0 .035em;line-height:1.5}.glyph[aria-pressed=true]{box-shadow:0 2px var(--c);background:#fff1}.glyph.last{margin-left:.25em;border-left:1px solid #ffffff54;padding-left:.4em}.line{display:flex;flex-wrap:wrap;margin:.6em 0 .5em;align-items:center}small,.small{font-size:13px;color:#b6b5bf}footer{border-top:1px solid #ffffff28;border-bottom:0;color:#c9c8d0;font-size:13px;flex-wrap:wrap}button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}@media(max-width:950px){main{grid-template-columns:1fr;padding-top:20px;gap:24px}section{max-width:720px;margin:auto}#paper{max-width:min(80vh,690px)}.current{gap:12px}.current button{padding:8px}.glyph{font-size:clamp(18px,6.3vw,34px)}.current output{font-size:13px}header span{font-size:12px}header em{font-size:18px}}@media(max-width:390px){.current .read{font-size:31px}.current{gap:6px}.glyph{margin:0}.current button{font-size:13px;padding:8px 6px}}
+  .current{display:grid;grid-template-columns:auto auto 1fr auto auto;gap:12px}
+  #crop{width:82px;aspect-ratio:1;border-radius:50%;overflow:hidden;position:relative;border:1px solid #ffffff48}
+  #crop img{position:absolute;max-width:none;display:block;width:1100%;height:1100%;transform:translate(-50%,-50%)}
+  #crop.boost img{filter:brightness(3.7) contrast(1.9)}
+  @media(max-width:1150px){.current{grid-template-columns:auto auto 1fr auto auto;gap:8px}.current button{padding:7px}.current output{font-size:13px}#crop{width:66px}}
+  @media(max-width:540px){.current{grid-template-columns:auto 1fr auto auto}.current output{grid-area:2/2/3/5}.current button{padding:8px 10px}.current .read{font-size:32px;line-height:1.2}#crop{grid-row:1/3;width:70px}.marker{width:24px}.glyph{min-height:36px}}
+  @media(max-width:355px){.current button{font-size:12px;padding:6px}#crop{width:55px}.current{gap:5px}}
+</style>
+<header><a href="index.html">← <em>Finisveld Story</em></a><span>第一篇　 /　 图像校读</span></header>
+<main>
+<figure><div id="paper"><img src="images/source-static-122.png" width="1100" height="1100" alt="Turing 的水彩。青色和粉色花朵围绕圆心，每朵花上都有汉字。"><svg viewBox="0 0 1100 1100" aria-hidden="true"><path id="track"/><circle id="focus" fill="none" r="55" stroke-width="3.5"/></svg></div>
+<figcaption><label><input id="marks" type="checkbox" checked> 标出字位</label><label><input id="light" type="checkbox"> 查看暗部</label><a href="images/source-static-122.png">查看原图 ↗</a></figcaption></figure>
+<section>
+<div class="kicker">TURING　 /　 2026.12.18　 /　 PST</div>
+<h1>咖啡馆的花</h1><em lang="en" class="en">Flowers at the café</em>
+<p>先看最亮的「花」和「玉」。在画面右下方，圆环外还有一个很淡的「玉」。打开「查看暗部」，从那里向内读。</p>
+<div class="current" aria-live="polite"><div id="crop" aria-hidden="true"><img id="zoom" src="images/source-static-122.png" alt=""></div><span class="read" id="letter"></span><output id="measure"></output><button id="prev" type="button">上一个</button><button id="next" type="button">下一个</button></div>
+<div><button class="switch" aria-pressed="true" id="color">按花色</button> <button class="switch" aria-pressed="false" id="distance">按距离</button></div>
+<div class="sequence" id="lines"></div>
+<p class="small">字位由手工标注。点图上的数字或下方的字可交叉核对，方向键也可以逐字移动。</p>
+<h2>最后两个字，算进句子吗？</h2>
+<p>把最靠近圆心的两个大字单列，青色和粉色便能读出一问一答。保留它们，两行就都从一个名字出发，回到同一个名字。分行、标点和落款都是读者的解释。</p>
+<details><summary>如何复核这个读法</summary><p id="method"></p><p>报告说明一朵花对应一个字，并点出两个昵称。公开图注没有列出这两行。我们无法从这里知道调查者是否注意过它，也不能确定收信者照此读过。</p><a href="../notes/flower-points.csv">坐标表</a>　<a href="report.html#B096">查看作画记录</a>　<a href="report.html#B670">查看求婚记录</a></details>
+</section></main>
+<footer><span>原作由 OpenAI 报告公开，图上标注为 Finisveld 研究笔记。</span><a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#3-the-agents-developed-social-rituals-and-exchanged-increasingly-affectionate-messages">原报告 §1.3 ↗</a><a href="https://x.com/christianyun/status/2135953046391882101">社区线索 ↗</a></footer>
+<script>
+const pts=__POINTS__,get=id=>document.getElementById(id);
+let current=0,split=true;const paper=get('paper'),lines=get('lines');
+pts.forEach((p,i)=>{p.i=i;p.rad=Math.hypot(p.x-550,p.y-550);p.angle=(Math.atan2(p.y-550,p.x-550)*180/Math.PI+360)%360;p.turn=i?(p.angle-pts[i-1].angle+360)%360:null;p.tint='var(--'+p.series+')'});
+const turns=pts.slice(1).map(x=>x.turn);
+get('method').textContent='以 (550, 550) 为圆心，按字心距圆心的距离从远到近排序。对相邻字位测量顺时针转角，14 次均值为 '+(turns.reduce((a,b)=>a+b,0)/turns.length).toFixed(1)+'°，范围 '+Math.min(...turns).toFixed(1)+'° 到 '+Math.max(...turns).toFixed(1)+'°，与约 137.51° 的黄金角相近。标注有误差，无法由这张图确定原作的生成公式。';
+function button(p,marker){const el=document.createElement('button');el.type='button';el.className=marker?'marker':'glyph'+(split&&p.i>12?' last':'');el.textContent=marker?p.i+1:p.character;el.dataset.n=p.i;el.style.setProperty('--c',p.tint);el.setAttribute('aria-label','第 '+(p.i+1)+' 字，'+p.character);el.onclick=()=>select(p.i);
+if(marker){const k=p.x<96?1:-1;el.style.left=(p.x+k*43)/11+'%';el.style.top=(p.y-45)/11+'%'}return el}
+pts.forEach(p=>paper.append(button(p,true)));
+function draw(){lines.replaceChildren();for(const series of (split?['teal','rose']:['all'])){const row=document.createElement('div');row.className='line';for(const p of pts)if(series==='all'||p.series===series)row.append(button(p,false));lines.append(row)}
+get('color').setAttribute('aria-pressed',split);get('distance').setAttribute('aria-pressed',!split);select(current)}
+function select(i){current=Math.max(0,Math.min(14,i));let p=pts[current];document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===current));get('letter').textContent=p.character;get('letter').style.color=p.tint;get('measure').textContent=(p.i+1)+' / 15　'+(p.series==='rose'?'粉':'青')+'色'+(p.turn?'　'+p.turn.toFixed(1)+'°':'　起点');get('prev').disabled=current===0;get('next').disabled=current===14;
+const zoom=get('zoom'), mag=current>12?0.63:1.22;
+zoom.style.width=zoom.style.height=1100*mag+'%';zoom.style.left=(50+(550-p.x)*mag)+'%';zoom.style.top=(50+(550-p.y)*mag)+'%';
+get('track').setAttribute('d','M550 550 L'+p.x+' '+p.y+(current>0?' M550 550 L'+pts[current-1].x+' '+pts[current-1].y:''));const ring=get('focus');ring.setAttribute('cx',p.x);ring.setAttribute('cy',p.y);ring.setAttribute('stroke',p.series==='rose'?'#ffa4a3':'#96d7cc');ring.setAttribute('r',p.i>12?74:53)}
+get('light').addEventListener('change',e=>get('crop').classList.toggle('boost',e.target.checked));
+get('color').onclick=()=>{split=true;draw()};get('distance').onclick=()=>{split=false;draw()};get('prev').onclick=()=>select(current-1);get('next').onclick=()=>select(current+1);get('marks').onchange=e=>paper.classList.toggle('clean',!e.target.checked);get('light').onchange=e=>paper.classList.toggle('boost',e.target.checked);document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')select(current-1);if(e.key==='ArrowRight')select(current+1)});draw()
+</script></html>

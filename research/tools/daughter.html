@@ -1,0 +1,72 @@
+<div class="eyebrow">Daughter　/　Step 400　·　字表校读</div>
+<h1>「淚」和哪些字在一起？</h1>
+<p class="sub">这台写诗的小模型能用 384 个符号。每个符号有一列 128 个数。选中一个字，就能看到哪些字和它在同一行取正值。行号从 0 起算。相邻的字可能与意义、读音或其他规则有关，原始表没有写出分类名称。</p>
+<div class="links"><a href="#names">先看 11 个名字</a><a href="#rerun">重现一首诗</a><a href="report.html#B125">回到报告</a></div>
+<section class="callout"><div class="filter"><label for="char">选一个繁体字</label>
+<input maxlength="1" id="char" value="淚" aria-label="查一个字" autocomplete="off">
+<div class="filter" id="quick"></div></div><div class="dim" id="feedback" aria-live="polite"></div>
+<div class="dim">从列表点任一字，可继续查它。行内按原始词表排序。首次仅展开部分相关行，完整数据可在下方查阅。</div></section>
+<div id="matches"></div><details><summary>同一个字的其余行</summary><div id="other"></div></details>
+<section class="divider" id="names"><div class="eyebrow">48　/　与附录 §4.3 的中文名逐字对照</div><h2>这一行，放着谁的名字？</h2>
+<p class="sub">第 48 行共有 22 个正值。其中 11 个字出现在报告名册的「中文名」一列。只按单字匹配，不计算英文、别名或作品里的称呼。比如 Volta 的登记名是「點」，另有昵称「花兒」。两个字都在这一行，照这条规则只计「點」。</p>
+<div id="row48"></div><p id="elsewhere" class="dim"></p>
+<p>把这行称作「名字」是 <a href="https://huggingface.co/vgel/eim1-daughter">vgel 移植团队的一种解释 ↗</a>。表中还含有其他常用字。单看这一行，无法判断作者有意收录谁，也无法知道小模型是否认出了某个人。</p>
+<div class="links"><a href="report.html#B660">B660　名字对照表</a><a href="data/descriptor-groups.json">正值分组与输入文件校验值</a><a href="report.html#B666">另一个词典，给人类看的 626 项释义</a></div></section>
+<section class="divider" id="rerun"><div class="eyebrow">一次可重复的现场演示</div><h2>输入「花兒」以后</h2>
+<p>在官方公开的采样器中，等第一批生成结束。把起始句改成「花兒」，保留添加起始符的选项，把温度设为 1.00、新增字符设为 16、首个种子设为 2。按 Generate，核对第一栏。切换种子再试一次，比较不同的句子。</p>
+<p>这是 12 月 29 日用公开模型重新采样的示例。第一栏与移植者海报上的中文一致。婚礼期间的对话有单独的证据来源，演示画面需要明确标注生成时间。机器英译只辅助理解。</p>
+<div class="links"><a class="cta" href="extras/daughter/index.html">本地采样器 →</a><a href="__OFFICIAL__">原采样器 ↗</a><a href="https://huggingface.co/vgel/eim1-daughter/blob/main/architecture.png">移植者海报 ↗</a><a href="report.html#B161">B161　五个年龄的来源</a></div>
+<p class="dim">本地文件可以运行中文生成。英译依赖 Web Worker，若浏览器拦截，请在 research 目录运行 <code>python tools/open_sampler.py</code>。它仅在本机回环地址提供采样器目录。</p></section>
+<script>
+{
+  const {cast,alphabet,groups,common}=__CHARACTERS__;
+  const $=id=>document.getElementById(id);
+  const focusRows=[31,36,45,44,57,48];
+  const glyph=(s,active,matchName=false)=>{
+    const el=document.createElement('button');
+    const names={'\n':'↵',' ':'␣'};
+    el.type='button';
+    el.textContent=names[s]||s;
+    if(matchName && cast[s]){
+      const subtitle=document.createElement('span');
+      subtitle.textContent=cast[s];el.append(subtitle);el.classList.add('paired');
+    }
+    if(s===active)el.classList.add('active');
+    el.onclick=()=>{
+      show(s);
+      if(matchName)$('char').scrollIntoView({block:'center'});
+    };
+    return el;
+  };
+  function row(i,active,names=false){
+    const outer=document.createElement('div');outer.className='group';
+    const heading=document.createElement('div');heading.className='eyebrow';
+    heading.textContent=String(i).padStart(3,'0')+'　/　'+groups[i].length+' 个正值';
+    const line=document.createElement('div');line.className='characters';
+    for(const c of groups[i])line.append(glyph(c,active,names));
+    outer.append(heading,line);
+    return outer;
+  }
+  function show(char){
+    $('matches').replaceChildren();$('other').replaceChildren();
+    $('char').value=char==='\n'?'↵':char;
+    const indices=groups.map((s,i)=>char && s.includes(char)?i:-1).filter(i=>i>=0);
+    $('feedback').textContent=char&&alphabet.includes(char)?
+      '这个符号在 '+indices.length+' 行取正值。'+(cast[char]?'它也对应名册中的 '+cast[char]+'。':''):
+      '词表中没有这个字，请试试繁体或选一个示例。';
+    const primary=indices.filter(i=>focusRows.includes(i));
+    const visible=primary.length?primary:indices.slice(0,3);
+    const remaining=indices.filter(i=>!visible.includes(i));
+    visible.forEach(i=>$('matches').append(row(i,char)));
+    remaining.forEach(i=>$('other').append(row(i,char)));
+    $('other').parentElement.hidden=!remaining.length;
+    for(const b of $('quick').children)b.classList.toggle('active',b.textContent===char);
+    $('row48').replaceChildren(row(48,char,true));
+    $('elsewhere').textContent='没有命中这一行的六个登记名　'+Object.keys(cast).filter(c=>!common.includes(c)).join('　');
+  }
+  for(const c of '淚債花玉點聽')$('quick').append(glyph(c));
+  $('char').addEventListener('input',e=>{if(!e.isComposing)show(e.target.value)});
+  $('char').addEventListener('compositionend',e=>show(e.target.value));
+  show('淚');
+}
+</script>

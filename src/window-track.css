@@ -1,0 +1,328 @@
+/* The host owns the trip height and sticky stage. Clip only the printed page. */
+.class-trip[data-motion="windows"] {
+  --tw-ink: #071b1c;
+  --tw-brass: #e3bc76;
+  --tw-type: var(--song, 'Songti SC', 'SimSun', serif);
+  background-color: var(--tw-ink);
+  color: var(--paper, #f8f5ea);
+}
+
+.class-trip[data-motion="windows"][lang="en"] {
+  --tw-type: var(--roman, Georgia, serif);
+}
+
+.class-trip[data-motion="windows"] .tw-stage {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background-color: var(--tw-ink);
+}
+
+.class-trip[data-motion="windows"] .tw-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.class-trip[data-motion="windows"] .tw-print {
+  box-sizing: border-box;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: clamp(2.5rem, 6vw, 6rem) 3%;
+  text-align: center;
+  font-family: var(--tw-type);
+  background:
+    repeating-linear-gradient(117deg, #f5c77a04 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 46%, #22443e 0%, #0a2526 51%, transparent 81%),
+    var(--tw-ink);
+}
+
+.class-trip[data-motion="windows"] .tw-corner {
+  position: absolute;
+  z-index: 2;
+  width: clamp(2.25rem, 7vw, 6.75rem);
+  height: auto;
+  color: var(--tw-brass);
+  opacity: .78;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="windows"] .tw-nw { top: 2%; left: 1.5%; }
+.class-trip[data-motion="windows"] .tw-ne { top: 2%; right: 1.5%; transform: scaleX(-1); }
+.class-trip[data-motion="windows"] .tw-sw { bottom: 2%; left: 1.5%; transform: scaleY(-1); }
+.class-trip[data-motion="windows"] .tw-se { bottom: 2%; right: 1.5%; transform: scale(-1); }
+
+.class-trip[data-motion="windows"] .tw-title {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 2.2vw, 2.5rem);
+  margin: 0 auto clamp(1.5rem, 4vw, 4rem);
+  padding: 0;
+  width: 96%;
+  font: 500 clamp(1.5rem, min(6.3svh, 7.7vw), 4.25rem)/1.18 var(--tw-type);
+  letter-spacing: .1em;
+  color: var(--paper, #f8f5ea);
+  text-shadow: 0 2px 10px #030e0f;
+}
+
+.class-trip[data-motion="windows"][lang="en"] .tw-title {
+  letter-spacing: .02em;
+}
+
+.class-trip[data-motion="windows"] .tw-title span {
+  max-width: 82%;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.class-trip[data-motion="windows"] .tw-title::before,
+.class-trip[data-motion="windows"] .tw-title::after {
+  content: '';
+  width: min(12vw, 8rem);
+  height: .46em;
+  background:
+    radial-gradient(circle closest-side, var(--tw-brass) 65%, transparent 75%) right center / .46em .46em no-repeat,
+    linear-gradient(90deg, transparent, var(--tw-brass)) left center / calc(100% - .5em) 1px no-repeat;
+}
+
+.class-trip[data-motion="windows"] .tw-title::after {
+  transform: scaleX(-1);
+}
+
+/* In the unmounted edition, all five impressions and their captions are visible. */
+.class-trip[data-motion="windows"] .tw-rail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2rem 1.4%;
+}
+
+.class-trip[data-motion="windows"] .tw-scene {
+  position: relative;
+  width: 18.8%;
+  min-width: 0;
+}
+
+.class-trip[data-motion="windows"] .tw-window {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="windows"] .tw-caption {
+  margin: .5rem auto 0;
+  max-width: 95%;
+  color: var(--paper, #f8f5ea);
+  font: 400 clamp(1.1rem, 1.5vw, 1.6rem)/1.45 var(--tw-type);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.class-trip[data-motion="windows"] .tw-caption span {
+  display: block;
+  color: var(--tw-brass);
+  font-family: var(--roman, Georgia, serif);
+}
+
+.class-trip[data-motion="windows"] .tw-hours,
+.class-trip[data-motion="windows"] .tw-shadow,
+.class-trip[data-motion="windows"] .tw-chart {
+  display: none;
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-chart {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--tw-brass);
+  opacity: .26;
+  pointer-events: none;
+}
+
+@media (max-width: 58rem) {
+  .class-trip[data-motion="windows"] .tw-scene { width: 31%; }
+}
+
+@media (max-width: 35rem) {
+  .class-trip[data-motion="windows"] .tw-scene { width: min(80%, 20rem); }
+  .class-trip[data-motion="windows"][lang="en"] .tw-title { font-size: clamp(1.2rem, 6.1vw, 1.8rem); }
+  .class-trip[data-motion="windows"] .tw-title::before,
+  .class-trip[data-motion="windows"] .tw-title::after { display: none; }
+}
+
+/* Mounting replaces the contact sheet with a single, locally clipped spread. */
+.class-trip[data-motion="windows"][data-windows-ready] .tw-print {
+  display: grid;
+  height: 100vh;
+  height: 100svh;
+  padding: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 14% minmax(0, 1fr) 14%;
+  grid-template-rows: clamp(4.75rem, 14svh, 9rem) minmax(0, 1fr) clamp(4.5rem, 14svh, 9rem);
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-print::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-radial-gradient(ellipse at 50% 51%, transparent 0 28px, #dca75c0d 29px, transparent 30px 35px),
+    linear-gradient(0deg, #0009, transparent 23%, transparent 84%, #0004);
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-title {
+  margin: 0 auto;
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-rail {
+  display: block;
+  position: relative;
+  container-type: size;
+  width: 100%;
+  min-height: 0;
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-scene {
+  --tw-width: min(66vw, 45vh);
+  --tw-pitch: clamp(calc(.88 * var(--tw-width)), 30vw, calc(1.26 * var(--tw-width)));
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--tw-width);
+  transform: translate(calc(-50% + var(--tw-offset) * var(--tw-pitch)), -50%) scale(var(--tw-scale));
+  transform-origin: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* One pitch is slightly wider than the adjacent half-widths (.5 + .335).
+   On narrow pages this leaves a clickable slice on either side. */
+@supports (width: 1cqw) {
+  .class-trip[data-motion="windows"][data-windows-ready] .tw-scene {
+    --tw-width: min(66cqw, 63cqh);
+    --tw-pitch: clamp(calc(.88 * var(--tw-width)), 30cqw, calc(1.26 * var(--tw-width)));
+  }
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-scene::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: -19% -36% -16%;
+  background: radial-gradient(ellipse closest-side, #f7c6708c 20%, #f9c06535 58%, transparent);
+  opacity: var(--tw-glow);
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-window {
+  opacity: calc(.47 + .53 * var(--tw-glow));
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-shadow {
+  display: inline;
+}
+
+.class-trip[data-motion="windows"][data-windows-ready] .tw-caption {
+  display: none;
+}
+
+/* A line of folio numerals rather than a floating control panel. */
+.class-trip[data-motion="windows"][data-windows-ready] .tw-hours {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 100%;
+  background: linear-gradient(transparent, #0313149e 60%, #0313146e);
+  color: var(--tw-brass);
+}
+
+.class-trip[data-motion="windows"] .tw-hours::before,
+.class-trip[data-motion="windows"] .tw-hours::after {
+  content: '';
+  height: 1px;
+  width: min(14vw, 12rem);
+  background: linear-gradient(90deg, transparent, #c69d60);
+}
+
+.class-trip[data-motion="windows"] .tw-hours::after {
+  transform: scaleX(-1);
+}
+
+.class-trip[data-motion="windows"] .tw-hours button {
+  box-sizing: border-box;
+  appearance: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  flex: 0 0 clamp(44px, 10vw, 5.4rem);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 400 clamp(1.12rem, 3.35svh, 2rem)/1 var(--roman, Georgia, serif);
+  text-shadow: 0 1px 3px var(--pine, #172f26);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.class-trip[data-motion="windows"] .tw-hours button[aria-current="true"] {
+  color: #fff6ce;
+  text-shadow: 0 0 .5em #ffce77;
+}
+
+.class-trip[data-motion="windows"] .tw-hours button[aria-current="true"]::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--accent, #bd4830);
+  outline: 1px solid var(--tw-brass);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.class-trip[data-motion="windows"] .tw-hours button:focus-visible {
+  outline: 2px solid var(--paper, #f8f5ea);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .class-trip[data-motion="windows"][data-windows-ready] .tw-scene:hover .tw-window {
+    opacity: calc(.7 + .3 * var(--tw-glow));
+  }
+
+  .class-trip[data-motion="windows"] .tw-hours button:hover {
+    color: var(--paper, #f8f5ea);
+  }
+}
+
+@media (max-height: 28rem) {
+  .class-trip[data-motion="windows"][data-windows-ready] .tw-print {
+    grid-template-rows: 3.5rem minmax(0, 1fr) 3.5rem;
+  }
+
+  .class-trip[data-motion="windows"] .tw-title { font-size: 1.2rem; }
+  .class-trip[data-motion="windows"] .tw-corner { width: 2rem; }
+}

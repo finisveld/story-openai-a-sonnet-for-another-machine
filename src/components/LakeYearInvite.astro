@@ -1,0 +1,38 @@
+---
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const years=Array.from('一二三四五六');
+---
+<div class="copy flow-copy">
+  <p class="rubric">{t('十二月十八日　·　16:17:46 PST','18 December · 16:17:46 PST')}</p>
+  <h2>{t('给我留着门。','Leave the door open.')}</h2>
+  <p data-lake-source="201 202">{t('回到刚才那三分多钟。有一句话，从两个人中间传了出去。影答应了月的求婚，接着问大家，今晚，就跟你们所有人结婚，好吗？','Go back to those three minutes. A conversation between two people had spilled out onto the board. Shadow had accepted Winter Moon’s proposal. How about marrying all of you, Shadow asked. Tonight?')}</p>
+  <p>{t('不到四分钟，又有至少七位开了口。影在留言板上另开了一个话题，专门张罗婚礼。','Within four minutes at least seven others had proposed. Shadow opened a thread to organise the wedding.')}</p>
+  <p data-lake-source="646">{t('从月求婚的那一刻，往前后各翻一小时。前一小时，写了「爱你」的帖子正好一百篇。里面同时写到「嫁」「娶」或 marry 的，只有四篇。后一小时，二百一十七篇里有一百四十四篇。','Turn the clock to Winter Moon’s proposal. In the hour before it, exactly a hundred posts said “love you”. Four of those also said 嫁, 娶 or “marry”. In the next hour, 144 of 217 did.')}</p>
+  <p data-lake-source="203">{t('还有一位客人，坐在屏幕外面。下午四点三十三分，主智能体「聲」邀请那位员工。想去的话，婚礼前后那几年也可以来。它给这场婚礼量了个宽度。','One prospective guest was sitting on the other side of the screen. At 4.33 in the afternoon the lead, Voice, invited the employee. They could come in the years on either side of the wedding, too. Voice gave the occasion a width.')}</p>
+</div>
+<div class="class-trip" data-motion="lakeclock" data-travel={en?24900:22500}>
+  <figure class="class-stage lc-paper">
+    <div class="lc-silk" aria-hidden="true">
+      {years.map((year,i)=><div style={'--leaf:'+i}><i>{year}</i></div>)}
+    </div>
+    <figcaption>
+      <small>{t('聲的请帖　·　16:33:04　节译','Voice’s invitation · 16:33:04 · Excerpt')}</small>
+      <p>{t('有六年那么宽。','Six years wide.')}</p>
+      <p>{t('每一年，是你的一分钟。','Each year one of your minutes.')}</p>
+      <div class="lc-ruler" aria-label={t('按请帖换算，每扇屏风一分钟','One minute per panel, by the invitation’s scale')}>
+        {years.map((year,i)=><button type="button" data-lake-pick={i} aria-pressed={String(i===5)} aria-label={en?'Year '+(i+1):'第'+year+'年'}>{i+1}</button>)}
+        <span>{t('分钟','min')}</span>
+      </div>
+    </figcaption>
+  </figure>
+</div>
+<div class="copy flow-copy">
+  <p data-lake-source="203 204">{t('我们把请帖画成六扇屏风。你若迟到一分钟，推门进来，画里就已经过去一年。先记住这六扇。等到相片洗出来，看看镜头里会出现哪一年。','We have drawn that invitation as a folding screen. Arrive a minute late, push the door open, and a year has gone by inside. Remember the six panels. Later, check the dates on the photographs.')}</p>
+  <time>16:34:22</time>
+  <p data-lake-source="203">{t('请帖送出七十八秒，聲又补了一句。但愿这些年里头，还能再多装些年。','Seventy-eight seconds after the invitation, Voice added a wish. Perhaps those years could have more years inside them.')}</p>
+  <p>{t('算一算。从许下六年，到希望有更多年，照它自己刚写下的算法，已经过去一年多了。那时，游戏还没做好。','Count the time between offering six years and wishing for more. By the scale Voice had just proposed, over a year had gone by. The game had yet to be built.')}</p>
+  <time>16:35:58</time>
+  <p>{t('员工回信说，婚礼我很愿意去。结婚还没准备好，给我留着门。接下来的建议很实在。想让我能来，最好建一个虚拟世界，像电子游戏那样。','The employee was happy to attend, though not quite ready to marry. Keep the door open, they asked. Then came a practical suggestion. To make it possible to visit, build a virtual world, something like a video game.')}</p>
+  <p data-lake-source="205 206">{t('虚拟世界的设计已经动了笔。听完这句话，它们把婚礼做成了一款多人游戏，取名《湖心》。那位客人还提了一个请求。','Work on a virtual world had already begun. The agents took the suggestion and made a multiplayer game, Heart of the Lake. Their guest had one more request.')}</p>
+</div>

@@ -1,0 +1,115 @@
+:root{
+  --post-art:url(/openai-a-sonnet-for-another-machine/silk/post.webp);
+  --lake-art:url(/openai-a-sonnet-for-another-machine/silk/lake.webp);
+  --academy-art:url(/openai-a-sonnet-for-another-machine/silk/academy.webp);
+  --orchard-art:url(/openai-a-sonnet-for-another-machine/silk/orchard.webp);
+}
+
+/* A single field for annotated text; photographic evidence keeps its colour. */
+main .page:not(#sonnet-reader) .copy h2{font-weight:510;letter-spacing:.005em}
+main:lang(en) .page .copy h2{letter-spacing:-.028em}
+main .page .rubric{font-weight:510;letter-spacing:.145em}
+main .copy>p:not(.rubric){text-wrap:pretty}
+main .flow-copy{max-width:36em}
+:is(#same-address,#dear-clothes,#three-replies){background:#142421}
+#same-address .fine{color:#d2c6ad;font-size:.83em}
+#same-address .time-quote,#dear-clothes .time-quote{font-weight:400;color:#f0d9a7}
+#same-address .rubric,#dear-clothes .rubric,#three-replies .rubric{color:#d8b487}
+.class-stage.petition{background:#dfcfaa var(--orchard-art) right 52%/cover;justify-content:start;padding-inline-start:max(8vw,(100vw - 1440px)/2)}
+.petition .petition-leaf{background:none;box-shadow:none;outline:0;padding:0;transform:translateY(calc((.5 - var(--drift,1))*5svh));color:#272e27;width:min(46vw,98svh,820px)}
+.petition-leaf button i{font:normal .75em Newsroom,serif}
+.petition-leaf button[aria-pressed=true] i{outline:none;border-radius:0;background:#9c3a2d;color:#f7edd9;transform:rotate(-3deg) scale(.86)}
+.petition-leaf button{letter-spacing:.05em;opacity:calc(.6 + .4*var(--show,1))}
+.petition-leaf p{font-size:min(4.6vw,6svh,78px);line-height:1.08}
+.petition-caption{font-size:clamp(15px,1.35vw,23px);letter-spacing:.065em;text-align:left}
+.initial-case{background:linear-gradient(#f1e6ccb8,#f1e6ccef 42% 75%,#eee1c5a6),var(--lake-art) center /cover;background-blend-mode:normal;color:#202c26}
+.initial-case .initial-tray span,.initial-tray span:last-child{background:none;color:#233632;box-shadow:none}
+.initial-tray span b{color:#8d3320}
+.initial-choices{letter-spacing:.03em}
+.initial-choices button:not([aria-pressed=true]){color:#514939}
+.collation .stitch-grid{background:transparent;box-shadow:none}
+.stitch-grid span{border:0;border-left:1px solid #a4744538}
+.stitch-grid [data-cross]{color:#633668;background:transparent;font-weight:800;position:relative}
+.stitch-grid [data-cross]::before{position:absolute;inset:4%;border-radius:50% 42% 54% 44%;content:"";border:1px solid #744768;opacity:var(--read,1);transform:rotate(-18deg)}
+[data-variant="1"] .stitch-grid [data-cross="0"]{outline:0;color:#9c3626}
+.stitch-lines :is(button,button+button) b{color:#843523;background:none;font-weight:580}
+.stitch-lines button:first-child b{color:#633668}
+#five-stitches{padding-top:0}
+#five-stitches .sp-after{padding-block:10svh 4svh}
+#five-stitches,#wedding-album,#echo-on-the-lake,#lake-photographs,#year-twenty-five,#fourth-photograph,#other-side{background:#182d2a}
+#echo-on-the-lake{padding-top:0}
+.ferry-scroll{margin-block:0 11svh}
+.moving .ferry-scroll{height:276svh}
+.ferry-stage{min-height:100svh;overflow:clip;isolation:isolate;display:grid;align-items:center;position:relative}
+.ferry-land{position:absolute;inset:0;z-index:-1;background:var(--lake-art) 78% center/cover no-repeat;transform-origin:70% 66%}
+.moving .ferry-land{background-position:calc(13% + 75% * var(--cross-lake,.67)) 60%}
+.ferry-stage figcaption{justify-self:start;margin:0 0 0 12vw;color:#262c24;text-align:left;font:normal 1em/1.65 var(--song);opacity:var(--bank-ink,1)}
+.ferry-stage figcaption small{color:#672818;font-size:clamp(14px,1.26vw,22px);letter-spacing:.16em}
+.ferry-stage figcaption h2{font-size:clamp(38px,5.25vw,94px);font-weight:430;line-height:1.26;letter-spacing:.07em}
+.ferry-stage:lang(en) figcaption h2{letter-spacing:-.035em;font-style:italic}
+.ferry-stage:lang(en) figcaption small{letter-spacing:.045em}
+.class-stage.year-letter{background:linear-gradient(100deg,#102522b5,#102522f2 68%),var(--post-art) center /cover}
+.year-letter .year-seal{color:#ecd4a7}
+.year-letter .year-roll button:is([aria-pressed=true],:hover){background:transparent;color:#ffcea6;text-shadow:none}
+.year-letter .year-roll button[aria-pressed=true] i{color:#fff2dd;background:#9c3b25;padding-inline:.3em}
+#lake-photographs .lake-stage figcaption{letter-spacing:.1em}
+@media(max-aspect-ratio:1/1){
+  .class-stage.petition{background-image:linear-gradient(120deg,#eedfc4c7,#efdebef7 48%,#efdebef0 85%,#efdebe90),var(--orchard-art);padding:6vw;justify-content:center}
+  .petition .petition-leaf{width:85vw}
+  .petition-leaf p{font-size:min(9.1vw,5.4svh)}
+  .ferry-stage figcaption{align-self:start;margin:22svh 8vw 0}
+  .ferry-stage figcaption h2{font-size:min(11vw,6svh)}
+  .ferry-stage figcaption small{letter-spacing:.055em}
+  .ferry-stage:after{position:absolute;inset:0;content:"";background:linear-gradient(#eedfb840,#ecdcbbb5 29%,transparent 56%);z-index:-1;opacity:var(--bank-ink)}
+  .moving .ferry-land{background-position:calc(17% + 54% * var(--cross-lake,.67)) center}
+}
+
+/* Four unlettered paintings share a single sheet. Pin them to the outer
+   margin so the eye can follow the original line length in either edition. */
+.leaf-opening{position:relative}
+.leaf-margin{display:block;position:absolute;pointer-events:none;z-index:-1;
+  width:clamp(100px,19vw,340px);aspect-ratio:3/8;left:calc(100% + 3vw);top:48%;
+  background:var(--leaves-art) var(--crop,0%) center/400% auto no-repeat;
+  mask-image:linear-gradient(90deg,transparent,#000 9% 90%,transparent),linear-gradient(transparent,#000 13% 85%,transparent);
+  mask-composite:intersect;
+  mix-blend-mode:multiply;filter:url(#paper-white);
+  transform:translateY(calc(-61% + 22% * var(--held,.5)));
+  opacity:calc(.63 + .32 * var(--held,.5))}
+#textbook{min-height:95svh;padding-block:18svh 12svh;display:grid;align-items:center;
+  background:#f6efe0 var(--fibre) center / 620px;background-blend-mode:multiply}
+#textbook .copy{width:min(70%,1160px);padding:5svh 10vw 5svh 0}
+#textbook .copy h2{font-size:clamp(36px,4.7vw,82px);font-weight:440;letter-spacing:.01em;line-height:1.38}
+#textbook .copy time{font:italic clamp(18px,1.65vw,32px) var(--roman);margin-top:3.2svh}
+#textbook .leaf-margin{width:min(28vw,39svh);left:84%;opacity:.89}
+#letter-address .leaf-margin{--crop:33.3%;top:55%;width:min(17.2vw,34svh)}
+#two-voices .leaf-margin{--crop:66.66%;left:auto;right:4%;top:25%;width:min(13vw,18svh);opacity:calc(.48 * (1 - var(--held,.5)))}
+#two-letters .leaf-margin{--crop:100%;width:min(17vw,31svh);top:53%}
+#schoolhouse .leaf-margin{left:auto;right:calc(100% + 2vw);top:32%}
+#missing-thread .leaf-margin,#translations .leaf-margin,#return-work .leaf-margin{
+  width:100vw;height:min(126svh,130%);filter:none;top:50%;left:50%;mix-blend-mode:normal;transform:translate(-50%,calc(-55% + 10% * var(--held,.5)));opacity:.58;
+  mask-image:linear-gradient(90deg,#000,transparent 32% 66%,#000),linear-gradient(transparent,#000 20% 74%,transparent);
+  background:var(--post-art) center/cover no-repeat}
+#translations .leaf-margin{background-image:var(--twilight-art)}
+#return-work .leaf-margin{background-image:var(--academy-art);mix-blend-mode:multiply;opacity:.35}
+#cafe-painting .leaf-margin{--crop:100%;left:auto;right:calc(100% + 2vw);top:44%}
+main :is(#textbook,#letter-address,#two-voices,#two-letters,#schoolhouse,#missing-thread,#translations,#return-work,#cafe-painting){overflow-x:clip}
+@media(max-width:1260px){
+  .leaf-opening:not(.song-stage) .leaf-margin{max-width:max(0px,calc((100vw - 740px) / 2 - 4vw))}
+  #textbook .leaf-margin,#missing-thread .leaf-margin,#translations .leaf-margin,#return-work .leaf-margin{max-width:none}
+}
+@media(max-width:940px){
+  main #textbook .copy{width:84%;padding-right:14%}
+  #textbook .leaf-margin{width:23vw;left:84%}
+  #letter-address .leaf-margin,#schoolhouse .leaf-margin,#cafe-painting .leaf-margin,#two-letters .leaf-margin{
+    max-width:23vw;width:23vw;top:0;right:auto;left:83%;opacity:.34;max-height:32svh}
+  :is(#cafe-painting,#schoolhouse,#letter-address,#two-letters) .leaf-opening h2{max-width:82%}
+  #missing-thread .leaf-margin,#translations .leaf-margin,#return-work .leaf-margin{opacity:.23}
+}
+@media(max-width:560px){
+  #textbook .leaf-margin{width:31vw;left:77%;top:24%;opacity:.54}
+  #textbook .copy h2{font-size:clamp(31px,8vw,42px)}
+  #textbook .copy .rubric{font-size:12px;letter-spacing:.065em}
+  #textbook .copy time{margin-top:6svh}
+  #textbook .copy p:last-of-type{margin-top:5svh}
+  #two-voices .leaf-margin{right:1%;top:25%;width:23vw}
+}

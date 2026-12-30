@@ -1,0 +1,50 @@
+---
+interface Props {
+  en: boolean;
+  prefix: string;
+  rows: string[];
+  labels: string[];
+  notes: string[];
+  /** Zero-based continuation positions, one group per strip. */
+  highlights?: number[][];
+}
+
+const { en, prefix, rows, labels, notes, highlights = [] } = Astro.props;
+const strips = rows.map(row => Array.from(row, ch => ch === '\n' ? '↵' : ch));
+---
+<div class="class-trip" data-motion="ribbons" data-travel="45500">
+  <figure class="class-stage">
+    <div class="sr-machine" data-lang={en ? 'en' : 'zh'}>
+
+      <!-- The three hanging writings share one red reading thread. -->
+      <div class="sr-scroll" aria-hidden="true"></div>
+      <div class="sr-deck">
+        {strips.map((glyphs, i) => (
+          <div class="sr-strip">
+            <div class="sr-stock" aria-hidden="true"></div>
+            <button type="button" class="sr-seed" id={`sr45-seed-${i}`} aria-pressed="false"
+              aria-controls={`sr45-note-${i}`} aria-describedby={`sr45-note-${i}`}
+              data-long={Array.from(labels[i]).length > (en ? 8 : 4) ? 'yes' : 'no'}>
+              <span>{labels[i]}</span>
+            </button>
+            <div class="sr-prefix">{prefix}</div>
+            <div class="sr-run" role="group" aria-labelledby={`sr45-seed-${i}`}>
+              {glyphs.map((glyph, j) => (
+                <button type="button" class="sr-cell" tabindex={j === 0 ? 0 : -1}
+                  data-highlight={highlights[i]?.includes(j) ? 'true' : undefined}><span>{glyph}</span></button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div class="sr-sight" aria-hidden="true"><i></i></div>
+      </div>
+
+      <div class="sr-foot">
+        
+        <div class="sr-notes" aria-live="polite" aria-atomic="true">
+          {notes.map((note, i) => <span class="sr-note" id={`sr45-note-${i}`} hidden>{note}</span>)}
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>

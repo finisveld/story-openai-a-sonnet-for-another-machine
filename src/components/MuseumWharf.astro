@@ -1,0 +1,359 @@
+---
+import { wharfLamps, wharfNamespace, wharfPapers, wharfWindows } from '../lib/museum-wharf.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  instance?: string | number;
+}
+const { en, labels, notes, instance } = Astro.props;
+const ns = wharfNamespace(instance);
+const id = (name: string) => `${ns}-${name}`;
+const ref = (name: string) => `#${id(name)}`;
+const ink = (name: string) => `url(${ref(name)})`;
+const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
+const sides = [-1, 1];
+const numerals = ['I', 'II', 'III'];
+
+// The pinpricks are a few compound strokes, not thousands of live DOM nodes.
+let seed = 976;
+const roll = (n: number) => {
+  seed = (seed * 48271) % 2147483647;
+  return Math.floor(n * seed / 2147483647);
+};
+const dust = (n: number, belt: boolean) => seq(n).map(() => {
+  const x = roll(1440);
+  const y = belt ? Math.floor(320 - 0.15 * x + 60 * Math.sin(x / 180) + roll(115) + roll(138) - 126) : roll(540);
+  return `M${x} ${y}h.1`;
+}).join('');
+const sky = [dust(1280, true), dust(760, false), dust(250, false)];
+const stars = seq(36).map(() => ({ x: roll(1420), y: roll(438), r: 0.24 + roll(90) / 100 }));
+const grain = seq(135).map(() => `M${roll(87)} ${roll(73)}l${roll(4) + 1} -1`).join('');
+const houses = seq(56).map(i => ({ x: 26 * i - 10, w: 30 + roll(20), h: 22 + roll(34) }));
+const ripples = seq(80).map(() => `M${roll(300)} ${roll(95)}l${roll(45) + 2} -1`).join('');
+const glints = seq(76).map(i => {
+  const w = 3 + roll(35 + i);
+  return `M${roll(90 + i * 3) - 45 - Math.floor(i * 1.5 + w / 2)} ${i * 3}l${w} -1`;
+}).join('');
+// Broken horizontal cuts let the deep water show through the inverted etching.
+const reflection = seq(43).map(i => {
+  const y = 1 + i * 3 + 0.094 * i * i;
+  return `M-420 ${y.toFixed(1)}l860 ${i % 3 - 1}v${(2.7 + (i % 3) * 0.54).toFixed(1)}h-860Z`;
+}).join('');
+
+// Each paper has a different block print, in a 64 x 64 square.
+const prints = [
+  'M39 54C19 65 1 46 5 27S28 1 46 9Q59 14 51 22C29 23 47 43 32 43Q27 50 39 54ZM13 25a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M25 16a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M14 39a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M58 4L39 39L44 42ZM39 39Q30 40 31 54Q46 50 44 42',
+  'M9 8Q29 20 51 8L49 34Q45 51 30 56Q13 49 11 33ZM15 25Q23 21 27 31Q17 32 15 25ZM44 25Q37 21 34 31Q43 32 44 25ZM21 38Q30 44 40 38Q30 56 21 38ZM9 18Q0 12 4 4M50 18Q65 13 59 26T60 47M10 23Q1 27 7 44',
+  'M27 52Q5 47 10 27T6 9Q16 2 19 16Q19 22 14 30Q9 45 32 45Q55 45 50 30Q45 22 45 16Q48 2 58 9Q49 13 54 27T37 52L44 57H20ZM14 20H50M19 21V40M25 21V44M32 21V44M39 21V44M45 21V40M7 9q11 0 6 5M57 9q-11 0-6 5',
+  'M4 16Q20 12 32 24Q45 15 59 17V49Q45 46 32 56Q18 46 4 49ZM32 24V55M11 25L25 29M11 32L25 36M11 39L25 43M36 43Q45 29 55 4Q37 7 38 34M41 40L54 37M46 26L55 19M44 30L54 26',
+  'M32 6V21M32 45V59M5 32H21M43 32H60M13 13L24 24M40 40L52 52M13 52L24 40M40 24L52 12M20 6L26 18M38 46L44 58M6 20L18 26M46 38L58 44M6 44L18 38M46 26L58 20M20 58L26 46M38 18L44 6M32 25L35 29L40 32L35 35L32 39L29 35L24 32L29 29ZM2 12h4M58 54h4M8 58h3M53 5h4',
+  'M6 44Q35 48 58 41L49 51H15ZM30 45V5L47 9L30 13M26 16L8 40L26 37ZM34 15Q46 22 54 37L34 39Q42 30 34 15ZM2 56q8 -4 15 0t15 0t15 0t15 0',
+  'M20 8H44L39 15V22Q58 30 48 43L38 54L44 58H20L26 54L16 43Q6 30 25 22V15ZM25 15H39M25 22H39M25 19Q4 9 7 26Q7 36 14 37M39 19Q60 9 57 26Q57 36 50 37M15 29H49M15 41H49M14 35L20 30L26 40L32 30L38 40L44 30L50 35M25 51H39',
+  'M32 3L56 23L32 49L8 23ZM32 3V49M8 23Q31 16 56 23M17 15L32 29L47 15M32 49Q33 59 21 55T4 62M42 39Q55 43 53 54M18 34Q8 37 6 50M50 13l5 -7M13 10l-4 -5',
+  'M5 18H20L24 11H41L45 18H59V51H5ZM5 24H59M19 37a13 13 0 1 0 26 0a13 13 0 1 0 -26 0M25 37a7 7 0 1 0 14 0a7 7 0 1 0 -14 0M11 18V13H17V18M48 30H54M53 12L58 7M48 10V3M57 15H63',
+];
+const cloth = ['#a63b2e','#d5c8a5','#ded8c2','#406562','#9a4035','#ddd3b8','#c4ac87','#9d4534','#ddd1b8'];
+const blocks = ['#fff0bc', '#372e20', '#9a3925', '#ffe6a3', '#fff2cc', '#173a31', '#352b1e', '#ffeab2', '#a53c23'];
+const cuts = ['M9 1H91V128L48 127L9 129Z', 'M9 1H91V117L9 118Z', 'M9 1H91V128L9 125Z'];
+---
+<div class="class-trip" data-motion="harbour" data-travel="18000">
+  <figure class="class-stage">
+    <div class="mw-page" lang={en ? 'en' : 'zh'}>
+      <div class="mw-art" role="img" aria-label={en ? 'Museum, ships and festival flags on the harbour at night' : '夜港的博物馆、帆船与节庆旗幡'}>
+        <svg class="mw-sky" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id={id('gold')} x2="0" y2="1">
+              <stop stop-color="#fff1b5"/><stop offset=".58" stop-color="#eab963"/><stop offset="1" stop-color="#b17c39"/>
+            </linearGradient>
+            <linearGradient id={id('glass')} x2="0" y2="1">
+              <stop stop-color="#ffb544"/><stop offset=".42" stop-color="#fff7af"/><stop offset="1" stop-color="#ffc251"/>
+            </linearGradient>
+            <linearGradient id={id('copper')} x2=".85" y2=".45">
+              <stop stop-color="#23483f"/><stop offset=".23" stop-color="#548070"/><stop offset=".62" stop-color="#20463d"/><stop offset="1" stop-color="#0a2722"/>
+            </linearGradient>
+            <linearGradient id={id('stone')} x2=".94" y2=".15">
+              <stop stop-color="#b69660"/><stop offset=".26" stop-color="#947848"/><stop offset=".8" stop-color="#645433"/><stop offset="1" stop-color="#504630"/>
+            </linearGradient>
+            <linearGradient id={id('linen')} x2=".87" y2=".45">
+              <stop stop-color="#fff0bc"/><stop offset=".28" stop-color="#ecd69d"/><stop offset=".76" stop-color="#c3a266"/><stop offset="1" stop-color="#876c43"/>
+            </linearGradient>
+            <radialGradient id={id('halo')}>
+              <stop stop-color="#ffce67" stop-opacity=".76"/><stop offset=".33" stop-color="#ffa733" stop-opacity=".33"/><stop offset="1" stop-color="#ffad4a" stop-opacity="0"/>
+            </radialGradient>
+            <pattern id={id('fleck')} width="87" height="73" patternUnits="userSpaceOnUse">
+              <path d={grain} stroke="#392b1e" opacity=".25" stroke-width=".85"/>
+              <path d={grain} transform="translate(-5 3)" stroke="#ffefbb" opacity=".37" stroke-width=".65"/>
+            </pattern>
+            <pattern id={id('hatch')} width="5" height="5" patternUnits="userSpaceOnUse">
+              <path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#081c1a" stroke-width="1.2" opacity=".5"/>
+            </pattern>
+            <pattern id={id('bricks')} width="26" height="11" patternUnits="userSpaceOnUse">
+              <path d="M0 0H26M0 5.5H26M7 0V5.5M20 5.5V11" stroke="#171c14" stroke-width=".9" opacity=".55"/>
+            </pattern>
+            <pattern id={id('waves')} width="300" height="95" patternUnits="userSpaceOnUse">
+              <path d={ripples} stroke="#8db39b" stroke-width=".9" opacity=".42"/>
+              <path d={ripples} transform="translate(4 2)" stroke="#0a211d" stroke-width="2" opacity=".82"/>
+            </pattern>
+            <clipPath id={id('shiver')}><path d={reflection}/></clipPath>
+            <path id={id('spark')} d="M0 -9L1 -1L7 0L1 1L0 9L-1 1L-7 0L-1 -1Z"/>
+            <g id={id('tree')}><path d="M0 0Q-19 -8 -3 -56L1 -82Q13 -30 10 -13L5 0Z"/><path d="M-5 -11L0 -59M-7 -23L-2 -43" stroke="#59735d"/></g>
+            <g id={id('lantern')} style="transform:scale(calc(var(--mw-size, 1) * var(--mw-shrink, 1)))">
+              <circle r="16" fill={ink('halo')}/>
+              <path d="M0 4V10" stroke="#ffbc51" stroke-width="1.5"/>
+              <path d="M-3 -6H3L5 -2V3L3 6H-3L-5 3V-2Z" fill="#ea6328" stroke="#ffc154"/>
+              <ellipse rx="3.4" ry="5" fill="#fff3a4"/><path d="M-3 -6H3M-3 6H3" stroke="#91311c" stroke-width="1.3"/>
+            </g>
+          </defs>
+          <g fill="none" stroke="#f7db9a" stroke-linecap="round">
+            <path d={sky[0]} stroke-width="1.08" opacity=".55"/>
+            <path d={sky[1]} stroke-width="1.54" opacity=".68"/>
+            <path d={sky[2]} stroke-width="2.05"/>
+          </g>
+          {stars.map(s => <use href={ref('spark')} transform={`translate(${s.x} ${s.y}) scale(${s.r})`} fill="#ffedb4"/>)}
+          <ellipse data-wharf-glow opacity="0" cx="720" cy="534" rx="1020" ry="373" fill={ink('halo')}/>
+        </svg>
+
+        <svg class="mw-moon" viewBox="0 0 140 140" aria-hidden="true">
+          <circle cx="70" cy="70" r="136" fill={ink('halo')} opacity=".46"/>
+          <g stroke="#ecc776" fill="none">
+            <circle cx="70" cy="70" r="74" stroke-width=".8"/>
+            <circle cx="70" cy="70" r="85" stroke-width="3" stroke-dasharray="1 5.68" opacity=".64"/>
+            <circle cx="70" cy="70" r="112" stroke-width=".65" opacity=".6"/>
+          </g>
+          <circle cx="70" cy="70" r="64" fill="#f6dfab"/>
+          <circle cx="70" cy="70" r="64" fill={ink('fleck')}/>
+          <path d="M-66 89H54L14 93H98M88 103H193L128 106H55M-74 110H106L38 114H-29M-36 122H167" fill="none" stroke="#203b30" stroke-width="2.3"/>
+          <path d="M-13 38Q-2 35 7 43Q9 35 25 34Q13 35 9 48Q3 41 -13 38M31 64Q40 60 49 67Q53 58 64 58Q56 61 50 71Q44 65 31 64M-52 60Q-42 57 -39 62Q-30 55 -22 57Q-34 59 -39 65Z" fill="#112c26"/>
+        </svg>
+
+        <svg class="mw-bank" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 7L42 29L61 28L85 45L155 52L240 91L289 67L387 105L560 28L970 93L1124 47L1211 67L1278 58L1312 33L1440 2V180H0Z" fill="#426055"/>
+          <path d="M0 18Q76 48 120 48L241 96L286 76L459 132H940L1090 62L1253 94L1440 11V174H0Z" fill={ink('hatch')}/>
+          <path d="M0 95L117 70L233 119L361 86L471 134H1049L1168 87L1328 105L1440 44V180H0Z" fill="#244139"/>
+          {houses.map(({ x, w, h }, i) => <g transform={`translate(${x} ${178 - h})`}>
+            <path d={`M0 ${h}V0L${w / 2} -12L${w} 0V${h}Z`} fill={i % 2 ? '#17362f' : '#1f3c31'} stroke="#102821"/>
+            <path d="M5 7h8m-8 5h8m6 -5h4m-4 5h4" stroke="#68806b" opacity=".6"/>
+          </g>)}
+          <g fill="#0e2a23">
+            {[22,63,97,316,333,350,405,1066,1155,1326,1343,1401,1423].map((x,i) => <use href={ref('tree')} transform={`translate(${x} 174) scale(1 ${1 + (i % 4) * 0.18})`}/>)}
+            <path d="M0 167H1440V180H0Z"/>
+          </g>
+          <path d="M0 177H1440" stroke="#d69c52" stroke-width="2" stroke-dasharray="61 4 18 8 27 4"/>
+        </svg>
+        <svg class="mw-sea" aria-hidden="true" width="100%" height="100%">
+          <rect width="100%" height="100%" fill={ink('waves')}/>
+          <svg x="16%" y="0" width="32%" height="100%" viewBox="0 0 390 228" preserveAspectRatio="none" overflow="visible">
+            <path d={glints} stroke="#eeb259" opacity=".82" stroke-width="2.7"/>
+            <path d={glints} transform="scale(.54 1)" stroke="#ffe499" stroke-width="1.7"/>
+          </svg>
+          <ellipse data-wharf-glow opacity="0" cx="50%" cy="0" rx="52%" ry="86%" fill={ink('halo')}/>
+        </svg>
+
+        <svg class="mw-hall" viewBox="-340 -310 680 310" aria-hidden="true">
+          <defs>
+            <path id={id('dome')} d="M-113 -152C-105 -168 -108 -228 -22 -251L-15 -256H15L22 -251C108 -228 105 -168 113 -152Z"/>
+            <path id={id('arch')} d="M0 54V9A9 9 0 0 1 18 9V54Z"/>
+            <g id={id('wing')}>
+              <path d="M126 -79L162 -101H276V-10H126Z" fill={ink('copper')} stroke="#bfa263"/>
+              <path d="M126 -79L162 -101H276V-10H126Z" fill={ink('hatch')}/>
+              <path d="M135 -76H298V-12H135Z" fill={ink('stone')}/>
+              <path d="M135 -76H298V-12H135Z" fill={ink('bricks')}/>
+              <path d="M131 -78H269M131 -19H262" stroke="#edcb83" stroke-width="3"/>
+              <path d="M131 -74H269M131 -16H262" stroke="#0d241c" stroke-width="4"/>
+              {[144,172,200,228,256].map(x => <path d={`M${x} -73V-21`} stroke="#3b3724" stroke-width="4"/>)}
+              <path d="M259 -98H323V-10H259Z" fill={ink('stone')} stroke="#17291c" stroke-width="4"/>
+              <path d="M259 -98H323V-10H259Z" fill={ink('bricks')}/>
+              <path d="M255 -101Q266 -130 285 -131L291 -145L297 -131Q316 -130 327 -101Z" fill={ink('copper')} stroke="#c2a363" stroke-width="1.6"/>
+              <path d="M267 -101Q275 -131 291 -131Q307 -131 315 -101M286 -102L291 -131L296 -102M291 -135V-151" stroke="#d0ab68" stroke-width="1.4" fill="none"/>
+              <path d="M252 -101H330M256 -94H326M256 -17H326M266 -92V-20M316 -92V-20" stroke="#d2b074" stroke-width="4"/>
+              <path d="M252 -98H330M256 -90H326M256 -13H326M270 -91V-20M320 -91V-20" stroke="#0c231b" stroke-width="3"/>
+            </g>
+            <g id={id('pillar')}>
+              <path d="M-4 -84H4L5 -22H-5Z" fill={ink('linen')} stroke="#382f20"/>
+              <path d="M1 -82V-22M-2 -82V-22" stroke="#71512c"/>
+              <path d="M-6 -86H6M-6 -20H6" stroke="#dbc183" stroke-width="4"/>
+            </g>
+            <g id={id('tracery')} fill="none" stroke="#34291a" stroke-width="1.25">
+              <path d="M0 10H18M9 0V54M0 33H18M9 10L3 3M9 10L15 3"/>
+              <path d="M-2 55H20" stroke="#e5be79" stroke-width="2"/>
+            </g>
+          </defs>
+          <g id={id('museum')}>
+            {sides.map(side => <use href={ref('wing')} transform={`scale(${side} 1)`}/>)}
+            <g fill="#10281f" stroke="#dabb78" stroke-width="1.8">
+              <path d="M-19 -253V-263H-12V-281L0 -295L12 -281V-263H19V-253ZM0 -307V-293"/>
+              <path d="M-15 -280H15M-15 -264H15M-6 -279V-264M0 -279V-264M6 -279V-264"/>
+              <circle cy="-299" r="3" fill="#ffd384"/>
+            </g>
+            <use href={ref('dome')} fill={ink('copper')} stroke="#edce86" stroke-width="2.4"/>
+            <use href={ref('dome')} fill={ink('hatch')}/>
+            <g fill="none">
+              {seq(13).map(i => {
+                const k = Math.sin((i - 6) * 0.235);
+                const d = `M${k * 109} -152C${k * 103} -203 ${k * 87} -241 ${k * 14} -254`;
+                return <g>
+                  <path d={d} stroke="#102d26" stroke-width="5"/>
+                  <path d={d} stroke="#cdad6b" stroke-width="1.65" transform="translate(-1 0)"/>
+                </g>;
+              })}
+              <path d="M-87 -211Q0 -189 87 -211M-104 -178Q0 -161 104 -178M-52 -238Q0 -224 52 -238" stroke="#caa764" stroke-width="1.3"/>
+              <path d="M-83 -214Q0 -195 83 -214M-103 -181Q0 -167 103 -181" stroke="#0f2d26" stroke-width="2"/>
+            </g>
+            <path d="M-108 -152H108V-100H-108Z" fill={ink('stone')} stroke="#1f3024" stroke-width="4"/>
+            <path d="M-116 -154H116M-112 -147H112M-112 -113H112" stroke="#ebc680" stroke-width="3"/>
+            <path d="M-114 -151H114" stroke="#182f22" stroke-width="3.5"/>
+            <path d="M-139 -108H139V-12H-139Z" fill={ink('stone')} stroke="#17281d" stroke-width="3"/>
+            <path d="M-139 -108H139V-12H-139Z" fill={ink('bricks')}/>
+            <path d="M-146 -108H146M-143 -95H143M-142 -16H142" stroke="#dfbe78" stroke-width="4"/>
+            <path d="M-145 -103H145M-143 -90H143" stroke="#14281c" stroke-width="6"/>
+            <path d="M-138 -100H138" stroke="#b49a5f" stroke-width="4" stroke-dasharray="3 5"/>
+            <path class="mw-recess" d="M-136 -87H136V-20H-136Z" fill="#0b211c" opacity=".32"/>
+            {wharfWindows.map(({ x, y, w, h, keep }) => <g class={keep ? 'mw-kept' : undefined} transform={`translate(${x - w / 2} ${y}) scale(${w / 18} ${h / 54})`}>
+              <use href={ref('arch')} fill="#0a211d" stroke="#d6b16d" stroke-width="2.5"/>
+              <g data-wharf-window opacity="0">
+                <ellipse cx="9" cy="25" rx={keep ? 13 : 25} ry={keep ? 35 : 46} fill={ink('halo')}/>
+                <use href={ref('arch')} fill={ink('glass')}/>
+              </g>
+              <use class="mw-mullion" href={ref('tracery')}/>
+            </g>)}
+            {sides.map(side => <g transform={`scale(${side} 1)`}>
+              {[33,57,81,105,129].map(x => <use class="mw-column" href={ref('pillar')} x={x}/>)}
+              <path d="M0 -14H154V-8H326L340 0H0Z" fill="#222d1f" stroke="#bd9e64" stroke-width="2"/>
+              {seq(15).map(i => <path d={`M${i * 18 + 51} -7v6`} stroke="#ab955f" stroke-width="2"/>)}
+            </g>)}
+            <path d="M-58 -92L0 -128L58 -92Z" fill="#162f24" stroke="#d5b373" stroke-width="3"/>
+            <path d="M-41 -96L0 -120L41 -96Z" fill={ink('hatch')} stroke="#c09655"/>
+            <circle cy="-106" r="10" fill={ink('gold')} stroke="#193427"/>
+            <use href={ref('spark')} y="-106" fill="#513d22"/>
+            <path d="M-24 -13V-56A24 24 0 0 1 24 -56V-13Z" fill="#0b211c" stroke="#e2bb72" stroke-width="4"/>
+            <path d="M-20 -13V-56A20 20 0 0 1 20 -56V-13ZM0 -74V-11M-21 -55H21M-16 -69L0 -55L16 -69" fill="none" stroke="#937445" stroke-width="2"/>
+            <path d="M-30 -14H30L44 0H-44Z" fill="#b79860"/>
+            <path d="M-31 -11H31M-35 -7H35M-40 -3H40" stroke="#15281e" stroke-width="2.3"/>
+          </g>
+          <g clip-path={ink('shiver')} opacity=".56">
+            <use href={ref('museum')} transform="scale(1 -.71)"/>
+          </g>
+        </svg>
+
+        <svg class="mw-junk" viewBox="0 -218 308 218" aria-hidden="true">
+          <defs>
+            <g id={id('fan')}>
+              <path d="M0 0L-60 -24L-74 -61L-69 -101L-44 -134L-11 -151L37 -141L48 -17Z" fill="#b54327" stroke="#431f18" stroke-width="2"/>
+              <path d="M0 0L-60 -24L-74 -61L-69 -101L-44 -134L-11 -151L37 -141L48 -17Z" fill={ink('fleck')}/>
+              <path d="M-11 -151Q-37 -111 0 0L-60 -24L-74 -61L-69 -101L-44 -134Z" fill={ink('hatch')}/>
+              <path d="M-61 -24L47 -35M-69 -41L46 -52M-74 -61L45 -69M-72 -81L44 -86M-69 -101L42 -104M-57 -118L40 -122M-44 -134L37 -141M-11 -151L0 0" fill="none" stroke="#382317" stroke-width="2.2"/>
+              <path d="M-61 -27L47 -38M-73 -64L45 -72M-69 -104L42 -107M-44 -136L37 -143" stroke="#df9754" stroke-width="1.4"/>
+            </g>
+          </defs>
+          <g id={id('junk')}>
+            <g stroke="#0e201a" fill="none">
+              <path d="M53 -36L112 -213L117 -29M206 -33L225 -157L278 -28M112 -200L225 -145M108 -188L254 -34" stroke-width="1.6"/>
+              <use href={ref('fan')} transform="translate(117 -46) rotate(-3)"/>
+              <use href={ref('fan')} transform="translate(220 -32) rotate(7) scale(.73)"/>
+              <path d="M112 -213L117 -27M225 -157L218 -19M261 -27L301 -54" stroke-width="4.5"/>
+              <path d="M112 -211L52 -216L70 -203L109 -207Z" fill="#dda958"/>
+              <path d="M16 -66Q111 -9 287 -39L258 -8Q192 5 69 -3Q37 -23 16 -66Z" fill="#122520" stroke-width="3"/>
+              <path d="M29 -49Q118 -5 276 -32M47 -28Q112 0 262 -17" stroke="#c48e47" stroke-width="3"/>
+              <path d="M60 -25L73 -5M86 -19L98 -3M109 -15L117 -2M133 -14L142 -1M160 -13L168 -1M188 -13L193 -2M218 -14L220 -5" stroke="#743721" stroke-width="4"/>
+              <path d="M19 -65L18 -81H73L92 -41Z" fill="#0e281e"/>
+              <path d="M5 -82L20 -89H71L89 -77Z" fill="#a43d28"/>
+              <path d="M22 -76H73" stroke="#d9af65" stroke-width="4" stroke-dasharray="4 6"/>
+            </g>
+          </g>
+          <g clip-path={ink('shiver')} opacity=".58"><use href={ref('junk')} transform="scale(1 -.67)"/></g>
+        </svg>
+
+        <svg class="mw-ship" viewBox="0 -310 420 310" aria-hidden="true">
+          <defs>
+            <g id={id('sail')}>
+              <path d="M5 0L96 4Q78 46 105 92Q54 74 0 96Q-17 48 5 0Z" fill={ink('linen')} stroke="#4e4527" stroke-width="1.7"/>
+              <path d="M5 0L96 4Q78 46 105 92Q54 74 0 96Q-17 48 5 0Z" fill={ink('fleck')}/>
+              <path d="M69 3L96 4Q78 46 105 92Q54 74 0 96Q52 69 81 78Q61 41 69 3Z" fill={ink('hatch')} opacity=".7"/>
+              <path d="M10 8L91 11M1 88Q53 69 97 85M21 2Q1 43 15 89M39 3Q21 38 35 84M57 3Q38 39 56 83M75 5Q56 41 79 85" stroke="#7c5b2e" stroke-width="1.2" opacity=".86" fill="none"/>
+              <path d="M-3 0L104 4" stroke="#13271c" stroke-width="4"/>
+            </g>
+          </defs>
+          <g id={id('barque')}>
+            <g stroke="#0c231d" fill="none" stroke-linejoin="round">
+              <path d="M5 -98L157 -232L378 -55M49 -83L254 -286L392 -58M134 -46L255 -277L327 -48M157 -233L339 -204L367 -57M90 -56L339 -204L268 -54M157 -221Q207 -209 254 -285Q286 -223 339 -204" stroke-width="1.55"/>
+              <path d="M157 -244V-41M254 -303V-43M339 -218V-43M5 -98L101 -56" stroke-width="5"/>
+              <path d="M256 -298C279 -311 293 -288 326 -296L309 -284L324 -278C295 -273 280 -294 256 -281ZM159 -239L211 -237L191 -228L159 -226ZM341 -214L388 -211L370 -201L341 -203Z" fill="#b93e24" stroke="#d99453"/>
+              <path d="M28 -88L147 -215Q95 -155 97 -78Q66 -98 28 -88Z" fill={ink('linen')} stroke-width="1.6"/>
+              <path d="M28 -88L147 -215Q95 -155 97 -78Q66 -98 28 -88Z" fill={ink('hatch')} opacity=".48"/>
+              <path d="M36 -91L139 -200" stroke="#f3ce83"/>
+              <path d="M331 -190L397 -109L356 -77L334 -87Z" fill="#b54d2c" stroke-width="2"/>
+              <path d="M338 -174L387 -109L357 -87L339 -92Z" stroke="#e1a358"/>
+            </g>
+            <use href={ref('sail')} transform="translate(129 -210) scale(.55 .53)"/>
+            <use href={ref('sail')} transform="translate(115 -160) scale(.88 .99)"/>
+            <use href={ref('sail')} transform="translate(229 -269) scale(.53 .47)"/>
+            <use href={ref('sail')} transform="translate(214 -225) scale(.82 .73)"/>
+            <use href={ref('sail')} transform="translate(199 -156) scale(1.17 .99)"/>
+            <use href={ref('sail')} transform="translate(318 -185) scale(.44 .57)"/>
+            <use href={ref('sail')} transform="translate(314 -130) scale(.52 .53)"/>
+            <circle cx="245" cy="-115" r="20" fill="none" stroke="#a44528" stroke-width="2"/>
+            <use href={ref('spark')} transform="translate(245 -115) scale(3)" fill="#a44528"/>
+            <use href={ref('spark')} transform="translate(245 -115) rotate(45) scale(1.7)" fill="#a44528"/>
+            <g fill="none" stroke="#11241b" stroke-width="1.5">
+              <path d="M129 -210L90 -51M182 -209L192 -46M228 -268L176 -50M285 -267L326 -47M358 -181L380 -76M156 -157L170 -49M252 -150L280 -46"/>
+              <path d="M53 -77Q74 -46 199 -46T322 -62L348 -82L389 -81L379 -24L354 -5Q271 2 155 -3Q95 -11 53 -77Z" fill="#12241c" stroke-width="4"/>
+              <path d="M70 -59Q95 -35 208 -36T333 -53L351 -68H387L383 -44L334 -40L308 -34Q183 -17 90 -39Z" fill="#814129"/>
+              <path d="M75 -53Q119 -31 226 -35T343 -54L382 -58M96 -30Q245 -7 379 -33M125 -15Q238 1 373 -18" stroke="#d0a057" stroke-width="3"/>
+              <path d="M120 -50V-63H323L352 -92H393V-78M127 -56H317" stroke-width="2.5"/>
+              {seq(13).map(i => <path d={`M${132 + i * 16} -63v17`} stroke-width="2"/>)}
+              <path d="M352 -74H388M351 -49H382" stroke="#cf9650" stroke-width="6" stroke-dasharray="5 4"/>
+              <path d="M58 -77L96 -39M89 -59Q160 -42 299 -52L325 -59L354 -87H400" stroke="#d59f4a" stroke-width="2.5"/>
+              <path d="M115 -39Q206 -19 331 -40" stroke-width="5" stroke-dasharray="6 9"/>
+              <path d="M366 -95V-133L402 -125L366 -111Z" fill="#b94025"/>
+            </g>
+          </g>
+          <g clip-path={ink('shiver')} opacity=".68"><use href={ref('barque')} transform="scale(1 -.66)"/></g>
+        </svg>
+        <svg class="mw-sheen" width="100%" height="100%" aria-hidden="true">
+          <rect width="100%" height="100%" fill={ink('waves')} opacity=".65"/>
+          <path d={ripples} transform="scale(1.5 1)" stroke="#d4af61" stroke-width=".8" opacity=".54"/>
+        </svg>
+
+        <svg class="mw-lights" width="100%" height="100%" aria-hidden="true">
+          {wharfLamps.map(({ x, size }) => <use href={ref('lantern')} x={x} y="100%" data-wharf-lamp opacity="0" style={`--mw-size:${size.toFixed(2)}`}/>)}
+        </svg>
+        <div class="mw-festoons" aria-hidden="true">
+          {[0, 1].map(row => <svg class="mw-cord" style={`--row:${row}`} viewBox="0 0 1000 100" preserveAspectRatio="none">
+            <path d="M0 0Q500 200 1000 0" fill="none" stroke="#60492c" stroke-width="3.6" vector-effect="non-scaling-stroke"/>
+            <path d="M0 0Q500 200 1000 0" fill="none" stroke="#e1bb72" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+          </svg>)}
+          {wharfPapers.map(({ day, x, y, mx, my, row, lean, mlean }, i) => <svg class="mw-paper" viewBox="0 0 100 132" style={`--x:${x}%;--y:${y};--mx:${mx}%;--my:${my};--row:${row};--lean:${lean}deg;--mlean:${mlean}deg`}>
+            <g data-wharf-pennant={day}>
+              <path d={cuts[i % 3]} transform="translate(3 4)" fill="#081f1a" opacity=".15"/>
+              <path d={cuts[i % 3]} fill={cloth[i]} stroke="#6c5448" stroke-width=".7"/>
+              <path d={cuts[i % 3]} fill={ink('fleck')}/>
+              <g stroke={blocks[i]} fill="none">
+                <path d="M14 7H86M14 114H86" stroke-width="2"/>
+                <path d="M17 -4V6M83 -4V6" stroke-width="4.5" stroke-linecap="round"/>
+                <path d={prints[i]} transform="translate(18 14)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+              </g>
+              <path d="M5 1H95V7H5Z" fill="#351b0e" opacity=".27"/>
+              <text x="50" y="104" font-size="27" font-weight="bold" text-anchor="middle" fill={blocks[i]}>{day}</text>
+            </g>
+          </svg>)}
+        </div>
+      </div>
+      <div class="mw-caption">
+        <div class="mw-choices" role="group" aria-label={en ? 'Choose a moment' : '选择时刻'}>
+          {seq(3).map(i => <button class="mw-tag" type="button" data-wharf-moment disabled aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={id(`note-${i}`)}>
+            <span class="mw-folio" aria-hidden="true">{numerals[i]}</span>
+            <span class="mw-title">{labels[i]}</span>
+            <svg class="mw-mark" viewBox="0 0 140 8" aria-hidden="true" preserveAspectRatio="none">
+              <path d="M0 6Q48 -2 124 2L140 4Q64 2 16 7L27 5Z" fill="currentColor"/>
+            </svg>
+          </button>)}
+        </div>
+        <div class="mw-notes">
+          {seq(3).map(i => <p id={id(`note-${i}`)} data-wharf-note aria-hidden={i === 0 ? 'false' : 'true'}>{notes[i]}</p>)}
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>

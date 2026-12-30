@@ -1,0 +1,557 @@
+.replay-prism {
+  --replay-paper: #f8f5ea;
+  --replay-red: #ad4026;
+  --replay-green: #172f26;
+  --replay-brass: #b58a46;
+  --replay-ink-soft: rgba(23, 47, 38, 0.66);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  overflow: clip;
+  color: var(--replay-green);
+  background-color: var(--replay-paper);
+  background-image: var(--fibre, none);
+  font-family: var(--song, Georgia, 'Times New Roman', serif);
+  box-sizing: border-box;
+}
+
+.replay-prism *,
+.replay-prism *::before,
+.replay-prism *::after {
+  box-sizing: border-box;
+}
+
+.replay-prism .class-stage {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+html.moving .replay-prism .class-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.replay-prism .prism-layout {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.34fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: clamp(1rem, 3.3vw, 3.8rem);
+  width: min(100%, 1260px);
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+html.moving .replay-prism .prism-layout {
+  max-height: 100%;
+}
+
+.replay-prism .prism-copy {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(0.1rem, 1vw, 0.9rem) 0;
+}
+
+.replay-prism .prism-copy-stage {
+  display: none;
+  min-width: 0;
+}
+
+.replay-prism[data-phase='moments'] .prism-copy-stage[data-stage-copy='moments'],
+.replay-prism[data-phase='specimens'] .prism-copy-stage[data-stage-copy='specimens'],
+.replay-prism[data-phase='replay'] .prism-copy-stage[data-stage-copy='replay'],
+.replay-prism[data-focus-mode='manual'] .prism-copy-stage[data-stage-copy='moments'] {
+  display: block;
+}
+
+.replay-prism .prism-index {
+  margin: 0 0 0.75rem;
+  color: var(--replay-red);
+  font-family: var(--roman, 'Helvetica Neue', Arial, sans-serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+
+.replay-prism .prism-index::after {
+  display: inline-block;
+  width: 2.6rem;
+  height: 1px;
+  margin: 0 0 0.18rem 0.65rem;
+  background: currentColor;
+  content: '';
+  opacity: 0.65;
+}
+
+.replay-prism .prism-copy h2 {
+  max-width: 11ch;
+  margin: 0;
+  color: var(--replay-green);
+  font-family: var(--song, Georgia, 'Times New Roman', serif);
+  font-size: clamp(2rem, 4.2vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+  overflow-wrap: anywhere;
+}
+
+.replay-prism .prism-note {
+  max-width: 26rem;
+  margin: 1.25rem 0 0;
+  color: var(--replay-ink-soft);
+  font-family: var(--roman, 'Helvetica Neue', Arial, sans-serif);
+  font-size: clamp(0.78rem, 1.15vw, 0.98rem);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.replay-prism .prism-art {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1200 / 680;
+  align-self: center;
+}
+
+.replay-prism .prism-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.replay-prism .prism-paper {
+  fill: rgba(248, 245, 234, 0.28);
+  stroke: var(--replay-green);
+  stroke-width: 1.2;
+}
+
+.replay-prism .prism-crop,
+.replay-prism .prism-hairline {
+  fill: none;
+  stroke: var(--replay-green);
+  stroke-width: 1;
+  opacity: 0.3;
+}
+
+.replay-prism .prism-crop {
+  stroke: var(--replay-brass);
+  stroke-width: 2;
+  opacity: 0.78;
+}
+
+.replay-prism .prism-count {
+  fill: var(--replay-red);
+  font-family: var(--roman, 'Helvetica Neue', Arial, sans-serif);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.replay-prism .prism-seal {
+  fill: var(--replay-red);
+}
+
+.replay-prism .prism-grid {
+  transform-origin: center;
+  opacity: 1;
+  transition: opacity 380ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.replay-prism[data-phase='specimens'] .prism-grid,
+.replay-prism[data-phase='replay'] .prism-grid {
+  opacity: 0.14;
+  transform: translateY(-0.5rem) scale(0.985);
+}
+
+.replay-prism[data-focus-mode='manual'] .prism-grid {
+  opacity: 1;
+  transform: none;
+}
+
+.replay-prism .prism-cell {
+  cursor: pointer;
+  outline: none;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.replay-prism .prism-cell[data-state='future'] {
+  opacity: 0.34;
+}
+
+.replay-prism .prism-cell[data-state='future'] .cell-mark,
+.replay-prism .prism-cell[data-state='future'] .cell-pin {
+  opacity: 0;
+}
+
+.replay-prism .cell-paper {
+  fill: rgba(248, 245, 234, 0.4);
+  stroke: rgba(23, 47, 38, 0.38);
+  stroke-width: 1;
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.replay-prism .cell-mark {
+  fill: none;
+  stroke: var(--replay-green);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.7;
+  transition: opacity 220ms ease;
+}
+
+.replay-prism .cell-pin {
+  fill: var(--replay-brass);
+  transition: opacity 220ms ease;
+}
+
+.replay-prism .prism-cell[data-state='active'] .cell-paper {
+  fill: rgba(181, 138, 70, 0.1);
+  stroke: rgba(23, 47, 38, 0.7);
+}
+
+.replay-prism .prism-cell[data-focus='true'] .cell-paper,
+.replay-prism .prism-cell:focus-visible .cell-paper {
+  fill: var(--replay-red);
+  stroke: var(--replay-red);
+  stroke-width: 2;
+}
+
+.replay-prism .prism-cell[data-focus='true'] .cell-mark,
+.replay-prism .prism-cell:focus-visible .cell-mark {
+  stroke: var(--replay-paper);
+  opacity: 1;
+}
+
+.replay-prism .prism-cell[data-focus='true'] .cell-pin,
+.replay-prism .prism-cell:focus-visible .cell-pin {
+  fill: var(--replay-paper);
+  opacity: 1;
+}
+
+.replay-prism .prism-specimens {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.6rem);
+  transform-origin: center;
+  transition: opacity 420ms ease, transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.replay-prism[data-phase='specimens'] .prism-specimens,
+.replay-prism[data-phase='replay'] .prism-specimens {
+  opacity: 1;
+  transform: none;
+}
+
+.replay-prism[data-focus-mode='manual'] .prism-specimens {
+  opacity: 0;
+  transform: translateY(0.6rem);
+}
+
+.replay-prism .specimen-sheet {
+  fill: rgba(248, 245, 234, 0.92);
+  stroke: rgba(23, 47, 38, 0.74);
+  stroke-width: 1.2;
+}
+
+.replay-prism .specimen-rule {
+  fill: none;
+  stroke: var(--replay-brass);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.replay-prism .specimen-name,
+.replay-prism .specimen-percent {
+  fill: var(--replay-green);
+  font-family: var(--roman, 'Helvetica Neue', Arial, sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.replay-prism .specimen-percent {
+  fill: var(--replay-red);
+  font-family: var(--song, Georgia, 'Times New Roman', serif);
+  font-size: 31px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.replay-prism .specimen-track {
+  fill: rgba(23, 47, 38, 0.13);
+}
+
+.replay-prism .specimen-bar {
+  fill: var(--replay-red);
+}
+
+.replay-prism .specimen-tick {
+  fill: none;
+  stroke: var(--replay-green);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.replay-prism .prism-lens {
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 1;
+  transition: opacity 260ms ease;
+}
+
+.replay-prism[data-phase='specimens'] .prism-lens,
+.replay-prism[data-phase='replay'] .prism-lens {
+  opacity: 0.72;
+}
+
+.replay-prism[data-focus-mode='manual'] .prism-lens {
+  opacity: 1;
+}
+
+.replay-prism .lens-shadow {
+  fill: rgba(23, 47, 38, 0.22);
+}
+
+.replay-prism .lens-halo {
+  fill: rgba(248, 245, 234, 0.94);
+  stroke: var(--replay-brass);
+  stroke-width: 2;
+}
+
+.replay-prism .lens-card {
+  fill: var(--replay-red);
+  stroke: var(--replay-green);
+  stroke-width: 1;
+}
+
+.replay-prism .lens-mark {
+  fill: none;
+  stroke: var(--replay-paper);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.replay-prism .lens-pin {
+  fill: var(--replay-brass);
+}
+
+.replay-prism .lens-ring {
+  fill: none;
+  stroke: var(--replay-green);
+  stroke-width: 3;
+  opacity: 0.9;
+}
+
+.replay-prism .lens-handle {
+  fill: none;
+  stroke: var(--replay-green);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.replay-prism .prism-foot {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  color: var(--replay-ink-soft);
+  font-family: var(--roman, 'Helvetica Neue', Arial, sans-serif);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1;
+}
+
+.replay-prism .prism-foot-mark {
+  color: var(--replay-red);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 0.5;
+}
+
+.replay-prism .prism-foot-ui {
+  white-space: nowrap;
+}
+
+.replay-prism .prism-replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  margin-left: auto;
+  padding: 0.25rem 0 0.35rem;
+  border: 0;
+  border-bottom: 1px solid var(--replay-red);
+  color: var(--replay-red);
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: 0.15em;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.replay-prism .prism-replay:hover,
+.replay-prism .prism-replay:focus-visible {
+  border-color: var(--replay-green);
+  color: var(--replay-green);
+  outline: none;
+}
+
+.replay-prism .prism-arrow {
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  transition: transform 180ms ease;
+}
+
+.replay-prism .prism-replay:hover .prism-arrow,
+.replay-prism .prism-replay:focus-visible .prism-arrow {
+  transform: translate(0.15rem, -0.15rem);
+}
+
+@media (max-width: 760px) {
+  html.moving .replay-prism .class-stage {
+    height: 100svh;
+    min-height: 0;
+  }
+
+  .replay-prism .prism-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    align-content: center;
+    gap: 0.7rem;
+    width: 100%;
+    padding: clamp(0.9rem, 4.2vw, 1.6rem);
+  }
+
+  .replay-prism .prism-copy {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0;
+  }
+
+  .replay-prism .prism-index {
+    margin-bottom: 0.45rem;
+    font-size: 0.57rem;
+  }
+
+  .replay-prism .prism-copy h2 {
+    max-width: 14ch;
+    font-size: clamp(1.7rem, 8.5vw, 2.75rem);
+  }
+
+  .replay-prism .prism-note {
+    max-width: 100%;
+    margin-top: 0.65rem;
+    font-size: clamp(0.7rem, 3.2vw, 0.86rem);
+    line-height: 1.45;
+  }
+
+  .replay-prism .prism-art {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .replay-prism .prism-foot {
+    grid-column: 1;
+    grid-row: 3;
+    padding-top: 0.1rem;
+    font-size: 0.56rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .replay-prism .prism-layout {
+    gap: 0.45rem;
+    padding: 0.72rem;
+  }
+
+  .replay-prism .prism-copy h2 {
+    font-size: clamp(1.55rem, 8.2vw, 2.1rem);
+  }
+
+  .replay-prism .prism-note {
+    margin-top: 0.45rem;
+    font-size: 0.67rem;
+    line-height: 1.4;
+  }
+
+  .replay-prism .prism-foot {
+    gap: 0.45rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  .replay-prism .prism-replay {
+    gap: 0.35rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (min-width: 761px) and (max-height: 700px) {
+  .replay-prism .prism-layout {
+    gap: 1.25rem;
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .replay-prism .prism-copy h2 {
+    font-size: clamp(1.9rem, 4.2vw, 3.25rem);
+  }
+
+  .replay-prism .prism-note {
+    margin-top: 0.85rem;
+    line-height: 1.5;
+  }
+}
+
+html:not(.moving) .replay-prism .prism-grid,
+html.directing .replay-prism .prism-grid,
+html:not(.moving) .replay-prism .prism-cell,
+html.directing .replay-prism .prism-cell,
+html:not(.moving) .replay-prism .cell-paper,
+html.directing .replay-prism .cell-paper,
+html:not(.moving) .replay-prism .cell-mark,
+html.directing .replay-prism .cell-mark,
+html:not(.moving) .replay-prism .cell-pin,
+html.directing .replay-prism .cell-pin,
+html:not(.moving) .replay-prism .prism-specimens,
+html.directing .replay-prism .prism-specimens,
+html:not(.moving) .replay-prism .prism-lens,
+html.directing .replay-prism .prism-lens,
+html:not(.moving) .replay-prism .prism-replay,
+html.directing .replay-prism .prism-replay,
+html:not(.moving) .replay-prism .prism-arrow,
+html.directing .replay-prism .prism-arrow {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay-prism .prism-grid,
+  .replay-prism .prism-specimens,
+  .replay-prism .prism-cell,
+  .replay-prism .prism-lens,
+  .replay-prism .prism-replay,
+  .replay-prism .prism-arrow {
+    transition: none;
+  }
+}

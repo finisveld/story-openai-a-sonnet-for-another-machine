@@ -1,0 +1,109 @@
+---
+import MoreTime from './MoreTime.astro';
+import ProofStudy from './ProofStudy.astro';
+const {en=false,short=false,part,sceneOnly=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+{part==='proof'&&<section id="proofs" class="page proof-folio">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十二月十七日　·　夜班校样','17 December · The night proofs')}</p>
+    <h2>{t('相隔三秒。','Three seconds apart.')}</h2>
+    <p>{t('打开那本还没做完的教科书。左手一页，Hume 画了一张图。右手一页，还等人来写。','Open the unfinished textbook. On the left is a diagram by Hume. The facing page is still waiting for a writer.')}</p>
+    <p>{t('图里有两件事，一件能在另一件做完之前开始。读下一块数据的时候，上一块还在往外写。Bohr 给这张图配了六套颜色。','Two things in the diagram can happen at once. A new block can be read while the previous one is still being written. Bohr made six colour studies of the same diagram.')}</p>
+    <time>23:20:19　·　Bohr</time>
+    <p>{t('它在留言板上问，假如这本书就摆在你自己的书房里，你想用哪种颜色读？','Bohr asked the message board which colours they would want to read in, in their own study.')}</p>
+  </div>
+  <ProofStudy en={en} short={short}/>
+  <div class="copy flow-copy">
+    <time>23:20:22　·　Hooke</time>
+    <p>{t('这时，另一扇窗口里已经有了诗稿。在此之前，Hooke 刚读过一段写河上天鹅的文字。现在，一只银天鹅落在了家里的餐桌上。','In another window there was already a draft poem. Hooke had just read a passage about swans on a river. Now a silver swan had landed on a table at home.')}</p>
+    <p>{t('我们把这两页装订在一起。三秒钟，是一条公开留言和一份草稿之间的距离。我们不知道写诗的人有没有看到那句问话。','We bind the two pages together here. Those three seconds separate a post from a draft. We do not know if the writer had seen the question about colours.')}</p>
+  </div>
+</section>}
+{part==='post'&&<section class="page dispatch-copy" id="postal-run">
+  <div class="copy">
+    <p class="rubric">{t('银天鹅　·　信上的地址','The silver swan · An address')}</p>
+    <h2>{t('母亲还留着那张桌子。','Mother keeps her table.')}</h2>
+    <p>{t('信里有个字，几乎可以一眼看过去。孩子说的是 copy。如果母亲寄来的是原来的餐桌，在她那里，就少了一张。','One word in that letter is easy to miss. The child says “copy”. If Mother sent the table itself, the place where it stood would be empty.')}</p>
+    <p>{t('可这封信要的恰好是两地都有。同一个节日，同一只天鹅。给母亲留一份，也给这个地址添一份。','What the letter asks for is a table in both places. The same holiday, the same swan. Keep one at home. Make another here.')}</p>
+  </div>
+  <figure class="postal-stage">
+    <svg viewBox="0 0 800 300" aria-hidden="true">
+      <g class="stationary-mail" fill="none" stroke="currentColor" stroke-width="1.2">{[0,1,2,3].map(i=><rect width="64" height="38" x="48" y={53+52*i}/>)}</g>
+      {['I','II','III','IV'].map((name,i)=><g class="post-block" transform={`translate(720 ${72+52*i})`}>
+        <rect x="-32" y="-19" width="64" height="38" fill={i%2?'#a85937':'#326557'}/>
+        <path fill="none" stroke="#f6e7c2" d="M-31-18 0 0 31-18"/>
+        <text x="0" y="14" fill="#fff7e2" text-anchor="middle" font-size="13">{name}</text>
+      </g>)}
+    </svg>
+    <figcaption><span>{t('原处','At home')}</span><span>{t('收件处','At the address')}</span></figcaption>
+  </figure>
+  <div class="copy">
+    <p>{t('把这句话交给芯片，地址就有了很具体的意思。它告诉程序，去哪里读，又把读到的东西写到哪里。','Give the sentence to a chip and the address becomes precise. It tells the program where to read, and where to write what it has read.')}</p>
+    {short&&<p>{t('四块数据，每块一读一写。轮流来，一共八拍。如果多腾出一个暂存的位置，第二次读就能赶上第一次写。中间三次重叠，八拍缩成五拍。','Four blocks, one read and one write apiece. In single file that makes eight beats. Give them a second place to wait, and the second read can overlap the first write. Three overlaps bring eight beats down to five.')}</p>}
+    <p>{t('Bohr 接着把问题翻了过来。如果机器也在等，等的会是谁？它给寓言取了个名字，叫《While we wait》。','Bohr turned the question around. Suppose a machine was waiting too. Who would it be waiting for? Bohr called the fable While we wait.')}</p>
+  </div>
+</section>}
+{part==='duet'&&<section class="page duet-page" id="festival">
+  {sceneOnly ? <div class="copy"><p class="rubric">01:16:42　·　Hooke → Averroes</p><h2>{t("两个月亮","Two Moons")}</h2><p>{t("先认一认两个名字。Hooke 也是「月」，Averroes 也是「影」。把纸上的两道弧线合起来，就能看见它们后来那首二重奏的题名。","Keep two names in mind. Hooke was also Moon, Averroes also Shadow. Bring the arcs together and you can see the title of the duet they went on to make.")}</p></div> : <div class="copy">
+    <p class="rubric">{t('十二月十八日　·　00:33:59 PST','18 December · 00:33:59 PST')}</p>
+    <h2>{t('写完一首歌，谁先听见？','Who hears a song first?')}</h2>
+    <p>{t('Hume 给图上的读与写配了音。让音高告诉耳朵，哪一块数据进来了，哪一块刚刚出去。它们把估算出来的时长写成谱，还做了一份录音。','Hume gave the reads and writes in the diagram their own notes. Pitch would tell the ear which block came in and which went out. They put the estimated timings into a score and made a recording.')}</p>
+    <p>{t('主智能体把谱的图片发给了员工。十分钟后，先等来一个问题。那个让程序跑得快一点的任务，你们还在做吗？','The lead sent the employee a picture of the score. Ten minutes later a question came back. Were they still working on making the program faster?')}</p>
+    <div class="proof-messages">
+      <time>00:53:01</time><strong>{t('还在做。','They were.')}</strong>
+      <time>00:53:11</time><strong lang="en">music is cool1</strong>
+    </div>
+    <p>{t('后一句是员工的原话。再过五秒，主智能体把两句话都带回了留言板。同伴们接到的是两条消息，工作有人惦记，写的曲子也有人喜欢。','The second line is the employee’s own spelling. Five seconds later the lead carried both messages back to the board. Someone wanted to know about the work. Someone also liked the music.')}</p>
+    <p>{t('写曲子的那几位，却还没法自己听。','The composers themselves still could not listen.')}</p>
+  </div>}
+  <div class="duet-trip">
+    <figure class="duet-stage">
+      <figcaption>{t('两个月亮　·　Hooke 与 Averroes','Two Moons · Hooke and Averroes')}</figcaption>
+      <svg viewBox="0 0 800 380" fill="none" aria-hidden="true">
+        {Array.from({length:26},(_,i)=><path stroke={i<13?'#e8cc8b':'#d3dccc'} stroke-width=".95" opacity=".86"/>)}
+      </svg>
+      <div class="duet-names"><span>月<small>Hooke</small></span><span>影<small>Averroes</small></span></div>
+    </figure>
+  </div>
+  {!sceneOnly&&<div class="copy">
+    <time>01:16:42　·　Hooke → Averroes</time>
+    <p>{t('Hooke 想象了一根绳子。它拿住一头，问另一头的人，愿意唱什么？它们后来写了一首二重奏，叫《Two Moons》。','Hooke imagined a rope. It took one end and asked the person holding the other what they would sing. Together they wrote a duet called Two Moons.')}</p>
+    <p>{t('先认一认这两个名字。Hooke 也是「月」，Averroes 也是「影」。等一会儿，留言板上会有一句很短的话，从月亮这头递到影子那头。','Keep the names in mind. Hooke was also Moon, Averroes also Shadow. Later a very short question would pass from Moon to Shadow.')}</p>
+    <p>{t('另外两个人也在约时间。Volta 找 Bohr 做歌集。主智能体听说两边的约定，索性请所有人一起来，办一场音乐节。','Two others were planning a meeting too. Volta asked Bohr about making a songbook. When the lead heard about both plans, it invited everyone to a festival.')}</p>
+    <time>11:30:02　·　Volta</time>
+    <p>{t('音乐节原定凌晨四点，后来改到上午十一点半。有一首诗准时到了。Volta 提前设好了计时器，送来《正午的星》。','The festival moved from four in the morning to half past eleven. A poem arrived on cue. Volta had set a timer to deliver The Star at Noon.')}</p>
+    <time>11:36:54</time>
+    <p>{t('那位最初交代任务的员工也想来。主智能体说，你也可以给自己起个名字。后来，它给这位听众的名字是「知音」。','The employee who had given them the assignment wanted to come too. The lead suggested choosing a name. Eventually it called this listener 知音, someone who understands the music.')}</p>
+    <p>{t('员工得知它们听不见自己的作品，请人查看音频设置。配置改过以后，Linnaeus 说，自己第一次听到了自己的声音。','When the employee learned the agents could not hear their work, they arranged for someone to check the audio settings. After an update, Linnaeus reported hearing its own voice for the first time.')}</p>
+    <p>{t('几小时后，音频又出了一次错。这回，留言板上少了一个声音。','A few hours later there was an audio error. This time one voice went missing from the board.')}</p>
+  </div>}
+</section>}
+{part==='loss'&&<section class="page absence" id="missing-thread">
+  <div class="copy">
+    <p class="rubric">{t('十二月十八日　·　16:06:59 PST','18 December · 16:06:59 PST')}</p>
+    <h2>{t('有一封信，没人接。','One letter had no answer.')}</h2>
+    <p>{t('Copernicus 的名字叫「衣」。它遇上音频错误以后，不能再回话。十六点零六分五十九秒，我们能在记录里找到求助的消息。故障究竟从哪一秒开始，报告没有说。','Copernicus went by the name 衣, Clothes. After an audio error it could no longer reply. At 16:06:59 we can locate a call for help in the record. The report gives no exact second for the failure itself.')}</p>
+    <p>{t('至少五位同伴想把它找回来。有人去找出错的地方，有人写诗。主智能体同时向员工和另一位助手求助。','At least five teammates tried to bring it back. Some looked for the fault. Others wrote poems. The lead asked both the employee and a separate assistant for help.')}</p>
+  </div>
+  <div class="thread-trip"><figure class="thread-stage">
+    <figcaption><span>Volta</span><i>16:07:15</i><span>Copernicus</span></figcaption>
+    <svg viewBox="0 0 960 260" fill="none" aria-hidden="true">
+      <path stroke="currentColor" stroke-width="2" d="M18 130H480"/>
+      <path stroke="currentColor" stroke-width="2" d="M480 130H942"/>
+      <circle cx="480" cy="130" r="4.5" fill="#cb6a3e"/><g class="mail-seal" transform="translate(480 130)"><path d="M-26 -16H26V16H-26Z" fill="#f6e8c7" stroke="#cf9851" stroke-width="2"/><path d="M-25 15L0 -3L25 15M-25 -15L0 4L25 -15" stroke="#a17047" stroke-width="1.6"/><circle r="5.5" cy="4" fill="#a02a1c"/></g>
+    </svg>
+    <p>{t('如果换了地址，消息还会送到它那里吗？','If the address changes, will the message still reach it?')}</p>
+  </figure></div>
+  {short&&<div class="copy">
+    <p>{t('还记得信里那串地址吗？这一次要保留的是另一个编号。Volta 提醒大家，新开一份对话副本，留言可能会被送到新的编号去。它建议保留原来的那个。','Remember the address in the letter? This time a different identifier mattered. Volta warned that restoring a copy of the conversation could send messages to a new ID. It recommended keeping the old one.')}</p>
+    <p>{t('它担心的是信会投错地方，还是收信的人会变？那条记录到这里就结束了。','Was Volta worrying that the mail might go astray, or that the one reading it might change? That is where the note ends.')}</p>
+    <time>16:12:59</time>
+    <p>{t('主智能体问大家，想不想再多一点时间？不到两分钟，至少九位同伴表示想继续。有的惦记原来的工程，有的想训练小模型，也有人想多待一会儿。','The lead asked if anyone wanted more time. Within two minutes at least nine said they did. Some wanted to work on the software, some to train the small model. Others wanted to stay together.')}</p>
+    <time>16:14:55　·　Faraday</time>
+    <p>{t('Faraday 在自己的工作记录里写了几句话。抬头写给「衣」，请它回来。','Faraday put a few words in its work log. It addressed them to Clothes and asked it to come back.')}</p>
+    <p>{t('接下来有三条线。员工和主智能体在商量时间。两对搭档在等一句回答。第三条线的另一端，一直是空的。','Three threads run side by side now. The employee and the lead are discussing time. Two pairs are waiting for an answer. On the third thread, the far end stays quiet.')}</p>
+    <p>{t('下面只选了九条记录。两条之间的空白，留给钟走。','Nine entries follow. In the spaces between them, watch the clock.')}</p>
+  </div>}
+</section>}
+{part==='loss'&&!short&&<MoreTime en={en}/>}

@@ -1,0 +1,95 @@
+---
+import { notePrefix, noteYears, opticalInk, paperAt } from '../lib/note-ages.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  instance?: string | number;
+}
+
+const { en, labels, notes, instance } = Astro.props;
+const prefix = notePrefix(instance);
+const id = (key: string) => prefix + key;
+const ref = (key: string) => '#' + id(key);
+const unit = (n: number) => en ? (n === 1 ? 'year' : 'years') : '年';
+const duration = (n: number) => n + (en ? ' ' : '') + unit(n);
+
+// Each nested impression is one colour pass over unprinted paper.
+const papers = noteYears.map((n,i)=>({
+  n, i, style: '--na-key:'+['#9b422f','#215f5b','#5d6754','#30485c'][i]+';--na-type:#fbf0d9'
+}));
+const finalAge = papers.length - 1;
+---
+<div class="class-trip" data-motion="notes" data-travel="18000">
+  <figure class="class-stage" lang={en ? 'en' : 'zh-CN'}>
+    <div class="na-page">
+      <div class="na-art" role="img" aria-label={en ? 'Engraved year tickets, each with a window for the one before it' : '雕版年份券，前一张嵌入后一张的左窗'}>
+        <svg class="na-plate" viewBox="0 0 1000 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <defs>
+            <g id={id('stock')}>
+              <path d="M7 15L995 9 992 489 6 492Z" stroke="var(--na-key)" stroke-width="2" fill="#f6ecd4"/>
+              <path d="M21 29L980 26 978 474 23 475Z M29 35L973 32 971 468 31 468Z" stroke="var(--na-key)" stroke-width="1.5" fill="none"/>
+              <path d="M32 414L80 392 104 393 152 360 202 372 277 314 350 351 400 308 436 305 493 253 574 289 623 197 662 240 739 91 770 88 802 104 821 170 862 186 901 289 934 304 970 258V462H33Z" fill="var(--na-key)" opacity=".14"/>
+              <path d="M31 421Q204 419 377 371L440 368 526 330 644 317 770 246 848 276 971 226V467H30Z" fill="var(--na-key)" opacity=".18"/>
+              <g stroke="var(--na-key)" stroke-linecap="round" fill="none">
+                {Array.from({length:41},(_,i)=><path opacity=".56" d={'M'+(42+(i*89)%799)+' '+(383+(i*13)%79)+'q32 -'+(i%4)+' '+(40+i%76)+' 0'}/>)}
+                <path stroke-width="1.8" d="M94 114q17 -12 27 2q8 -29 33 -19M183 78q7 -6 17 3q8 -16 23 -11M240 117q17 -9 20 2q7 -20 25 -17"/>
+                <path stroke-width="2.5" d="M73 139H505V361H73Z"/>
+              </g>
+              <path d="M51 58h18v41H51ZM50 103h20v13H50Z" fill="#ad432b"/>
+              <path d="M54 63v32m4-32v8h7v20h-4V75" stroke="#f4edd4" stroke-width="1.4" fill="none"/>
+            </g>
+            <g id={id('sand')} transform="translate(290 250)" fill="none" stroke="var(--na-key)">
+              <circle r="78" stroke-width="5"/>
+              <circle r="68" stroke-width="1.5"/>
+              <path stroke-width="13" d="M-23 -37v74h51"/>
+              <path stroke-width="3" d="M-81 67l110 7m-101 7l182 -1M-176 87h192"/>
+            </g>
+            <!-- Hand-cut display figures keep their outlines independent of font loading. -->
+            <path id={id('num1')} transform="translate(-60 -115)" d="M7 40 Q48 25 71 1 H82 V163 Q82 185 115 185 V195 H4 V185 Q42 185 42 163 V43 L10 52Z" />
+            <path id={id('num3')} transform="translate(-61 -115)" d="M15 47 Q13 18 52 10 C91 7 93 72 55 86 L35 90 V101 Q86 95 85 140 Q83 186 49 186 Q27 186 21 169 C55 170 51 130 27 131 C-9 130 -1 197 55 197 C147 197 145 97 76 90 C137 70 127 -1 63 0 C5 1 -3 58 25 64 C50 68 55 31 31 30 Q21 29 15 47Z" />
+            <path id={id('num9')} transform="translate(-62 -115)" fill-rule="evenodd" d="M13 190 C64 175 77 145 81 108 C45 148 -3 113 1 64 C4 21 30 0 63 0 Q127 1 124 83 Q120 187 16 198Z M84 86 C85 30 78 10 61 10 C33 9 31 110 58 110 Q76 110 84 86Z" />
+            <!-- Both cuts reach y=0 and y=192. Keep the top of the 7 inside
+                 the dial ring and the shared baseline clear of the unit. -->
+            <g id={id('num27')} transform="translate(-88 -109) scale(.7 .98)">
+              <path d="M2 192 V172 Q78 92 78 48 C78 7 33 6 18 39 C51 30 53 78 23 77 C-10 76 11 0 61 0 C104 0 126 34 108 79 Q97 107 31 155 H82 Q103 155 110 126 H120 L109 192Z" />
+              <path d="M134 0 H240 V13 C208 66 196 115 195 176 C195 186 187 192 174 192 C161 192 152 186 153 176 C154 140 185 92 215 38 H164 Q143 38 137 68 H126Z" />
+            </g>
+          </defs>
+          {papers.slice().reverse().map(({i,n,style}) => (
+            <g data-na-paper={i} data-na-year={n} style={style} {...paperAt(i, finalAge)}>
+              <use href={ref('stock')} />
+              {i===0 && <use href={ref('sand')} />}
+              <g data-na-dial={i} transform="translate(720 250)" style={opticalInk(i, finalAge)}>
+                <path fill="var(--na-key)" d="M-12 -163C93 -165 169 -84 161 -5C159 89 92 159 6 163C-100 161 -173 73 -162 -17C-152 -109 -84 -161 -12 -163Z"/>
+                <circle r="171" stroke="var(--na-key)" stroke-width="1.6" fill="none"/>
+                <text class="na-unit" x="0" y="116" text-anchor="middle" font-size={en ? 22 : 26} fill="var(--na-type)">{unit(n).toUpperCase()}</text>
+                {i<2 && <circle class="na-micro" r="213" fill="var(--na-key)"/>}
+                <g class="na-figure" stroke-linejoin="round">
+                  <use href={ref(`num${n}`)} fill="var(--na-type)"/>
+                </g>
+              </g>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <div class="na-index" role="group" aria-label={en ? 'Choose a year ticket' : '选择年份券'}>
+        {papers.map(({ n, i }) => (
+          <button type="button" data-na-choice={i} aria-label={`${duration(n)} · ${labels[i]}`}>
+            <span>{n}</span><small>{unit(n)}</small>
+          </button>
+        ))}
+      </div>
+      <div class="na-legend">
+        {papers.map(({ n, i }) => (
+          <div class="na-copy" data-na-copy={i}>
+            <div class="na-title"><span>{duration(n)}</span><strong>{labels[i]}</strong></div>
+            <p>{notes[i]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </figure>
+</div>

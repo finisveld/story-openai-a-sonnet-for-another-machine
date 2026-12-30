@@ -1,0 +1,51 @@
+---
+interface Props {
+  en: boolean;
+  labels: string[];
+}
+const {en,labels}=Astro.props;
+if(labels.length!==5||labels.some(label=>!label.trim()))throw new TypeError('TimeWindows needs five non-empty titles');
+const hours = [
+  ['一',23,45,5,'#f8b367','#c46444'],
+  ['二',32,30,4,'#f9d286','#da9466'],
+  ['三',49,15,3,'#fff6d0','#ffe1b5'],
+  ['四',67,37,6,'#ffb050','#f9a15a'],
+  ['五',72,18,4,'#e6e7c3','#c3cabb']
+] as const;
+---
+<div class="class-trip" data-motion="windows" data-travel="24000" lang={en?'en':'zh-CN'}>
+  <figure class="class-stage tw-stage silk-moon">
+    <figcaption class="tw-description">
+      {en?'Five round windows onto the same lake from first light to moonrise.':'从破晓到月升，透过五扇月窗，望向同一座湖。'}
+    </figcaption>
+    <div class="tw-print">
+      <h2 class="tw-title" aria-live="polite" aria-atomic="true">
+        <span data-window-title>{en?'Five lights on the lake':'湖上五时'}</span>
+      </h2>
+      <div class="tw-rail" data-window-rail>
+        {hours.map(([number,x,y,r,light,haze],i)=>(
+          <div class="tw-scene" data-window-scene>
+            <div class="tw-window">
+              <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx={x} cy={y} r={r+3} fill={haze} opacity=".12"/>
+                <circle cx={x} cy={y} r={r} fill={light} opacity=".92"/>
+                {Array.from({length:11},(_,k)=>
+                  <path d={`M${x-4+k%4} ${61+k*1.6}l${10-k%3*2} -.36`} stroke={light} stroke-width=".33" opacity={.8-.054*k}/>)}
+                {[-1,1].map(flip=><g transform={`translate(${flip===1?0:100} 0) scale(${flip} 1)`} stroke="#423323" stroke-width=".65">
+                  <path d="M15 0V100M12 0V100M0 34H12M0 37H12M0 63H12M0 66H12M0 51H12M15 16H36V0M15 84H36V100M22 0V16M22 84V100"/>
+                  <path d="M15 19H27V29H21V24H31V9M15 81H27V71H21V76H31V91M0 50L6 44 12 50 6 56Z" stroke-width=".45"/>
+                </g>)}
+                <circle cx="50" cy="50" r="49" stroke="#483a2d" stroke-width="1.7"/>
+                <circle cx="50" cy="50" r="47.5" stroke="#634735" stroke-width=".4"/>
+              </svg>
+            </div>
+            <p class="tw-caption"><span>{number}</span>{labels[i]}</p>
+          </div>
+        ))}
+      </div>
+      <div class="tw-hours" role="group" aria-label={en?'Time of day':'选择时段'}>
+        {hours.map(([number],i)=><button type="button" data-window-label={labels[i]} aria-label={labels[i]}>{en?i+1:number}</button>)}
+      </div>
+    </div>
+  </figure>
+</div>

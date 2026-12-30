@@ -1,0 +1,332 @@
+.class-trip[data-motion="notes"] {
+  --na-paper: #f8f5ea;
+  --na-ink: #172f26;
+  --na-red: #ad4026;
+  --na-brass: #99753c;
+  --na-song: var(--song, "Songti SC", "Noto Serif CJK SC", serif);
+  --na-roman: var(--roman, Georgia, "Times New Roman", serif);
+  min-width: 0;
+}
+
+/* Height, travel and sticky positioning belong to the reader. */
+.class-trip[data-motion="notes"] > .class-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--na-ink);
+  background-color: var(--na-paper);
+  background-image: var(--fibre, none), radial-gradient(ellipse, #fffdf6 10%, transparent 75%);
+  font-family: var(--na-song);
+}
+
+.class-trip[data-motion="notes"] > .class-stage:lang(en) {
+  font-family: var(--na-roman);
+}
+
+.class-trip[data-motion="notes"] .na-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: min(94%, 82rem);
+  min-width: 0;
+  margin: 0 auto;
+  padding-block: 2rem;
+  row-gap: 2rem;
+  text-align: center;
+}
+
+.class-trip[data-motion="notes"] .na-art {
+  position: relative;
+  width: min(100%, 68rem);
+  aspect-ratio: 2;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="notes"] .na-art::before {
+  content: "";
+  position: absolute;
+  inset: 9% 6% 4%;
+  border-radius: 8% / 19%;
+  background: #35250724;
+  box-shadow: 0 1.2svh 2svh #44260733, 0 2svh 5svh #47260029;
+}
+
+.class-trip[data-motion="notes"] .na-plate {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.class-trip[data-motion="notes"] .na-plate [opacity="0"] {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="notes"] .na-unit {
+  font-family: var(--na-roman), var(--na-song);
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+/* Optical sizing for the two deepest impressions. Enlarge just the ink
+   around the dial's local origin, leaving the nested silhouettes untouched. */
+.class-trip[data-motion="notes"] .na-micro {
+  opacity: 0;
+}
+
+@media (max-width: 44rem), (max-height: 36rem) {
+  .class-trip[data-motion="notes"] .na-figure {
+    transform-origin: 0 0;
+    transform: scale(calc(1 + .74 * var(--na-optical))) translateY(calc(17px * var(--na-optical)));
+  }
+
+  .class-trip[data-motion="notes"] .na-micro {
+    opacity: var(--na-optical);
+  }
+
+  .class-trip[data-motion="notes"] .na-hatch {
+    opacity: .12;
+  }
+}
+
+/* A complete plate and four marginal entries are the default, including in
+   a browser with scripting disabled. No inert buttons in the reading order. */
+.class-trip[data-motion="notes"] .na-orbit,
+.class-trip[data-motion="notes"] .na-index {
+  display: none;
+}
+
+.class-trip[data-motion="notes"] .na-legend {
+  display: grid;
+  width: min(100%, 70rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1.5rem;
+}
+
+.class-trip[data-motion="notes"] .na-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.class-trip[data-motion="notes"] .na-title {
+  font-size: 1.35rem;
+  line-height: 1.22;
+}
+
+.class-trip[data-motion="notes"] .na-title span {
+  display: block;
+  margin-bottom: .36em;
+  color: var(--na-red);
+  font-family: var(--na-roman), var(--na-song);
+  font-size: .74em;
+}
+
+.class-trip[data-motion="notes"] .na-title strong {
+  font-weight: 600;
+}
+
+.class-trip[data-motion="notes"] .na-copy p {
+  margin: .6em 0 0;
+  font: inherit;
+  line-height: 1.55;
+  text-indent: 0;
+}
+
+/* Superimpose the four headings and four captions in their own grid tracks.
+   Even the longest translation participates in sizing at every scroll stop. */
+.class-trip[data-motion="notes"][data-na-live] .na-page {
+  grid-template-areas: "title" "art" "caption" "years";
+  row-gap: clamp(.625rem, 2.35svh, 1.75rem);
+  padding-block: 0;
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-art {
+  grid-area: art;
+  width: min(100%, 126svh, 78rem);
+}
+
+.class-trip[data-motion="notes"][data-na-live] :is(.na-legend, .na-copy) {
+  display: contents;
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-copy[aria-hidden="true"] > * {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-title span {
+  display: none;
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-title {
+  grid-area: title;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: .4em;
+  font-size: clamp(1.6rem, min(8.6vw, 6.7svh), 4.8rem);
+  letter-spacing: .06em;
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-title:lang(en) {
+  font-size: clamp(1.375rem, min(7.2vw, 6.4svh), 4.6rem);
+  letter-spacing: -.025em;
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-title strong {
+  flex: none;
+  min-width: 0;
+  max-width: calc(100% - .8em);
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-title::before,
+.class-trip[data-motion="notes"][data-na-live] .na-title::after {
+  content: "";
+  flex: 0 1 min(11vw, 8rem);
+  height: .23em;
+  background-color: var(--na-brass);
+  clip-path: polygon(0 50%, 82% 40%, 92% 0, 100% 50%, 92% 100%, 82% 60%);
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-title::after {
+  transform: scaleX(-1);
+}
+
+.class-trip[data-motion="notes"][data-na-live] .na-copy p {
+  grid-area: caption;
+  max-width: min(96%, 56rem);
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1rem, min(4.7vw, 2.6svh), 1.44rem);
+  letter-spacing: .012em;
+}
+
+/* Typeset the years on one hairline; the current one gets a vermilion nib. */
+.class-trip[data-motion="notes"][data-na-live] .na-index {
+  grid-area: years;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  width: min(100%, 104svh, 58rem);
+}
+
+.class-trip[data-motion="notes"] .na-index button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: .12em;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: .14em 0 .33em;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--na-ink);
+  font: italic clamp(1.5rem, min(8.1vw, 5.6svh), 3.5rem)/1 var(--na-roman);
+  cursor: pointer;
+}
+
+.class-trip[data-motion="notes"] .na-index small {
+  font: normal .42em/1 var(--na-song);
+}
+
+.class-trip[data-motion="notes"] .na-index small:lang(en) {
+  font: normal .34em/1 var(--na-roman);
+  text-transform: uppercase;
+}
+
+.class-trip[data-motion="notes"] .na-index button + button::before {
+  content: "";
+  position: absolute;
+  top: 44%;
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: max(4px, 100% - 2.82em);
+  height: 7px;
+  background: radial-gradient(circle, var(--na-brass) 2px, transparent 2.5px),
+              linear-gradient(#99753c85, #99753c85) center / 100% 1px no-repeat;
+}
+
+.class-trip[data-motion="notes"] .na-index button[aria-pressed="true"] {
+  color: var(--na-red);
+}
+
+@media (hover: hover) {
+  html:not(.directing) .class-trip[data-motion="notes"] .na-index button:hover {
+    color: var(--na-red);
+  }
+}
+
+.class-trip[data-motion="notes"] .na-index button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  bottom: .04em;
+  width: 2em;
+  height: .21em;
+  background: currentColor;
+  clip-path: polygon(0 50%, 42% 35%, 50% 0, 58% 35%, 100% 50%, 58% 65%, 50% 100%, 42% 65%);
+}
+
+html.directing .class-trip[data-motion="notes"] .na-index button {
+  pointer-events: none;
+  outline: none;
+}
+
+html:not(.directing) .class-trip[data-motion="notes"] .na-index button:focus-visible {
+  outline: 2px solid var(--na-red);
+  outline-offset: 1px;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .class-trip[data-motion="notes"][data-na-live] .na-orbit {
+    display: inline;
+    opacity: .65;
+  }
+
+  .class-trip[data-motion="notes"][data-na-live] .na-art {
+    margin-block: min(18vw, 10svh);
+  }
+
+  .class-trip[data-motion="notes"][data-na-live] .na-page {
+    row-gap: clamp(.875rem, 3svh, 2.4rem);
+  }
+}
+
+@media (max-height: 38rem) and (max-aspect-ratio: 3/4) {
+  .class-trip[data-motion="notes"][data-na-live] .na-page {
+    row-gap: 2.35svh;
+  }
+
+  .class-trip[data-motion="notes"][data-na-live] .na-art {
+    margin-block: min(18vw, 9.5svh);
+  }
+
+  .class-trip[data-motion="notes"][data-na-live] .na-copy p {
+    line-height: 1.4;
+  }
+}
+
+@media (max-height: 36rem) and (min-aspect-ratio: 1/1) {
+  .class-trip[data-motion="notes"][data-na-live] .na-page {
+    row-gap: 1.4svh;
+  }
+
+  .class-trip[data-motion="notes"][data-na-live] .na-art {
+    width: min(100%, 200svh - 22rem);
+  }
+
+  .class-trip[data-motion="notes"][data-na-live] .na-copy p {
+    font-size: .94rem;
+    line-height: 1.38;
+  }
+}

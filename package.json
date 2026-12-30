@@ -1,0 +1,29 @@
+{
+  "name": "finisveld-sonnet",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "yarn@4.18.0",
+  "scripts": {
+    "build": "astro build && node scripts/check-plates.mjs && node scripts/portable.mjs",
+    "dev": "astro dev",
+    "review": "astro build && node scripts/check-plates.mjs && node scripts/screenings.mjs && node scripts/portable.mjs",
+    "preview": "astro preview",
+    "test": "node --test src/lib/*.test.mjs opening/*.test.mjs tests/*.test.mjs",
+    "check:passages": "node tests/passages.mjs && node tests/passage-reading.mjs && node scripts/check-passages.mjs",
+    "check:hosted": "node tests/hosted-chapters.mjs",
+    "check:reader": "node tests/reader.mjs && node tests/short.mjs && node tests/director.mjs && node tests/elapsed.mjs && node tests/papers.mjs && node tests/chapter-binder.mjs && node tests/hand-off.mjs && node tests/cafe.mjs && node tests/letters-to-lake.mjs",
+    "chapters": "node scripts/chapters.mjs && node scripts/schedule.mjs",
+    "capture": "node scripts/capture.mjs zh-Hans && node scripts/capture.mjs en",
+    "preflight": "node scripts/chapters.mjs && node scripts/preflight.mjs",
+    "score": "node scripts/render-score.mjs",
+    "film": "node scripts/record-short.mjs && node scripts/finish-short.mjs && node tests/films.mjs",
+    "captions": "node scripts/tracks.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

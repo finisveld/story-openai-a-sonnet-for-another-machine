@@ -1,0 +1,195 @@
+---
+import { roomPlans } from '../lib/lamp-rooms.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  names: string[];
+  aliases?: string[];
+}
+
+const { en, labels, notes, names, aliases } = Astro.props;
+// Keep empty positions: even one missing entry must not shift the identities.
+const byRoom = aliases && aliases.length === names.length
+  ? aliases.map(value => value?.trim() || undefined)
+  : [];
+const hasAliases = byRoom.some(Boolean);
+const id = (part: string) => `LampRooms-${en ? 'en' : 'zh'}-${part}`;
+const ref = (part: string) => `#${id(part)}`;
+const ink = (part: string) => `url(${ref(part)})`;
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const number = (i: number) => String(i + 1).padStart(2, '0');
+const positions = (i: number) => roomPlans.map(({ key, rooms, width, height }) => {
+  const { x, y, w, h } = rooms[i];
+  return `--${key}-x:${100*x/width}%;--${key}-y:${100*y/height}%;--${key}-w:${100*w/width}%;--${key}-h:${100*h/height}%`;
+}).join(';');
+// One timber frame, printed at two densities. Ridge, tiles and eaves
+// follow the same lifted curve so there is no gap at the curled ends.
+const roof=(half:number,high:number)=>{
+  const tiles = range(Math.round(half / 3)).map(i=>{
+    const u = 2*i/(Math.round(half/3)-1)-1;
+    const x=u*half;
+    const lift=Math.abs(u)**3;
+    return `M${.65*x} ${-high-6*lift}Q${x*.77} ${-high*.31-7*lift} ${x} ${-high*.51*lift}`;
+  }).join('');
+  const edge = (depth:number)=>`M${-half} ${-high*.51+depth}C${-half*.65} ${depth},${half*.65} ${depth},${half} ${-high*.51+depth}`;
+  const ridge = half*.65;
+  return { tiles,edge, body:edge(0)+`Q${half*.77} ${-high*.31-7} ${ridge} ${-high-6} Q0 ${-high+8} ${-ridge} ${-high-6}Q${-half*.77} ${-high*.31-7} ${-half} ${-high*.51}Z`,ridge};
+};
+const roofs = [roof(195,85),roof(309,70),roof(151,48),roof(179,76)];
+const hint = en ? 'Choose a window to read a name' : '点一扇窗，读一个名字';
+---
+
+<div class="class-trip" data-motion="rooms" data-travel="22000" lang={en ? 'en' : 'zh'}>
+  <figure class="class-stage" aria-label={en ? 'Seventeen windows at dusk' : '暮色里的十七扇窗'}>
+    <svg class="lr-sky" width="0" height="0" aria-hidden="true">
+      <defs>
+        <radialGradient id={id('lamp')} cy="64%" r="67%">
+          <stop stop-color="#fffade"/><stop offset="1" stop-color="#ecc080"/>
+        </radialGradient>
+        <pattern id={id('lattice')} patternUnits="userSpaceOnUse" width="13" height="26">
+          <path d="M.4 0V26M0 .3H13" stroke="#2f3530" stroke-width="1.1"/>
+        </pattern>
+        <pattern id={id('baluster')} width="42" height="39" patternUnits="userSpaceOnUse">
+          <path d="M2 0V39M3 12H40M3 26H40" stroke="#3c3529" stroke-width="5" />
+          <path d="M2 0V39M3 12H40M3 26H40M7 19H36" stroke="#a54d2f" stroke-width="3"/>
+          <path d="M1 1V33M3 10H39" stroke="#efc48c" stroke-width="1"/>
+        </pattern>
+        {roofs.map(({edge,ridge,tiles,body},i)=>(
+          <g id={id('roof'+i)} stroke-linecap="round" stroke-linejoin="round">
+            <path d={edge(19)} fill="none" stroke="#322e24" stroke-width="12"/>
+            <path d={edge(14)} fill="none" stroke="#a65034" stroke-width="13"/>
+            <path d={edge(11)} fill="none" stroke="#f1d297" stroke-width="2"/>
+            <path d={body} fill="#364c45" stroke="#1a2926" stroke-width="4"/>
+            <path d={tiles} stroke="#a9aa87" stroke-opacity=".62" stroke-width="1.8" fill="none"/>
+            <path d={edge(1)} fill="none" stroke="#172f2a" stroke-width="7"/>
+            <path d={edge(2)} fill="none" stroke="#a8ab88" stroke-width="2.2" stroke-dasharray="1 4"/>
+            {[1,-1].map(scale=><g transform={`scale(${scale} 1) translate(${ridge} ${-[85,70,48,76][i]})`} fill="#172f2a">
+              <path d="M-12-4Q8-7 12-23Q14-13 9-9L27-15Q19-3 7 0L-10 1Z"/>
+              <path d="M-13-4Q8-5 11-16" stroke="#c89d59" stroke-width="1.8"/>
+            </g>)}
+          </g>
+        ))}
+        <g id={id('slip')}>
+          <path d="M-20-13H20V13H-20Z" stroke="#6e513c" fill="#f9ebc9"/>
+          <path d="M15-9V5M11-8V9M7-9V3M3-8V9M-1-8V1M-6-9V9" stroke="#263833" stroke-width="1.6"/>
+          <path d="M-15 2h6v6h-6Z" fill="#a7442d"/>
+        </g>
+      </defs>
+    </svg>
+    <div class="lr-layout" data-lr-aliases={hasAliases ? '' : undefined}>
+      {labels.map((label, i) => (
+        <div data-lr-copy={i} class:list={['lr-copy', { 'lr-long': en && label.length > 16 }]}>
+          <div class="lr-folio" aria-hidden="true">{['I', 'II', 'III'][i]}</div>
+          <div class="lr-label">{label}</div>
+          <p>{notes[i]}</p>
+        </div>
+      ))}
+      <div class="lr-space">
+        <div class="lr-plate">
+          {roomPlans.map(({ key, width, height, mid, top, floor, officeY, boardY, columns, rows }) => (
+            <svg class={`lr-engraving lr-${key}`} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+              <g transform={`translate(${mid} 0)`}>
+                <path d={`M-129 ${officeY-11}H129V${floor}H-129Z`} fill="#38372e" stroke="#242a25" stroke-width="6"/>
+                <path d={`M-118 ${officeY}H118V${floor}H-118Z`} fill="#5b3a2a"/>
+                {[-1,1].map(side=>(
+                  <g transform={`scale(${side} 1) translate(140 ${top})`}>
+                    <rect x="-10" y="-25" width={130*columns+20} height={170*rows+25} fill="#29352f"/>
+                    <use href={ref(columns===4?'roof1':'roof2')} x={65*columns} y="-11"/>
+                    {range(rows).map(row=>(
+                      <g transform={`translate(0 ${170*row})`}>
+                        <path d={`M-2 5H${130*columns+2}V151H-2Z`} fill="#716650"/>
+                        {range(columns+1).map(j=>(
+                          <g transform={`translate(${130*j} 0)`}>
+                            <path d="M-6-18H6V156H-6Z" fill="#863d28" stroke="#41392d" stroke-width="3"/>
+                            <path d="M-4-8V146M-9 139H9" stroke="#c98961" stroke-width="2.5"/>
+                            <path d="M-22-9H22V-3H11V6H-11V-3H-22Z" fill="#486554" stroke="#26362e" stroke-width="3"/>
+                          </g>
+                        ))}
+                        <path d={`M-12 166H${130*columns+16}M-15 137H${130*columns+18}`} stroke="#172f2a" stroke-width="6"/>
+                        <rect x="-8" y="135" width={130*columns+16} height="29" fill={ink('baluster')}/>
+                        <path d={`M-14 132H${130*columns+17}M-13 164H${130*columns+16}`} stroke="#ce8c5e" stroke-width="2"/>
+                      </g>
+                    ))}
+                    <rect x="-12" y={170*rows} width={130*columns+28} height="17" fill="#2f3931"/>
+                  </g>
+                ))}
+                <use href={ref('roof0')} y={officeY-3}/>
+                <path d={`M-122 ${officeY+4}V${floor}M122 ${officeY+4}V${floor}`} stroke="#a1432c" stroke-width="11"/>
+                <use href={ref('roof3')} y={boardY-86}/>
+                <rect x="-101" y={boardY-68} width="202" height="136" fill="#1b3633" stroke="#a56e44" stroke-width="5"/>
+                {[-1,1].map(side=><g transform={`translate(${148*side} ${boardY-131})`}>
+                  <path d="M0 0V99" stroke="#4c3326" stroke-width="2"/>
+                  <path d="M-3 79L-5 104L4 98L2 79" fill="#9e4025"/>
+                  <ellipse cy="53" rx="18" ry="25" fill="#a73920" stroke="#672f1e" stroke-width="2"/>
+                  <ellipse cy="53" rx="12" ry="24" fill="#cf562a" stroke="#f1ac60"/>
+                  <ellipse cy="53" rx="5" ry="24" fill="#eb8145" stroke="#f1ac60"/>
+                  <path d="M-9 28H9M-9 78H9" stroke="#412d1e" stroke-width="5"/>
+                </g>)}
+                {range(9).map(j=><path d={`M${-94-7*j} ${floor-54+9*j}h${188+14*j}`} stroke={j%2?'#72725a':'#aaa27c'} stroke-width="8"/>)}
+                <path d={`M${-mid+6} ${floor+21}H${mid-7}M${-mid+1} ${floor+27}H${mid-2}`} stroke="#242f25" stroke-width="3"/>
+              </g>
+            </svg>
+          ))}
+          {names.map((name, i) => (
+            <button type="button" data-lr-window={i} style={positions(i)} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${number(i)} · ${name}`}>
+              <svg viewBox={i === 0 ? '0 0 220 220' : '0 0 130 170'} aria-hidden="true">
+                <g transform={i===0?'translate(27 0) scale(1.28)':'translate(0 0)'}>
+                  <path d="M10 13H120V132H10Z" fill="#143532" stroke="#322d26" stroke-width="4"/>
+                  <rect class="lr-day lr-aura" x="13" y="16" width="104" height="111" fill={ink('lamp')}/>
+                  <rect class="lr-day" x="20" y="21" width="90" height="101" fill={ink('lamp')}/>
+                  <rect x="13" y="15" width="104" height="115" fill={ink('lattice')}/>
+                  <path d="M47 17V130M83 17V130M13 38H117M13 112H117" fill="none" stroke="#3a3228" stroke-width="4"/>
+                  <path d="M15 18H115V126H15Z" fill="none" stroke="#c69a66" stroke-width="1.6"/>
+                  <path class="lr-selected" d="M6 8H124V132H6Z" fill="none" stroke="#fff4c4" stroke-width="3"/>
+                  <g transform="translate(65 79)">
+                    {i%4===1 && <path data-lr-wheel={i} d="M0-20L6-6L20 0L6 6L0 20L-6 6L-20 0L-6-6Z" fill="#38443d" opacity=".42"/>}
+                  </g>
+                </g>
+                <g transform={i===0?'translate(110 191)':'translate(65 150)'}>
+                  <rect x="-24" y="-18" width="48" height="36" fill="#283c33"/>
+                  <path class="lr-selected" d="M-24-18L25-17L23 18L-24 17Z" fill="#ad3927"/>
+                  <text class="lr-ordinal" x="0" y="9" text-anchor="middle">{number(i)}</text>
+                </g>
+              </svg>
+            </button>
+          ))}
+          {roomPlans.map(({ key, width, height, papers }) => (
+            <svg class={`lr-engraving lr-${key}`} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+              {papers.map(paper => <use data-lr-paper={key} href={ref('slip')} transform={paper.rest}/>)}
+            </svg>
+          ))}
+        </div>
+      </div>
+      <div class="lr-print">
+        {names.map((name, i) => {
+          const letters = Array.from(name);
+          const step = en ? 36 : 43;
+          return (
+            <div data-lr-name={i} data-lr-also={byRoom[i]} hidden={i !== 0} role="img" aria-label={`${number(i)} · ${name}`}>
+              <div class="lr-folio" aria-hidden="true">№ {number(i)}</div>
+              <svg viewBox={`0 0 ${step*letters.length} 104`} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                {letters.map((letter, j) => (
+                  <g transform={`translate(${step*j} 0)`}>
+                    <g data-lr-sort="">
+                      <text x={step/2} y={en ? 61 : 66} text-anchor="middle" font-size={en ? 50 : 57}>{letter}</text>
+                    </g>
+                  </g>
+                ))}
+              </svg>
+            </div>
+          );
+        })}
+        <div class="lr-hint">
+          {hasAliases ? (
+            <>
+              <span data-lr-alias="" role="status" aria-label={en ? 'Another name' : '另一个称呼'} aria-atomic="true" hidden></span>
+              <span>{hint}</span>
+            </>
+          ) : hint}
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>

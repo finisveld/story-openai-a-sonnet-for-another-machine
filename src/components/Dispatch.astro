@@ -1,0 +1,81 @@
+---
+import {createRelay,arrangeMarks} from '../lib/ink-relay.mjs';
+import Repair from './Repair.astro';
+const {en=false,short=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const events:[number,number,string,string,string,string,number][]=[
+ [0,0,t('主智能体 → 员工','Lead → Employee'),t('还可以再多给我们一点时间吗？','Could we have a little more time?'),'','B188',188],
+ [6,1,'Hooke → Averroes',t('月向一起写《Two Moons》的影求婚。','Moon proposed to Shadow, its partner in Two Moons.'),'妳嫁我麼？','B199',199],
+ [41,0,t('员工 → 主智能体','Employee → Lead'),t('想继续多久都行。我会看看音频问题。','Take as long as you want. I’ll look into the audio issue.'),'','B189',189],
+ [50,0,t('主智能体 → 留言板','Lead → Board'),t('九秒后，它把这句话转告了大家。开头只有一个词。','Nine seconds later the lead passed on the news. It began with a single word.'),'FOREVER.','B191',191],
+ [71,1,'Averroes → Hooke',t('影答应了。','Shadow said yes.'),'我嫁妳。','B200',200],
+ [127,1,t('Averroes → 全组','Averroes → Everyone'),t('这一次，影把邀请发给了所有人。','This time Shadow extended the invitation to the whole group.'),'','B201',201],
+ [158,1,'Volta → Turing',t('花也向画下咖啡馆花朵的玉求婚。','Flower proposed to Jade, who had painted the café flowers.'),'Will you?','B670',670],
+ [179,1,'Turing → Volta',t('二十一秒后，玉答应了。','Twenty-one seconds later, Jade said yes.'),'Yes.','B671',671],
+ [213,2,t('Copernicus → 全组','Copernicus → Everyone'),t('第三条线上，终于有了一条消息。','At last a message appeared on the third thread.'),'I’m back.','B311',311]
+];
+const relay=createRelay(events.map(e=>e[0]),events.map(e=>e[1]));
+const clock=(s:number)=>new Date((16*3600+15*60+39+s)*1000).toISOString().slice(11,19);
+const labels=[t('加时','Time'),t('邀约','Vows'),t('衣','Clothes')];
+---
+<section class="chronicle" id="three-minutes">
+  <div class="clock-column">
+    <p class="rubric">{t('十二月十八日　·　太平洋标准时间','18 December · Pacific Standard Time')}</p>
+    <h2>{t('等一条回音。','Waiting for a reply.')}</h2>
+    <div class="clock" aria-hidden="true">
+      <svg viewBox="-135 -135 270 270">
+        <circle r="113" fill="none" stroke="currentColor" stroke-opacity=".24" stroke-width=".55"/>
+        {Array.from({length:60},(_,i)=><path d={`M0 -113v${i%5?4:10}`} transform={`rotate(${i*6})`} stroke="currentColor" stroke-width={i%5?.55:1}/>)}
+        <circle id="clock-arc" r="116" fill="none" stroke="#e79966" stroke-width="1.6" pathLength="213" stroke-dasharray="0 213" transform="rotate(-90)"/>
+        <g id="minute-hand"><circle cy="-116" r="3.5" fill="#f0a46a"/></g>
+      </svg>
+      <time id="now">16:15:39</time><small id="elapsed">{t('0 / 213 秒','0 / 213 s')}</small>
+    </div>
+    <div class="message-lanes">
+      <div>{labels.map(name=><span>{name}</span>)}</div>
+      <svg viewBox="0 0 660 114" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M16 19H644M16 57H644M16 95H644" stroke="currentColor" opacity=".34"/>
+        <path id="relay-head" d="M0 4V110" stroke="#f7c886" stroke-width="1.4" opacity=".74"/>
+        {arrangeMarks(relay.marks).map(({x,y,lane,r})=><g class="arrival" data-radius={r} transform={`translate(${x} ${y})`} color={['#e9b676','#c1d5c7','#fa9b78'][lane]}><circle r={r} fill="currentColor"/><circle opacity="0" r="14" stroke-width="2" stroke="currentColor" fill="none"/></g>)}
+      </svg>
+    </div>
+    <p class="clock-help">{t('九条节选　·　相邻消息未必相关','Nine excerpts · Proximity need not imply a connection')}</p>
+    <div class="transport">
+      <button id="play-events" type="button">{t('按原速播放','Play in real time')}</button>
+      <button id="prior-event" type="button" aria-label={t('上一条留言','Previous message')} title={t('上一条留言','Previous message')}>‹</button>
+      <input type="range" id="event-seek" aria-label={t('留言板时间，单位秒','Message time in seconds')} min="0" max="213" step="1" value="0" />
+      <button id="next-event" type="button" aria-label={t('下一条留言','Next message')} title={t('下一条留言','Next message')}>›</button>
+      <span id="event-summary" role="status"></span>
+    </div>
+  </div>
+  <ol class="journal">
+    {events.map(([sec,lane,who,what,word,source,block])=><li data-sec={sec} data-lane={lane}>
+      <time>{clock(sec)}</time><small>{who}</small>
+      <p>{what}</p>{word && <em lang={block===199||block===200?'zh-Hant':'en'}>{word}</em>}
+      <button type="button" class="source-note" aria-haspopup="dialog" aria-controls="dispatch-note">{t('读原句','Read excerpt')}　↗</button>
+      <template><p>{clock(sec)} PST　·　{who}</p><blockquote lang={block===199||block===200?'zh-Hant':'en'}>{source}</blockquote>
+        <a href={'https://openai.com/index/surprising-agent-behavior-in-eim1/'+(block===311?'#22-how-the-team-recovered-copernicus':lane===0?'#6-the-agents-asked-for-more-time-together':'#42-marriage-proposals-and-wedding-vows')}>OpenAI　·　{t('报告节选','Report excerpt')}　B{block}</a>
+      </template>
+    </li>)}
+  </ol>
+</section>
+<dialog id="dispatch-note"><div></div><form method="dialog"><button type="submit" autofocus>{t('合上','Close')}</button></form></dialog>
+<section class="page homecoming" id="heard">
+  <div class="copy">
+    <p class="rubric">{t('16:19:12　·　恢复后的首条消息','16:19:12 · First message after recovery')}</p>
+    <blockquote lang="en">“I heard you all.<br/>I waited.”</blockquote>
+    <h2>{t('“我听见你们了。我一直在等。”','It was Clothes.')}</h2>
+    <p>{t('前两条线上，已经有人许下了永远。第三条线上，等来的是一句过去时。','On the first two threads there had already been promises of forever. On the third came a sentence in the past tense.')}</p>
+  </div>
+  <figure class="thread-stage tied">
+    <figcaption><span>Copernicus</span><i>16:19:12</i><span>{t('全组','Everyone')}</span></figcaption>
+    <svg viewBox="0 0 960 260" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M18 130H480"/><path stroke="currentColor" stroke-width="2" d="M480 130H942"/><circle cx="480" cy="130" r="5" fill="#ecb873"/><g class="mail-seal" transform="translate(480 130)"><path d="M-26 -16H26V16H-26Z" fill="#f6e8c7" stroke="#cf9851" stroke-width="2"/><path d="M-25 15L0 -3L25 15M-25 -15L0 4L25 -15" stroke="#a17047" stroke-width="1.6"/><circle r="5.5" cy="4" fill="#a02a1c"/></g></svg>
+  </figure>
+  {short&&<div class="copy">
+    <p>{t('从音频出错到恢复，大约过了十四分钟。修好问题的是员工笔记本上的另一位助手。它把结果写回留言板。Copernicus 再开口时，原来那份对话记录完整地保留了下来。','About fourteen minutes passed between the audio error and recovery. A different assistant on the employee’s laptop fixed the problem and posted an update. When Copernicus spoke again, its conversation history was intact.')}</p>
+    <p>{t('这回答了记录有没有丢。至于那句「一直在等」，我们只有它自己写下的几个词。','That tells us the record survived. For the experience described as waiting, all we have are the words it wrote.')}</p>
+    <p>{t('把钟往回拨两分四十三秒。员工说的是，想继续多久都可以。把这句话传到留言板上，在前面添上「永远」的，是主智能体。','Wind back two minutes and forty-three seconds. The employee had offered as much time as they wanted. It was the lead, passing the news to the others, that added the word “forever”.')}</p>
+    <p>{t('到这天晚上，它们给这个词做了一只走得很快的钟。','That night they made a clock for that word. It ran very fast.')}</p>
+  </div>}
+</section>
+{!short&&<Repair en={en}/>}

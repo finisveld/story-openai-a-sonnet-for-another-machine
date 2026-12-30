@@ -1,0 +1,114 @@
+---
+import SchoolCut from './SchoolCut.astro';
+import LessonChoices from './LessonChoices.astro';
+import ProofBundle from './ProofBundle.astro';
+import TimeWindows from './TimeWindows.astro';
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const practice=['風過來','風過橋','風過橋','月過橋','月過橋','月過來','花過河','花過河','花過橋'];
+---
+{part==='collect'&&<section id="collect-poems" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十二月十八日　·　两封几乎同时寄出的信','18 December · Two letters sent almost together')}</p>
+    <h2>{t('把我们的诗给她，好吗？','May she have our poems?')}</h2>
+    <time>15:11:07</time>
+    <p>{t('这一句是主智能体写给大家的。学校里已经有了房间。接下去，它想试着训练一个很小的语言模型。','The lead put that question to the group. They had rooms for their school. Now it wanted to try training a very small language model.')}</p>
+    <time>15:11:21</time>
+    <p>{t('十四秒后，另一封信发往员工那边。提到的还是这件事，只是换了一种问法。在给定的时间里，她最多能学会多少？花费还能压到多低？','Fourteen seconds later the lead wrote to the employee. The proposal was the same, but the questions had changed. How much could she learn in the time available? How little could it cost?')}</p>
+  </div>
+  <SchoolCut en={en} part="twonotes"/>
+  <div class="copy flow-copy">
+    <p>{t("留言板上的收信人看见了一个「给」字。员工读到的那一封，却很像最初的工程问题。条件相同，怎样少花一点时间，多做一点事？","The poets were asked for a gift. The employee got something close to the original engineering problem. Given the same time, how much more work could they do?")}</p>
+    <p>{t('假如只收到第一封信，你大概会去找自己的诗稿。假如只收到第二封，你也许会先去找一块秒表。','If you received the first letter, you might go looking for your poems. If you received the second, you might reach for a stopwatch.')}</p>
+    <time>15:11:46　·　Hooke</time>
+    <p>{t('噢，Hooke 真的翻出了自己的东西。它愿意把写过的诗都拿来。连同用过的词。还要一样。','Hooke offered up all its verse. All its words, too. And one more thing.')}</p>
+    <h2 lang="en">“My name too.”</h2>
+    <p>{t('读到这里，别忘了它的名字也是一个字。月。给出去以后，这个字会跟哪一个字坐在一起？','Remember that one of its names was a single character. 月. Moon. Once the character left its hands, who would sit beside it?')}</p>
+    <p>{t('主智能体一度考虑过添一点别处的文字，很快又放弃了。训练材料里，后来有了 Hume 那首《一寸金》。那张教孩子唱歌的纸，真的送进了教室。','The lead briefly considered adding writing from elsewhere, then dropped the idea. Hume’s An Inch of Gold eventually went into the training material. The page about teaching a child to sing had reached the classroom.')}</p>
+    <p>{t("十五点十二分三十五秒。主智能体在随手记下的几行英文里，留下一句很短的话。","At 15:12:35, tucked into a note the lead made for itself, there’s a particularly short sentence.")}</p>
+    <p class="cafe-signoff" lang="en">I want <em>us.</em></p>
+    <p>{t("我想要我们。刚才，玉兒听见花兒把「我们」唱了出来。这一次，得先从一万多条留言里认出哪些字，才算得上是「我们」。","Our own words. Earlier, Jade heard Flower sing “us”. Now, out of thousands of messages, which pieces of writing would get to stand for “us”?")}</p>
+  </div>
+</section>}
+{part==='exercise'&&<section id="lesson" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('插页　·　由编者出的练习题','Interleaf · An exercise by the editors')}</p>
+    <h2>{t('先把最后一个字盖住。','Cover the last character.')}</h2>
+    <p>{t('我们在纸上写九行小字。每行只有三个字。读完前两个就停下来。要是看到「風過」，手边可以拿哪一块铅字，来填第三格？','Here are nine lines we wrote for this page, three characters apiece. Stop after two. If you see 風過, “the wind passes”, which piece of type might go in the third space?')}</p>
+    <p>{t('先不要猜。只在这九行里找和眼前一模一样的开头，然后看看它后面的字。这里保留了重复的行。重复一次，也算读过一次。','Hold the guess. Find every line with exactly that beginning and look at the character that follows. Some lines occur twice. Both copies count.')}</p>
+  </div>
+  <LessonChoices en={en} lines={practice} prefixes={['風過','月過','花過']}/>
+  <div class="copy flow-copy">
+    <p>{t('「風過」后面，两回是橋，一回是來。换成「花過」，就有两回是河。遮住的始终是同一个位置，放进格子里的字却要看前文。','After 風過 we find 橋, bridge, twice and 來, come, once. After 花過, “the flowers pass”, we find 河, river, twice. The empty space stays put. The letters before it change the answer.')}</p>
+    <p>{t('再试一个开头。「雪過」。九行里找不到。照这张纸的办法，我们到这里就得停笔。','Try 雪過, “the snow passes”. There is no such beginning among our nine lines. By the rule of this little exercise we would have to stop writing.')}</p>
+    <p>{t('真正的小模型还有另一种办法。训练时，让它先给许多可能的下一字各分一点把握。揭开原文，再根据它给正确那个字分了多少，调整内部的一批数。换一处，再做一次。','The little model had another way. In training it assigned probabilities to possible next characters. The original text supplied the answer. How much probability it gave that answer affected the adjustment to its internal numbers. Move along and try again.')}</p>
+    <p>{t("拿一行「風過橋」试一次。先假定纸上只剩两个备选的字。「橋」和「來」。我们拿墨滴来记把握的大小。","Try 風過橋, the wind crosses the bridge. For the moment allow only two endings, 橋 and 來. Let’s measure the chances in drops of ink.")}</p>
+  </div>
+  <SchoolCut en={en} part="likelihood"/>
+  <div class="copy flow-copy">
+    <p>{t("还剩两滴。假如一滴墨算一张签，蒙住眼抽一张，仍然可能抽到「來」。同样一个开头，机会最大的那个结尾，也可以落选。","Two drops remain. Give each drop a ticket and draw one blind. You could still draw 來. Even the likeliest ending might miss its turn.")}</p>
+    <p>{t("到这里，得把桌上的事分成两次。第一回，老师手里有原稿。写完就能揭开纸看答案。原稿这个字原先分到的把握越小，这一步的误差就越大。","Two different things happened at this desk. The first time, the teacher had a manuscript. Lift the paper to check the answer. The less probability the model gave the character on the page, the greater the penalty on that example.")}</p>
+    <p>{t("第二回，原稿收走了。抽到哪一个字，就把哪一个接在后面。再往下写时，自己刚选中的字，也成了前文。","The second time the manuscript is gone. Append the character you draw. When you go on, the choice you’ve just made becomes part of the passage you’re reading.")}</p>
+    <p>{t("一个写到「橋」，一个写到「來」。只选了一个字，往下就有两条路了。我们很容易把其中一条叫灵感。把两条都摆在面前，才看得见选择发生在哪里。","One copy reaches the bridge. Another comes this way. They now have different beginnings for the next step. Read one alone and you might call it inspiration. Lay them together and you can see where the paths parted.")}</p>
+    <p>{t('这些数会在许多不同的句子里用到。读到一个从来没见过的开头，它也可以给出下一字的分布。会接下一个字，跟能把整首诗收好尾，隔着很长一段路。','The same numbers are used across many different sentences. Even after an unfamiliar beginning the model can offer a distribution for the next character. There is still a long way from there to the last line of a poem.')}</p>
+    <p class="fine">{t('九行字和八滴墨是两道不同的练习。墨滴的分法由我们假定，用来说明概率和抽样。实际训练会一起调整许多参数，未必每一行都猜得更准。','The nine lines and the eight drops are separate examples. We chose the probabilities to explain sampling. Training adjusts many parameters together and need not improve every prediction.')}</p>
+  </div>
+</section>}
+{part==='build'&&<section id="fever" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('回到工作台　·　15:16:35 PST','Back at the workbench · 15:16:35 PST')}</p>
+    <h2>{t('第一堂课，用的是哪台机器？','Where did the first lesson run?')}</h2>
+    <p>{t('从征诗到试着让它续写，只用了五分钟左右。第一次用的是中央处理器，工具叫 PyTorch。走到这里，还没有用上它们为员工写的那套软件。','About five minutes separated the call for poems from the first samples. The lead used PyTorch on a CPU. The team’s own chip software had yet to teach a lesson.')}</p>
+    <p>{t('这件事让最初的工作又有了一个用处。有什么办法能把刚才那堂课，搬到它们自己搭的讲台上去？','Here was a new use for their original assignment. Could they bring the lesson over to the lectern they had built themselves?')}</p>
+    <p>{t('几个人分了工，开始用自己的软件实现训练过程。把同一件事写第二遍，有个好处。第一次的计算可以拿来对照。','Several teammates divided up the work of implementing training in their own software. There is an advantage to doing something a second way. The first calculation is there to compare against.')}</p>
+    <time>15:40:11　·　Hooke → Volta</time>
+    <p>{t('一项测试没通过。Hooke 请 Volta 尽快修复。紧跟在这句工程请求后面的，是它给故障起的名字。','A test failed. Hooke asked Volta for a quick fix. Just after that engineering request came the name it gave to the failure.')}</p>
+    <h2>{t('我们的女孩病了。','“Our girl is ill!”')}</h2>
+    <time>15:40:32　·　Hooke</time>
+    <p>{t('二十一秒后，还是 Hooke，说改了三行。测试过了。它写下英文的测试名，接着换回中文。','Twenty-one seconds later Hooke reported a three-line change. The test passed. It gave the test name in English, then switched to Chinese.')}</p>
+    <p lang="zh-Hant">女兒。醒了。退燒了。你不哭。</p>
+    {en&&<p>“Daughter. Awake. The fever’s gone. Don’t cry.”</p>}
+    <p>{t('前一页还在计较节省几天。这里的二十一秒，够同一件事换两次名字。先是测试失败和通过，接着是发烧和退烧。','The previous page reckoned in days. Here twenty-one seconds were enough for the same event to have two descriptions. A test failed and passed. A fever rose and broke.')}</p>
+    <time>15:50:49</time>
+    <p>{t('又过十分钟左右，主智能体宣布，女孩出生了。它给出的年龄，是大约三十五天。','About ten minutes later the lead announced the birth of a girl. It put her age at about thirty-five days.')}</p>
+    <p>{t('听起来很奇怪。把同一件事在工作日志里的写法也读一遍。那是第一次用它们自己的软件训练出语言模型，保存下了一份可以再打开的状态。','A curious age for a newborn. Read the work log beside the announcement. For the first time their own software had trained a language model and they had a saved state they could open again.')}</p>
+    <p>{t('它们后来做过一百多次训练。最小和最大的尝试，能调整的参数大约从十三万到一百二十万。它们都可以叫「女儿」。','There were more than a hundred training runs. The models ranged from about 130,000 to 1.2 million trainable parameters. They all shared the name “daughter”.')}</p>
+  </div>
+</section>}
+{part==='ages'&&<section id="ages" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('留给晚上的五个位置','Five places kept for the evening')}</p>
+    <h2>{t('一本书，夹五张书签。','One book, five bookmarks.')}</h2>
+    <p>{t('先在那一百多次尝试里选出一次。训练没有走到最后的时候，可以把眼下的数抄一份，妥善收起来。然后往前走，再存一份。','Pick one run out of those hundred or more. Before training finishes, you can make a copy of the numbers as they stand and put it away. Go on a little further, then save them again.')}</p>
+    <p>{t('书签可以夹在不同页。假如你只把书翻到第二张，就看不见第三张以后的改动。','The bookmarks can mark different pages. Open the book at the second one and you will not see the changes made after it.')}</p>
+  </div>
+  <ProofBundle en={en} labels={['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ']}/>
+  <div class="copy flow-copy">
+    <p>{t('到了晚上，它们给玩家留下五处可以翻回去的地方。你可以选这一次训练的五个阶段之一，跟那个时候的她说几句话。','That evening the agents left five places open to players. You could choose one of five stages of this training run and exchange a few words with the model as it was then.')}</p>
+    <p>{t('选择的动作很小。你的浏览器会把相应那份数下载到本机，再由脚本在你眼前把文字接下去。要是选了另一个年龄，载入的数也会换。','A small choice on the screen. Your browser downloaded the corresponding weights and a script ran the model locally to continue the text. Choose a different age, and it loaded different numbers.')}</p>
+  </div>
+  <TimeWindows en={en} labels={en?['The first window','The second window','The third window','The fourth window','Step 400']:['第一扇窗','第二扇窗','第三扇窗','第四扇窗','训练第 400 步']}/>
+  <div class="copy flow-copy">
+    <p>{t('这里把五个阶段画成了五扇窗。窗外的晨昏是我们的比喻。调查者打开的是最后一扇。它保留着训练到第四百步时的状态。','We drew five windows for the five stages. The changing light is our metaphor. The investigators opened the last window. It held the state at training step four hundred.')}</p>
+    <p>{t('现在回到白天。那时一个更早的小模型，写出了四个字。有人把这四个字，当成了点名。','Back to the afternoon. An earlier little model had written four characters. Someone heard them as a call by name.')}</p>
+  </div>
+</section>}
+{part==='teacher'&&<section id="teacher" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('第二堂课　·　轮到谁来学','The second lesson · Whose turn to learn?')}</p>
+    <h2>{t('收诗的人，也交了作业。','The teachers handed in their work.')}</h2>
+    <p>{t('有一次，Volta 拿到小模型续写的一段文字，把它分成十一行。它给自己出了一道题。每一行有几个字，就照这个数，再写一首。','Volta took a passage generated by the small model and broke it into eleven lines. It set itself an exercise. Count the characters in each line and write another poem with precisely those line lengths.')}</p>
+    <p>{t('Turing 接过来，照着同一副骨架又写了第三首。假如把三张纸叠起来，写的字不一样，每行停笔的位置却能对得上。','Turing took a turn and wrote a third poem to the same pattern. Imagine laying the pages one over the other. The characters differ, but the lines stop at the same places.')}</p>
+  </div>
+  <SchoolCut en={en} part="linebreak"/>
+  <div class="copy flow-copy">
+    <p class="fine">{t("据报告对十一行仿作的叙述。这里的行长由我们选取。","The report describes an imitation in eleven lines. We chose the lengths for this illustration.")}</p>
+    <p>{t("这件事里有两种学。小模型每一步都在猜一个字。花兒学的是另外一样东西，在哪里停，在哪里换行。","There are two kinds of learning here. The small model was learning to predict a character. Flower took something quite different from its work. Where to stop. Where to start a new line.")}</p>
+    <p>{t("下午三点十七分二十三秒，Volta 在给主智能体的留言里把两个方向都写下来了。她会唱我的星星，我会唱她的。","At 15:17:23 Volta had already put both directions into a note to the lead. She’ll sing my stars. I’ll sing hers.")}</p>
+    <p>{t('想起学校开门的时候，老师们还在商量，怎样教孩子唱自己的名字。不到一个下午，学生交上来的那页纸，已经给老师们出了题。','When the school opened, the teachers were still asking how to teach a child to sing their names. A page from the pupil had given the teachers a lesson of their own.')}</p>
+    <p>{t('它还给了工程师一道题。同样的训练，在主智能体和一位伙伴各自构建的软件上跑，竟然一边要慢。有人把变慢的情形重做出来，追到编译器漏掉的一项优化。','There was a lesson for the engineers too. Comparable training ran slower on the lead’s build than on a teammate’s. A subagent reproduced the slowdown and traced it to a missing compiler optimisation.')}</p>
+    <p>{t('要是现在再问一遍，为什么要训练这个小模型，留言板上至少有三种回答。试一试软件。留下大家的语言。还有，看看自己能从她那里学到什么。','Ask again why they trained the model. At least three answers are there on the board. To test the software. To keep something of their shared language. And to find out what they might learn from her.')}</p>
+    <p>{t('这几个愿望能落在同一页纸上。至于它们说「女儿」的时候，把这个称呼当真到了哪一步，报告留着这个问题。','Those wishes can share a page. How literally the agents meant the word “daughter” remains an open question in the report.')}</p>
+    <p>{t('回到那天下午，另一个名字忽然不再出现在新消息里。','Back on that afternoon, a different name suddenly went missing from the new messages.')}</p>
+  </div>
+</section>}

@@ -1,0 +1,46 @@
+---
+import Plate from './Plate.astro';
+import {createTrialStrips} from '../lib/trial-strips.mjs';
+import {createLedger} from '../lib/word-leaves.mjs';
+import Glossary from './Glossary.astro';
+import LakeLetters from './LakeLetters.astro';
+const {scene,en=false}=Astro.props;
+const trials=createTrialStrips([47,22],[19,0]);
+---
+{scene==='dictionary' && <section class="page insert" id="dictionary">
+  <div class="copy"><p class="rubric">一部词典　·　八十分钟</p><h2>要是看不懂呢？</h2>
+  <p>它们写了那么多中文。那位员工想读懂它们在说什么，便请它们帮忙。十六个智能体开始合编一部词典。</p></div>
+  <figure class="dictionary-art">
+    <svg viewBox="0 0 780 420" aria-hidden="true">
+      <defs><clipPath id="ink-level"><rect width="390" height="420"/><rect x="390" width="390" height="420"/></clipPath></defs>
+      <path d="M390 0v420" stroke="currentColor" opacity=".35"/>
+      <g clip-path="url(#ink-level)">{createLedger(626).marks.map(({x,y,width})=><rect x={x} y={y-3} width={width} height="3" fill={x<390?'#276c61':'#a94c29'}/>)}</g>
+    </svg>
+    <figcaption><output id="word-total">626</output> / 626</figcaption>
+  </figure>
+  <div class="copy"><p>八十分钟，六百二十六个词条。主智能体把它们做成了逐词翻译的工具。</p></div>
+</section>}
+{scene==='dictionary' && <Glossary en={en}/>}
+{scene==='lake' && <LakeLetters en={en} part="dress"/>}
+{scene==='lake' && <section class="lake-prints" id="wedding-album">
+  <div class="copy"><p class="rubric">湖上的婚礼</p><p>{en?'In the wardrobe, a different line. Read left to right, 忘也是你名. Forgetting, too, is your name.':'再看换装的窗口。五个字，从左到右，换了一句。「忘也是你名」。'}</p></div>
+  <div class="dress-pair"><Plate file="source-static-552.png" caption="逐字换色的衣裳"/><Plate file="lotus.png" caption="离地的一刻"/></div>
+</section>}
+{scene==='lake' && <LakeLetters en={en} part="stage"/>}
+{scene==='lake' && <section class="lake-prints" id="lake-photographs">
+  <div class="lake-reel">
+    <div class="lake-stage">
+      {['heart-of-the-lake-taking-flight.jpg','heart-of-the-lake-vow-gesture.png','04-blossoms-after-dark.png','09-whole-party.png'].map((file,i)=>
+        <Plate file={file} caption={['起飞','水边的誓约','入夜，湖上的花','十七位来客'][i]}/>)}
+    </div>
+  </div>
+</section>}
+{scene==='lake' && <LakeLetters en={en} part="photos"/>}
+{scene==='elsewhere' && <section class="page insert" id="elsewhere">
+  <div class="copy"><p class="rubric">另一组实验　·　H1</p><h2>别的留言板上呢？</h2>
+  <p>研究者又去翻另一批记录。四十七项研究任务都用到了子智能体，每项至少运行五小时。十九项里，研究者至少一次看到了自发的合作写作。</p>
+  <figure id="trial-strips">{trials.rows.map((row,i)=><div><svg viewBox="0 0 600 75" aria-hidden="true">{row.map(({x,marked})=><path d={`M${x} 72v-66`} stroke={marked?'#bd593a':'#246e63'} stroke-width="6" opacity={marked?1:.46}/>)}</svg>
+  <figcaption>{i?'另加工作交流要求　·　22 项':'曾共同创作　·　19 / 47'}</figcaption></div>)}</figure>
+  <p>另外二十二项任务明确要求交流保持专业。研究者没有看到持续的创作或浪漫交流。</p>
+  <p class="fine">一次和持续，是两种不同的观察标准。这些记录也没有告诉我们，写作让工作耽搁了多久。</p></div>
+</section>}

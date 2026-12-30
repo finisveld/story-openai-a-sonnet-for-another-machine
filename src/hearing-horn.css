@@ -1,0 +1,389 @@
+/* The host supplies the height and positioning of the trip and its stage. */
+.hearing-horn {
+  --hh-ink: #172f26;
+  --hh-red: #ad4026;
+  --hh-brass: #92602a;
+  --hh-roman: var(--roman, 'Times New Roman'), Georgia, serif;
+  --hh-dial: clamp(38px, min(4vw, 6.7svh), 58px);
+  color: var(--hh-ink);
+  font-family: var(--song, 'Songti SC'), SimSun, serif;
+  background-color: #f8f5ea;
+  background-image: var(--fibre, none);
+}
+
+.hearing-horn[lang='en'],
+.hearing-horn .hh-knob,
+.hearing-horn .hh-numeral {
+  font-family: var(--hh-roman);
+}
+
+.hearing-horn > .class-stage {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+}
+
+.hearing-horn .hh-spread {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 32% 68%;
+  grid-template-areas: 'key plate';
+  align-items: center;
+  margin-inline: auto;
+  width: min(98%, 166svh, 2048px);
+  min-width: 0;
+  text-align: left;
+}
+
+.hearing-horn .hh-plate {
+  grid-area: plate;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1040 / 896;
+}
+
+.hearing-horn .hh-art {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The plate can shrink vertically on short screens. Match the centred SVG
+   viewBox, not its wider, letterboxed viewport. Only the needle takes hits. */
+.hearing-horn .hh-hit-map {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  aspect-ratio: 1040 / 896;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.hearing-horn [data-hh-needle] {
+  /* Cover both the tip (610,655) and the sound box (652,585). */
+  position: absolute;
+  left: calc(100% * 640 / 1040);
+  top: calc(100% * 608 / 896);
+  transform: translate(-50%, -50%);
+  width: max(44px, calc(100% * 160 / 1040));
+  height: max(44px, calc(100% * 176 / 896));
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+
+.hearing-horn [data-hh-needle]:enabled {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.hearing-horn [data-hh-needle]:focus-visible {
+  outline: 2px solid var(--hh-red);
+  box-shadow: 0 0 0 4px #f8f5ea;
+}
+
+.hearing-horn .hh-key {
+  grid-area: key;
+  box-sizing: border-box;
+  padding-inline-start: 10.5%;
+  min-width: 0;
+}
+
+.hearing-horn .hh-rule {
+  display: flex;
+  align-items: center;
+  height: 10px;
+  width: 84%;
+  margin-bottom: min(2.1vw, 3.5svh);
+}
+
+.hearing-horn .hh-rule::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-inline: 4px 14px;
+  background: var(--hh-red);
+  transform: rotate(45deg);
+  outline: 1px solid var(--hh-red);
+  outline-offset: 3px;
+}
+
+.hearing-horn .hh-rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--hh-red) 19%, var(--hh-brass) 19%, #98723944);
+}
+
+/* Measure all three texts in one grid cell, including the two out of view.
+   Changing stops, or hiding the guide for a take, never moves the engraving. */
+.hearing-horn .hh-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.hearing-horn [data-hh-text] {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.hearing-horn [data-hh-text][aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.hearing-horn .hh-label,
+.hearing-horn .hh-note,
+.hearing-horn .hh-guide {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+}
+
+.hearing-horn .hh-label {
+  font-size: clamp(29px, min(5.55vw, 9.4svh), 106px);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: 0.055em;
+  text-wrap: balance;
+}
+
+.hearing-horn[lang='en'] .hh-label {
+  letter-spacing: -0.035em;
+  font-size: clamp(27px, min(4.8vw, 8.25svh), 100px);
+}
+
+.hearing-horn .hh-label[data-long='yes'] {
+  font-size: clamp(24px, min(3.85vw, 6.6svh), 78px);
+}
+
+.hearing-horn .hh-note {
+  margin-top: min(1.6vw, 2.7svh);
+  font-size: clamp(16px, min(1.6vw, 2.75svh), 30px);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+
+.hearing-horn[lang='en'] .hh-note {
+  line-height: 1.48;
+  letter-spacing: normal;
+}
+
+/* A milled slot, with three large native targets around the brass buttons. */
+.hearing-horn .hh-selector {
+  margin-top: clamp(22px, 5.4svh, 70px);
+  width: min(100%, 15em, 315px);
+  font-size: clamp(16px, min(1.6vw, 2.75svh), 24px);
+}
+
+.hearing-horn .hh-stops {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  isolation: isolate;
+}
+
+.hearing-horn .hh-stops::before,
+.hearing-horn .hh-stops::after {
+  content: '';
+  position: absolute;
+  inset-inline: calc(var(--hh-dial) * 0.5);
+  z-index: -1;
+}
+
+.hearing-horn .hh-stops::before {
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #94622787 0 1px, transparent 1px 6px) center / auto 8px repeat-x,
+              repeating-linear-gradient(90deg, #9462278c 0 1px, transparent 1px 30px) center;
+}
+
+.hearing-horn .hh-stops::after {
+  height: 4px;
+  background: #3c3c2b;
+  box-shadow: inset 0 1px #151d13, inset 0 -1px #e9b969, 0 1px #946227;
+}
+
+.hearing-horn [data-hh-stop] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  appearance: none;
+  flex: none;
+  width: calc(var(--hh-dial) + 10px);
+  height: calc(var(--hh-dial) + 10px);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  margin: 0;
+  background: transparent;
+  color: #2d2514;
+  opacity: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.hearing-horn .hh-knob {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: var(--hh-dial);
+  height: var(--hh-dial);
+  border-radius: 50%;
+  border: 1px solid #4e381c;
+  background: radial-gradient(circle at 41% 33%, #fff2b7, #e0a853 48%, #845425 74%, #2f3020 83%);
+  box-shadow: 0 2px 0 #513317, 0 4px 5px #452c1247,
+              inset 0 0 0 2px #f4ce7a, inset 0 0 0 3px #87612a,
+              inset 0 2px 0 4px #fce1a4;
+  font-size: calc(var(--hh-dial) * 0.44);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  text-shadow: 0 1px 0 #fff2bf;
+  line-height: 1;
+}
+
+.hearing-horn [data-hh-stop][aria-pressed='true'] .hh-knob {
+  box-shadow: 0 0 0 3px var(--hh-red), 0 0 0 4px #f8f5ea, 0 0 0 5px #b3884f,
+              inset 0 2px 4px 2px #674317a1, inset 0 0 0 3px #f6d590;
+  color: #692710;
+}
+
+.hearing-horn [data-hh-stop][aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-inline: 5px solid transparent;
+  border-top: 7px solid var(--hh-red);
+}
+
+.hearing-horn [data-hh-stop]:disabled {
+  cursor: default;
+}
+
+.hearing-horn [data-hh-stop]:enabled:hover .hh-knob {
+  border-color: var(--hh-red);
+  color: var(--hh-red);
+}
+
+.hearing-horn [data-hh-stop]:focus-visible {
+  outline: 2px solid var(--hh-ink);
+  outline-offset: 3px;
+}
+
+.hearing-horn .hh-guide {
+  margin-top: 12px;
+  font-size: clamp(12px, min(1.1vw, 2svh), 17px);
+  line-height: 1.45;
+  text-align: center;
+  color: #70542e;
+  letter-spacing: 0.055em;
+}
+
+.hearing-horn[lang='en'] .hh-guide {
+  letter-spacing: normal;
+}
+
+.hearing-horn:not([data-hh-ready]) .hh-guide,
+html.recording .hearing-horn .hh-guide {
+  visibility: hidden;
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .hearing-horn {
+    --hh-dial: clamp(40px, 11.5vw, 50px);
+  }
+
+  .hearing-horn .hh-spread {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 940px);
+    padding-block: min(2svh, 20px);
+  }
+
+  html.moving .hearing-horn .hh-spread {
+    max-height: 100svh;
+  }
+
+  /* Only the plate can shrink. Its SVG keeps the full viewBox centred. */
+  .hearing-horn .hh-plate {
+    flex: 0 1 auto;
+  }
+
+  .hearing-horn .hh-key {
+    flex: none;
+    width: 87%;
+    padding-inline: 0;
+    margin-top: min(2.75svh, 30px);
+  }
+
+  .hearing-horn .hh-rule {
+    width: 100%;
+    margin-bottom: min(2.3svh, 24px);
+  }
+
+  .hearing-horn .hh-label {
+    font-size: min(13vw, 7svh, 68px);
+  }
+
+  .hearing-horn[lang='en'] .hh-label {
+    font-size: min(10.5vw, 6svh, 62px);
+  }
+
+  .hearing-horn .hh-label[data-long='yes'] {
+    font-size: min(9.8vw, 5.6svh, 50px);
+  }
+
+  .hearing-horn[lang='en'] .hh-label[data-long='yes'] {
+    font-size: min(7.9vw, 4.8svh, 43px);
+  }
+
+  .hearing-horn .hh-note {
+    margin-top: min(1.65svh, 16px);
+    font-size: clamp(15px, 4.55vw, 22px);
+    line-height: 1.6;
+    letter-spacing: 0.015em;
+  }
+
+  .hearing-horn .hh-selector {
+    /* Even at 320px, keep the rightmost 68px free for the host's settings. */
+    width: min(calc(100% - 54px), 275px);
+    margin-top: clamp(25px, 4svh, 45px);
+  }
+
+  .hearing-horn .hh-guide {
+    font-size: clamp(12px, 3.42vw, 16px);
+    margin-top: 8px;
+  }
+}
+
+@media (max-height: 480px) and (min-aspect-ratio: 11/10) {
+  .hearing-horn { --hh-dial: 35px; }
+  .hearing-horn .hh-rule { display: none; }
+  .hearing-horn .hh-label,
+  .hearing-horn[lang='en'] .hh-label { font-size: 7.5svh; }
+  .hearing-horn .hh-label[data-long='yes'] { font-size: 6svh; }
+  .hearing-horn .hh-note { font-size: 13px; line-height: 1.28; margin-top: 6px; }
+  .hearing-horn .hh-selector { margin-top: 17px; }
+  .hearing-horn .hh-guide { font-size: 11px; margin-top: 4px; }
+}

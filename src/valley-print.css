@@ -1,0 +1,362 @@
+/* Position only the inner plate. The host owns the sticky stage and the scroll range. */
+.class-trip[data-motion="valley"] {
+  --vp-paper: #f8f5ea;
+  --vp-red: #ad4026;
+  --vp-green: #172f26;
+  --vp-brass: #a87135;
+  --vp-type: var(--song, 'Songti SC', SimSun, serif);
+  max-width: 100%;
+  color: var(--vp-green);
+  background: var(--vp-paper);
+}
+.class-trip[data-motion="valley"][lang="en"] {
+  --vp-type: var(--roman, Georgia, 'Times New Roman', serif);
+}
+.class-trip[data-motion="valley"]:not(.moving *) > .class-stage { position: relative; }
+.class-trip[data-motion="valley"] > .class-stage {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  isolation: isolate;
+}
+.class-trip[data-motion="valley"] .vp-plate {
+  position: relative;
+  width: 100%;
+  height: clamp(min(36rem, 100svh), var(--vp-sheet, 65vw), 100svh);
+  overflow: hidden;
+  background: var(--vp-paper);
+  isolation: isolate;
+}
+:where(.moving) .class-trip[data-motion="valley"] .vp-plate {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.class-trip[data-motion="valley"] :is(.vp-block, .vp-measure, .vp-wash, .vp-fibre) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+.class-trip[data-motion="valley"] [hidden] { display: none !important; }
+.class-trip[data-motion="valley"] .vp-sun {
+  position: absolute;
+  width: min(19vw, 27svh);
+  top: 21%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.class-trip[data-motion="valley"] .vp-sun svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+.class-trip[data-motion="valley"] .vp-wash {
+  background: radial-gradient(ellipse 65% 46% at 18% 6%, #f8f5ea 7%, #f8f5eac2 59%, transparent 89%);
+}
+.class-trip[data-motion="valley"] .vp-fibre {
+  background: var(--fibre, none);
+  mix-blend-mode: multiply;
+  opacity: .56;
+}
+.class-trip[data-motion="valley"] .vp-fibre::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#52381340 .55px, transparent .9px),
+    radial-gradient(#70472736 .6px, transparent .94px);
+  background-size: 4.5px 3.5px, 3px 6px;
+  background-position: 0 0, 1px 1px;
+}
+
+/* A running folio, a headline and a short deck, directly on the unprinted sky. */
+.class-trip[data-motion="valley"] .vp-caption {
+  position: absolute;
+  display: block;
+  inset: 3.25% auto auto 6%;
+  z-index: 1;
+  width: 51%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--vp-green);
+  text-align: left;
+  font: normal 400 1rem/1 var(--vp-type);
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
+.class-trip[data-motion="valley"] .vp-index {
+  display: flex;
+  gap: 18px;
+  width: fit-content;
+  margin-left: -12px;
+  align-items: center;
+}
+.class-trip[data-motion="valley"] .vp-index button {
+  appearance: none;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+  font: normal 500 17px/44px var(--roman, Georgia, serif);
+  letter-spacing: .06em;
+  text-align: center;
+  color: #516252;
+  opacity: 1;
+  cursor: pointer;
+}
+.class-trip[data-motion="valley"] .vp-index button:disabled { cursor: default; }
+.class-trip[data-motion="valley"] .vp-index button + button::before {
+  content: '';
+  position: absolute;
+  top: 49%;
+  left: -22px;
+  height: 1px;
+  width: 26px;
+  background: var(--vp-brass);
+}
+.class-trip[data-motion="valley"] .vp-index button:is([aria-pressed="true"], :enabled:hover) {
+  color: var(--vp-red);
+}
+.class-trip[data-motion="valley"] .vp-index button[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: calc(50% - 2.5px);
+  width: 5px;
+  height: 5px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+.class-trip[data-motion="valley"] .vp-caption p {
+  padding: 0;
+  max-width: none;
+  text-indent: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font-family: inherit;
+  text-shadow: 0 1px 3px var(--vp-paper);
+  text-wrap: pretty;
+}
+.class-trip[data-motion="valley"] .vp-caption .vp-title {
+  margin: min(1.5svh, 14px) 0 0;
+  font-size: min(5.8vw, 9.5svh);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: .03em;
+  text-wrap: balance;
+}
+.class-trip[data-motion="valley"][lang="en"] .vp-title { letter-spacing: -.033em; }
+.class-trip[data-motion="valley"] .vp-caption .vp-long { font-size: min(4.2vw, 7.2svh); }
+.class-trip[data-motion="valley"] .vp-caption .vp-note {
+  width: min(100%, 27em);
+  margin: min(1.9svh, 18px) 0 0;
+  font-size: clamp(16px, min(1.58vw, 2.7svh), 26px);
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: .025em;
+}
+.class-trip[data-motion="valley"][lang="en"] .vp-note { letter-spacing: normal; }
+
+/* The overlay has the same origin and bounds as the unstretched CSS box of the SVG.
+   Keep the gauges in physical pixels even on the narrowest sheet. */
+.class-trip[data-motion="valley"] .vp-ruler {
+  position: absolute;
+  left: var(--vp-inset);
+  right: var(--vp-inset);
+  bottom: 23.6111111111%; /* (720 - 550) / 720 */
+}
+.class-trip[data-motion="valley"] .vp-chord {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #963e22;
+  box-shadow: 0 0 0 1px #fff0c6;
+}
+.class-trip[data-motion="valley"] .vp-ticks::before,
+.class-trip[data-motion="valley"] .vp-ticks::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 25%;
+  box-sizing: content-box;
+  width: 3px;
+  height: clamp(9px, 1.9svh, 16px);
+  transform: translate(-50%, -50%) skewX(-12deg);
+  border-inline: 1.5px solid #72371e;
+  background: #fbe7b0;
+  box-shadow: 0 0 0 1px #fff1ca;
+}
+.class-trip[data-motion="valley"] .vp-ticks::after { left: 75%; }
+.class-trip[data-motion="valley"] .vp-normal {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: repeating-linear-gradient(#814220 0 5px, transparent 5px 9px), #fff4d6b8;
+  box-shadow: 0 0 0 1px #ffefc58a;
+}
+.class-trip[data-motion="valley"] .vp-normal::before,
+.class-trip[data-motion="valley"] .vp-normal::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--vp-drop);
+  background: var(--vp-red);
+}
+.class-trip[data-motion="valley"] .vp-normal::after {
+  width: 8px;
+  height: 8px;
+  left: 50%;
+  top: var(--vp-drop);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 1px #fff2cf;
+}
+.class-trip[data-motion="valley"] .vp-mid {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: clamp(9px, 1.4svh, 15px);
+  aspect-ratio: 1;
+  border: solid #813b1d;
+  border-width: 0 1.5px 1.5px 0;
+  box-shadow: 1px 1px 0 #fff4d2;
+}
+.class-trip[data-motion="valley"] .vp-mid::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #ffefbb;
+  box-shadow: 0 0 0 1.75px #8d341e;
+}
+.class-trip[data-motion="valley"] .vp-foot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #edb453;
+  box-shadow: 0 0 0 2px #79311c, 0 0 0 4px #fff1c9, 0 0 0 5px #96511e;
+  pointer-events: none;
+}
+.class-trip[data-motion="valley"] .vp-handle {
+  position: absolute;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+/* No gesture policy on the trip, the SVG, the ruler or the chord. */
+.class-trip[data-motion="valley"][data-vp-live] .vp-handle {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.class-trip[data-motion="valley"][data-vp-live] .vp-handle:active { cursor: grabbing; }
+.class-trip[data-motion="valley"] .vp-handle::before {
+  content: '';
+  width: clamp(14px, 2.4svh, 23px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--vp-red);
+  box-shadow: 0 0 0 3px var(--vp-paper), 0 0 0 4.5px #953a20, 0 2px 0 7px #46331547;
+}
+.class-trip[data-motion="valley"] .vp-handle:is(:hover, :active)::before {
+  background: #cb4a22;
+  transform: scale(1.16);
+}
+.class-trip[data-motion="valley"] :is(.vp-handle, .vp-index button):focus-visible {
+  outline: 2px solid var(--vp-green);
+  outline-offset: 0;
+  box-shadow: 0 0 0 4px var(--vp-paper);
+}
+.class-trip[data-motion="valley"] .vp-hint {
+  position: absolute;
+  bottom: 5.5%;
+  inset-inline: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  color: #fff0c6;
+  text-shadow: 0 1px 3px #10261d, 0 0 5px #10261d;
+  font: normal 500 clamp(14px, 2svh, 19px)/1.3 var(--vp-type);
+  letter-spacing: .08em;
+}
+.class-trip[data-motion="valley"][data-vp-live] .vp-hint { display: flex; }
+.class-trip[data-motion="valley"] .vp-hint::before,
+.class-trip[data-motion="valley"] .vp-hint::after {
+  content: '';
+  height: 1px;
+  width: min(10vw, 72px);
+  background: #d6a968;
+}
+
+@media (max-aspect-ratio: 6/5) {
+  .class-trip[data-motion="valley"] { --vp-sheet: 185vw; }
+  .class-trip[data-motion="valley"] .vp-caption {
+    inset: 2.4% auto auto 6%;
+    width: 88%;
+  }
+  .class-trip[data-motion="valley"] .vp-caption .vp-title {
+    margin-top: .8svh;
+    font-size: min(10.4vw, 6.8svh);
+  }
+  .class-trip[data-motion="valley"] .vp-caption .vp-long { font-size: min(6.75vw, 5.35svh); }
+  .class-trip[data-motion="valley"] .vp-caption .vp-note {
+    width: min(100%, 30em);
+    margin-top: 1.3svh;
+    font-size: clamp(14px, min(4.28vw, 2.45svh), 23px);
+    line-height: 1.44;
+    letter-spacing: 0;
+  }
+  .class-trip[data-motion="valley"] .vp-sun { top: 36%; width: min(25vw, 18svh); }
+  .class-trip[data-motion="valley"] .vp-ranges { top: 17.6%; height: 77.6%; }
+  .class-trip[data-motion="valley"] .vp-wash {
+    background: linear-gradient(#f8f5ea 0%, #f8f5ead9 13%, #f8f5ea99 25%, transparent 35%);
+  }
+}
+@media (max-width: 360px) and (orientation: portrait) {
+  .class-trip[data-motion="valley"] .vp-caption { top: 1.1%; }
+  .class-trip[data-motion="valley"] .vp-caption .vp-title { margin-top: 2px; }
+  .class-trip[data-motion="valley"] .vp-caption .vp-note { margin-top: 6px; }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  .class-trip[data-motion="valley"] .vp-caption { top: 0; width: 56%; }
+  .class-trip[data-motion="valley"] .vp-caption .vp-title { margin-top: 0; font-size: 7.7svh; }
+  .class-trip[data-motion="valley"] .vp-caption .vp-long { font-size: 5.9svh; }
+  .class-trip[data-motion="valley"] .vp-caption .vp-note {
+    font-size: clamp(12px, 3.28svh, 16px);
+    line-height: 1.28;
+    width: 100%;
+    margin-top: 1svh;
+  }
+}

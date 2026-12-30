@@ -1,0 +1,92 @@
+---
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  letters: string[];
+  tints: string[];
+  marks: string[];
+}
+
+const { en, labels, notes, letters, tints, marks } = Astro.props;
+const upper = tints.filter(t => t === 'teal').length === 9 ? 'teal' : 'rose';
+const rows: string[][] = [[], []];
+const printed = ['', ''];
+// A narrow forme starts with eight sorts above seven. Only the two inside
+// lanes have to pass each other. Give those sorts disjoint slots in transit.
+const crossing = tints.filter((t, i) => (t === upper) === (i >= 8)).length;
+const squeeze = Math.min(1, 9 / crossing) - 1;
+const sorts = letters.map((letter, i) => {
+  const tint = tints[i];
+  const row = tint === upper ? 0 : 1;
+  const rank = rows[row].length;
+  const last = rank === (row ? 5 : 8);
+  const cut = row ? 1 : 3;
+  const mark = rank === cut ? marks[row * 2] : rank === (row ? 4 : 7) ? marks[row * 2 + 1] : '';
+  rows[row].push(letter);
+  printed[row] += letter + mark;
+  const inside = row !== Number(i >= 8);
+  const coords = {
+    '--index': i - 7, '--row': row, '--rank': rank, '--gap': Number(rank > cut),
+    '--column': i < 8 ? i - 3.5 : i - 11, '--bank': i < 8 ? -1 : 1,
+    '--pinch': inside ? squeeze : 0,
+    '--offset': inside ? squeeze * (row ? rank + .5 : rank - 8.5) : 0,
+  };
+  return { letter, tint, last, inside, mark, coords };
+});
+const readings = [letters.join(''), rows.map(r => r.join('')).join(' '), printed.join(' ')];
+---
+<div class="class-trip" data-motion="signatures" data-travel="31500">
+  <figure class="class-stage" lang={en ? 'en' : 'zh-Hans'}>
+    <div class="pc-bench">
+      <svg aria-hidden="true" width="0" height="0" class="pc-wood">
+        <defs>
+          <g id="pc-sg-sheet">
+            <path fill="#f8efdd" stroke="currentColor" stroke-opacity=".4" d="M4 6L95 4 98 120 51 122 6 121Z"/>
+            <path fill="none" stroke="currentColor" stroke-opacity=".28" d="M12 13H89V113H12Z"/>
+          </g>
+          <g id="pc-sg-impression" fill="none" stroke="currentColor" stroke-linecap="square">
+            <path stroke-width="5" d="M12 5L56 6M64 6L89 5 94 9 93 52M94 60L92 93 54 94 50 92 9 94 6 87 7 21M7 15V8H9"/>
+            <path stroke-width="2" d="M12 46V12L87 11 88 75M87 80V87L34 89M28 88L13 87 12 56"/>
+            <path stroke-width="6" d="M20 20H45V51L31 65H21V33H32V49M21 78H42L56 63V22H78V47H68V33M79 58H68V78H79V70M45 78H55"/>
+          </g>
+        </defs>
+      </svg>
+      <div class="pc-frame">
+        {labels.map((_, i) => (
+          <input class="pc-choice" type="radio" name="pc-sg-step" id={`pc-sg-${i}`} value={i} checked={i === 2} autocomplete="off" />
+        ))}
+        <div class="pc-composition">
+          <div id="pc-sg-print" lang="zh-Hans">
+            {readings.map((text, i) => <span class="pc-reading pc-page" data-page={i}>{text}</span>)}
+            <div class="pc-bed" aria-hidden="true">
+              {sorts.map(({ letter, tint, mark, last, inside, coords }) => (
+                <span class:list={['pc-sort', { 'pc-inside': inside, 'pc-sign': last }]}
+                  data-pc-sign={last ? 'true' : undefined} data-tint={tint} style={coords}>
+                  <svg class="pc-paper" viewBox="0 0 100 122"><use href="#pc-sg-sheet" /></svg>
+                  <span class="pc-letter">{letter}</span>
+                  {mark && <span class="pc-mark">{mark}</span>}
+                  {last && <svg class="pc-seal" viewBox="0 0 100 100"><use href="#pc-sg-impression" /></svg>}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div class="pc-rule">
+            <div class="pc-track">
+              <svg class="pc-stop" viewBox="0 0 280 120" aria-hidden="true"><path fill="#a7412d" d="M56 99C126 95 152 98 232 96Q209 101 88 102L50 103Z"/></svg>
+              {labels.map((label, i) => (
+                <div class="pc-notch" data-page={i}>
+                  <label for={`pc-sg-${i}`}>{label}</label>
+                  <button type="button" class="pc-step" aria-controls="pc-sg-print" aria-describedby={`pc-sg-note-${i}`} aria-pressed={i === 2 ? 'true' : 'false'}>{label}</button>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="pc-notes">
+            {notes.map((note, i) => <p id={`pc-sg-note-${i}`} class="pc-page" data-page={i}>{note}</p>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>

@@ -1,0 +1,345 @@
+/* The host owns positioning, travel and sticky height. The plate is the
+   flexible part of the spread: even the longest caption keeps its full box. */
+div.class-trip[data-motion="meridian"] > figure.class-stage {
+  --nm-paper: #f8f5ea;
+  --nm-green: #172f26;
+  --nm-red: #ad4026;
+  --nm-metal: #815c28;
+  --nm-type: var(--roman, 'Times New Roman', serif);
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  padding: clamp(6px, 1.5svh, 20px) 0 0;
+  display: flex;
+  flex-flow: column nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 2svh, 24px);
+  color: var(--nm-green);
+  background-color: var(--nm-paper);
+  background-image: var(--fibre, none), radial-gradient(ellipse at 43% 40%, #fffaf0 0%, transparent 67%);
+  font-family: var(--song, serif);
+  font-weight: 400;
+  font-style: normal;
+  text-align: center;
+}
+
+.class-trip[data-motion="meridian"] .nm-plate {
+  flex: 0 1 auto;
+  width: min(100%, 46rem);
+  height: min(100vw, 64svh, 46rem);
+  min-width: 0;
+  min-height: 0;
+}
+
+.class-trip[data-motion="meridian"] .nm-atlas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  overflow: hidden;
+}
+
+.class-trip[data-motion="meridian"] .nm-scale,
+.class-trip[data-motion="meridian"] .nm-postmark {
+  font-family: var(--nm-type);
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .015em;
+}
+
+.class-trip[data-motion="meridian"] .nm-caption {
+  box-sizing: border-box;
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(9px, 5svh - 19px, 28px);
+  width: min(91%, 34rem);
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 72px;
+  container-type: inline-size;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+}
+
+/* The longest of the three pieces determines the typesetting, not the
+   currently visible piece. Turning either way cannot move the buttons. */
+.class-trip[data-motion="meridian"] .nm-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.class-trip[data-motion="meridian"] .nm-entry {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.class-trip[data-motion="meridian"] .nm-entry[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="meridian"] .nm-title {
+  display: block;
+  color: var(--nm-red);
+  font-size: clamp(23px, 8.6cqw, 42px);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: .06em;
+  text-wrap: balance;
+}
+
+.class-trip[data-motion="meridian"] .nm-note {
+  margin: clamp(4px, 1svh, 12px) 0 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(14px, 4.35cqw, 20px);
+  line-height: 1.52;
+  letter-spacing: .018em;
+  text-align: inherit;
+  text-indent: 0;
+  text-wrap: pretty;
+}
+
+.class-trip[data-motion="meridian"] .nm-entry:lang(en) {
+  font-family: var(--nm-type);
+}
+
+.class-trip[data-motion="meridian"] .nm-entry:lang(en) .nm-title {
+  font-size: clamp(22px, 7.45cqw, 41px);
+  letter-spacing: -.024em;
+}
+
+.class-trip[data-motion="meridian"] .nm-entry:lang(en) .nm-note {
+  letter-spacing: normal;
+  line-height: 1.38;
+}
+
+.class-trip[data-motion="meridian"] .nm-times {
+  all: unset;
+  --nm-reveal: 0;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-family: var(--nm-type);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.1;
+}
+
+.class-trip[data-motion="meridian"] .nm-times::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 5cqw;
+  transform: translateX(-50%);
+  width: 3.4cqw;
+  height: 3px;
+  border-block: 1px solid #a28349;
+}
+
+.class-trip[data-motion="meridian"] .nm-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .08em;
+  font-size: min(10.5cqw, 56px);
+  letter-spacing: -.038em;
+}
+
+.class-trip[data-motion="meridian"] .nm-zone {
+  color: var(--nm-metal);
+  font-size: clamp(12px, 3.65cqw, 17px);
+  letter-spacing: .15em;
+  line-height: 1.2;
+}
+
+.class-trip[data-motion="meridian"] .nm-digits {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+.class-trip[data-motion="meridian"] .nm-seconds {
+  box-sizing: content-box;
+  width: calc(var(--nm-reveal) * 1.58em);
+  opacity: var(--nm-reveal);
+  overflow: hidden;
+  font-size: .86em;
+  font-weight: 500;
+  color: var(--nm-red);
+  text-align: left;
+}
+
+/* An engraved line of three time marks, rather than a row of boxed controls. */
+.class-trip[data-motion="meridian"] .nm-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  color: var(--nm-green);
+  text-align: center;
+  font-family: var(--nm-type);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.class-trip[data-motion="meridian"] .nm-track::before {
+  content: '';
+  position: absolute;
+  inset: 11px calc(100% / 6) auto;
+  height: 1px;
+  background: #ac915e;
+}
+
+.class-trip[data-motion="meridian"] .nm-track button {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 44px;
+  padding: 7px 0 4px;
+  gap: clamp(7px, 1.3svh, 13px);
+  font-size: clamp(15px, 5.1cqw, 22px);
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.class-trip[data-motion="meridian"] .nm-mark {
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #896128;
+  background: var(--nm-paper);
+  transform: rotate(45deg);
+}
+
+.class-trip[data-motion="meridian"] button[aria-pressed="true"] .nm-mark {
+  background: var(--nm-red);
+  border-color: var(--nm-red);
+  outline: 1px solid #ba944b;
+  outline-offset: 2px;
+}
+
+.class-trip[data-motion="meridian"] .nm-track button[aria-pressed="true"],
+html:not(.directing):not(.recording) .class-trip[data-motion="meridian"] .nm-track button:enabled:hover {
+  color: var(--nm-red);
+}
+
+.class-trip[data-motion="meridian"] .nm-caption button:focus-visible {
+  outline: 2px solid var(--nm-red);
+  outline-offset: 2px;
+}
+
+.class-trip[data-motion="meridian"] .nm-hint {
+  position: absolute;
+  top: calc(100% + 9px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 118px);
+  color: var(--nm-metal);
+  font-family: var(--song, serif);
+  font-size: clamp(12px, 3.35cqw, 15px);
+  line-height: 1.25;
+  letter-spacing: .065em;
+}
+
+.class-trip[data-motion="meridian"] .nm-hint:lang(en) {
+  font-family: var(--nm-type);
+  letter-spacing: .035em;
+}
+
+.class-trip[data-motion="meridian"] .nm-caption button:disabled,
+html.directing .class-trip[data-motion="meridian"] .nm-caption button,
+html.recording .class-trip[data-motion="meridian"] .nm-caption button {
+  cursor: default;
+}
+
+.class-trip[data-motion="meridian"] button:disabled ~ .nm-hint,
+html.recording .class-trip[data-motion="meridian"] .nm-hint {
+  visibility: hidden;
+}
+
+/* On the spread the settings clearance is horizontal instead of vertical. */
+@media (min-width: 760px) and (min-aspect-ratio: 1/1), (min-width: 530px) and (max-height: 540px) {
+  div.class-trip[data-motion="meridian"] > figure.class-stage {
+    flex-direction: row;
+    padding: 1.5svh max(68px, 4vw) 1.5svh 2vw;
+    gap: min(2.5vw, 4svh);
+  }
+
+  .class-trip[data-motion="meridian"] .nm-plate {
+    width: min(56vw, 97svh);
+    height: min(56vw, 97svh);
+  }
+
+  .class-trip[data-motion="meridian"] .nm-caption {
+    width: min(36vw, 65svh, 42rem);
+    padding-bottom: 42px;
+  }
+
+  .class-trip[data-motion="meridian"] .nm-hint {
+    width: 100%;
+  }
+}
+
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) and (min-height: 541px) {
+  .class-trip[data-motion="meridian"] .nm-caption {
+    text-align: left;
+    gap: min(5.3svh, 3.3vw);
+  }
+
+  .class-trip[data-motion="meridian"] .nm-title {
+    font-size: min(10.8cqw, 7.9svh);
+  }
+
+  .class-trip[data-motion="meridian"] .nm-entry:lang(en) .nm-title {
+    font-size: min(9.8cqw, 7.6svh);
+  }
+
+  .class-trip[data-motion="meridian"] .nm-note {
+    font-size: clamp(16px, 4.4cqw, 24px);
+  }
+
+  .class-trip[data-motion="meridian"] .nm-times {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1svh;
+  }
+
+  .class-trip[data-motion="meridian"] .nm-times::before {
+    content: none;
+  }
+
+  .class-trip[data-motion="meridian"] .nm-clock {
+    flex-direction: row;
+    font-size: 18cqw;
+    gap: .21em;
+    line-height: 1.02;
+  }
+
+  .class-trip[data-motion="meridian"] .nm-zone {
+    font-size: 4cqw;
+    width: 3em;
+    flex: none;
+  }
+}
+
+@media (min-width: 530px) and (max-height: 540px) {
+  .class-trip[data-motion="meridian"] .nm-caption {
+    width: min(47vw, 24rem);
+    padding-bottom: 28px;
+    gap: 7px;
+  }
+}

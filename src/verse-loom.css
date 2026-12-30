@@ -1,0 +1,368 @@
+.verse-loom {
+  --vl-paper: #f8f5ea;
+  --vl-ink: #172f26;
+  --vl-red: #ad4026;
+  --vl-brass: #a48146;
+  --vl-type: var(--song, 'Songti SC', 'Noto Serif CJK SC', serif);
+  --vl-latin: var(--roman, 'Iowan Old Style', 'Times New Roman', serif);
+  min-width: 0;
+  background-color: var(--vl-paper);
+  color: var(--vl-ink);
+}
+
+.verse-loom[lang='en'] { --vl-type: var(--vl-latin); }
+
+/* Height and sticky positioning belong to the reading host. Keep all three
+   captions in the same grid cell during the performance: even the longest
+   translation reserves its natural lines and the drawing gets the remainder. */
+.verse-loom > .class-stage {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  align-content: center;
+  gap: 0;
+  isolation: isolate;
+  color: var(--vl-ink);
+  background-color: var(--vl-paper);
+  background-image: radial-gradient(ellipse at 50% 53%, #fffdf52e 20%, #c4a56c19 100%), var(--fibre, none);
+  font-family: var(--vl-type);
+}
+/* Match the host's fixed-height sticky layout, not a playback mode. */
+html.moving .verse-loom > .class-stage { grid-template-rows: auto minmax(0, 1fr) auto; }
+
+/* The captions never share a grid cell with the clickable plate. */
+.verse-loom .vl-head { grid-area: 1 / 1; }
+.verse-loom .vl-field { grid-area: 2 / 1; }
+.verse-loom .vl-key { grid-area: 3 / 1; }
+
+.verse-loom .vl-head {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1em;
+  box-sizing: border-box;
+  width: min(92%, 158svh, 96rem);
+  max-width: none;
+  margin: 0;
+  padding: clamp(12px, 4svh, 52px) 0 clamp(10px, 2.7svh, 42px);
+  color: inherit;
+  text-align: left;
+}
+.verse-loom .vl-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.verse-loom[data-vl-phase] .vl-step { grid-area: 1 / 1; }
+.verse-loom .vl-step[aria-hidden='true'] { visibility: hidden; }
+.verse-loom .vl-title {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  font-size: clamp(24px, min(4.8vw, 8svh), 82px);
+}
+.verse-loom[lang='en'] .vl-title { font-size: clamp(22px, min(4.15vw, 6.9svh), 74px); }
+.verse-loom .vl-ordinal {
+  flex: none;
+  min-width: 1.8em;
+  color: var(--vl-red);
+  font: italic 500 .5em/1.44 var(--vl-latin);
+  text-align: center;
+  border-block: 1px solid #a481468c;
+}
+.verse-loom .vl-step h3,
+.verse-loom .vl-step p {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  min-width: 0;
+  color: inherit;
+  font-family: var(--vl-type);
+  text-indent: 0;
+}
+.verse-loom .vl-step h3 {
+  font-size: 1em;
+  line-height: 1.16;
+  font-weight: 500;
+  letter-spacing: .035em;
+}
+.verse-loom[lang='en'] .vl-step h3 { letter-spacing: -.025em; line-height: 1.05; }
+.verse-loom .vl-step p {
+  font-weight: 400;
+  font-size: clamp(14px, min(1.6vw, 2.7svh), 24px);
+  line-height: 1.5;
+  letter-spacing: .035em;
+}
+.verse-loom[lang='en'] .vl-step p { letter-spacing: 0; line-height: 1.35; }
+
+/* Only the illustration is a size container. No layout reads on scroll. */
+.verse-loom .vl-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  min-height: 0;
+  overflow: clip;
+}
+html.moving .verse-loom .vl-field {
+  height: 100%;
+  grid-template-rows: 100%;
+  container-type: size;
+}
+.verse-loom .vl-plate {
+  --vl-format: var(--vl-wide);
+  position: relative;
+  width: min(100%, 104rem);
+  aspect-ratio: var(--vl-format);
+  isolation: isolate;
+  user-select: none;
+}
+html.moving .verse-loom .vl-plate {
+  max-width: calc(72svh * var(--vl-format));
+  max-width: calc(100cqh * var(--vl-format));
+}
+.verse-loom .vl-defs { position: absolute; width: 0; height: 0; }
+.verse-loom .vl-axes,
+.verse-loom .vl-binding,
+.verse-loom .vl-route,
+.verse-loom .vl-line svg {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.verse-loom .vl-tall { display: none; }
+.verse-loom .vl-axes { color: var(--vl-brass); opacity: .6; }
+.verse-loom .vl-object {
+  position: absolute;
+  display: block;
+  max-width: none;
+  left: var(--wide-x);
+  top: var(--wide-y);
+  width: var(--wide-w);
+  height: var(--wide-h);
+  transform-box: border-box;
+  transform-origin: 50% 50%;
+  transform: translate(-50%, -50%) rotate(var(--wide-a));
+}
+.verse-loom .vl-source {
+  color: var(--vl-ink);
+  overflow: visible;
+  filter: drop-shadow(1px 2px 1px #422b152b) drop-shadow(2px 6px 5px #51321829);
+}
+.verse-loom .vl-source:nth-of-type(3n) { color: #8d412d; }
+.verse-loom .vl-source:nth-of-type(4n) { color: #96773e; }
+.verse-loom .vl-source text,
+.verse-loom .vl-binding text {
+  font-family: var(--vl-latin);
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .04em;
+  fill: var(--vl-red);
+}
+.verse-loom .vl-verses,
+.verse-loom .vl-loan { fill: var(--vl-ink); }
+.verse-loom .vl-verses { opacity: .88; }
+.verse-loom .vl-tab { opacity: 0; fill: var(--vl-red); }
+.verse-loom .vl-wash { opacity: 0; fill: #e0a243; }
+.verse-loom .vl-source[data-vl-lent] .vl-loan,
+.verse-loom:not([data-vl-phase]) .vl-loan { fill: var(--vl-red); }
+.verse-loom .vl-source[data-vl-lit] {
+  color: var(--vl-red);
+  filter: drop-shadow(1px 2px 1px #4f201744) drop-shadow(0 5px 8px #ad402661);
+}
+.verse-loom .vl-source[data-vl-lit] .vl-tab { opacity: 1; }
+.verse-loom .vl-source[data-vl-lit] .vl-wash { opacity: .55; }
+.verse-loom .vl-source[data-vl-lit] .vl-loan { fill: var(--vl-red); stroke: var(--vl-red); stroke-width: 2; }
+
+.verse-loom .vl-binding {
+  filter: drop-shadow(0 2px 1px #3b260f33) drop-shadow(1px 7px 7px #51321833);
+}
+.verse-loom .vl-binding text { font-size: 28px; font-weight: 500; letter-spacing: .09em; }
+.verse-loom .vl-fleur { color: var(--vl-red); }
+.verse-loom .vl-book::before {
+  content: '';
+  position: absolute;
+  inset: 13% -3% -2%;
+  background: radial-gradient(ellipse at 50% 85%, #39291142, transparent 69%);
+}
+.verse-loom .vl-book::after {
+  content: '';
+  position: absolute;
+  inset: 7% 5% 16%;
+  background-image: var(--fibre, none);
+  mix-blend-mode: multiply;
+  opacity: .5;
+  pointer-events: none;
+}
+
+/* The seven unobtrusive targets on each leaf sit directly on the press marks. */
+.verse-loom .vl-line {
+  appearance: none;
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  color: var(--vl-ink);
+  opacity: 1;
+  touch-action: manipulation;
+  cursor: pointer;
+  -webkit-tap-highlight-color: #ad402622;
+}
+.verse-loom .vl-line:disabled { cursor: default; }
+html:not(.directing) .verse-loom .vl-line:focus-visible { outline: 2px solid var(--vl-red); outline-offset: -1px; }
+/* A paused reader may inspect a line, but focus and a stationary mouse must
+   not leave an extra highlight in the next frame requested by the director. */
+html.directing .verse-loom .vl-line { outline: none; -webkit-tap-highlight-color: transparent; }
+.verse-loom .vl-line[data-vl-original],
+.verse-loom .vl-line[data-vl-lit] { color: var(--vl-red); }
+.verse-loom [data-vl-ink] { fill: currentColor; }
+.verse-loom .vl-point { fill: currentColor; opacity: .2; }
+.verse-loom .vl-glaze { fill: #d5a044; opacity: 0; }
+.verse-loom .vl-rule { stroke: var(--vl-brass); stroke-width: 1.4; opacity: 0; }
+.verse-loom .vl-line[data-vl-empty] [data-vl-ink] { opacity: 0; }
+.verse-loom .vl-line[data-vl-empty] .vl-rule { opacity: .68; }
+.verse-loom .vl-line[data-vl-lit] .vl-rule { stroke: var(--vl-red); }
+.verse-loom .vl-line[data-vl-lit] .vl-point,
+.verse-loom .vl-line[data-vl-original] .vl-point { opacity: 1; }
+.verse-loom .vl-line[data-vl-lit] .vl-glaze,
+html:not(.directing) .verse-loom .vl-line:focus-visible .vl-glaze { opacity: .27; }
+@media (hover: hover) {
+  html:not(.directing) .verse-loom .vl-line:enabled:hover .vl-glaze { opacity: .2; }
+  html:not(.directing) .verse-loom .vl-line:enabled:hover .vl-point { opacity: 1; }
+}
+.verse-loom[data-vl-manual] .vl-line:not([data-vl-lit]) { opacity: .58; }
+.verse-loom[data-vl-kept] .vl-source { opacity: .49; }
+.verse-loom .vl-route { color: var(--vl-red); }
+.verse-loom .vl-route:not([data-vl-on]) { visibility: hidden; }
+.verse-loom [data-vl-thread] { opacity: .75; }
+.verse-loom[data-vl-manual] [data-vl-flight] { visibility: hidden; }
+html:is(.moving, .directing) .verse-loom .vl-plate { transform: scale(calc(.94 + .06 * var(--vl-open, 1))); }
+html:is(.moving, .directing) .verse-loom .vl-axes { opacity: calc(.2 + .4 * var(--vl-open, 1)); }
+html:is(.moving, .directing) .verse-loom:not([data-vl-manual]) .vl-source {
+  opacity: calc(.64 + .36 * var(--vl-open, 1) - .24 * var(--vl-close, 0));
+}
+html:is(.moving, .directing) .verse-loom .vl-book::before { opacity: calc(.5 + .5 * var(--vl-close, 0)); }
+html:not(.moving, .directing) .verse-loom:not([data-vl-manual]) .vl-route { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html:not(.directing) .verse-loom .vl-plate { transform: none; }
+  html:not(.directing) .verse-loom:not([data-vl-manual]) .vl-route { visibility: hidden; }
+}
+
+.verse-loom .vl-key {
+  box-sizing: border-box;
+  width: min(94%, 44rem);
+  display: grid;
+  grid-template-columns: auto minmax(0, auto);
+  justify-content: center;
+  align-items: center;
+  gap: .85em;
+  margin: 0;
+  padding: clamp(9px, 2svh, 24px) 0 clamp(14px, 3.7svh, 48px);
+  font-size: clamp(13px, min(1.33vw, 2.2svh), 19px);
+  line-height: 1.4;
+  letter-spacing: .035em;
+}
+.verse-loom .vl-count {
+  white-space: nowrap;
+  font: 500 1.15em/1.2 var(--vl-latin);
+  font-variant-numeric: tabular-nums lining-nums;
+  word-spacing: .12em;
+}
+.verse-loom .vl-count b { color: var(--vl-red); font-weight: 600; }
+.verse-loom .vl-hint,
+.verse-loom .vl-credit {
+  grid-area: 1 / 2;
+  border-inline-start: 1px solid #ab8747a6;
+  padding-inline-start: .85em;
+  overflow-wrap: anywhere;
+}
+.verse-loom .vl-credit { color: var(--vl-red); }
+.verse-loom:not([data-vl-ready]) .vl-key,
+.verse-loom[data-vl-manual] .vl-hint { visibility: hidden; }
+
+@media (max-aspect-ratio: 1/1) {
+  .verse-loom .vl-head { padding-block: clamp(12px, 3.5svh, 42px) clamp(8px, 2svh, 24px); }
+  .verse-loom .vl-step { grid-template-columns: minmax(0, 1fr); gap: clamp(6px, 1.1svh, 16px); text-align: center; }
+  .verse-loom .vl-title { justify-content: center; font-size: clamp(23px, min(9vw, 5.9svh), 68px); }
+  .verse-loom[lang='en'] .vl-title { font-size: clamp(20px, min(7.4vw, 5svh), 62px); }
+  .verse-loom .vl-step p { font-size: clamp(14px, 4.1vw, 22px); line-height: 1.42; }
+  .verse-loom .vl-plate { --vl-format: var(--vl-tall); width: min(100%, 46rem); }
+  .verse-loom .vl-tall { display: block; }
+  .verse-loom .vl-wide { display: none; }
+  .verse-loom .vl-object {
+    left: var(--tall-x);
+    top: var(--tall-y);
+    width: var(--tall-w);
+    height: var(--tall-h);
+    transform: translate(-50%, -50%) rotate(var(--tall-a));
+  }
+  .verse-loom .vl-key { font-size: clamp(13px, 3.8vw, 18px); }
+  .verse-loom[lang='en'] .vl-key { letter-spacing: 0; }
+}
+
+/* The reader's fixed settings button needs 16 + 44 + 8px. Keep the plate
+   above its corner and wrap both versions of the colophon to its left. */
+@media (max-width: 600px), (max-width: 960px) and (max-height: 480px) {
+  html:not(.recording) .verse-loom { --vl-corner: 68px; }
+  html:not(.recording) .verse-loom .vl-field {
+    box-sizing: border-box;
+    min-width: 0;
+    padding-inline: clamp(8px, 2.5vw, 12px);
+  }
+  html:not(.recording) .verse-loom .vl-plate { min-width: 0; }
+  html:not(.recording) .verse-loom .vl-key {
+    justify-self: start;
+    width: calc(100% - var(--vl-corner));
+    min-height: var(--vl-corner);
+    grid-template-columns: max-content minmax(0, auto);
+    padding: 6px 4px 14px 12px;
+    gap: .6em;
+  }
+  html:not(.recording) .verse-loom :is(.vl-hint, .vl-credit) {
+    min-width: 0;
+    padding-inline-start: .65em;
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 640px) {
+  html:not(.recording) .verse-loom .vl-head { padding-block: 10px 6px; }
+}
+
+/* On short landscape phones use the side margins instead of spending 68px
+   of the scarce height. Keep the spread centred on the title. */
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 480px) {
+  html:not(.recording) .verse-loom .vl-head { width: 94%; padding-block: 8px 6px; }
+  html:not(.recording) .verse-loom .vl-step {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3%;
+  }
+  html:not(.recording) .verse-loom :is(.vl-field, .vl-key) {
+    justify-self: center;
+    width: calc(100% - 2 * var(--vl-corner));
+  }
+  html:not(.recording) .verse-loom .vl-key { min-height: 0; padding: 6px 0 10px; }
+}

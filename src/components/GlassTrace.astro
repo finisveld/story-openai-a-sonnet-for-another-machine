@@ -1,0 +1,189 @@
+---
+const { en = false, labels = [], notes = [] } = Astro.props;
+
+const ui = en
+  ? {
+      heading: 'TIME TRACE',
+      sequence: 'SEQUENCE',
+      work: 'WORK',
+      wait: 'WAIT',
+      details: 'WAITING DETAIL',
+      selected: 'SELECTED',
+      hint: 'Select a cell to inspect its nature',
+      comparison: '50% / 50%',
+      firstLine: 'A',
+      secondLine: 'B',
+      firstAria: 'First four-cell time bar',
+      secondAria: 'Second four-cell time bar',
+      waitingAria: 'Waiting details',
+    }
+  : {
+      heading: '时间轨迹',
+      sequence: '顺序',
+      work: '工作',
+      wait: '等待',
+      details: '等待细节',
+      selected: '已选',
+      hint: '选择格子，查看此格性质',
+      comparison: '50% / 50%',
+      firstLine: '甲',
+      secondLine: '乙',
+      firstAria: '第一条四格时间条',
+      secondAria: '第二条四格时间条',
+      waitingAria: '等待处细节',
+    };
+
+const fallbackLabels = en ? ['TOTAL', 'SPLIT', 'COMPARE'] : ['合计', '拆开', '比较'];
+const clean = (value, limit) => Array.from(String(value ?? '')).slice(0, limit).join('');
+const sourceLabels = Array.isArray(labels) ? labels : [];
+const sourceNotes = Array.isArray(notes) ? notes : [];
+const labelText = [0, 1, 2].map(index => clean(sourceLabels[index] || fallbackLabels[index], en ? 22 : 8));
+const noteText = [0, 1, 2].map(index => clean(sourceNotes[index] ?? '', en ? 90 : 36));
+const workText = ui.work;
+const waitText = ui.wait;
+
+const rows = [
+  { line: ui.firstLine, aria: ui.firstAria, cells: ['work', 'wait', 'work', 'wait'] },
+  { line: ui.secondLine, aria: ui.secondAria, cells: ['work', 'work', 'wait', 'wait'] },
+];
+const waitCells = [
+  { key: 'a-2', line: ui.firstLine, slot: '02' },
+  { key: 'a-4', line: ui.firstLine, slot: '04' },
+  { key: 'b-3', line: ui.secondLine, slot: '03' },
+  { key: 'b-4', line: ui.secondLine, slot: '04' },
+];
+---
+
+<div class="class-trip" data-motion="traces" data-travel="22000" data-glass-trace data-recording="false" data-moving="false" data-directing="false" data-phase="0">
+  <figure class="class-stage" aria-labelledby="glass-trace-title">
+    <div class="trace-viewport">
+      <svg class="trace-plate" viewBox="0 0 1200 720" preserveAspectRatio="none" role="img" aria-labelledby="glass-trace-svg-title glass-trace-svg-desc">
+        <title id="glass-trace-svg-title">{ui.heading}</title>
+        <desc id="glass-trace-svg-desc">{ui.comparison}</desc>
+        <defs>
+          <pattern id="glass-trace-fibre" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M0 7L32 3M-8 19L16 16M14 31L40 27" stroke="var(--ink, #172f26)" stroke-opacity=".055" stroke-width=".8" />
+            <circle cx="8" cy="24" r=".8" fill="var(--vermilion, #ad4026)" fill-opacity=".08" />
+          </pattern>
+          <clipPath id="glass-trace-paper-clip">
+            <rect x="22" y="22" width="1156" height="676" rx="14" />
+          </clipPath>
+          <filter id="glass-trace-lens-shadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="3" dy="5" stdDeviation="5" flood-color="#172f26" flood-opacity=".28" />
+          </filter>
+        </defs>
+        <rect class="trace-paper" x="22" y="22" width="1156" height="676" rx="14" fill="var(--paper, #f8f5ea)" />
+        <rect class="trace-fibre" x="22" y="22" width="1156" height="676" rx="14" fill="url(#glass-trace-fibre)" />
+        <g clip-path="url(#glass-trace-paper-clip)" aria-hidden="true">
+          <path class="trace-engraving" d="M52 148H1148M52 408H1148M52 636H1148" />
+          <path class="trace-engraving trace-engraving-fine" d="M52 153H1148M52 413H1148M52 641H1148" />
+          <path class="trace-arc" d="M82 106C230 60 360 60 500 106M700 106C850 60 990 60 1120 106" />
+          <path class="trace-arc trace-arc-low" d="M82 606C230 650 360 650 500 606M700 606C850 650 990 650 1120 606" />
+          <g class="trace-ticks">
+            <path d="M112 122v18M172 116v24M232 122v18M292 116v24M352 122v18M412 116v24M472 122v18M532 116v24M592 122v18M652 116v24M712 122v18M772 116v24M832 122v18M892 116v24M952 122v18M1012 116v24M1072 122v18" />
+          </g>
+          <g class="trace-seal" transform="translate(1052 548)">
+            <circle r="40" />
+            <circle r="31" />
+            <path d="M-18 0h36M0-18v36" />
+          </g>
+        </g>
+      </svg>
+      <svg class="trace-lens-layer" data-trace-lens-layer viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+        <g class="trace-lens" data-trace-lens transform="translate(112 180)">
+          <g class="trace-lens-shape" data-trace-lens-shape>
+            <path class="trace-handle" d="M26 26L108 108" />
+            <circle class="trace-lens-glass" r="42" />
+            <circle class="trace-lens-rim" r="42" />
+            <circle class="trace-lens-glint" cx="-13" cy="-14" r="7" />
+            <path class="trace-lens-crosshair" d="M-23 0H23M0-23V23" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="trace-layout">
+        <header class="trace-heading">
+          <div>
+            <p class="trace-overline" aria-hidden="true">{ui.heading}</p>
+            <h2 id="glass-trace-title">{labelText[2]}</h2>
+          </div>
+          <p class="trace-comparison" data-trace-comparison>{ui.comparison}</p>
+        </header>
+
+        <nav class="trace-index" aria-label={ui.sequence}>
+          <ol>
+            {labelText.map((label, index) => (
+              <li data-trace-index={index} data-active={index === 0 ? 'true' : 'false'} aria-current={index === 0 ? 'step' : undefined}>
+                <span class="trace-index-number">0{index + 1}</span>
+                <span class="trace-index-label">{label}</span>
+              </li>
+            ))}
+          </ol>
+          <div class="trace-note-stack">
+            {noteText.map((note, index) => (
+              <p data-trace-note={index} data-active={index === 0 ? 'true' : 'false'} aria-hidden={index === 0 ? 'false' : 'true'}>{note}</p>
+            ))}
+          </div>
+        </nav>
+
+        <section class="trace-bars" aria-label={ui.sequence}>
+          {rows.map((row, rowIndex) => (
+            <div class="trace-row" data-trace-row={rowIndex}>
+              <div class="trace-row-meta">
+                <span class="trace-row-name">{row.line}</span>
+                <span class="trace-row-ratio">2 / 4&nbsp;·&nbsp;50%</span>
+              </div>
+              <div class="trace-cells" role="group" aria-label={row.aria}>
+                {row.cells.map((kind, cellIndex) => {
+                  const key = `${rowIndex === 0 ? 'a' : 'b'}-${cellIndex + 1}`;
+                  const kindLabel = kind === 'work' ? workText : waitText;
+                  return (
+                    <button
+                      type="button"
+                      class:list={["trace-cell", kind === 'work' ? 'is-work' : 'is-wait', key === 'a-2' ? 'is-selected' : undefined]}
+                      data-trace-cell
+                      data-cell={key}
+                      data-kind={kind}
+                      data-trace-kind={kind}
+                      data-kind-label={kindLabel}
+                      data-slot={`0${cellIndex + 1}`}
+                      data-trace-slot={`0${cellIndex + 1}`}
+                      data-line-label={row.line}
+                      aria-pressed={key === 'a-2' ? 'true' : 'false'}
+                    >
+                      <span class="trace-cell-number">0{cellIndex + 1}</span>
+                      <span class="trace-cell-rule" aria-hidden="true"></span>
+                      <span class="trace-cell-name">{kindLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section class="trace-details" aria-labelledby="glass-trace-details-title">
+          <div class="trace-details-heading">
+            <h3 id="glass-trace-details-title">{ui.details}</h3>
+            <div class="trace-selected" aria-live="polite">
+              <span>{ui.selected}</span>
+              <strong data-selected-cell>{ui.firstLine} 02</strong>
+              <em data-selected-kind>{waitText}</em>
+            </div>
+          </div>
+          <div class="trace-detail-grid" aria-label={ui.waitingAria}>
+            {waitCells.map(detail => (
+              <article class="trace-detail is-wait" data-trace-detail data-cell-detail={detail.key} data-kind="wait" data-trace-kind="wait" data-active={detail.key === 'a-2' ? 'true' : 'false'}>
+                <span class="trace-detail-id">{detail.line}&nbsp;{detail.slot}</span>
+                <strong>{waitText}</strong>
+                <span class="trace-detail-mark" aria-hidden="true">∅</span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <p class="trace-hint" data-trace-hint>{ui.hint}</p>
+      </div>
+    </div>
+  </figure>
+</div>

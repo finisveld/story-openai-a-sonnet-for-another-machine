@@ -1,0 +1,19 @@
+/* The image remains the original zoomable plate in both editions. */
+.voice-study[data-motion=proofpan]{width:100%;margin:7svh 0}
+.moving .voice-study[data-motion=proofpan]{height:330svh}
+.voice-study[data-motion=proofpan] .voice-silk{
+  position:relative;display:grid;justify-items:center;align-content:center;
+  min-height:100svh;gap:3svh;background:#172323;color:#f8efd7;width:100%;
+  padding:4svh 5vw max(7svh,55px);isolation:isolate;overflow:hidden
+}
+.moving .voice-study[data-motion=proofpan] .voice-silk{height:100svh;position:sticky;top:0}
+.voice-study[data-motion=proofpan] .original{width:min(88vw,79svh);max-width:none;margin:0}
+.voice-study[data-motion=proofpan] .original a{overflow:hidden}
+.voice-study[data-motion=proofpan] .original figcaption{color:#e3c6a5;margin:1svh 0 0;font-size:clamp(13px,1.3vw,22px)}
+.voice-study[data-motion=proofpan] .voice-comment{font:normal clamp(18px,min(2.1vw,3.1svh),40px)/1.4 var(--song);min-height:2.8em;text-align:center;width:min(86vw,36em);text-wrap:balance}
+.voice-study .voice-comment [hidden]{display:none}
+@media(orientation:landscape) and (max-height:534px){
+  .voice-study[data-motion=proofpan] .voice-silk{grid-template-columns:1fr 1fr;align-items:center;padding:4svh 6vw}
+  .voice-study[data-motion=proofpan] .original{width:min(43vw,76svh)}
+  .voice-study[data-motion=proofpan] .voice-comment{width:auto;min-height:0;font-size:16px}
+}

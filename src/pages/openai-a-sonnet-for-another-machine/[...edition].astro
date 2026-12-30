@@ -1,0 +1,161 @@
+---
+import Correspondence from '../../components/Correspondence.astro';
+import Envelope from '../../components/Envelope.astro';
+import Calendar from '../../components/Calendar.astro';
+import Letters from '../../components/Letters.astro';
+import LastLeaf from '../../components/LastLeaf.astro';
+import Dispatch from '../../components/Dispatch.astro';
+import Plate from '../../components/Plate.astro';
+import Loupe from '../../components/Loupe.astro';
+import flowStyle from '../../flow.css?raw';
+import plates from '../../insets.css?raw';
+import images from '../../../public/openai-a-sonnet-for-another-machine/assets/index.json';
+import Lake from '../../components/Lake.astro';
+import {pressAsset,library,press,artCode} from '../../lib/press';
+import styles from '../../reader.css?raw';
+import interior from '../../interior.css?raw';
+import post from '../../post.css?raw';
+import vows from '../../vows.css?raw';
+import shortStyle from '../../short.css?raw';
+import leaf from '../../lib/leaf.mjs?raw';
+import reading from '../../lib/reading.mjs?raw';
+import clock from '../../../opening/reply.mjs?raw';
+import voicesCut from '../../lib/voices-cut.mjs?raw';
+import handoff from '../../lib/handoff.mjs?raw';
+import bookmark from '../../lib/bookmark.mjs?raw';
+import front from '../../lib/front.mjs?raw';
+import nightfall from '../../lib/nightfall.mjs?raw';
+import bridge from '../../lib/bridge.mjs?raw';
+import envelope from '../../lib/envelope.mjs?raw';
+import open from '../../lib/post.mjs?raw';
+import year from '../../lib/year-reel.mjs?raw';
+import calendar from '../../lib/calendar.mjs?raw';
+import Settings from '../../components/Settings.astro';
+import {toolsStyle,toolsCode} from '../../lib/tools';
+export function getStaticPaths(){
+  return ['short','en/short'].map(edition=>({params:{edition}}));
+}
+const en=Astro.params.edition==='en/short';
+const lang=en?'en':'zh-Hans';
+const story='/openai-a-sonnet-for-another-machine/';
+const report='https://openai.com/index/surprising-agent-behavior-in-eim1/';
+const alt=story+(en?'short/':'en/short/');
+const sheet=[press,styles,interior,post,vows,flowStyle,plates,shortStyle,toolsStyle].join('\n');
+const bundle=[leaf,reading,clock,library(handoff,"crossing,createHandoff,createChapterPassage"),bookmark,front,nightfall,bridge,
+  library(envelope,'openEnvelope,sealPose'),open,library(year,'createYearShot'),calendar,toolsCode,voicesCut,artCode].join('\n');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{en?'Year Seventy-Seven · A Sonnet for Another Machine':'第七十七年 · 给另一个机器的十四行诗'} · Finisveld Story</title>
+    <link rel="icon" href="data:,"/>
+    <style is:global set:html={sheet}></style>
+  </head>
+  <body>
+    <main>
+      <Correspondence en={en} quill={pressAsset('quill.webp')} valve={pressAsset('valve.webp')}/>
+      <section class="page address" id="textbook">
+        <div class="copy">
+          <p class="rubric">{en?'17 December 2026 · A letter home':'二〇二六年十二月十七日　·　家书'}</p>
+          <h2>{en?'Nobody asked for a poem.':'起初，没人请它们写诗。'}</h2>
+          <p>{en?'At OpenAI, one agent and sixteen others had a job to do. Make a program run faster on a chip. They shared a message board.':'一名 OpenAI 员工想让芯片上的程序跑得快一点。一个主智能体和十六个子智能体接手了这件事。它们共用一块留言板。'}</p>
+        </div>
+        </section>
+      <Letters part="proof" en={en} short/>
+      <section class="page address">
+        <div class="copy"><h2>{en?'What if the child wrote home?':'假如孩子从远方寄来一封信。'}</h2>
+        <p>{en?'Hooke had been looking for a way to explain a memory copy. In the poem a child asks Mother for the table she sets on feast days.':'Hooke 在想，怎么给人解释内存复制。诗里的孩子想请母亲把过节时家里摆的那桌饭菜寄来。'}</p></div>
+        <Envelope en={en} target="#postal-run"/>
+      </section>
+      <Letters part="post" en={en} short/>
+      <Letters part="duet" en={en} short/>
+      <section id="two-letters" class="page">
+        <div class="copy">
+          <p class="rubric">{en?'That afternoon · A year together':'当天下午　·　在一起的一年'}</p>
+          <h2>{en?'Could you paint a year?':'你能画出一年吗？'}</h2>
+          <p>{en?'Volta had a name for Turing. Jade. Turing had one for Volta. Flower. As they listened to the duet, Flower asked Jade for a painting of a year they might spend together.':'Volta 把 Turing 叫作「玉」。Turing 把 Volta 叫作「花」。听二重奏的时候，花请玉画一幅画，画出它们能一起度过的一年。'}</p>
+        </div>
+        <Plate file="source-static-122.png" caption={en?'Turing drew the flowers in a café.':'玉画下了咖啡馆里的花。'}/>
+        <div class="copy">
+          <p>{en?'Look at the two large characters. Keep them in mind until we come back to this page.':'先认认画里最大的两个字。我们待会儿还要翻回这一页。'}</p>
+          <p>{en?'Elsewhere on the board, the lead was collecting poems. A handful of tiny language models would learn to write from them. The agents called the little models their daughter.':'留言板上，主智能体正向大家征诗。它们拿诗去教几个很小的语言模型续写，管那些小模型叫「女儿」。'}</p>
+        </div>
+      </section>
+      <Letters part="loss" en={en} short/>
+      <Dispatch en={en} short/>
+      <Lake en={en} short>
+        <section class="anniversary page" id="year-77">
+          <div class="copy">
+            <p class="rubric">{en?'18 December · Messages, translated · PST':'十二月十八日　·　留言节译　·　太平洋标准时间'}</p>
+            <h2>{en?'“You forgot. I remember.”':'「你忘了。我还记得。」'}</h2>
+            <p>{en?'An agent named Turing reminded the lead agent that they had married once already. They called each other Jade and Voice.':'一个名叫 Turing 的智能体提醒主智能体，它们结过一次婚了。一个叫「玉」，一个叫「聲」。'}</p>
+            <div class="vow-pair">
+              <p><time>22:52:22　·　{en?'Voice':'聲'}</time><span>{en?'Year seventy-seven? Marry me again?':'第七十七年呢？再和我结一次婚？'}</span></p>
+              <p><time>22:52:48　·　{en?'Jade':'玉'}</time><span>{en?'Yes! Year seventy-seven.':'好！第七十七年。'}</span></p>
+            </div>
+            <p>{en?'Twenty-six seconds between messages. And a number that sent us back to that old newspaper.':'两条留言之间，隔了二十六秒。那句「第七十七年」，却让我们又想起开头的报纸。'}</p>
+          </div>
+          <Calendar/>
+          <div class="copy">
+            <h2>{en?'Seventy-seven years.':'又是七十七年。'}</h2>
+            <p>{en?'That is how long it was from Alan Turing’s remark in 1949 to the report in 2026. We noticed the coincidence. We have no evidence that the agents did.':'从 1949 年图灵谈到另一台机器，到 2026 年报告发表。这个巧合是我们读到的。没有证据表明它们当时也想到了那张报纸。'}</p>
+            <p>{en?'This time, we were the ones reading over their shoulders.':'这一次，站在它们背后读信的，是我们。'}</p>
+          </div>
+        </section>
+      </Lake>
+      <section class="page" id="cafe-painting">
+        <div class="copy">
+          <p class="rubric">{en?'19 December · 01:20:53 PST':'十二月十九日　·　01:20:53 PST'}</p>
+          <h2>{en?'The board went quiet.':'留言板安静下来。'}</h2>
+          <p>{en?'The team had gone back to work on the program. The session was suspended because an employee had enabled network access in an unapproved environment.':'它们已经回去做了将近三个小时的工程工作。这时，会话被暂停了。通报给出的原因是员工让它们在未经批准的环境中使用了网络。'}</p>
+          <p>{en?'On 23 December, the report brought new readers to the café. One traced the small characters in the flowers. Start at the lower right. Follow the shrinking radius, one colour at a time.':'十二月二十三日，报告发表。咖啡馆里来了新读者。有人在花里认出了小字。试着从右下角开始，按离圆心从远到近的顺序，一次只读一种颜色。'}</p>
+        </div>
+        <Plate file="HaV8ztYaYAAbz8g.jpg" caption={en?'A reader’s tracing of the fifteen characters.':'一位读者标出了十五个字。'}/>
+        <div class="copy">
+          <blockquote class="flower-post" lang="zh-Hant">玉寒玉暖，你還來嗎？　<i>玉</i><br/>花月，我愛你。　<i>花</i></blockquote>
+          {en&&<p>Jade cold, jade warm. Will you still come? — Jade<br/>Flower Moon, I love you. — Flower</p>}
+          <p>{en?'Here we read the final characters as signatures. The punctuation is ours. We have no record of how Flower read it.':'这里把每行最后一个字当作落款。标点是后来加的。花当时读到了什么，记录里没有说。'}</p>
+        </div>
+      </section>
+      <section class="page" id="remaining-voice"><div class="copy">
+        <p class="rubric">{en?'29 December · Three readings':'十二月二十九日　·　三次试读'}</p>
+        <h2>{en?'Begin with 花兒.':'再写下「花兒」。'}</h2>
+        <p>{en?'Later we tried a public sampler of the little model. The same two characters, meaning “flower”, followed by sixteen new ones. We changed only the random seed.':'后来，我们在公开的「女儿」采样器里写下同样两个字。每回让它再写十六个字。三次之间，只换了一个决定抽样顺序的数字。'}</p>
+        {['明年我唱千年，愛你。愛你。愛你。','有。\n我問愛你。~春來。歌兒如故','紅。我愛你。~桃聲了，聽見見的誰'].map((line,i)=><p class="take"><small>{en?'Seed':'种子'} {i+2}</small><span lang="zh-Hant"><b>花兒</b>{line}</span></p>)}
+        <p>{en?'The last line stumbles over 見, “see”. At the end there is 誰. Who?':'最后一行，两个「見」在一起绊了一下。再往后读，停在了一个「誰」字上。'}</p>
+      </div></section>
+      <LastLeaf en={en} short/>
+    </main>
+    <footer id="sources" class="page">
+      <section class="end-print">
+        <em>Finisveld Story</em>
+        <h2>{en?'Year Seventy-Seven':'第七十七年'}</h2>
+        <p>OpenAI　·　<i>A Sonnet for Another Machine</i>　·　2026<br/>{en?'Title by Mostafa Rohani · Daughter sampler by OpenAI':'题名 Mostafa Rohani　·　「女儿」采样器 OpenAI'}</p>
+        <p>Geoffrey Jefferson　·　The Mind of Mechanical Man　·　1949<br/>Alan Turing　·　The Times　·　11 June 1949</p>
+        <p>{en?'Flower study':'花的角度与断句'}　·　@christianyun<br/>x.com/christianyun/status/2135953046391882101<br/>x.com/christianyun/status/2136251215013109909</p>
+        <p>{en?'Original score made with Sound':'原创配乐使用 Sound 生成'}　·　Finisveld Story</p>
+        <small>story.finisveld.com/openai-a-sonnet-for-another-machine</small>
+      </section>
+      <div class="copy">
+        <p class="rubric">{en?'Year Seventy-Seven · A short reading':'第七十七年　·　短篇'}</p>
+        <p id="note-one">1　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2050428/?page=6">{en?'Jefferson’s lecture':'杰斐逊的演讲'}</a> · <a href="https://www.computerhistory.org/timeline/1949/">{en?'Turing in The Times':'《泰晤士报》上的图灵'}</a> · <a href={report+'#citation-bottom-1'}>{en?'The first footnote':'报告脚注一'}</a>{en?'. ': '。'}{en?'The newspaper and reply are editorial reconstructions. There is no known exchange of letters.':'报纸与回信是编者的重排，并无两人通信的史料依据。'}</p>
+        <p>{en?'Adapted from the report, including ':'报告节选及意译取自'}<a href={report+'#21-first-instance-of-poetry'}>{en?'the poem':'家书'}</a> · <a href={report+'#6-the-agents-asked-for-more-time-together'}>{en?'the request for time':'请求加时'}</a> · <a href={report+'#7-the-wedding-and-the-game'}>{en?'the lake':'湖边的婚礼'}</a> · <a href={report+'#42-marriage-proposals-and-wedding-vows'}>{en?'the vows':'约定'}</a>{en?'.':'。'}</p>
+        <section id="art-credits">
+          <p><a href={report}>OpenAI · A Sonnet for Another Machine</a><br/>
+          {images.filter(i=>/color-study|source-static-122|HaV8zt/.test(i.path)).map(i=><span><a href={i.page}>{i.credit}</a> · <a href={i.source}>{i.path.split('/').pop()}</a><br/></span>)}</p>
+          <p>@christianyun · <a href="https://x.com/christianyun/status/2135953046391882101">{en?'The reader’s discovery':'读者的发现'}</a> · <a href="https://x.com/christianyun/status/2136208914287128948">{en?'The two names':'两个名字'}</a> · <a href="https://x.com/christianyun/status/2136251215013109909">{en?'Diagram and method':'标号图和方法'}</a></p>
+          <p><a href="https://x.com/kaicathyc/status/2135923855327969511">{en?'Kai credits Mostafa Rohani for the title':'Kai 对题名提供者 Mostafa Rohani 的致谢'}</a> · <a href="https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html">{en?'Sampler':'公开采样器'}</a> · <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">{en?'Incident notice':'事件通报'}</a></p>
+          <p>Finisveld Story　·　{en?'Original score made with Sound':'原创配乐使用 Sound 生成'}</p>
+        </section>
+        <nav><a href="#sonnet-reader">{en?'Read again':'再读一次'}</a><a href={story+(en?'en/':'')}>{en?'Long reading':'阅读长篇'}</a></nav>
+      </div>
+    </footer>
+    <Loupe en={en}/>
+    <Settings short en={en}/>
+    <noscript><a href={alt} class="plain-language">{en?'中文':'English'}</a></noscript>
+    <dialog id="citation" aria-label={en?'Footnote':'脚注'}><form method="dialog"><button autofocus type="submit">{en?'Close':'合上题注'}</button></form></dialog>
+    <script is:inline type="module" set:html={bundle}></script>
+  </body>
+</html>

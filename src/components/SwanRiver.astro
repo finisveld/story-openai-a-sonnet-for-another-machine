@@ -1,0 +1,440 @@
+---
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+const { en, labels, notes } = Astro.props;
+const numerals = ['I', 'II', 'III'];
+const fleuron = 'M0 9L10 6L20 9L10 12ZM14 9Q40 7 51 9Q39 11 14 9M30 6C42 5 49 1 51 2Q47 7 30 6M30 12Q48 11 51 16Q47 16 30 12M49 9Q58 8 61 0Q61 8 70 9Q61 10 61 18Q58 10 49 9';
+const id = (key: string) => `SwanRiver-${en ? 'en' : 'zh'}-${key}`;
+const link = (key: string) => `#${id(key)}`;
+const ink = (key: string) => `url(${link(key)})`;
+const series = (length: number) => Array.from({ length }, (_, i) => i);
+const cuts = (n: number, draw: (i: number) => string) => series(n).map(draw).join('');
+const round = Math.round;
+
+// Compose paths at print time. Long, irregular cuts in the foreground, short
+// tightly packed ones at the vanishing line. No per-frame path construction.
+function ripples(phase: number) {
+  return cuts(460, i => {
+    const r = (i + 1) / 460;
+    const y = round(432 + 1030 * r * r);
+    const x = -520 + (i * 997 + phase * 313) % 2360;
+    const w = round((24 + (i * 37) % 133) * (0.4 + 1.4 * r));
+    const h = 1 + round(r * (2 + i % 6));
+    return `M${x} ${y}q${w} ${-h * 2} ${w * 2} 0q${-w} ${-h} ${-w * 2} 1Z`;
+  });
+}
+const gleams = cuts(92, i => {
+  const w = 8 + (i * 67) % (52 + i * 2);
+  const dx = round((i + 30) * Math.sin(i * 4.52));
+  return `M${738 + dx - w / 2} ${432 + i * 5}l${w} -2l${-w * 0.75} ${2 + i % 4}Z`;
+});
+const mirrorCuts = cuts(64, i => {
+  const y = i * 7 + 405;
+  const a = 1 + i % 5;
+  return `M-90 ${y}q110 ${a} 220 0t220 0t220 0t220 0v${6 - i % 4}q-110 ${-a} -220 0t-220 0t-220 0t-220 0Z`;
+});
+const fibres = cuts(34, i => `M0 ${i * 4}q32 ${i % 3} 64 0t64 0`);
+const needles = cuts(25, i => {
+  const y = i * 4;
+  const w = round(5 + 15 * Math.sin(i * 0.105));
+  return `M0 ${y + 16}l${-w} -${12 + i % 6}M0 ${y + 15}l${w} -${14 + i % 4}`;
+});
+const vanes = cuts(17, i => `M${7 + i * 3} ${-5 + (i % 2)}l7 6l-7 5`);
+const neckCuts = cuts(12, i =>
+  `M${422 + i * 3} ${271 - i * 4}Q${359 + i * 6} 174 ${478 + i * 3} ${67 + i}Q${362 + i * 6} 176 ${422 + i * 3} ${271 - i * 4}`);
+const breastCuts = cuts(12, i =>
+  `M${320 + i * 10} ${407 - i * 4}Q${589 - i * 5} ${411 - i * 3} ${523 - i * 2} ${278 + i}Q${586 - i * 5} ${404 - i * 3} ${320 + i * 10} ${407 - i * 4}`);
+
+// These bands are reflections of the dark room, linen and candlelight in the
+// convex surfaces. Their axes differ on the wing, breast and turned metal.
+const metals = [
+  { key: 'bronze', x: 1, y: 0, stops: ['#422515','#a0692e','#fad88c','#fff6d3','#d69a41','#7a451c','#e3ae58','#ffeab0','#613018','#ba7a29'] },
+  { key: 'nickel', x: 1, y: 0, stops: ['#152836','#8ca3ac','#f6e7b6','#fffcf6','#acb8be','#253142','#dbeced','#fbf3db','#566472','#0f202e','#c6d2c9'] },
+  { key: 'breast', x: 0.14, y: 1, stops: ['#fbf4df','#647885','#e6ece8','#ffffff','#8a9b9f','#495762','#132636','#acbabd','#fff5d4','#f9ffff','#738797','#223146','#162536','#c5b38a','#f4faf6','#505460'] },
+  { key: 'plume', x: 0.85, y: 0.32, stops: ['#fff6d0','#788687','#243445','#d1dbda','#ffffff','#9ab2b8','#4c5962','#2a3946','#f5dca6','#ffffff','#adbabe','#405162','#172934','#dbe4e2'] },
+  { key: 'china', x: 0.08, y: 1, stops: ['#e3f7d7','#b8dacf','#86b8a7','#729f96','#487a72','#294f4e'] },
+  { key: 'wax', x: 1, y: 0, stops: ['#c58b53','#ffe2a2','#fffadd','#fee7b4','#c9904f'] },
+];
+---
+<div class="class-trip" data-motion="swans" data-travel="22000">
+  <figure class="class-stage">
+    <div class="sr-page" lang={en ? 'en' : 'zh'}>
+      <svg class="sr-print" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" aria-hidden="true" focusable="false">
+        <defs>
+          {metals.map(({key, x, y, stops}) => (
+            <linearGradient id={id(key)} x2={x} y2={y}>
+              {stops.map((color, i) => <stop offset={i / (stops.length - 1)} stop-color={color} />)}
+            </linearGradient>
+          ))}
+          <linearGradient id={id('sky')} gradientUnits="userSpaceOnUse" x1="0" y1="-510" x2="0" y2="436">
+            <stop stop-color="#071e30" /><stop offset=".44" stop-color="#163954" />
+            <stop offset=".73" stop-color="#518090" /><stop offset=".92" stop-color="#ebc391" /><stop offset="1" stop-color="#fff2ce" />
+          </linearGradient>
+          <radialGradient id={id('aureole')}>
+            <stop stop-color="#ffeabc" stop-opacity=".94" /><stop offset=".42" stop-color="#ffd58d" stop-opacity=".49" /><stop offset="1" stop-color="#ffbb7c" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id={id('river')} gradientUnits="userSpaceOnUse" x1="0" y1="430" x2="0" y2="1320">
+            <stop stop-color="#92b2af" /><stop offset=".1" stop-color="#40758a" /><stop offset=".28" stop-color="#194965" />
+            <stop offset=".62" stop-color="#0b304d" /><stop offset="1" stop-color="#071a30" />
+          </linearGradient>
+          <linearGradient id={id('haze')} x2="0" y2="1">
+            <stop stop-color="#25435b" /><stop offset="1" stop-color="#c1c6b4" />
+          </linearGradient>
+          <linearGradient id={id('glitter')} x2="0" y2="1">
+            <stop stop-color="#ffffdc" /><stop offset="1" stop-color="#e9af53" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id={id('mirror')} x2="0" y2="1">
+            <stop stop-color="#e0ede4" stop-opacity="0" /><stop offset=".9" stop-color="#e9f1e9" />
+          </linearGradient>
+          <pattern id={id('score')} width="128" height="128" patternUnits="userSpaceOnUse">
+            <path d={fibres} fill="none" stroke="#071e2e" stroke-width=".9" />
+          </pattern>
+          <pattern id={id('graver')} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+            <path d="M1 0V9M4 0V9" stroke="#162b31" stroke-width=".9" />
+            <path d="M6 0V9" stroke="#ffffee" stroke-width="1.5" />
+          </pattern>
+          <linearGradient id={id('hall')} x2="0" y2="1">
+            <stop stop-color="#081d1c" /><stop offset=".72" stop-color="#234735" /><stop offset="1" stop-color="#092322" />
+          </linearGradient>
+          <linearGradient id={id('linen')} gradientUnits="userSpaceOnUse" x1="0" y1="502" x2="0" y2="1270">
+            <stop stop-color="#635839" /><stop offset=".07" stop-color="#a68753" /><stop offset=".4" stop-color="#bfa677" />
+            <stop offset=".59" stop-color="#837553" /><stop offset=".74" stop-color="#302e21" /><stop offset="1" stop-color="#142724" />
+          </linearGradient>
+          <radialGradient id={id('pearl')} cx=".62" cy=".17" r=".84">
+            <stop stop-color="#fffce7" /><stop offset=".48" stop-color="#fcf9ed" />
+            <stop offset=".79" stop-color="#c8d7d6" /><stop offset="1" stop-color="#789298" />
+          </radialGradient>
+          <linearGradient id={id('wing')} x2=".3" y2="1">
+            <stop stop-color="#ffefcd" /><stop offset=".42" stop-color="#fffef4" /><stop offset=".78" stop-color="#f5f2df" /><stop offset="1" stop-color="#a0b4b8" />
+          </linearGradient>
+          <linearGradient id={id('blade')}>
+            <stop stop-color="#ffebae" stop-opacity="0" /><stop offset=".47" stop-color="#fef8c9" stop-opacity=".32" />
+            <stop offset=".54" stop-color="#ffffff" /><stop offset=".57" stop-color="#ffffeb" stop-opacity=".65" /><stop offset="1" stop-color="#ecf9ff" stop-opacity="0" />
+          </linearGradient>
+          <path id={id('spark')} d="M0 -24Q1 -1 19 0Q1 1 0 24Q-1 1 -19 0Q-1 -1 0 -24M-7 -8L8 7L-7 -8M7 -8L-8 7" />
+          <g id={id('fir')}>
+            <path d="M-2 0L-1 -99L3 0M0 -116L-9 -90L-4 -93L-16 -78L-8 -80L-19 -66L-12 -69L-24 -52L-14 -56L-26 -40L-16 -42L-31 -26L-20 -28L-34 -13L-21 -16L-25 -11L-7 -15L-10 -8L0 -12L21 -8L15 -13L30 -11L23 -17L34 -16L18 -30L27 -27L13 -44L24 -39L12 -55L20 -54L8 -73L16 -69L7 -84L12 -82L4 -97L7 -95Z" />
+            <path d="M0 -100L0 -16M-11 -76L0 -84L12 -70M-18 -53L0 -65L16 -53M-22 -39L0 -52L19 -40M-24 -20L0 -33L26 -18" fill="none" stroke="#acbc9c" stroke-width=".85" opacity=".32" />
+          </g>
+          <g id={id('wood')}>
+            <path d="M-660 258L-120 281L68 313L196 318L301 353L405 365L477 391Q554 413 605 413L688 430H-660ZM2040 204L1507 239L1427 298L1308 314L1274 343L1218 352L1136 394L984 425L939 432H2040Z" />
+            {series(33).map(i => (
+              <use href={link('fir')} transform={`translate(${684 - i * 24} ${432 - i * 4}) scale(${(i + 1) * (0.023 + (i * 7 % 11) / 112)})`} />
+            ))}
+            {series(36).map(i => (
+              <use href={link('fir')} transform={`translate(${948 + i * 22} ${432 - i * 4}) scale(${(i + 1) * (0.032 + (i * 5 % 9) / 98)})`} />
+            ))}
+          </g>
+          <g id={id('reed')}>
+            <path d="M0 0Q-23 -105 35 -233Q-17 -127 0 0M-3 0Q-6 -122 -105 -185Q-34 -151 -3 0M-2 -6Q2 -150 106 -183Q27 -142 -2 -6M-3 -3Q-19 -88 -56 -250Q-28 -120 -3 -3M-6 -3Q-35 -102 -130 -122Q-56 -115 -6 -3M0 0Q-2 -74 81 -122Q16 -75 0 0" />
+            <path d="M-2 -3Q-3 -126 -36 -278M7 -21Q-2 -101 52 -196" fill="none" stroke="currentColor" stroke-width="3" />
+            <path d="M-36 -278l-14 -53M52 -196l18 -43" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" />
+            <path d="M-41 -277l-16 -61M48 -199l19 -49M-3 -3Q-21 -99 40 -241M-4 -8Q-24 -137 -101 -184M1 -7Q25 -130 102 -179" fill="none" stroke="#ecbc6e" stroke-width="1.7" />
+          </g>
+          <g id={id('thicket')}>
+            {series(9).map(i => (
+              <use href={link('reed')} transform={`translate(${i * 38} ${970 + (i % 3) * 28}) rotate(${(i - 2) * 5}) scale(${(13 - i) * 0.17})`} />
+            ))}
+            <path d="M-650 862Q-221 744 320 932L520 1057L525 1720H-650Z" />
+          </g>
+          <g id={id('thread')}>
+            <circle r="11" stroke-width="4" />
+            <circle r="63" stroke-width="5" stroke-dasharray="2 4" />
+            {series(12).map(i => (
+              <g transform={`rotate(${30 * i})`}>
+                <path d="M0 13C-23 29 -5 41 0 52C5 41 23 29 0 13ZM0 22V43" stroke-width="3.5" />
+                <path d="M0 53Q16 72 27 46Q20 38 14 46Q13 52 17 52" stroke-width="2.6" />
+              </g>
+            ))}
+          </g>
+          <pattern id={id('lacework')} patternUnits="userSpaceOnUse" width="156" height="156" patternTransform="matrix(1 0 -.18 .54 12 8)">
+            <g fill="none" stroke="#fff6d6" stroke-width="3">
+              <path d="M0 34L122 156M34 0L156 122M122 0L0 122M156 34L34 156M0 0L156 156M156 0L0 156M78 0V156M0 78H156" stroke-width="2" stroke-dasharray="3 3" />
+              <path d="M0 19Q39 35 0 53Q33 90 0 103Q32 137 0 137M156 19Q117 35 156 53Q123 90 156 103Q124 137 156 137M19 0Q35 39 53 0Q90 33 103 0Q137 32 137 0M19 156Q35 117 53 156Q90 123 103 156Q137 124 137 156" />
+              <use href={link('thread')} x="78" y="78" />
+              <path d="M23 0A23 23 0 0 1 0 23M133 0A23 23 0 0 0 156 23M23 156A23 23 0 0 0 0 133M133 156A23 23 0 0 1 156 133" stroke-width="9" stroke-dasharray="4 3" />
+            </g>
+          </pattern>
+          <g id={id('taper')}>
+            <circle cy="42" r="232" fill={ink('aureole')} opacity=".68" />
+            <circle cy="44" r="88" fill={ink('aureole')} />
+            <path d="M0 73Q-30 63 -8 29Q1 14 0 0Q36 61 0 73" fill="#ffad36" />
+            <path d="M0 69Q-19 61 2 20Q20 58 0 69" fill="#ffffd9" />
+            <path d="M1 86Q-5 71 0 60" fill="none" stroke="#5f3720" stroke-width="4" />
+            <path d="M-23 82L-18 78Q-2 85 23 75V274H-23Z" fill={ink('wax')} />
+            <path d="M-23 80Q-15 97 -14 122Q-12 142 -8 125Q-12 78 0 99Q9 107 9 124T16 136V97L23 75Q6 84 -23 80" fill="#ffedbf" />
+            <path d="M-11 138V210M-9 224V255" stroke="#fff4d1" stroke-width="2" />
+            <ellipse cy="519" rx="127" ry="23" fill="#2e211c" opacity=".51" />
+            <path d="M-96 513V495Q-92 484 -59 480Q-27 475 -23 417Q-67 385 -17 354V317L-30 306L-27 293L-52 278L-35 270L-32 253H32L35 270L52 278L27 293L30 306L17 317V354Q67 385 23 417Q27 475 59 480Q92 484 96 495V513Q20 532 -96 513Z" fill={ink('bronze')} stroke="#402a24" stroke-width="3" />
+            <path d="M-32 254Q0 263 32 254M-51 279Q0 292 51 279M-29 304Q0 311 29 304M-25 354Q0 362 25 354M-24 417Q0 424 24 417M-34 464Q0 473 34 464M-92 496Q0 514 92 496M-94 510Q0 529 94 510" fill="none" stroke="#ffdf8d" stroke-width="5" />
+            <path d="M-26 387Q-13 414 -21 389T-9 367Q-27 369 -26 387M-11 321H-6V349H-11ZM-37 485Q-4 491 53 485Q8 503 -37 485" fill="#ffedb6" />
+            <path d="M-90 504Q0 521 90 504M-40 274H40" fill="none" stroke="#522912" stroke-width="5" stroke-dasharray="2 6" />
+            <use href={link('spark')} x="-29" y="275" fill="#fffbbe" />
+          </g>
+          <g id={id('dish')}>
+            <ellipse cy="32" rx="272" ry="79" fill="#362922" opacity=".57" />
+            <path d="M-260 1Q-244 66 -130 80Q8 115 137 78Q247 58 260 1Z" fill={ink('china')} stroke="#263f40" stroke-width="3" />
+            <ellipse rx="260" ry="79" fill="#c3ded0" stroke={ink('bronze')} stroke-width="7" />
+            <ellipse rx="239" ry="69" fill="none" stroke="#36756d" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9" />
+            <ellipse rx="219" ry="61" fill="none" stroke="#55897c" stroke-width="2" />
+            <ellipse rx="182" ry="49" fill={ink('china')} transform="scale(1 -1)" stroke="#ebf3d7" stroke-width="4" />
+            <g transform="scale(1 .34)" stroke="#235954" fill="#387e76" opacity=".9">
+              <path d="M-123 51Q19 -133 140 61M-77 5Q-36 46 43 65M36 -12Q71 51 130 50" fill="none" stroke-width="5" />
+              <path d="M-76 4Q-107 -6 -83 -64Q-61 -33 -76 4M-26 -19Q-73 -48 -19 -95Q10 -62 -26 -19M43 -19Q32 -87 77 -86Q97 -41 43 -19M79 2Q97 -44 136 -31Q116 1 79 2M11 58Q68 43 85 90Q55 105 11 58M-36 39Q-33 99 -91 88Q-76 40 -36 39" />
+              <use href={link('thread')} transform="translate(-24 -18) scale(.85)" fill="#d3e3c8" stroke-width="3" />
+            </g>
+            <path d="M-230 24Q-157 70 51 59Q-168 82 -230 24M108 -66Q180 -56 231 -27Q188 -43 108 -66" fill="#f6ffeb" />
+          </g>
+          <g id={id('pine')}>
+            <path d="M0 4V127" stroke="#6e5227" stroke-width="4" />
+            <path d={needles} stroke="#0d382e" stroke-width="6" />
+            <path d={needles} stroke="#5c8557" stroke-width="2" transform="translate(1 2)" />
+            <path d={needles} stroke="#bca05e" stroke-width="1.4" transform="scale(.49 1)" />
+          </g>
+          <g id={id('bough')}>
+            {series(11).map(i => <use href={link('pine')} transform={`rotate(${i * 26 - 132}) translate(0 ${-102 - i * 53 % 91}) scale(${1 + i % 3 * 0.25})`} />)}
+            {series(8).map(i => (
+              <g transform={`translate(${round(Math.cos(i * 2.4) * i * 8)} ${round(Math.sin(i * 2.4) * i * 7)})`}>
+                <circle r="18" fill="#87271b" stroke="#411e17" stroke-width="2" />
+                <circle cx="-4" cy="-4" r="13" fill="#c74825" />
+                <circle cx="-7" cy="-10" r="4" fill="#ffcb81" />
+              </g>
+            ))}
+          </g>
+          <!-- One outer drawing for both materials and their reflection. -->
+          <path id={id('outline')} d="M5 236Q43 247 107 239C216 221 337 213 424 263C376 189 415 125 466 68C507 23 540 -1 577 7Q610 12 615 44Q635 63 670 87Q681 101 661 100L609 84Q599 78 582 78Q569 77 554 69C537 60 515 87 497 112C454 173 453 201 513 249C568 293 571 351 510 386C463 414 389 417 282 412Q172 408 114 368Q75 347 66 314Q29 305 14 275L45 281Q18 265 5 236Z" />
+          <path id={id('mantle')} d="M436 304C413 240 361 209 263 189Q151 167 112 116Q105 142 132 178Q85 159 67 127Q59 168 103 206Q66 200 32 167Q32 210 83 238Q51 235 17 212Q31 251 79 272Q54 273 28 259Q69 316 151 336C251 383 397 376 436 304Z" />
+          <clipPath id={id('cut-body')}><use href={link('outline')} /></clipPath>
+          <clipPath id={id('cut-wing')}><use href={link('mantle')} /></clipPath>
+          <clipPath id={id('cut-mirror')}><path d={mirrorCuts} /></clipPath>
+          <g id={id('barb')}>
+            <path d="M0 0Q15 -15 70 -5Q41 5 0 0" fill="#fffefa" opacity=".26" />
+            <path d="M0 0Q31 20 75 0Q39 17 0 0M5 0Q37 4 65 -1Q35 2 5 0" fill="#193f45" />
+            <path d="M3 2Q36 23 71 4Q40 26 3 2" fill="#fff8e6" />
+            <path d={vanes} fill="none" stroke="#263f4b" stroke-width=".7" opacity=".58" />
+          </g>
+          <g id={id('sweep')} fill="none" stroke-linecap="round">
+            <path d="M132 178Q186 212 289 216M103 206Q169 248 270 240M83 238Q171 278 264 266M79 272Q155 304 231 302M151 336Q191 344 252 343" stroke-width="3" />
+            <path d="M114 129Q147 195 260 201M118 144Q150 200 238 204M124 162Q155 199 212 205M69 135Q93 207 235 224M76 156Q100 218 228 228M87 180Q133 223 198 228M41 187Q98 244 233 251M55 208Q111 249 225 255M30 230Q101 278 207 281M43 246Q96 278 186 284M55 279Q127 308 216 315M72 297Q133 319 211 322M96 316Q141 329 215 329" stroke-width="1.4" />
+          </g>
+          <rect id={id('flash')} x="-286" y="-5" width="159" height="442" transform="skewX(-19)" fill={ink('blade')} />
+        </defs>
+        <!-- The banks and their inverted impression share the same horizon. -->
+        <rect x="-1500" y="-1450" width="4600" height="1890" fill={ink('sky')} opacity=".48" />
+        <rect x="-1500" y="431" width="4600" height="1600" fill={ink('river')} />
+        <g data-sr="distance">
+          <ellipse cx="738" cy="261" rx="542" ry="381" fill={ink('aureole')} />
+          <g fill="none" stroke="#f4d592" opacity=".56">
+            {series(6).map(i => <circle cx="738" cy="261" r={77 + i * (4 + i * 0.7)} />)}
+          </g>
+          <circle cx="738" cy="261" r="68" fill="#f5d89a" />
+          <path d="M-200 191Q234 170 374 203Q405 197 453 210L652 222L214 219ZM1348 113Q1131 131 1089 115Q1018 139 955 132L754 145L1484 132ZM830 239Q883 222 944 238Q993 234 1088 259L733 251Z" fill="#edcd9d" opacity=".72" />
+          <path d={cuts(45, i => `M${275 + 11 * i} ${87 + i * 5}h${27 + i * 139 % 407}`)} fill="none" stroke="#ffe2a9" opacity=".55" />
+          <path d="M-660 234L92 242L194 223L267 247L413 220L451 243L499 257L523 254L578 288L617 294L646 307L735 323L777 313L828 276L856 281L954 231L979 233L1041 212L1118 222L1240 209L1406 163L2050 196V435H-660Z" fill={ink('haze')} opacity=".62" />
+          <path d="M-660 224L188 240L314 291L407 285L439 308L504 302L544 326L621 329L684 351L753 363L810 342L870 314L927 302L1021 254L1049 265L1148 231L1301 221L2040 184V433H-660Z" fill={ink('haze')} />
+          <path d="M806 378L903 326L927 319L951 298L906 318ZM905 333L1016 264L957 311L964 315ZM919 339L1058 272L1024 297L1034 298ZM608 363L505 308L534 333L526 335ZM567 359L424 312L473 320Z" fill="#dae1c7" opacity=".47" />
+          <path d="M-685 280Q471 292 733 397Q873 401 1023 340T2020 239V433H-685Z" fill="#426772" />
+          <path d="M359 387Q617 383 840 392L958 380L1264 390L996 402L882 399L813 411L482 398ZM447 415L799 418L1245 400L935 418L593 423Z" fill="#c7cab2" opacity=".79" />
+          <use href={link('wood')} fill="#234451" />
+          <use href={link('wood')} transform="translate(800 432) scale(1.38 1.22) translate(-800 -432)" fill="#102f3b" />
+          <rect x="-660" y="-515" width="2700" height="946" fill={ink('score')} opacity=".38" />
+          <use href={link('wood')} transform="translate(0 884) scale(1 -1.045)" fill="#0a293e" opacity=".86" />
+          <use href={link('wood')} transform="translate(800 431) scale(1.5 -1.29) translate(-800 -432)" fill="#071d2e" opacity=".89" />
+          <path d="M-524 430L602 427L702 432L422 435ZM919 432L1411 426L2064 432L1273 435Z" fill="#efcf94" />
+        </g>
+        <g data-sr="water">
+          <path d={ripples(0)} fill="#051929" opacity=".66" />
+          <path d={ripples(1)} fill="#81b4b7" opacity=".45" />
+          <path d={ripples(2)} fill="#477e94" opacity=".61" />
+          <path d={gleams} fill={ink('glitter')} />
+          <path d="M-458 497Q0 475 409 508T943 514Q809 546 441 514T-458 497M988 562Q1153 501 1807 528Q1239 510 988 562M-492 760Q135 686 448 739Q30 695 -492 760M789 912Q1173 829 1750 855Q1274 812 789 912" fill="#eed493" opacity=".67" />
+        </g>
+        <g data-sr="table">
+          <g data-sr="room" opacity="0">
+            <rect x="-1500" y="-1450" width="4600" height="1980" fill={ink('hall')} />
+            <ellipse cx="856" cy="345" rx="564" ry="446" fill={ink('aureole')} opacity=".19" />
+            <g fill="none" stroke="#dca455" opacity=".5">
+              <path d="M614 500V-355Q814 -587 1014 -355V500M627 500V-342Q814 -564 1001 -342V500M-660 431H2040M-660 453H2040" stroke-width="3" />
+              <path d="M620 499V-341M1008 499V-341M-661 445H2040" stroke-width="7" stroke-dasharray="2 7" />
+              <use href={link('thread')} transform="translate(811 -74) scale(2.22)" />
+            </g>
+            {series(26).map(i => <use href={link('spark')} transform={`translate(${(i * 467) % 1511} ${((i * 193) % 753) - 341}) scale(${0.21 + (i % 5) * 0.14})`} fill="#f5c670" opacity=".87" />)}
+            <path d="M-660 -1252H413Q440 38 287 421L412 536H-660ZM2060 -1252H1315Q1207 92 1382 407L1273 532H2060Z" fill="#441e1c" />
+            <path d="M-685 -1242H400Q420 64 286 414Q382 -321 104 -804Q385 -75 214 423M2010 -1206H1315Q1312 241 1382 406Q1368 -291 1671 -476Q1370 17 1467 471" fill="#7d3424" />
+            <path d="M403 -1161Q465 7 289 419M1316 -1056Q1212 128 1381 409" fill="none" stroke="#edb25a" stroke-width="10" stroke-dasharray="4 6" />
+            <rect x="-1500" y="500" width="4600" height="1600" fill={ink('linen')} />
+            <ellipse cx="818" cy="712" rx="645" ry="183" fill={ink('aureole')} />
+          </g>
+          <g data-sr="lace" opacity="0">
+            <rect x="-660" y="501" width="2700" height="1100" fill={ink('lacework')} />
+            <rect x="-660" y="501" width="2700" height="1100" fill={ink('score')} opacity=".34" />
+            <path d="M-650 505H2040M-650 514H2040M-650 957H2040M-650 964H2040M-650 994H2040M-650 1001H2040" stroke="#f4dfae" stroke-width="4" fill="none" />
+            <path d="M-650 979H2040" stroke="#ffffe6" stroke-dasharray="4 5" stroke-width="19" />
+          </g>
+          <g data-sr="setting" opacity="0">
+            <use class="sr-tall" href={link('taper')} transform="translate(485 142)" />
+            <use class="sr-short" href={link('taper')} transform="translate(381 291) scale(.77)" />
+            <use class="sr-far" href={link('taper')} transform="translate(1246 119) scale(1.08)" />
+            <use href={link('bough')} transform="translate(1386 680) scale(1.05 .72)" />
+            <use href={link('bough')} transform="translate(283 631) rotate(-33) scale(.86 .56)" />
+          </g>
+        </g>
+        <g data-sr="bird" transform="translate(714 536) scale(.88) translate(-340 -212)">
+          <g data-sr="wild">
+            <ellipse cx="302" cy="421" rx="318" ry="46" fill="#021526" opacity=".75" />
+            <g clip-path={ink('cut-mirror')} opacity=".61">
+              <g transform="translate(7 786) scale(1 -.9)" fill={ink('mirror')}>
+                <use href={link('outline')} /><use href={link('mantle')} />
+              </g>
+            </g>
+            <g data-sr="rings" stroke-linecap="round" fill="none">
+              {series(6).map(i => (
+                <ellipse cx={311 - i * 13} cy="416" rx={312 + i * i * 6} ry={23 + i * i * 3.4} stroke={i % 2 ? '#f6e4b5' : '#76bec7'} stroke-width={i % 2 ? 1.7 : 3.6} stroke-dasharray={`${176 + i * 20} 37 ${86 + i} 12 34 4`} opacity={1 - i * 0.105} />
+              ))}
+            </g>
+            <path d="M-568 299Q-12 346 314 406Q-11 357 -568 299M-506 343Q-163 368 107 401Q-98 386 -506 343M-566 588Q105 448 242 442Q54 471 -566 588M-302 575L51 497Q-24 522 -302 575M462 455Q705 434 543 397Q734 434 462 455" fill="#94cad0" />
+          </g>
+          <g data-sr="foot" opacity="0">
+            <ellipse cx="303" cy="464" rx="292" ry="37" fill="#251b19" opacity=".56" />
+            <path d="M86 450V467Q85 484 309 484T534 467V450Z" fill={ink('nickel')} stroke="#172f32" stroke-width="3" />
+            <ellipse cx="310" cy="450" rx="225" ry="22" fill={ink('bronze')} stroke="#f1d29a" stroke-width="3" />
+            <path d="M116 450Q206 437 186 400H435Q406 432 501 450Q348 478 116 450" fill={ink('nickel')} stroke="#39454a" stroke-width="2" />
+            <path d="M135 444Q280 465 482 444M162 435Q278 449 452 435M91 468Q287 493 529 468" fill="none" stroke="#fff5cd" stroke-width="3" />
+            <path d="M108 379Q220 424 513 384L481 415Q320 454 148 415Z" fill={ink('bronze')} stroke="#593821" stroke-width="2" />
+            <path d="M141 404Q314 447 482 404" fill="none" stroke="#fff3c8" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 11" />
+          </g>
+          <use href={link('outline')} fill={ink('pearl')} stroke="#233f46" stroke-width="3.8" />
+          <g clip-path={ink('cut-body')}>
+            <path d="M382 120Q424 207 459 225Q525 253 546 330Q517 297 479 295Q445 338 405 344L388 193ZM35 293Q127 371 337 382Q411 385 477 343Q424 401 276 393T35 293" fill="#718b98" opacity=".34" />
+            <g data-sr="silver" opacity="0">
+              <rect width="700" height="424" fill={ink('breast')} />
+              <path d="M544 315C532 255 425 215 488 115Q553 20 583 28L628 52Q596 40 566 57C534 65 474 186 507 212Q573 268 544 315M428 279Q366 141 535 12Q456 81 427 174Q409 226 428 279" fill="#102537" />
+              <path d="M578 12Q478 41 431 169Q454 49 564 6ZM535 305Q526 280 480 225Q412 163 546 37Q431 169 493 223Q540 267 535 305" fill="#f9ffff" />
+              <path d="M414 173Q440 61 532 19Q453 80 414 173M457 209Q470 242 501 260Q478 253 457 209M106 346Q206 409 391 395Q219 424 106 346" fill="#efb058" />
+              <rect width="700" height="424" fill={ink('graver')} opacity=".64" />
+              <path d="M520 338Q557 309 510 256Q569 301 520 338M462 161Q467 131 513 81Q477 129 462 161" fill="#ffffff" />
+              <use data-sr="glint" href={link('flash')} />
+            </g>
+            <path d={neckCuts + breastCuts} fill="#14303c" opacity=".49" />
+            <path d="M540 33Q568 14 601 27Q572 18 540 33M492 87Q513 52 551 45Q521 55 492 87M551 56Q568 67 580 67Q560 68 551 56M460 231Q505 266 511 301Q505 275 460 231M92 309Q166 382 310 379Q150 388 92 309" fill="#416069" />
+            <path d="M565 41Q590 37 598 31Q609 14 626 47L685 96L669 109L608 85Q600 73 591 58Q586 49 565 41" fill="#10212c" />
+            <path d="M617 49Q646 67 673 93L661 94L608 76Q613 60 617 49" fill="#d75c2a" />
+            <path data-sr="silver" opacity="0" d="M617 49Q646 67 673 93L661 94L608 76Q613 60 617 49" fill={ink('bronze')} />
+            <path d="M611 73L662 93L610 76ZM628 65Q640 67 637 71Q632 72 628 65" fill="#351c1c" />
+            <path d="M602 35Q610 25 615 40M619 52L653 77" fill="none" stroke="#ffeda1" stroke-width="2.3" />
+            <circle cx="578" cy="43" r="7" fill="#191e26" stroke="#c4a164" stroke-width="1.7" />
+            <circle cx="580" cy="41" r="2.2" fill="#fffdfa" />
+          </g>
+          <use href={link('outline')} fill="none" stroke="#fff2d2" stroke-width="1.75" />
+          <path d="M70 278Q202 388 444 300Q372 429 144 349Z" fill="#0b2538" opacity=".38" />
+          <use href={link('mantle')} fill={ink('wing')} stroke="#324b52" stroke-width="3" />
+          <g clip-path={ink('cut-wing')}>
+            <g data-sr="silver" opacity="0">
+              <use href={link('mantle')} fill={ink('plume')} />
+              <path d="M37 196Q152 319 424 273Q216 357 37 196M248 190Q378 236 407 316Q402 209 248 190" fill="#102837" opacity=".58" />
+              <rect width="444" height="381" fill={ink('graver')} opacity=".76" />
+              <use data-sr="glint" href={link('flash')} />
+            </g>
+            <use href={link('sweep')} stroke="#365058" opacity=".78" />
+            <use href={link('sweep')} stroke="#ffffef" transform="translate(1 3)" />
+            {series(5).map(col => (
+              <g opacity={0.68 - col * 0.06}>
+                {series(9 - col).map(row => (
+                  <use href={link('barb')} transform={`translate(${166 + col * 43 + row * 5} ${189 + row * 18 + col * 11}) rotate(${29 - row * 6}) scale(${1.48 - col * 0.19} 1)`} />
+                ))}
+              </g>
+            ))}
+            <path d="M95 295Q205 370 352 345Q225 390 95 295M248 197Q355 199 408 267Q344 209 248 197" fill="#fffcdf" />
+          </g>
+          <use href={link('mantle')} fill="none" stroke="#fff7dc" stroke-width="2.1" />
+          <g data-sr="silver" opacity="0" fill="#fffbce">
+            <use href={link('spark')} transform="translate(512 28) scale(.87)" />
+            <use href={link('spark')} transform="translate(272 194) scale(1.38)" />
+            <use href={link('spark')} transform="translate(490 375)" />
+            <use href={link('spark')} transform="translate(252 205) scale(.46)" />
+          </g>
+          <path data-sr="wild" d="M6 409Q186 417 298 405Q438 412 562 394Q532 404 435 411L602 412Q475 412 338 419Z M120 432L260 425L395 431L189 430Z" fill="#dce5ce" />
+        </g>
+        <g data-sr="wild" fill="#0b2529" color="#152f30">
+          <g data-sr="rushes">
+            <use href={link('thicket')} />
+            <use href={link('reed')} transform="translate(346 994) rotate(23) scale(1.16)" />
+          </g>
+          <g data-sr="sedges">
+            <use href={link('thicket')} transform="translate(1550 64) scale(-1 1)" />
+            <use href={link('reed')} transform="translate(1190 1055) rotate(-16) scale(-1.19 1.65)" />
+          </g>
+        </g>
+        <g data-sr="table">
+          <g data-sr="setting" opacity="0">
+            <use class="sr-dish" href={link('dish')} x="1050" y="838" />
+            <use href={link('bough')} transform="translate(409 906) scale(1.8 1.26)" />
+            <use href={link('bough')} transform="translate(603 935) rotate(14) scale(1.07 .74)" />
+            <path d="M285 913Q450 803 632 915T914 1017Q861 1003 856 988Q871 977 936 973Q818 956 700 879Q494 740 285 913" fill="#9c321e" stroke="#ecc063" stroke-width="4" />
+            <path d="M348 868Q498 775 652 892T885 994Q805 998 650 901T348 868" fill="#da5733" />
+            <use class="sr-dish" href={link('spark')} fill="#fffadc" x="1176" y="898" />
+          </g>
+        </g>
+      </svg>
+      <div class="sr-ground" aria-hidden="true"></div>
+      <div class="sr-frame" aria-hidden="true">
+        {series(4).map(() => (
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor">
+            <path d="M1 55V22Q22 22 22 1H55M6 41V27Q26 26 27 6H41" />
+            <path d="M7 2Q6 10 18 13Q9 11 2 18Q6 9 2 2ZM27 27Q23 21 15 21Q21 20 21 15Q21 22 27 27" fill="currentColor" stroke="none" />
+            <path d="M35 1L50 5L62 1M1 35L5 50L1 62" stroke-width="0.7" />
+          </svg>
+        ))}
+      </div>
+      <div class="sr-copy">
+        {numerals.map((number, index) => (
+          <div data-sr-caption hidden={index !== 0}>
+            <div class="sr-folio" aria-hidden="true">
+              <svg viewBox="0 0 70 18" width="70" height="18" fill="currentColor">
+                <path d={fleuron} />
+              </svg>
+              {number}
+              <svg viewBox="0 0 70 18" width="70" height="18" fill="currentColor">
+                <path d={fleuron} />
+              </svg>
+            </div>
+            <h2 class:list={['sr-title', { 'sr-long': labels[index].length > (en ? 14 : 6) }]}>{labels[index]}</h2>
+            <p>{notes[index]}</p>
+          </div>
+        ))}
+      </div>
+      <div class="sr-register" role="group" aria-label={en ? 'Revisit a chapter' : '重看章节'}>
+        {numerals.map((_, i) => (
+          <button type="button" data-sr-seal disabled aria-pressed={i === 0 ? 'true' : 'false'} aria-label={labels[i]}>
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true" focusable="false">
+              <path class="sr-imprint" d="M31 2Q44 1 53 11T62 32Q62 46 52 54T31 62Q18 62 9 51T2 30Q3 18 12 10T31 2Z" />
+              <circle cx="32" cy="32" r="26" stroke-width="0.8" />
+              <circle cx="32" cy="32" r="23.4" stroke-dasharray="0.8 4.1" stroke-width="1" />
+              {i === 0 && (
+                <g>
+                  <path d="M15 34Q20 30 28 34T47 34M17 39Q21 36 29 39T46 39M23 44Q26 42 32 44T40 44M19 29H45M24 29A8 8 0 0 1 40 29" />
+                  <path d="M32 15V18M19 22L22 24M45 22L42 24M24 17L26 20M40 17L38 20" />
+                </g>
+              )}
+              {i === 1 && (
+                <g>
+                  <path d="M21 41Q18 32 27 24Q35 19 47 17L41 27L36 29L40 29Q35 38 29 39ZM17 47L41 23M27 37L28 28M32 32L33 25M27 37L34 35" />
+                </g>
+              )}
+              {i === 2 && (
+                <g>
+                  <path d="M32 13Q35 30 50 32Q35 34 32 51Q29 34 14 32Q29 30 32 13ZM20 20L25 25M39 39L44 44M20 44L25 39M39 25L44 20" />
+                  <circle cx="32" cy="32" r="4" />
+                </g>
+              )}
+            </svg>
+          </button>
+        ))}
+        <span aria-hidden="true">{en ? 'Select a seal to revisit' : '轻点印记重看'}</span>
+      </div>
+    </div>
+  </figure>
+</div>

@@ -1,0 +1,76 @@
+---
+import {guests} from '../lib/print-facts.json';
+const {en=false,pairs,counts,cells}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const labels=[
+ [t('只见戒指','Ring alone'),t('物品栏里，两人有一方留着戒指，就算一对。','A ring in either inventory was enough to count the pair.')],
+ [t('两者都有','Both'),t('月和影在这里。三个吻，在这里只有一个光点。','Here are Moon and Shadow. Three kisses, just one light.')],
+ [t('只见吻','Kiss alone'),t('聲和答在这里。吻能找到，戒指没有找到。','Voice and Answer are here. A kiss survives, but no ring was found.')],
+ [t('两者未见','No record'),t('两个圆以外，记录没有告诉我们发生过什么。','Outside the circles the records fall silent.')]
+];
+// Start from exactly the same triangular case as the preceding shot. Redistribute
+// those same pair IDs, never encounters, between the four regions of the lens.
+const groups:Array<{x:number,y:number,a:number,b:number}[]>=[[],[],[],[]];
+cells.forEach(({x,y,a,b}:{x:number,y:number,a:number,b:number},i:number)=>{
+  const g=pairs[a].includes(b)?(counts[i]?1:0):(counts[i]?2:3);
+  groups[g].push({x:x*13.3,y:(y-7.5)*13.3,a,b});
+});
+if(groups.map(g=>g.length).join(',')!=='45,26,7,58') throw Error('Pair evidence changed. Check the four counts against §1.7.');
+// Two pools, 102 apart, with a common chord. Use centred rows in each crescent.
+function layout(g:number,k:number){
+  if(g===3){
+    const theta=k*2*Math.PI/58;
+    return [Math.sin(theta)*152, Math.cos(theta)*110];
+  }
+  const rows=[[3,4,5,5,5,5,5,5,4,4],[1,2,3,3,4,4,3,3,2,1],[1,2,1,2,1]][g];
+  const row=rows.findIndex((n,i)=>k<rows.slice(0,i+1).reduce((a,b)=>a+b,0));
+  const col=k-rows.slice(0,row).reduce((a,b)=>a+b,0);
+  const y=(row-(rows.length-1)/2)*(g===2?24:g===1?11:14);
+  const dx=Math.sqrt(82*82-y*y);
+  const half=dx-51;
+  const x=g===1?half*(2*(col+.5)/rows[row]-1):(g===0?-1:1)*(Math.abs(half)+(51+dx-Math.abs(half))*(col+.5)/rows[row]);
+  return [x,y];
+}
+---
+<div class="copy flow-copy">
+  <p data-lake-source="216 217 682">{t('刚才那一个光点，里头有三圈。现在把它捧起来，跟戒指放在一起。一个点，始终是两个人。无论他们吻过几次。','Take that light with the three halos and set it beside the rings. One light stands for two people, however many times they kissed.')}</p>
+</div>
+<div class="class-trip" data-motion="laketraces" data-travel={en?31200:29500}>
+  <figure class="class-stage lc-pools">
+    <svg viewBox="-161 -119 322 238" aria-label={t('左圈留有戒指，右圈留有吻。交叠处有二十六对。','Rings on the left, kisses on the right. Twenty-six pairs in the overlap.')} role="img">
+      <defs>
+        <radialGradient id="lc-ember"><stop stop-color="#fff8ce"/><stop offset=".31" stop-color="#ffd290" stop-opacity=".6"/><stop offset="1" stop-color="#eabe77" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g class="lc-ripples">
+        {[-51,51].map((cx,i)=><g transform={'translate('+cx+' 0)'} stroke={i?'#d1e5bf':'#fbd298'} fill="none">
+          <circle r="82" stroke-width=".6"/><circle r="84" stroke-width=".32" opacity=".7"/>
+          <circle r="79" stroke-dasharray="0.35 4.6" stroke-width="1.5" opacity=".8"/>
+        </g>)}
+      </g>
+      {groups.map((group,g)=><g class="lc-flies" data-evidence-set={g}>
+        {group.map(({x,y,a,b},k)=>{
+          const [tx,ty]=layout(g,k);
+          return <g data-lake-pair={guests[a]+' × '+guests[b]} transform={'translate('+tx.toFixed(2)+' '+ty.toFixed(2)+')'}>
+            <g style={'--dx:'+(x-tx).toFixed(2)+'px;--dy:'+(y-ty).toFixed(2)+'px'}>
+              <circle r="5.6" fill="url(#lc-ember)"/>
+              <circle r={g===3?.96:1.7} fill={g===2?'#e8fcdf':'#fff1ce'}/>
+            </g>
+          </g>
+        })}
+      </g>)}
+    </svg>
+    <figcaption>
+      <small>{t('湖畔　·　每一点，两位来客','At the lake · One light per pair')}</small>
+      <div class="lc-pool-list">
+        {labels.map(([label],i)=><button type="button" data-lake-pick={i} aria-pressed={String(i===3)}><b>{groups[i].length}</b>{label}</button>)}
+      </div>
+      <div class="lc-leaves">
+        {labels.map(([,note],i)=><p data-leaf aria-hidden={String(i!==3)}>{note}</p>)}
+      </div>
+    </figcaption>
+  </figure>
+</div>
+<div class="copy flow-copy">
+  <p>{t('看那七个光点。如果只翻物品栏，这七对就从我们的故事里消失了。反过来，只靠照片和吻的记录，另有四十五对不会亮起来。','Look at those seven lights. If we had searched only the inventories, seven pairs would have disappeared from our story. If we had followed the kisses alone, another forty-five would never have lit up.')}</p>
+  <p>{t('再把所有的灯都拨暗。还记得玉的那句「我嫉妒」吗？第二十年，聲答应给它留了位置。到了晚上十点二十三分，玉想再讨一样东西。','Let the lights recede. Remember Jade’s “I’m jealous”? Voice had set aside a place for Jade in year twenty. At 10.23 that night, Jade asked for something else.')}</p>
+</div>

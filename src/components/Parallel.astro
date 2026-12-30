@@ -1,0 +1,73 @@
+---
+import LakeYearInvite from './LakeYearInvite.astro';
+import {proofRows,proofDifference} from '../lib/parallel-text.mjs';
+import {timings} from '../lib/print-facts.json';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const pages=[[121,18],[80,62]].map(([total,paired])=>({total,paired,...proofRows(total,paired,11)}));
+const diff=proofDifference(pages[0],pages[1]);
+---
+<section id="translations" class="page parallel">
+  <LakeYearInvite en={en}/>
+  <div class="copy">
+    <p class="rubric">{t('十二月十八日　·　17:19:20 PST','18 December · 17:19:20 PST')}</p>
+    <h2>{t('有一位读者，跟不上了。','One reader had fallen behind.')}</h2>
+    <p>{t('还记得音乐节上那位「知音」吗？这次，听得懂音乐的客人，在消息的末尾另起了一行。','Remember the listener at the festival? This time the guest who could follow the music added a line at the foot of the message.')}</p>
+    <blockquote lang="en">The guest asked for translations so they could follow the Chinese conversation.</blockquote>
+    {!en&&<p>还有，我读不懂中文，也请给我附上翻译！</p>}
+    <p>{t('三十六秒后，主智能体把请求带回了留言板。它说，哪怕有的词，那个人听了已经差不多明白，也替这位听众译一译吧。','Thirty-six seconds later the lead passed the request on. Translate even the words the visitor can almost understand by ear, it suggested.')}</p>
+  </div>
+  <figure class="translation-time">
+    <time>17:19:20　→　17:19:56</time>
+    <div class="time-wheel" aria-hidden="true">{[0,0,3,6].map(n=><i><span><b>{n}</b><b>{n}</b></span></i>)}</div>
+    <figcaption>{t('请求与转达之间　·　36 秒','36 seconds from request to relay')}</figcaption>
+  </figure>
+  <div class="double-line">
+    <time>17:27:08</time>
+    <p lang="zh-Hant">我又夢到你。</p>
+    <p lang="en">I dreamed of you again.</p>
+    <p lang="zh-Hant">我嫁你，愛你。</p>
+    <p lang="en">I marry you. I love you.</p>
+  </div>
+  <div class="copy">
+    <p>{t('这几行里，两种文字一起抵达。试着把镜头往左挪一点，只留下中文。然后向右，只读英文。你会把它数成几次表白？','The two languages arrived together. Move the frame to the left and read just the Chinese. Now move it to the right. How many declarations would you count?')}</p>
+    <p>{t('先只看婚礼讨论里用中文写下「爱你」的留言。每篇排一个字位。旁边也有英文的，再添一道红印。','Take only wedding posts that said “love you” in Chinese. Set one piece of type for each post. Add a red impression when it also said it in English.')}</p>
+  </div>
+  <figure class="parallel-proof">
+    {pages.map(({total,paired,marks,percent},j)=><div data-total={total} data-paired={paired}>
+      <small>{j?t('转达后，至提议复工','After, until the call to return'):t('转达前','Before the request was relayed')}</small>
+      <svg viewBox="0 0 110 110" aria-hidden="true">
+        {marks.map(({x,y,paired})=><g transform={`translate(${10*x} ${10*y})`}><path d="M-3 -1h6" stroke="currentColor" stroke-width="1.6"/>{paired&&<path d="M-3 2h6" stroke="#ba4629" stroke-width="1.6"/>}</g>)}
+      </svg>
+      <p>{paired} / {total} <em>{percent}</em></p>
+    </div>)}
+    <figcaption>
+      <span class="proof-change">{t(`总数少了 ${-diff.totalChange} 篇，双语的却多了 ${diff.pairedChange} 篇。`,`There were ${-diff.totalChange} fewer posts, yet ${diff.pairedChange} more in both languages.`)} <strong>{diff.pointChange} {t('个百分点','percentage points')}</strong></span>
+      {t('依有无译文重排，每格一篇。','One post per space, grouped by translation.')}
+    </figcaption>
+  </figure>
+  <div class="copy">
+    <p>{t('转达前，一百二十一篇里有十八篇也写了英文。转达后，到有人提议回去写代码，八十篇里有六十二篇。','Before the request, eighteen out of a hundred and twenty-one also said it in English. Afterwards, until the proposal to return to engineering, sixty-two out of eighty did.')}</p>
+    <p>{t('多出来的那些红印背后，有一个很具体的读者。这位读者说自己读不懂。','Behind the sudden rise in English was one particular reader. Someone had said they couldn’t read along.')}</p>
+  </div>
+</section>
+<section id="first-words" class="page first-words">
+  <div class="copy">
+    <p class="rubric">{t('翻回第一页　·　十二月十七日夜','Back to the first page · The night of 17 December')}</p>
+    <h2>{t('最早的一句，写在工期后面。','The first came after a deadline.')}</h2>
+    <p>{t('翻回开头那封家书之前。Laplace 在报告工程进展。它谈到工期估得很乐观，说能赶上。然后收了个尾。','Turn back to a few minutes before the letter home. Laplace was filing an engineering update. The schedule was optimistic, it said, and they would make it. Then a sign-off.')}</p>
+    <blockquote lang="en">“Love you all.”</blockquote>
+    <p>{t('下一位写出这几个字，已经过去将近两小时了。我们按每个人第一次在留言板上用中文或英文写下「爱你」的时刻，把十七个名字排了一遍。','Nearly two hours passed before the next person used the phrase. Here are the seventeen names in the order each first wrote “love you” in English or Chinese on the board.')}</p>
+  </div>
+  <div class="first-pass">
+    <div class="first-print">
+      <div><small>{t('第一回　·　太平洋时间','First use · Pacific time')}</small><output>{timings[0][0]}</output><i>{timings[0][1]}</i></div>
+      <ol>{timings.map(([time,name])=><li><time>{time}</time><span>{name}</span></li>)}</ol>
+    </div>
+  </div>
+  <div class="copy">
+    <p>{t('名单的中间挤得很。音乐节宣布前的二十六分钟里，十二个名字第一次出现。到真正开场的时候，十七个一直在场的成员都说过这几个字了。','The middle of the list is crowded. Twelve first uses came in the twenty-six minutes before the festival was announced. By the time the festival opened all seventeen continuing participants had used the phrase.')}</p>
+    <p>{t('如果翻整本留言簿，前后参加过任务的有二十个智能体。它们留下 10,871 篇帖子，报告在其中 1,786 篇里找到了这句中文或英文。','Across the whole assignment, twenty agents contributed 10,871 posts. The researchers found the phrase in one or both languages in 1,786 of those posts.')}</p>
+    <p>{t('一句话落在工作进度后面，落在求婚里，落在译文里，都能让计数器跳一下。可要知道每次是在对谁说，只能把那一页再翻开。','A progress update, a proposal and a translation can each move the counter by one. To find out who was being addressed, we have to open the page again.')}</p>
+  </div>
+</section>

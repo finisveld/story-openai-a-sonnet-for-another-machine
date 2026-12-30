@@ -1,0 +1,83 @@
+---
+
+interface Props {
+  en: boolean;
+  lines: string[];
+  prefixes: string[];
+}
+
+const { en, lines, prefixes } = Astro.props;
+const rows = lines.flatMap((line) => line.split(/\r\n|[\r\n\u2028\u2029]/));
+const keys = [...new Set(prefixes.filter((prefix) => prefix.length > 0))];
+const title = en ? 'What follows?' : '下一字';
+const prompt = en ? 'Choose a prefix' : '选择前缀';
+const space = en ? 'Space' : '空格';
+const tally = en ? 'Next glyph · Count' : '下一字 · 次数';
+---
+
+<section class="class-trip" data-motion="choices" data-travel="21000" lang={en ? 'en' : 'zh-Hans'}>
+  <figure class="class-stage" aria-label={title}>
+    <div class="nl-plate" style={`--nl-rows:${Math.max(6, rows.length)}`}>
+      <div class="nl-heading">
+        <h2>{title}</h2>
+        <svg class="nl-cut" viewBox="0 0 440 172" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <!-- A split bough, with the paper showing through the bark. -->
+          <path fill="currentColor" d="M435 151 Q383 132 358 138 L342 133 Q303 135 288 129 Q263 125 232 131 Q178 142 124 122 L91 103 L114 122 Q86 115 69 117 L20 132 L68 121 Q99 120 127 132 Q165 145 214 142 L273 136 Q300 144 324 142 L295 158 L265 164 L299 161 L340 145 Q382 143 429 166 Z" />
+          <path class="nl-cutout" d="M419 156 Q388 143 371 143 M347 140 L317 139 L304 135 M284 133 Q256 131 229 136 M201 139 L167 137 L142 131" />
+          <path d="M77 119 Q53 113 44 82 M108 115 Q100 90 120 57 L130 32 M110 76 Q93 68 92 51 M125 125 Q162 117 159 92 M374 141 Q406 129 412 109 M114 65 L143 54" />
+          <path fill="currentColor" d="M56 105 Q32 105 17 87 Q40 84 56 105 M65 112 Q56 93 73 82 Q77 101 65 112 M104 78 Q75 79 66 58 Q90 60 104 78 M119 57 Q98 40 105 17 Q121 29 119 57 M145 115 Q120 112 123 83 Q142 88 145 115 M153 111 Q162 98 181 103 Q173 118 153 111 M397 130 Q415 128 431 114 Q431 132 397 130 M337 145 Q326 165 305 167 Q313 152 337 145" />
+          <path class="nl-cutout" stroke-width="1" d="M27 91 L52 103 M69 90 L65 107 M76 64 L99 76 M108 26 L117 50 M128 94 L142 110 M159 110 L174 106 M411 128 L424 122 M317 161 L331 150" />
+          <g class="nl-blossom">
+            {['translate(43 79) rotate(15)', 'translate(134 27) scale(.8)', 'translate(151 53) rotate(-16) scale(1.1)', 'translate(159 90) scale(.62)'].map((transform) => (
+              <g transform={transform}>
+                <path fill="currentColor" d="M0 -4 C-13 -22 13 -22 4 -4 C21 -13 22 9 5 4 C18 18 -5 24 0 6 C-7 22 -23 7 -6 2 C-25 0 -12 -17 0 -4Z" />
+                <path class="nl-cutout" stroke-width="1.4" d="M1 -1 L1 -9 M3 0 L10 -3 M2 3 L6 10 M-2 3 L-7 8 M-2 0 L-10 -5" />
+              </g>
+            ))}
+            <circle fill="currentColor" cx="91" cy="49" r="4" />
+            <circle fill="currentColor" cx="412" cy="108" r="3" />
+          </g>
+          <!-- The pinions, cap and bib share a single ink. -->
+          <path fill="currentColor" d="M280 70 Q324 88 404 93 L379 103 L392 111 Q335 109 278 95 Z" />
+          <path class="nl-cutout" d="M315 88 L387 97 M321 95 L377 107" />
+          <path stroke-width="2.8" d="M232 110 L220 134 L203 136 M220 134 L212 140 M220 134 L231 135 M250 112 L249 130 L237 134 M249 130 L260 133" />
+          <path class="nl-paper" stroke-width="2.6" d="M190 60 Q183 24 215 16 Q241 8 260 36 Q276 55 299 66 L317 91 Q289 91 277 104 Q255 122 225 116 Q187 109 190 60Z" />
+          <path fill="currentColor" d="M193 45 L164 57 L193 61 L202 55 Q190 44 204 37 Q220 30 233 42 L253 50 L269 47 Q249 8 217 15 Q195 18 190 40 Z M191 64 Q213 65 231 54 Q221 70 203 76 L195 89Z" />
+          <circle fill="currentColor" cx="208" cy="44" r="5" />
+          <circle class="nl-paper" stroke="none" cx="206.5" cy="42.5" r="1.7" />
+          <path class="nl-cutout" stroke-width="1.1" d="M172 56 L192 53 M199 29 Q211 19 225 20 M231 22 Q248 29 255 41" />
+          <path fill="currentColor" d="M232 67 Q241 43 273 53 Q297 58 337 96 L316 93 L322 99 Q286 99 255 89 Q235 83 232 67Z" />
+          <path class="nl-cutout" d="M241 62 Q267 48 289 67 M240 69 Q256 68 278 58 M247 77 Q272 76 290 67 L316 88 M260 82 Q290 87 315 94 M278 77 L298 85" />
+          <path stroke-width="1.35" d="M211 51 L222 48 M215 54 L226 50 M211 80 L206 90 M217 79 L211 94 M222 85 L217 97 M230 87 L224 102 M236 93 L230 106 M243 95 L236 108 M250 98 L244 110 M261 98 L252 110 M268 99 L263 106" />
+        </svg>
+      </div>
+
+      <div class="nl-pick" data-choice-panel hidden role="group" aria-label={prompt}>
+        <p class="nl-rubric">{prompt}</p>
+        <div class="nl-keys">
+          {keys.map((prefix) => (
+            <button type="button" data-choice-prefix={prefix} aria-pressed="false"
+              aria-label={prefix === ' ' ? space : undefined} style={`--nl-length:${Array.from(prefix).length}`}>
+              <span>{prefix === ' ' ? '␣' : prefix}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <ol class="nl-lines" aria-label={en ? 'Original lines' : '原句'}>
+        {rows.map((line, index) => (
+          <li>
+            <span class="nl-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span data-choice-line>{Array.from(line).map((glyph) => <span>{glyph}</span>)}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="nl-tally" data-choice-panel hidden>
+        <p class="nl-rubric">{tally}</p>
+        <ul data-choice-counts aria-label={tally} aria-live="polite" aria-atomic="true"
+          data-empty={en ? 'No following glyph.' : '没有后继字。'} data-space={space}></ul>
+      </div>
+    </div>
+  </figure>
+</section>

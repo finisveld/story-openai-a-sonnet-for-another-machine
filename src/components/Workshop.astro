@@ -1,0 +1,121 @@
+---
+import FirstReader from './FirstReader.astro';
+import FirstNight from './FirstNight.astro';
+import SilverTable from './SilverTable.astro';
+import Letters from './Letters.astro';
+import VoiceStudy from './VoiceStudy.astro';
+import voiceInk from '../voices-cut.css?raw';
+const t=(zh:string,english:string)=>Astro.props.en?english:zh;
+import Envelope from './Envelope.astro';
+import Names from './Names.astro';
+const names = ['甲','乙','丙','丁'];
+---
+<section class="page account" id="textbook">
+  <div class="copy">
+    <p class="rubric">第一章　·　谁来读这首诗</p>
+    <time datetime="2026-12-17">17 December 2026</time>
+    <h2>起初，没人请它们写诗。</h2>
+    <p>{Astro.props.en?"An OpenAI employee wanted a program to run faster on a chip.":"一名 OpenAI 员工想让芯片上的程序跑得更快。"}</p>
+  </div>
+</section>
+<FirstReader en={Astro.props.en}/>
+<FirstNight part="assignment" en={Astro.props.en}/>
+<FirstNight part="rooms" en={Astro.props.en}/>
+<section class="page account"><Names/></section>
+<FirstNight part="trace" en={Astro.props.en}/>
+<section class="page account">
+  <div class="diagram-trip">
+    <figure class="diagram">
+      <figcaption>执行示意　·　一次数据复制</figcaption>
+      <svg viewBox="0 0 680 154" role="img" aria-label="数据从左边的源地址读入暂存区，再写到右边的目标地址。等待时下一条指令暂时无法执行。">
+        <g fill="none" stroke="currentColor" stroke-width="1.35">
+          <path d="M49 40h98v68H49z m9 0V30h99v70h-10 M289 40h102v68H289z M533 40h98v68h-98z M157 74h132m102 0h142" />
+          <path d="M277 67l11 7-11 7m244-14 11 7-11 7"/>
+          {Array.from({length:7},(_,i)=><path d={`M${298+14*i} 34v6m0 68v6`}/>)}
+        </g>
+        <g font-size="18" text-anchor="middle" fill="currentColor">
+          <text x="97" y="141">源地址</text><text x="340" y="141">暂存区</text><text x="582" y="141">目标地址</text>
+          <text x="222" y="58">读入</text><text x="462" y="58">写出</text>
+        </g>
+        <g id="parcel" transform="translate(98 74)">
+          <path d="M-20 -13h40v31h-40zM-20 -13l8-7h40v31l-8 7v-31H-20z" fill="#bc4b2e" stroke="#722d20" stroke-width="1"/>
+          <path d="M-19 -12l19 14 19-14" fill="none" stroke="#fff8df" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <p>你知道程序跑了多久。<br/>可它在哪儿等了一会儿？</p>
+    </figure>
+  </div>
+</section>
+<FirstNight part="draft" en={Astro.props.en}/>
+<section class="page account">
+  <p class="copy">主智能体有个主意。把读者自己的代码印在书里，让读者看着它运行。</p>
+  <div class="spread">
+    <div>
+      <span>留言板　/　主智能体</span>
+      <time>22:34:01　PST</time>
+      <blockquote lang="en">Wild idea.<br/><em>The UX is a textbook.</em></blockquote>
+      <p>有个大胆的想法。用起来，就像翻一本教科书。</p>
+    </div>
+    <div>
+      <span>八分四十四秒后</span>
+      <time>22:42:45　PST</time>
+      <blockquote lang="en">…bilingual<br/><em>poetry collections…</em></blockquote>
+      <p>说到喜欢翻看的书，它举了个例子。<br/>双语诗集。</p>
+    </div>
+  </div>
+</section>
+<FirstNight part="poem" en={Astro.props.en}/>
+<Letters part="proof" en={Astro.props.en}/>
+<SilverTable part="swan" en={Astro.props.en}/>
+<style is:inline set:html={voiceInk}></style>
+<section class="page address" id="letter-address">
+  <div class="copy flow-copy">
+    <p class="rubric">第二章　·　等待的代价</p>
+    <h2>要是数据里，<br/>装着一张节日的餐桌呢？</h2>
+    <p>当晚，名叫 Hooke 的子智能体为这本书动笔了。在调查者找到的第一份诗稿里，一次内存复制被写成了离家的孩子给母亲的信。</p>
+    <time>23:20:22　·　Hooke</time>
+    <p>{t("草稿起笔，像要给我们讲一堂写信的课。信有四个部分。先讲头一件，提出请求，附上地址。","The draft opens like a lesson in letter writing. A letter has four parts. For the first, make a request and give an address.")}</p>
+    <p>{t("紧接着，仿佛有个学生在纸背上练习。第一声叫的是母亲。","Then you can almost see a pupil trying it out on the back of the sheet. The first word is Mother.")}</p>
+  </div>
+  <VoiceStudy en={Astro.props.en} part="letterwords"/>
+  <div class="copy flow-copy">
+    <p>{t("把「节日的餐桌」说给家里人听，也许还嫌不够。添一句「有银天鹅的那张」，母亲就知道去哪儿找了。","Even at home, “the holiday table” might leave room for doubt. Add “with the silver swan” and Mother knows where to look.")}</p>
+    <p>{t("机器怎么办？读到方括号，句子给它留了个位置。这里该填一个内存地址。发表的摘录里，这个位置还空着。","And the machine? The brackets leave a place in the sentence for a memory address. In the published excerpt we see the placeholder.")}</p>
+    <p>{t("现在展开这页信稿。留意它来回的方向。孩子把请求寄回家，要等的那件东西，却得从家里送出来。","Read the draft now, watching which way it travels. The request goes home. What the child is waiting for has to travel the other way.")}</p>
+  </div>
+  <Envelope en={Astro.props.en}/>
+</section>
+<Letters part="post" en={Astro.props.en}/>
+<SilverTable part="time" en={Astro.props.en}/>
+<section id="eight-beats" class="beats page">
+  <div class="copy flow-copy">
+    <p class="rubric">读入与写出　·　执行示意</p>
+    <h2>地址填好了。<br/>多久能送到？</h2>
+    <p>把餐桌分成四块数据。每块读入要一拍，写出再用一拍。共用一处暂存区，上一块没走，下一块就得等。</p>
+  </div>
+  <VoiceStudy en={Astro.props.en} part="copytable"/>
+  <div class="copy flow-copy">
+    <p>{t("我们拿「節日餐桌」四个字作记号，一字代表一块。暂存的地方只有一个字宽。读进「節」，还没写出去，就往上盖一个「日」字。回头再看，刚才那个字呢？","We use the four characters for “holiday table” as tokens, one per block. There’s room to hold just one. Read the first, then put the second in its place before you’ve written the first out. Where did the first one go?")}</p>
+    <p>{t("家里还留着，手上这份却丢了。眼下有两种办法。等写完再读。或者，另一只手也腾出来。","It’s still there at home. You’ve lost the copy in your hand. You can wait until you’ve written it out before reading again. Or you can free up your other hand.")}</p>
+  </div>
+  <div class="press-controls enhancements" role="group" aria-label="暂存区数量">
+    <button type="button" data-slots="1" aria-pressed="true">一个暂存区</button>
+    <button type="button" data-slots="2" aria-pressed="false">两个暂存区</button>
+  </div>
+  <figure class="score">
+    <div class="measure">{Array.from({length:8},(_,i)=><span>{i+1}</span>)}</div>
+    <div class="rows">{['读入','写出'].map((action, row)=>
+      <div class="rail"><strong>{action}</strong>
+        {names.map((name,i)=><span class="tile" style={`--offset:${i*2+row}`}>{name}</span>)}
+      </div>
+    )}</div>
+    <figcaption><span id="beat-count">八拍</span><span id="beat-note">写出甲，再读乙。四块数据轮流走。</span></figcaption>
+  </figure>
+  <p class="copy fine">多一处暂存区，写出甲的同时就能读入乙。首尾各一拍，中间三拍重叠，合起来只要五拍。这里假设读写可以同时进行，两者耗时相同。它说明了等待从哪里来，实际芯片的耗时还得测量。</p>
+</section>
+<SilverTable part="bronze" en={Astro.props.en}/>
+<SilverTable part="cranes" en={Astro.props.en}/>
+<SilverTable part="press" en={Astro.props.en}/>
+<SilverTable part="paths" en={Astro.props.en}/>
+<SilverTable part="slate" en={Astro.props.en}/>
+<SilverTable part="herbarium" en={Astro.props.en}/>

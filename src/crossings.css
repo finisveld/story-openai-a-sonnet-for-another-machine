@@ -1,0 +1,17 @@
+.passage-art{isolation:isolate;position:relative;overflow:hidden;display:grid;place-items:center;background:#eee4ce;color:#312c21;min-height:68svh}
+.passage-track:is([data-passage="1"],[data-passage="4"],[data-passage="6"]) .passage-art{color:#ffedc2;background:#102523}
+.passage-art img,.passage-art:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.77}
+.passage-art:after{content:"";z-index:-1;background:linear-gradient(0deg,#f4ead2 1%,#f7e9cbce 24%,transparent 70%);opacity:.98}
+.passage-track:is([data-passage="1"],[data-passage="4"],[data-passage="6"]) .passage-art:after{background:linear-gradient(0deg,#0c211f 1%,#0c211fe0 25%,transparent 74%)}
+.passage-art svg{width:min(92%,122svh);position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);overflow:visible;filter:drop-shadow(0 1px 5px #b0966e45)}
+.passage-art path{stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.passage-art path:nth-child(3){stroke:#af402c;stroke-width:2.8}
+.passage-art figcaption{position:absolute;bottom:12%;text-align:center;display:grid;justify-items:center;gap:2.2svh;width:min(85vw,38rem);font:400 clamp(19px,2.35vw,37px)/1.6 var(--song);letter-spacing:.09em;text-wrap:balance}
+.passage-art figcaption i{display:grid;place-items:center;width:1.68em;height:1.8em;background:#943824;color:#f6e7c7;outline:1px solid #f3cc97;outline-offset:-3px;font:600 clamp(16px,1.6vw,25px)/1 var(--song);transform:rotate(-4deg);letter-spacing:0}
+:lang(en) .passage-art figcaption{letter-spacing:0;line-height:1.25;font-style:italic}
+@media(max-width:540px){.passage-art svg{width:123%;top:39%}.passage-art img{object-position:60% 50%}.passage-art figcaption{bottom:15%}}
+@media(max-height:520px){.passage-art{min-height:100svh}.passage-art figcaption{bottom:6%}.passage-art figcaption i{display:none}}
+
+[data-pan] .passage-art img{transform-origin:0 0;max-width:none;opacity:1}
+[data-pan] .passage-art:after{background:linear-gradient(0deg,#f3e8cf 0%,#f3e8cfed 16%,#f5ead2a8 32%,transparent 55%)}
+.passage-track[data-pan="strings"] .passage-art:after{background:linear-gradient(0deg,#0c211f 0%,#0c211fd9 23%,transparent 56%)}

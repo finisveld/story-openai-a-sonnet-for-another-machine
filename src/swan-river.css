@@ -1,0 +1,270 @@
+/* The host owns the track height, sticky positioning and clock. */
+.class-trip[data-motion="swans"] > .class-stage {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  margin: 0;
+}
+
+[data-motion="swans"] .sr-page {
+  --sr-paper: #f8f5ea;
+  --sr-red: #ad4026;
+  --sr-ink: #172f26;
+  --sr-gilt: #edc882;
+  --sr-type: var(--song, 'Songti SC', 'Noto Serif CJK SC', serif);
+  --sr-latin: var(--roman, 'Baskerville', 'Times New Roman', serif);
+  container: swan / size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100vh;
+  height: 100svh;
+  background: #091f30;
+  color: var(--sr-paper);
+  font-family: var(--sr-type);
+  text-align: left;
+  text-transform: none;
+  writing-mode: horizontal-tb;
+}
+
+[data-motion="swans"] .sr-page:lang(en) { font-family: var(--sr-latin); }
+
+/* The print bleeds outside the viewBox. Its centre is the registration point
+   for the swan; the hills, cloth and shore can extend into either margin. */
+[data-motion="swans"] .sr-print {
+  display: block;
+  position: absolute;
+  left: 62%;
+  top: 51%;
+  width: min(100cqw, 190cqh);
+  height: auto;
+  aspect-ratio: 8 / 5;
+  max-width: none;
+  max-height: none;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+[data-motion="swans"] .sr-ground,
+[data-motion="swans"] .sr-ground::before,
+[data-motion="swans"] .sr-frame {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+[data-motion="swans"] .sr-ground {
+  background:
+    linear-gradient(90deg, #061924f5, #081f2bef 12%, #071d2cb8 27%, #071e2a00 46%),
+    linear-gradient(0deg, #091b25a3, transparent 17%, transparent 84%, #0215245e);
+  box-shadow: inset 0 0 0 clamp(5px, 1.05cqmin, 14px) var(--sr-paper);
+}
+
+[data-motion="swans"] .sr-ground::before {
+  content: '';
+  background-image: var(--fibre, none), repeating-linear-gradient(118deg, #55371b24 0 0.7px, transparent 0.9px 3.6px);
+  mix-blend-mode: multiply;
+  opacity: .51;
+}
+
+[data-motion="swans"] .sr-frame {
+  inset: clamp(12px, 2.25cqmin, 30px);
+  border: 1px solid #f5d4948a;
+  color: var(--sr-gilt);
+}
+
+[data-motion="swans"] .sr-frame svg {
+  position: absolute;
+  width: clamp(28px, 7.6cqmin, 90px);
+  height: auto;
+}
+
+[data-motion="swans"] .sr-frame svg:nth-child(1) { left: -1px; top: -1px; }
+[data-motion="swans"] .sr-frame svg:nth-child(2) { right: -1px; top: -1px; transform: scaleX(-1); }
+[data-motion="swans"] .sr-frame svg:nth-child(3) { right: -1px; bottom: -1px; transform: scale(-1); }
+[data-motion="swans"] .sr-frame svg:nth-child(4) { left: -1px; bottom: -1px; transform: scaleY(-1); }
+
+[data-motion="swans"] .sr-copy {
+  position: absolute;
+  top: 43%;
+  left: 5.6%;
+  transform: translateY(-50%);
+  width: 28.6%;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 4px #021019ba;
+  text-wrap: balance;
+}
+
+[data-motion="swans"] [data-sr-caption][hidden] { display: none; }
+
+[data-motion="swans"] .sr-folio {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin-bottom: min(1.5cqw, 2.8cqh);
+  color: var(--sr-gilt);
+  font: 400 clamp(16px, min(2cqw, 3.55cqh), 34px)/1 var(--sr-latin);
+  letter-spacing: .06em;
+}
+
+[data-motion="swans"] .sr-folio svg { width: 2.85em; height: .8em; }
+[data-motion="swans"] .sr-folio svg:last-child { transform: scaleX(-1); }
+
+[data-motion="swans"] .sr-title,
+[data-motion="swans"] .sr-copy p {
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  color: inherit;
+  font-family: inherit;
+  text-indent: 0;
+  text-align: inherit;
+  white-space: normal;
+  text-wrap: balance;
+}
+
+[data-motion="swans"] .sr-title {
+  font-weight: 500;
+  font-size: min(4.45cqw, 8.7cqh);
+  letter-spacing: .035em;
+  line-height: 1.19;
+}
+
+[data-motion="swans"] .sr-title.sr-long { font-size: min(3.37cqw, 7.5cqh); }
+[data-motion="swans"] .sr-title:lang(en) { font-weight: 400; line-height: 1.05; letter-spacing: -.025em; }
+
+[data-motion="swans"] .sr-copy p {
+  margin-top: min(1.8cqw, 3.2cqh);
+  font-size: clamp(14px, min(1.48cqw, 2.7cqh), 27px);
+  font-weight: 400;
+  letter-spacing: .048em;
+  line-height: 1.7;
+}
+
+[data-motion="swans"] .sr-copy p:lang(en) { line-height: 1.45; letter-spacing: .005em; }
+
+/* A string of intaglio seals. Keep their footprints, including the line of
+   instructions, identical when the director starts or the controls detach. */
+[data-motion="swans"] .sr-register {
+  --sr-seal: clamp(44px, min(5.25cqw, 8.55cqh), 82px);
+  --sr-gap: clamp(12px, 1.65cqw, 32px);
+  position: absolute;
+  left: 5.6%;
+  bottom: 7.8%;
+  display: grid;
+  grid-template-columns: repeat(3, var(--sr-seal));
+  gap: clamp(6px, 1.34cqh, 16px) var(--sr-gap);
+  align-items: start;
+  justify-content: start;
+}
+
+[data-motion="swans"] .sr-register::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--sr-seal) / 2);
+  right: calc(var(--sr-seal) / 2);
+  top: calc(var(--sr-seal) / 2);
+  border-top: 1px solid #ddb26c;
+}
+
+[data-motion="swans"] [data-sr-seal] {
+  all: unset;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: var(--sr-seal);
+  height: var(--sr-seal);
+  color: var(--sr-gilt);
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-motion="swans"] [data-sr-seal] svg { width: 100%; height: 100%; display: block; }
+[data-motion="swans"] .sr-imprint { fill: var(--sr-ink); }
+[data-motion="swans"] [data-sr-seal]:disabled { cursor: default; }
+[data-motion="swans"] [data-sr-seal]:enabled:hover,
+[data-motion="swans"] [aria-pressed="true"][data-sr-seal] { color: var(--sr-paper); }
+[data-motion="swans"] [aria-pressed="true"] .sr-imprint { fill: var(--sr-red); stroke: var(--sr-gilt); stroke-width: 2.6; }
+[data-motion="swans"] [data-sr-seal]:focus-visible { outline: 2px solid var(--sr-paper); outline-offset: 3px; }
+
+[data-motion="swans"] .sr-register span {
+  grid-column: 1 / -1;
+  text-align: center;
+  line-height: 1.35;
+  font-size: clamp(12px, min(1.05cqw, 2cqh), 18px);
+  letter-spacing: .18em;
+  color: var(--sr-paper);
+  text-shadow: 0 1px 3px #021620;
+}
+
+[data-motion="swans"] .sr-register span:lang(en) { letter-spacing: .04em; font-style: italic; }
+[data-motion="swans"] [data-sr-seal]:disabled ~ span,
+html.recording [data-motion="swans"] .sr-register span,
+html.directing [data-motion="swans"] .sr-register span { visibility: hidden; }
+
+/* Portrait: move the type into the negative space in the sky. The shorter
+   dimension limits the zoom, not an object-fit crop through the neck. */
+@container swan (aspect-ratio < 6/5) {
+  [data-motion="swans"] .sr-print { left: 50%; top: 55%; width: min(178cqw, 119cqh); }
+  [data-motion="swans"] .sr-ground {
+    background: linear-gradient(180deg, #061a29f5, #081f2bcb 19%, #061a2a00 40%, #061a2a00 72%, #061a29dc 91%, #081a28);
+  }
+  [data-motion="swans"] .sr-copy {
+    top: 6.1%;
+    left: 7%;
+    width: 86%;
+    transform: none;
+    text-align: center;
+  }
+  [data-motion="swans"] .sr-folio {
+    justify-content: center;
+    font-size: clamp(15px, 2.7cqh, 27px);
+    margin-bottom: min(2.3cqw, 1.32cqh);
+  }
+  [data-motion="swans"] .sr-title { font-size: min(11cqw, 5.85cqh); }
+  [data-motion="swans"] .sr-title.sr-long { font-size: min(9cqw, 5.3cqh); }
+  [data-motion="swans"] .sr-title:lang(en) { font-size: min(9.6cqw, 5.2cqh); }
+  [data-motion="swans"] .sr-title.sr-long:lang(en) { font-size: min(7.15cqw, 4.25cqh); }
+  [data-motion="swans"] .sr-copy p {
+    max-width: 28em;
+    margin: min(2.9cqw, 1.65cqh) auto 0;
+    line-height: 1.5;
+    font-size: clamp(14px, min(4.35cqw, 2.3cqh), 23px);
+  }
+  [data-motion="swans"] .sr-register {
+    --sr-seal: clamp(44px, min(15cqw, 7.8cqh), 62px);
+    --sr-gap: min(5cqw, 24px);
+    bottom: 5.55%;
+    left: min(50%, calc(100% - 74px - 1.5 * var(--sr-seal) - var(--sr-gap)));
+    transform: translateX(-50%);
+  }
+  [data-motion="swans"] .sr-register span { font-size: clamp(12px, 1.75cqh, 16px); }
+}
+
+/* A narrow folio shows only x=351…1249. Bring the far candlestick
+   forward into the space below the bill and keep the whole rim in print. */
+@container swan (aspect-ratio < 4/5) {
+  [data-motion="swans"] .sr-short { display: none; }
+  [data-motion="swans"] .sr-tall { transform: translate(465px, 186px) scale(.92); }
+  [data-motion="swans"] .sr-far { transform: translate(1128px, 361px) scale(.68); }
+  [data-motion="swans"] .sr-dish { transform: translateX(-98px); }
+}
+
+@container swan (width < 366px) and (height < 641px) and (aspect-ratio < 4/5) {
+  [data-motion="swans"] .sr-copy { top: 5.5%; }
+  [data-motion="swans"] .sr-title:not(.sr-long):lang(en) { font-size: 8.1cqw; }
+  [data-motion="swans"] .sr-copy p:lang(en) { line-height: 1.35; font-size: 13.5px; }
+}
+
+@container swan (height < 480px) and (aspect-ratio >= 6/5) {
+  [data-motion="swans"] .sr-copy { top: 41%; width: 30%; }
+  [data-motion="swans"] .sr-copy p { line-height: 1.3; font-size: 13px; }
+  [data-motion="swans"] .sr-register { bottom: 6%; }
+}

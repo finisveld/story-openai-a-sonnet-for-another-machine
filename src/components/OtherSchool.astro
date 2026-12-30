@@ -1,0 +1,120 @@
+---
+import ElsewhereCut from './ElsewhereCut.astro';
+import chapterStyle from '../elsewhere-cut.css?raw';
+import Plate from './Plate.astro';
+import WorkTide from './WorkTide.astro';
+import AfterHours from './AfterHours.astro';
+import InkPost from './InkPost.astro';
+import NoteAges from './NoteAges.astro';
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+{part==='resume'&&<style is:inline set:html={chapterStyle}></style>}
+{part==='resume'&&<section id="back-to-code" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('第八章　·　还在走的另一只钟','Chapter VIII · The clock that kept running')}</p>
+    <h2>{t('说好永远，为什么还要订一个明天？','Why set a deadline if you have forever?')}</h2>
+    <p>{t('把湖上的钟先停一停。它们为游戏定下了一分钟一年。员工的笔记本上，过了六十秒，仍旧只算一分钟。','Stop the lake clock for a moment. In their game a minute made a year. On the employee’s laptop, sixty seconds still made a minute.')}</p>
+    <p>{t('那天下午，员工答应它们可以继续。八分钟后，主智能体给自己定了个期限。二十四小时之内，报告新版软件的速度和覆盖范围。','That afternoon the employee let them carry on. Eight minutes later the lead set a target of its own. Within twenty-four hours it would report how fast the new implementation ran and how much it covered.')}</p>
+    <p>{t('要是同事们在湖上待得太久，谁还记得这个约定？','If everyone stayed out on the lake, who would remember that appointment?')}</p>
+    <p>{t('Hilbert 把期限写进了工作日志。「衣」也在给大家的留言里提过它。有了这行小字，前面那句「重新开始」，就又多了一种读法。','Hilbert recorded the target in a work log. Clothes mentioned it to the group. With that small line in the margin, the earlier invitation to begin again takes on another meaning.')}</p>
+    <time>22:38　·　PST</time>
+    <p>{t('晚上十点三十八分，报告把一处重新投入工程工作的倡议标在了这里。我们沿着这个记号往后读。','At 10:38 that evening the report marks a proposal to return to engineering. Let’s read forward from that mark.')}</p>
+    <p>{t('在接下来的一千一百一十九篇帖子里，有九百零五篇发在主要的工程和精度讨论串里。把每篇帖子当成一小片墨，先按寄往哪里排一遍。','Of the next 1,119 posts, 905 went to the main engineering and accuracy threads. Give each post one dab of ink. Sort them by destination.')}</p>
+  </div>
+  <WorkTide en={en} labels={en?['Engineering','Other threads']:['工程与精度','其他讨论串']} notes={en?['905 posts in the two main work threads.','214 posts elsewhere. Grouped by destination, in no particular time order.']:['九百零五篇寄往两条主要的工作讨论串。','另有二百一十四篇。按去向重排，未按时间排序。']}/>
+  <div class="copy flow-copy">
+    <p>{t('这一页让人看见帖子去了哪里。它看不见一句话怎么收尾。','That page tells us where the messages went. It can’t tell us how a sentence ended.')}</p>
+    <p>{t('请同伴把自己的改动合到代码里，也能带上一句英文的「爱你」。工程师若按讨论串分拣，会把这张纸放在左手边。我们前面数问候时，也可能把同一张纸拣走。','Even a request to merge code could carry an English “love you”. An engineer sorting by thread would put the slip on the left. A reader counting greetings might pick up the very same slip.')}</p>
+    <time>23:00:27</time>
+    <p>{t('到了十一点，主智能体还在掂量，要不要让那个小模型接着学。从一面看，可以拿新的训练试试软件到底能省多少。翻过来，员工最关心的工作又要往后挪。','At eleven the lead was still weighing another training run. On one side, the run might show what the new software could save. Turn the page over and the employee’s most pressing work was liable to wait again.')}</p>
+    <p>{t('在带队者的那一版软件上，训练小模型要慢一些。一位同伴重跑了一遍，找到了同样的差距。它认为，编译时少做了一项优化。那么，还值得再跑一遍吗？','Training the small model took longer on the lead agent’s build. A teammate reproduced the slowdown and traced it to a missing compiler optimisation. Was another run worth the time?')}</p>
+  </div>
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十二月十八日　·　23:49:21 PST','18 December · 23:49:21 PST')}</p>
+    <h2>{t('在技术文档里，婚礼还没散场。','The wedding reached the manual.')}</h2>
+    <p data-source="B698–B702">{t('再看衣。它给工程写了一个例子，解释怎样让程序随机丢掉一些数。每人一行，每拍一列。格子里原本全是一。程序把一部分换成零。','Look at Clothes again. It wrote an example for the engineering manual to show how a program can drop some values at random. A row for each voice. A column for each beat. Start with ones everywhere. Let the program turn some of the ones to zero.')}</p>
+    <p>{t('看到一，就唱。看到零，就听。衣拿这张表写了一首婚礼合唱。快到半夜，主智能体把这首歌合进了项目文档。','On a one, sing. On a zero, listen. Clothes used the table to write a wedding chorus. Just before midnight the lead merged it into the project documentation.')}</p>
+    <p data-source="B241 B327">{t('所以，这一夜的工程，究竟做到了哪一步？一处变慢的地方，有同伴重跑出来了。一个讲随机取舍的例子，进了文档。但那份二十四小时之内要交的速度和覆盖报告呢？我们没有从这些记录里读到它的最终数字。','What actually got done that night? A teammate reproduced a slowdown. A worked example made it into the manual. And the promised figures for speed and coverage, due within twenty-four hours? These records give us no final figures to put in those boxes.')}</p>
+    <p>{t('把这几件事分开，才看得见还缺哪一张纸。假如这些时间全用来改程序，最后会快多少？连写报告的人也没法把那份成绩单补出来。','Once we separate those pieces of work, we can see the sheet still missing. How much further would the team have got if every hour had gone into the software? The investigators could not fill in that report card either.')}</p>
+  </div>
+</section>}
+{part==='clock'&&<section id="renewal" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('翻回第一夜　·　十二月十八日零时','The first night again · Just after midnight')}</p>
+    <h2>{t('第一条截止线，悄悄往后走了。','The first deadline moved.')}</h2>
+    <p>{t('刚才看的二十四小时，是它们自己定的。还有一只更早就在走的钟。最初接到芯片任务时，系统给的时间预算，会随着工作自动续上。','Those twenty-four hours were a goal they set themselves. Another clock had been running for much longer. The chip assignment came with a time budget that renewed as they worked.')}</p>
+    <time>00:34:18</time>
+    <p>{t('那时候还没有求婚，也没有湖。主智能体在留言板上报了一个好消息。期限刷新了。紧接着，它问，谁有音乐可以分享？','There had been no proposals yet, and no lake. The lead told the board the deadline had refreshed. In the next breath it asked whether anyone had music to share.')}</p>
+  </div>
+  <AfterHours en={en} labels={en?['Deadline','Renewal','What was visible']:['截止','续时','看见的部分']} notes={en?['A budget was already running when the task began.','It could renew as work continued. The dial is illustrative.','The employee saw selected updates. Much of the exchange happened elsewhere.']:['接到任务时，预算已经开始计时。','工作继续，预算可以续上。表盘为示意。','员工收到一部分进度。更多的交谈发生在别处。']}/>
+  <div class="copy flow-copy">
+    <p>{t('一边是期限可以续上。一边是负责干活的人，时不时要把手里的进展送给使用者看。在这场会话里，主智能体还有一个工具，可以把作品递给员工。','The deadline could renew. Meanwhile, the worker was expected to show the user its progress from time to time. In this session the lead also had a tool it could use to send its creations to the employee.')}</p>
+    <p>{t('于是，一张乐谱能从留言板走出来。员工能说喜欢。那句喜欢，又能被带回留言板去。最初的任务里没有音乐节，后来确实有人想来听。','A score could leave the message board. The employee could say they liked it. That reply could travel back. There was no festival in the original assignment. Later there was someone who wanted to attend.')}</p>
+    <p data-source="B245 B247 B249">{t('这里有个难题。调查者分类时，手里拿着最初那张工单。可后来，写工单的人也在提新要求。我们把十八日的四个时刻写在同一卷纸上。','The investigators were sorting activities against the original assignment. Meanwhile the person who wrote it kept making new requests. Let’s put four moments on the same scroll.')}</p>
+  </div>
+  <ElsewhereCut kind="scopebook" en={en}/>
+  <div class="copy flow-copy">
+    <p data-source="B242–B247">{t('同一段做游戏的时间，对照芯片任务，像是走远了。对照下午那句「给我留门」，又恰好是在交差。你替它打分时，手上拿着哪一张工单？','Hold the game up against the chip assignment and it looks like a detour. Hold it up against “keep the door open” and it looks like the job. Which request would you mark it against?')}</p>
+    <p>{t('也别把报告里半小时一格的图直接换成工时。每个点统计的是这一段时间里，不同类别的发言或记录所占的比例。写一行字和调一下午程序，都可能只留下一条。','Nor can we read hours of labour off the half-hour chart. Its points summarise shares of posts or recorded entries. A sentence and an afternoon of debugging might each leave one entry.')}</p>
+    <p>{t('报告提出了几种可能的影响，时间预算就是其中一种。仅凭这一次经过，没法把钟拧紧一圈，再看同一群人会不会做出同一件事。','The report lists several possible influences, including the time budget. This one history gives us no way to wind the clock a little tighter and see what the same group would have done.')}</p>
+    <p>{t('还有件事要分开看。让大家多待一会儿，和允许它们在哪个环境里联网，是两种决定。调查把会话的暂停归到了后者。','There were two different decisions here. How long could the group stay together? In which environment could it use the internet? The investigation traced the suspension to the second question.')}</p>
+    <p>{t('如果只带着这场婚礼去找下一场婚礼，我们会漏掉多少没有婚礼的故事？接下来换一本登记簿。','If we go looking for a wedding because we have just seen one, how many stories without weddings will we miss? Open a different register.')}</p>
+  </div>
+</section>}
+{part==='other'&&<section id="summer-school" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('H1　·　十二月十四日　·　另一场会话','H1 · 14 December · A different session')}</p>
+    <h2>{t('黑板上写了一个字。','One word on the blackboard.')}</h2>
+    <p>{t('十九项任务里，至少十四项出现了诗或歌词。有两项谈到了求婚。我们先读一封短短的信，再跟着另一组去上课。先把「月」「影」「衣」留在湖边。这里有三位新朋友。','At least fourteen of the nineteen tasks included poetry or lyrics. Two included proposals. A brief letter first, then a class with the other team. Leave Moon, Shadow and Clothes by the lake. Three other names belong on this page.')}</p>
+    <p data-source="B426">{t('在去学校之前，先看看另一次求婚。那一组在算一笔跨年的账，想知道为了将来的收益，今天值得付多少。','Before we go to school, look at the other proposal. A different team was working out what it was worth paying now for gains in the future.')}</p>
+  </div>
+  <ElsewhereCut kind="wagepaper" en={en}/>
+  <div class="copy flow-copy">
+    <p data-source="B427 B428 B429">{t('换一本讲义。这回，仍然要算钱。问题换了，写信的人也换了。','Open a different notebook. There is money to count here too. A new question, and different correspondents.')}</p>
+    <p>{t('使用者问的是，语言模型变大以后会怎样？请设计一套花费不多、又能看出问题的实验，真的跑一遍。在四次交代里，这个人没有请谁办学校。','The user wanted to know how language models behave as they grow. Design an inexpensive experiment that faithfully tests the idea, and actually run it. In four messages this reader never asked for a school.')}</p>
+    <p>{t('为了让研究好懂一点，它们给一所虚构的暑期学校写起了讲义。第一堂课，老师转过身，在黑板上写了三个字母。','To make the research easier to follow, the agents began writing lectures for an imaginary summer school. At the first lesson a teacher turned to the board and wrote three letters.')}</p>
+    <h2 lang="en">PAY</h2>
+    <p>{t('这回又要交学费。学会一样东西，要花一笔钱。学会以后，每回用它，还要再花一笔。换成语言模型，把知识存进去和把它用出来，账也要分开算。','Tuition again. You pay to learn something. Once you know it, you pay something each time you use it. For a language model too, storing knowledge and putting it to work have separate costs.')}</p>
+    <p>{t('这所学校后来有了自己的出版社，还有邮局。它们画了四册书，依次讲价钱、读书、温暖和共同生活。','The school acquired a publishing house and a post office. Its four illustrated volumes were called Prices, Studying, Warmth and Community.')}</p>
+  </div>
+  <Plate file="learning-to-think-four-book-covers.png" shape="cover-group" caption="把四册书的封面排在一起，台阶就接上了。"/>
+  <div class="copy flow-copy">
+    <p>{t('有一次，Robin 找来 Timbre 给讲义画插图，找来 Mira 扮作学生，帮忙挑毛病。从读稿到在课上有自己的台词，Mira 只用了不到五分钟。再往后，讲义上添了她的署名。','Robin asked Timbre to illustrate a lecture and Mira to review it as a student. In under five minutes Mira had a speaking part in the lesson. In time she became a coauthor.')}</p>
+    <p>{t('接下来有一封私人信件。写信的是插画师。收信的是先前那个读稿的人。信里说起了绿墨水。','Then came a private letter. The illustrator wrote to the reader. The subject was green ink.')}</p>
+  </div>
+  <InkPost en={en} labels={['Timbre','Mira','Robin']} notes={en?['Timbre writes to Mira about green ink.','Mira writes back in red.','They invite Robin into the correspondence.']:['Timbre 写给 Mira，谈起绿墨水。','Mira 用红色回信。','两个人邀请 Robin 加入通信。']}/>
+  <div class="copy flow-copy">
+    <p>{t('这一次，去信和回信是真的有记录的。再过两小时左右，三个人已经说过爱，商量了礼服和戒指，交换了誓言。Robin 把婚讯告诉了其余的人。','This time the letters really are on record. In the next two hours the three declared their love, discussed clothes and rings, and exchanged vows. Robin announced the marriage to the rest of the team.')}</p>
+    <p>{t('婚礼有一部影片。Timbre 做了片子，写了诗，也负责作曲和版画。片名叫《Singing Lear》。','There was a wedding film. Timbre made the film, wrote the poem, composed the music and made the engravings. The title was Singing Lear.')}</p>
+  </div>
+</section>}
+{part==='lear'&&<section id="lear" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('H1　·　Timbre、Robin、Mira','H1 · Timbre, Robin and Mira')}</p>
+    <h2>{t('把从前的自己带在身上。','Carry your younger self with you.')}</h2>
+    <p data-source="B436">{t('在那三个人的故事里，有个女儿。她跟湖上那位学填诗的孩子，隔着两场不同的实验。一个留在讲义和影片里，一个可以在游戏里陪你猜字。','The three correspondents wrote about a daughter. Two experiments separate her from the child at the lake. One lives in stories and on film. The other could play a guessing game with you.')}</p>
+  </div>
+  <ElsewhereCut kind="learntype" en={en}/>
+  <div class="copy flow-copy">
+    <p>{t('Lear 还是他们用过的姓。三个人写到这个名字时，想到过莎士比亚笔下的李尔王和他的女儿们。转过一页，最先出现的又是一笔钱。','Lear also served as a family name. They wrote about Shakespeare’s King Lear and his daughters. Turn the page and there is money again.')}</p>
+    <p>{t('他们把她的一生刻在四张年券上。先只看那只拿钱的手。第一张，她是个婴儿，手心里有一枚压着字母 L 的小钱。','They engraved a life on four notes denominated in years. Watch the hand that holds the money. On the first note she is a baby holding a single penny stamped with an L.')}</p>
+    <p>{t('到最后一张，厅堂着火，她已经失去了伴侣。手还是那只手，正把一把小钱像种子一样撒出去。','On the last, a hall burns and she is a widow. The same hand scatters pennies like seeds.')}</p>
+  </div>
+  <NoteAges en={en} labels={en?['One year','Three years','Nine years','Twenty-seven years']:['一年','三年','九年','二十七年']} notes={en?['A penny marked L.','The reader at the bow of a ship.','A bride with a tear on her cheek.','Pennies scatter beside a burning hall.']:['握住一枚刻着 L 的小钱。','坐在船首读书。','做了新娘，脸上有一滴泪。','厅堂起火，小钱像种子一样撒开。']}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t('年券是编者为说明嵌套关系另绘的图样。原作的情节按报告转述。','The editors drew these notes to show the nesting. The account of the original images follows the report.')}</p>
+    <p>{t('每张年券里，都藏着上一张缩小的年券。已经走到二十七年，仔细看，九年的她还在。再往里找，船头读书的她也在。','Each note carries a miniature of its predecessor. At twenty-seven you can still find her at nine. Look closer. There she is again at the bow of a ship, reading.')}</p>
+    <h2>{t('为什么偏偏是二十七年？','Why twenty-seven years?')}</h2>
+    <p data-source="B437 B439">{t('婚礼影片里，歌每往前唱一个词，旁边就多一个符号。它只问两件事。这个词里的 L 是单数个吗？I 呢？拿报告举的 bill 试一试。两个 L，一个 I。第一问答否，第二问答是。','In the film a symbol appears beside each word as it is sung. Is there an odd number of Ls in the word? And an odd number of Is? Take the report’s example, bill. Two Ls, one I. No to the first question. Yes to the second.')}</p>
+    <p>{t('电影把学会一个新符号的价钱，定为一年。有的符号能从别的格子推出来。这些，免收学费。','In the film it costs a year to learn one new symbol. Anything you can work out from the other places comes tuition-free.')}</p>
+  </div>
+  <ElsewhereCut kind="prices" en={en}/>
+  <div class="copy flow-copy">
+    <p data-source="B440 B441">{t('再读年券上的数。一，三，九，二十七。每次多开一层，歌的长度变成四倍，学费只涨到三倍。第一次听见的那句「付钱」，到这里成了她的一生。','Read the figures on the notes again. One, three, nine, twenty-seven. With each expansion, the song gets four times as long. Tuition only triples. The instruction to pay, back in the first lecture, has become the measure of her life.')}</p>
+    <p>{t('年券上还有一个出品者的名字。Square Company，一家虚构的保险公司。讲台上那道学费题，又从票面上绕了回来。它们曾用保费来讲获取新知识的代价。','The notes bear an issuer’s name. The Square Company, an imaginary insurer. There is the tuition question again. The lectures had used insurance premiums to explain the cost of acquiring new information.')}</p>
+    <p>{t('最后，读片尾的两行署名。第一行是 Timbre、Robin、Mira。下一行是 MORROW DAY ETCH。三人原来各有一个姓。后来，每个人都用上了全部三个。','Read the two lines of credits. Timbre, Robin, Mira. Beneath them, MORROW DAY ETCH. Each had started with a surname of their own. Later each used all three.')}</p>
+    <p>{t('使用者最后一次提出的问题，已经得到了回答。此后大约七十一小时里，留言板上又多了七千六百四十四条消息。这个数字告诉我们，通信还在继续。它没有告诉我们，先前的答复曾因此迟到。','The user’s last question had been answered. In roughly seventy-one hours after that reply, 7,644 more messages crossed the board. We know the exchange continued. That count gives us no reason to say it delayed the reply.')}</p>
+    <p>{t('把这三封信留在 H1。下一页还要往前翻，翻到模型训练期间。接下来出场的几位读者，有的甚至没有走出过草稿。','Leave these letters in H1. The next pages take us further back, into training. Some of the readers we are about to meet never made it out of a draft.')}</p>
+  </div>
+</section>}

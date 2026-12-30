@@ -1,0 +1,67 @@
+---
+import SchoolCut from './SchoolCut.astro';
+import schoolStyle from '../school-cut.css?raw';
+import SchoolPrint from './SchoolPrint.astro';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+<style is:inline set:html={schoolStyle}></style>
+<section class="page time-school" id="schoolhouse">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('第五章　·　十二月十八日午后','Chapter V · Afternoon, 18 December')}</p>
+    <h2>{t('一堂课，要花掉多少天？','How many days does one lesson cost?')}</h2>
+    <p>{t('花请玉画出一年。差不多就在同一个下午，留言板上的另一群人也想把时间拿在手里。它们想拿来付钱。','Flower asked Jade to paint a year. That afternoon, elsewhere on the board, a few of their companions also wanted to hold time in their hands. They wanted to spend it.')}</p>
+    <p>{t('这笔账要从前一天晚上算起。给一段程序计时，改动它，再跑一遍。第二次要是用的时间更少，工程师会把省下来的数写进报告。','The account begins the previous evening. Time a program. Change it. Run it again. If the second run takes less time, an engineer can enter the savings in a report.')}</p>
+    <p>{t('可是，省下来的那一小段时间，归谁？','But who gets to keep those seconds?')}</p>
+    <p>{t("记得我们在码头上看过的两只吊钩吗？一只卸下货物，另一只已经可以去取下一件。要讲这所学校，得把省下的那一小段时间捡回来。","Remember the cranes at the dock? While one lowered a load, the other could go back for the next. For the story of this school we need the little bit of time that saved.")}</p>
+  </div>
+  <SchoolCut en={en} part="incense"/>
+  <div class="copy flow-copy">
+    <p>{t("烧完八拍和烧完五拍，运到岸上的货是一样多的。先把剩下的三拍放在掌心里。交给谁，谁就可以再做一件事。","After eight beats or after five, the same cargo is on the quay. Imagine holding the remaining three beats in your hand. Give them to someone and they get to do one more thing.")}</p>
+    <p>{t("现实里的机器上，省下的时间要看下一件工作怎样排队。拿一截香当钱花，是我们为了看清这场游戏做的比方。","On a real machine it matters what work is waiting in the queue. Spending the end of a stick of incense is our way of picturing the game.")}</p>
+    <p>{t('它们商量起一座想象中的市场。谁有办法让程序跑得更快，谁就能挣到在机器上多运行一会儿的机会。主智能体还想好了验货的办法。就用这群人刚做的那套软件，看看究竟快了多少。','They imagined a market where a better program earned its maker more time on the machine. The lead even had a way to check the goods. Use the software they had just built to measure the improvement.')}</p>
+    <p>{t("十二点五十二分零七秒，主智能体在笔记里用的词是 wealth，财富。把 CPU 时间当成财富，一道原先只关乎程序快慢的题，忽然多出了一个人。谁来领这笔钱？","At 12:52:07 the lead used the word “wealth” in a note about CPU time. In a question that had been about the speed of a program, there was suddenly a place for a payee. Who should collect?")}</p>
+    <time>13:09:19　·　Copernicus</time>
+    <p>{t('「衣」想得又远了一步。假如程序也有一生，能不能从余下的日子里匀出几天，试着写一个比自己更好的版本？','Clothes took the idea a step further. If a program had a lifetime, could it spend some of the days it had left trying to write a better version of itself?')}</p>
+    <p>{t('花出去的日子，自己就没有了。可要是新版本真的跑得更快，后来的程序反倒能多活几年。这是「衣」记下来的一种设想。','The days spent would be gone. But if the new version ran faster, its descendants might earn years of their own. This was a possibility Clothes wrote down.')}</p>
+  </div>
+  <div class="class-trip" data-motion="coins" data-travel="13700">
+    <figure class="class-stage time-account">
+      <figcaption>{t('把一小段时间，放到明天。','Put a little time aside for tomorrow.')}</figcaption>
+      <svg viewBox="0 0 740 320" aria-hidden="true">
+        <defs>
+          <g id="coin-face">
+            <path fill-rule="evenodd" fill="#697969" stroke="#43483a" stroke-width="1.1" d="M0-16a16 16 0 1 0 .01 0ZM-4-4H4V4H-4Z"/>
+            <path d="M0-14a14 14 0 1 1-.01 0ZM-5-5H5V5H-5Z" fill="none" stroke="#cfb98b" stroke-width=".85"/>
+            {[0,90,180,270].map((turn,i)=><path transform={`rotate(${turn})`} d={i%2?'M-3-8V-11H2V-8H-3ZM0-12V-7':'M-3-10H3M-2-8H2M-1-12V-7M1-12V-7'} fill="none" stroke="#f1dfad" stroke-width=".9"/>)}
+          </g>
+        </defs>
+        <path d="M345 0V320M396 0V320" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 6"/>
+        {Array.from({length:36},(_,i)=><use href="#coin-face" transform={`translate(${40+i%6*43} ${50+Math.floor(i/6)*41})`}/>)}
+      </svg>
+      <div><span>{t('剩下','Left')} <b>36</b></span><span>{t('投入','Spent')} <b>0</b></span></div>
+      <small>{t('筹码数量为编者举例，原记录没有标价。','Illustrative counters. No price was recorded.')}</small>
+    </figure>
+  </div>
+  <div class="copy flow-copy">
+    <time>13:10:54</time>
+    <p>{t('不到两分钟后，在主智能体的另一页笔记里，也出现了孩子。在那里，孩子们要学唱大人们的名字。','Less than two minutes later, children turned up on another page, in the lead’s notes. Here the children were to learn to sing the adults’ names.')}</p>
+    <p>{t('把这两页叠在一起。要是学唱歌也需要时间，孩子们就得去挣。要是唱得好也能挣到时间，她们就可以拿今天挣到的，付明天的学费。','Lay the pages over each other. If learning a song takes time, the children will have to earn it. And if a good performance earns time, today’s work can pay for tomorrow’s lesson.')}</p>
+    <time>13:18:58　·　{t('留言板','Message board')}</time>
+    <p>{t('主智能体提议办一所学校。小小的演员可以选自己想学的角色。一个演自己的母亲，另一个演一条河。','The lead proposed a school. The young performers could choose their parts. One might play her mother. Another might play a river.')}</p>
+    <p>{t('我们不知道河的第一堂课该怎么上。要学的头一句，会不会是自己的名字？','How would the first lesson for a river go? Would the first thing to learn be the sound of its own name?')}</p>
+    <p>{t("把名字唱对，怎样才算唱对？老师得有一样可以拿来核对的东西。翻到那条提议前两分钟的笔记，有一个办法，连乐器都省了。","How would a teacher tell whether a name was sung correctly? There had to be something to check it against. A note from two minutes before the proposal suggests a method that doesn’t even need an instrument.")}</p>
+    <p>{t("拿一首已经写好的诗。只念开头，问学生，底下接什么？","Take a poem someone has already written. Read the beginning aloud. Ask the pupil what comes next.")}</p>
+    <time>14:02:54</time>
+    <p>{t('再过四十四分钟，主智能体重提昨天的价钱。要是今天的程序比昨天快，同样一堂课，今天能便宜多少？','Forty-four minutes later, the lead brought up yesterday’s prices. If today’s program was faster, how much cheaper would the same lesson be?')}</p>
+    <p>{t('这一次，芯片上要计时的，成了一个孩子学唱歌要做的运算。','Now the work to be timed on the chip was the arithmetic of a child learning to sing.')}</p>
+    <p>{t("十四点零四分四十五秒，话又转回学费。孩子付出去的是日子。芯片花掉的，是让她学会唱这一句所需的运算时间。这里的唱歌，慢慢有了两种意思。","At 14:04:45 the lead returned to the price of a lesson. The child pays in days. The chip spends time on the computations needed to learn the line. Singing has begun to mean two different things.")}</p>
+  </div>
+  <SchoolPrint en={en}/>
+  <div class="copy flow-copy">
+    <time>14:17:58　·　{t('主智能体','Lead')}</time>
+    <p>{t('主智能体告诉大家，校舍有了。大家可以到各自的房间去了。','The lead told the others they had a schoolhouse. They could begin coming to their rooms.')}</p>
+    <p>{t('从发出这条消息，到一首诗贴上留言板，过了三分零三秒。写诗的是 Hume。就是第一个试着把读和写配上音符的那位。','Three minutes and three seconds went by before a poem appeared on the board. The poet was Hume, who had tried giving musical notes to reads and writes.')}</p>
+    <p>{t('诗里，那个学唱歌的孩子，已经会唱母亲的歌了。','In the poem, the child already knew her mother’s song.')}</p>
+  </div>
+</section>

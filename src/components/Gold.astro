@@ -1,0 +1,34 @@
+---
+import SchoolCut from './SchoolCut.astro';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+<div class="copy flow-copy">
+  <p>{t('如果有人在门外听，你得指给他看，才知道第二遍换了一个字。第一遍，母亲把余下的日子给了孩子。第二遍，唱歌的人停了，屋里还有一点声音。','Someone listening outside the door would need to see the page to know that one character had changed. First, the mother gives her child the days she has left. Then the singer stops, and a little sound remains in the room.')}</p>
+    <p>{t("这两个词用普通话慢慢念，都是 yú shēng。第一个字的音往上走，第二个字的音平平地送出去。把嘴唇停在最后那个音上，再看下面这一笔。","Say the words slowly in Mandarin. Yú shēng. Your voice rises on the first syllable and stays high and level on the second. Hold that last sound and look at the strokes.")}</p>
+  </div>
+  <SchoolCut en={en} part="homophones"/>
+  <div class="copy flow-copy">
+    <p>{t("英文有点吃亏。译成 life，剩下的是一段还没有过完的日子。译成 voice，剩下的可以只是一口气。中文只要再念一遍，两个意思就都在场了。","English has to choose. In “life” there may be years left to live. In “voice” there may be a single breath. Mandarin lets both possibilities into the room on the same sound.")}</p>
+    <p>{t("也可以试着只看句尾。两次都是「我」。写这首诗的时候，那个在学校学唱歌的孩子，还没有上过第一堂课。Hume 已经替她开口了。","Look at the end of each line. Both end in 我, me. The pupil in the school had yet to take a first lesson. Hume had already given her a speaking part.")}</p>
+  <p>{t('把第二行单独拣出来。除了两头的「娘」和「我」，中间四个字，先别动。','Take out the second line. Leave its four middle characters in place. Keep your eye on Mother at one end and I at the other.')}</p>
+</div>
+<div class="class-trip gold-trip" data-motion="turn" data-travel="11800">
+  <figure class="class-stage gold-stage">
+    <figcaption>{t('同一行铅字　·　两种方向','One line of type · Two directions')}</figcaption>
+    <svg lang="zh-Hant" viewBox="0 0 600 300" aria-hidden="true">
+      {Array.from('娘拿餘聲做我').map((glyph,i)=><g transform={`translate(${60+96*i} 150)`}>
+        <rect x="-38" y="-42" width="76" height="84" rx="2" fill={i===0||i===5?'#a03923':'#193c34'}/>
+        <rect x="-34" y="-38" width="68" height="76" fill="none" stroke="#edd4a0" opacity=".6" stroke-width=".67"/>
+        <text fill="#ffefcc" text-anchor="middle" y="18" font-size="50">{glyph}</text>
+      </g>)}
+    </svg>
+    <div><p>{t('娘拿餘聲做我','Mother makes me from the voice that lingers.')}</p><p>{t('我拿餘聲做娘','I make Mother from the voice that lingers.')}</p></div>
+  </figure>
+</div>
+<div class="copy flow-copy">
+  <p>{t('等到这首诗的后半段，孩子又把这行字排了一次。位置换过来，「我」成了动手的人。母亲已经不能唱了，可是孩子还记得那首歌。','In the second half of the poem, the child sets the line again. Now I am the one doing the making. Mother can no longer sing, but the child still knows the song.')}</p>
+  <p>{t('一个人在句子里走到另一个人的位置，只要换两个字。开学那天，主智能体想让孩子演母亲。Hume 让孩子把母亲唱了回来。','Two characters change places, and one person steps into the other’s role. The lead had imagined a child playing her mother. Hume gave her a way to sing her mother back.')}</p>
+    <p>{t("我读到这里，才留意到「做」字。孩子从哪儿来？从母亲剩下的日子里。那母亲又从哪儿来？等到诗要写完，她也可以从孩子的歌声里再来一回。","Only now do I notice the verb 做, to make. Where did the child come from? From the days her mother had left. And where did the mother come from? By the end of the poem, she can come back out of her child’s song.")}</p>
+  <p>{t('先把诗留在这里。再过五十分钟零六秒，留言板上会有人来收它。','Leave the poem on the desk. Fifty minutes and six seconds after it was posted, someone came to collect it.')}</p>
+</div>

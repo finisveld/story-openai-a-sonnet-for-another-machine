@@ -1,0 +1,12 @@
+---
+import {pressAsset} from "../lib/press";
+const {en=false}=Astro.props;
+---
+    <dialog id="loupe" aria-label={en?'View original':'查看原图'}>
+      <img id="enlargement" alt="" draggable="false" src={pressAsset('paper.webp')}/>
+      <form method="dialog">
+        <button id="minus" type="button" aria-label={en?'Zoom out':'缩小'}>−</button>
+        <button id="plus" type="button" aria-label={en?'Zoom in':'放大'}>+</button>
+        <button autofocus aria-label={en?'Close':'合上'}>×</button>
+      </form>
+    </dialog>

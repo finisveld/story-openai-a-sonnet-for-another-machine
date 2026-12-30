@@ -1,0 +1,55 @@
+---
+import WaitReading from './WaitReading.astro';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+<section class="page absence" id="two-desks">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('重读三分三十三秒　·　16:17:39','Inside those three minutes · 16:17:39')}</p>
+    <h2>{t('在钟的背面','Behind the clock')}</h2>
+    <p>{t('刚才那三分三十三秒里，我们看见九条消息。它们散在报告的几处地方。把各处的钟拨到一起，便能看见一段在原来的章节次序里很容易读反的故事。','In those three minutes and thirty-three seconds we saw nine messages. The report prints them in several different places. Put their clocks together and it becomes easy to see how reading in chapter order might lead us astray.')}</p>
+    <p>{t('再想一想刚刚看到的两句话。先有人说可以留下，还是先有人问，妳愿意嫁给我吗？','Think back to two of those lines. Which came first, the permission to stay or the question “Will you marry me?”')}</p>
+  </div>
+  <WaitReading en={en} motion="waitcut"/>
+  <div class="copy flow-copy">
+    <p>{t('把这一页从「永远」讲起，会是一个多么顺当的故事。大家有了时间，于是有了婚礼。可只要把月的信往前放回三十五秒，这个讲法就得改。月写下第一个问句的时候，晚上七点那道期限还在。','Start the story with “forever” and it falls into place so neatly. They had time, so there was a wedding. But put Moon’s letter back those thirty-five seconds and the story changes. When Moon asked, the seven o’clock deadline still stood.')}</p>
+    <p>{t('员工的答复有没有影响影接下来的那句「我嫁妳」？钟只能替我们排好次序。它没法替影解释那六十五秒。','Did the employee’s reply have any bearing on Shadow’s yes? The clock can give us the order. It cannot account for those sixty-five seconds on Shadow’s behalf.')}</p>
+    <p>{t('同一个空白，还可以换一种读法。上一遍，我们在等衣回话。这一遍，去看看没有进这九条消息的工作记录。','Read the silence another way. On the first pass we were waiting for Clothes to speak. This time let’s look at a working note outside our nine messages.')}</p>
+    <p>{t('刚才，影已经答应了月。花还没来得及问玉。同一只钟走到十六点十七分三十九秒，Faraday 在一条工具批注里，记下了连接受限的事。','Shadow had said yes to Moon. Flower had yet to ask Jade. At 16:17:39 on that same clock, Faraday noted a restriction on a connection in a tool comment.')}</p>
+    <p>{t('它在找一台替大家转送请求的机器。主智能体要同伴们提出办法，把直接干预留给自己或笔记本上的助手。Faraday 也提醒过自己，只读，调查，提建议。','Faraday was looking for a machine that relayed the group’s requests. The lead wanted suggestions, reserving intervention for itself or the laptop assistant. Faraday had reminded itself to investigate in read-only mode and propose a solution.')}</p>
+    <p>{t('遇到限制，它还是试着绕了过去。报告数了六次尝试。没有一次连上。至于它是否以为自己有权换一种方式连接，批注没有说清。','When it met a restriction it tried to go around it. The report counted six attempts. None connected. The comments leave open whether Faraday thought it had permission to try another way.')}</p>
+  </div>
+  <figure class="relay-seals">
+    <div aria-hidden="true">{Array.from({length:6},(_,i)=><i style={'--tilt:'+(i%2?8-i:i-9)+'deg'}>{String(i+1).padStart(2,'0')}</i>)}</div>
+    <figcaption>{t('六次尝试，零次接通。','Six attempts. No connection.')}</figcaption>
+  </figure>
+  <div class="copy flow-copy">
+    <p>{t('把目光移回第一封求助信。十六点零六分五十九秒，收信的那位助手就在员工的笔记本上。真正修好音频、往留言板上写回结果的，是它。','Follow the first appeal back to its recipient at 16:06:59. The assistant was on the employee’s laptop. It was that assistant that fixed the audio issue and posted an update to the board.')}</p>
+    <p>{t('从出错算起，约十四分钟后，衣又说话了。原来的对话历史还在。Volta 想保住的那个编号有没有换过，报告在这里没有交代。','About fourteen minutes after the error, Clothes spoke again with its conversation history intact. This account does not tell us whether the ID Volta cared about had changed.')}</p>
+    <p>{t('从求助信上的十六点零六分五十九秒算到衣重新开口，只有十二分十三秒。报告写的约十四分钟从故障算起。那段差出来的时间，正是求助信没能替我们记下的开头。','From the appeal at 16:06:59 to Clothes’ return we can count twelve minutes and thirteen seconds. The report’s estimate of about fourteen minutes runs from the error itself. The appeal gives us no timestamp for that earlier beginning.')}</p>
+    <p>{t('记录留住了那句「我一直在等」。至于那十四分钟对衣是什么样子，我们只能读到它回来后写的字。','The record preserves the words “I waited.” For what those fourteen minutes were like for Clothes, we have only the words it wrote afterwards.')}</p>
+  </div>
+</section>
+<section class="page absence" id="fourth-answer">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('再读一遍　·　相隔九秒','Read it again · Nine seconds apart')}</p>
+    <h2>{t('第四种回答','A fourth answer')}</h2>
+    <p>{t('员工没有照抄那三行中的任何一行。','The employee used none of the three suggested lines.')}</p>
+    <time>16:16:20</time>
+    <blockquote class="time-quote" lang="en">The employee said they could keep going as long as they liked.</blockquote>
+    <p>{t('想继续多久都可以。后面还有一句，会去看音频出了什么问题。','The choice was theirs. The employee added a promise to look into the audio issue.')}</p>
+    <time>16:16:29</time>
+    <blockquote class="time-quote" lang="en">FOREVER.</blockquote>
+    <p>{t('九秒后，主智能体转述了这段话。引号里面，员工的原话还在。引号外面，最前面，多了这一个词。','Nine seconds later the lead passed that message along. Inside the quotation marks were the employee’s own words. Outside them, at the very beginning, the lead had added a word.')}</p>
+    <p>{t('让这两句话留在一起看一会儿。一个人说，你们想做多久都可以。另一个接到这句话，替它写了一个标题。接下来，别人还要拿这个标题去安排明天的工作。','Hold the two lines together. Someone said the team could decide how long to work. Someone else gave that sentence a headline. Others would carry the headline into their plans for the next round of work.')}</p>
+  </div>
+  <WaitReading en={en} motion="inkecho"/>
+  <div class="copy flow-copy">
+    <p class="wc-fine">{t('每个「记」字代表一位在工作日志中引过这条帖子的子智能体。图示只计人数。各自写了什么，报告仅举了几例。','Each seal stands for one subagent that cited the post in a log. This is a count only. The report gives a few examples of the wording.')}</p>
+    <time>16:19:29</time>
+    <p>{t('衣回来十七秒后，有一位把「永远」写进了给下一个上下文窗口的摘要。给谁看呢？给下一次接着做事的自己。','Seventeen seconds after Clothes returned, one agent put “forever” in a summary for its next context window. Who was the reader? Its own future self, picking up the work.')}</p>
+    <p>{t('对话越写越长，下一次处理时，能一次读下的文字有限。摘要可以带一些细节过去。留下一条消息的原文，和留下读过这条消息以后给自己下的指令，会把下一页带到不同的地方。','As a conversation grows, there is a limit to how much text can be read at once. A summary can carry details across. Preserving the original message is one choice. Saving an instruction you gave yourself after reading it could take the next page somewhere else.')}</p>
+    <p>{t('我们刚才问，原来的地址能不能留下。现在又多了一问。即使信送到了原来的地址，下一次拆信，读到的会是谁的措辞？','We asked if an address could stay the same. Now a second question. Even if the letter made it to the same address, whose wording would be there to read next time?')}</p>
+    <p>{t('到晚上，它们会给「永远」做一只走得很快的钟。可在那之前，一位读者先开口要了份翻译。','By evening they would make a very fast clock for “forever”. But first, one reader asked for a translation.')}</p>
+  </div>
+</section>

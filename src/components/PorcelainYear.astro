@@ -1,0 +1,414 @@
+---
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+
+const { en, labels, notes } = Astro.props;
+// Local paint servers, including when two editions share the same page.
+const prefix = `py-sonnet`;
+const id = (name: string) => `${prefix}-${name}`;
+const ref = (name: string) => `#${id(name)}`;
+const paint = (name: string) => `url(${ref(name)})`;
+const series = (n: number) => Array.from({ length: n }, (_, i) => i);
+const round = (x: number) => Math.round(x * 100) / 100;
+const grain = (n: number) => {
+  const x = 4183.29 * Math.sin(52.137 * n + 9.7);
+  return x - Math.floor(x);
+};
+// Pack the facets from the edge in, so that the lit crown covers the scree.
+const crystals = series(208).map(i => {
+  const r = Math.sqrt(1 - i / 208);
+  const a = i * 2.4 + grain(i) * .4;
+  const d = (80 + 13 * Math.sin(5 * a) + 9 * grain(9 * i)) * r;
+  const x = round(d * Math.cos(a));
+  const y = round(d * .83 * Math.sin(a) - 6);
+  const size = round(.44 + .67 * grain(i + 20) + .24 * (1 - r));
+  return `translate(${x} ${y}) rotate(${i * 71 % 180}) scale(${size})`;
+});
+const leaves = [
+  [24,-25,-118,.66], [49,-46,20,.85], [81,-63,-92,.86],
+  [112,-72,31,.97], [148,-78,-53,.9], [171,-81,6,.95], [204,-90,-29,.57],
+];
+const keys = ['salt', 'milk', 'honey', 'sprig'];
+---
+<div class="class-trip" data-motion="porcelain" data-travel="29000">
+  <figure class="class-stage" lang={en ? 'en' : 'zh'}>
+    <svg class="py-wood" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <pattern id={id('wood')} width="1440" height="312" patternUnits="userSpaceOnUse">
+          {series(63).map(i => (
+            <path d={`M-5 ${i * 5} q165 ${round(grain(i) * 18 - 8)} 402 -1 t395 0 q132 ${round(grain(i + 300) * -13)} 274 0 t390 1`}
+              fill="none" stroke={i % 3 ? '#03151e' : '#bbb597'} stroke-width={round(.3 + grain(i) * 2)} opacity={i % 3 ? '.32' : '.13'} />
+          ))}
+          {series(10).map(i => <path d="M-40 150 C105 155 156 141 233 145 S331 160 396 159 S580 149 770 154 S981 159 1096 143 S1312 154 1450 141"
+            fill="none" stroke="#89a09a" stroke-width=".9" opacity=".19" transform={`translate(0 ${i * 4})`} />)}
+          <path d="M0 274 Q422 264 682 275 T1440 273" fill="none" stroke="#07161c" stroke-width="4"/>
+          <path d="M0 277 Q422 267 682 278 T1440 276" fill="none" stroke="#9c957b" opacity=".35"/>
+        </pattern>
+      </defs>
+      <path fill={paint('wood')} d="M0 0H1440V900H0Z"/>
+      {series(15).map(i => <path d="M14 491 Q102 487 163 468 C227 448 253 470 274 482 Q298 498 577 491 Q365 495 270 505 Q220 522 148 503 Q93 489 14 491Z"
+        fill="none" stroke={i % 2 ? '#8a9481' : '#030d16'} stroke-width="1.4" opacity=".24"
+        transform={`translate(212 489) scale(${round(1 - i * .061)}) translate(-212 -489)`} />)}
+    </svg>
+    <div class="py-sheet">
+      <svg class="py-art" viewBox="0 0 1200 675" preserveAspectRatio="xMinYMin meet" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id={id('shade')}>
+            <stop stop-color="#020912" stop-opacity=".94"/><stop offset=".75" stop-color="#020a11" stop-opacity=".72"/>
+            <stop offset="1" stop-color="#020910" stop-opacity="0"/>
+          </radialGradient>
+          <filter id={id('soft')} x="-45%" y="-45%" width="190%" height="190%"><feGaussianBlur stdDeviation="5"/></filter>
+          <linearGradient id={id('gold')} x2=".86" y2=".6">
+            <stop stop-color="#985223"/><stop offset=".12" stop-color="#ffda81"/><stop offset=".19" stop-color="#fffbd9"/>
+            <stop offset=".34" stop-color="#b16a32"/><stop offset=".49" stop-color="#703518"/><stop offset=".61" stop-color="#e39e48"/>
+            <stop offset=".76" stop-color="#fff3ac"/><stop offset=".88" stop-color="#b06121"/><stop offset="1" stop-color="#ffc964"/>
+          </linearGradient>
+          <linearGradient id={id('edge')} x1=".15" y1="0" x2=".74" y2="1">
+            <stop stop-color="#fffcee"/><stop offset=".41" stop-color="#e9e1cc"/><stop offset=".78" stop-color="#889398"/>
+            <stop offset=".94" stop-color="#3c5862"/><stop offset="1" stop-color="#112936"/>
+          </linearGradient>
+          <radialGradient id={id('china')} cx=".6" cy=".62" r=".65" fx=".82" fy=".79">
+            <stop stop-color="#fffdf4"/><stop offset=".39" stop-color="#fdf8e9"/><stop offset=".73" stop-color="#ddd9c9"/>
+            <stop offset=".85" stop-color="#c4ccca"/><stop offset=".93" stop-color="#ecede2"/><stop offset="1" stop-color="#fffdf3"/>
+          </radialGradient>
+          <radialGradient id={id('well')} cx=".57" cy=".65" r=".63">
+            <stop stop-color="#eff0e5"/><stop offset=".64" stop-color="#fffff8"/><stop offset=".86" stop-color="#c5d0ce"/>
+            <stop offset=".97" stop-color="#94a6ab"/><stop offset="1" stop-color="#778b90"/>
+          </radialGradient>
+          <linearGradient id={id('linen')} gradientUnits="userSpaceOnUse" x1="116" y1="195" x2="174" y2="401">
+            <stop stop-color="#3b776d"/><stop offset=".13" stop-color="#174341"/><stop offset=".29" stop-color="#0c2d35"/>
+            <stop offset=".47" stop-color="#1d5351"/><stop offset=".74" stop-color="#103339"/><stop offset="1" stop-color="#245755"/>
+          </linearGradient>
+          <pattern id={id('weave')} patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(-16)">
+            <path d="M0 1H8M2 0V4M6 4V8" stroke="#d7c989" opacity=".25"/>
+            <path d="M0 5H8M2 4V8M6 0V4" stroke="#061c2b" opacity=".55"/>
+          </pattern>
+          <path id={id('cloth')} d="M-790 468L38 218Q128 194 216 166T416 104L510 291Q352 332 224 368T-12 429L-790 672Z"/>
+          <path id={id('hem')} d="M-790 668L-12 425Q95 400 224 364T508 288"/>
+          <pattern id={id('stipple')} patternUnits="userSpaceOnUse" width="21" height="19">
+            {series(21).map(i => <circle cx={round(grain(i) * 21)} cy={round(grain(i + 57) * 19)} r={i % 3 ? '.52' : '.82'} fill={i % 4 ? '#113443' : '#fffbea'} />)}
+          </pattern>
+          <pattern id={id('hatch')} patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(32)">
+            <path d="M1 0V4" stroke="#143640" stroke-width=".8"/>
+          </pattern>
+          <!-- A transfer-printed border: alternating palmettes, seed pearls and fluting. -->
+          <g id={id('anthemion')}>
+            <path d="M0-170 Q-10-178 0-187 Q10-178 0-170 M-2-169 Q-16-170-16-181 Q-7-180-2-169 M2-169 Q16-170 16-181 Q7-180 2-169" fill="#226365"/>
+            <path d="M0-170V-184 M-3-169L-13-178 M3-169L13-178 M-22-178 Q-22-167-1-166 Q22-167 22-178" stroke="#ddae60" stroke-width="1.3" fill="none"/>
+            <circle cy="-178" cx="22" r="2.5" fill="#b65536"/><circle cy="-166.5" r="2" fill="#a84e32"/>
+          </g>
+          <g id={id('saucer')}>
+            <ellipse cx="21" cy="33" rx="240" ry="236" fill={paint('shade')}/>
+            <circle cy="9" r="204" fill={paint('edge')}/>
+            <circle r="202" fill={paint('china')} stroke={paint('gold')} stroke-width="6"/>
+            <circle r="196" fill="none" stroke="#fffef5" stroke-width="3"/>
+            <circle r="192" fill="none" stroke={paint('gold')} stroke-width="2"/>
+            <circle r="188" fill="none" stroke="#945626" stroke-width="2.2" stroke-dasharray="1 5" stroke-linecap="round"/>
+            {series(26).map(i => <use href={ref('anthemion')} transform={`rotate(${round(i * 360 / 26)})`}/>)}
+            <circle r="163" fill="none" stroke={paint('gold')} stroke-width="2.6"/>
+            {series(80).map(i => <path d="M-5-160 Q-4-135 0-124 Q2-143 5-160 Q0-153-5-160" fill={i % 2 ? '#fdfdf5' : '#829a9b'} opacity=".3" transform={`rotate(${i * 4.5})`}/>)}
+            <circle r="136" fill={paint('well')} stroke="#fffef2" stroke-width="2.5"/>
+            <circle r="157" fill={paint('stipple')} opacity=".14"/>
+            <path d="M-185-54 A193 193 0 0 1-51-186 M168 97 A194 194 0 0 1 126 148" fill="none" stroke="white" opacity=".73" stroke-width="4"/>
+            <path d="M-165-116 A202 202 0 0 1-117-165 M189-70 A202 202 0 0 1 201 12" fill="none" stroke="#fff8ce" stroke-width="3.5"/>
+          </g>
+          <linearGradient id={id('mineral')} x2=".65" y2="1">
+            <stop stop-color="#fffef2"/><stop offset=".46" stop-color="#eef5f0"/><stop offset=".47" stop-color="#b4cbd1"/>
+            <stop offset=".78" stop-color="#fefaea"/><stop offset="1" stop-color="#8eabb6"/>
+          </linearGradient>
+          <g id={id('crystal')}>
+            <path d="M-6-3L4-6 10 1 6 10-4 9-8 4Z" fill="#153c50" opacity=".49"/>
+            <path d="M-7-6L3-8 8-2 5 7-5 6-8 1Z" fill={paint('mineral')} stroke="#f9ffff" stroke-width=".55"/>
+            <path d="M-7-6L-1 0 8-2 3-8Z" fill="#fffef3"/><path d="M-1 0L-5 6 5 7Z" fill="#5690a1" opacity=".42"/>
+            <path d="M-7-6L-1 0 8-2 M-1 0L-4 5" fill="none" stroke="#fff" stroke-width="1.2"/>
+          </g>
+          <path id={id('star')} d="M-13 0Q-1-1 0-16Q1-1 13 0Q1 1 0 16Q-1 1-13 0" fill="#fffde1"/>
+          <radialGradient id={id('salt-bed')} fx=".28" fy=".22">
+            <stop stop-color="#fffdee"/><stop offset=".7" stop-color="#c4d4d2"/><stop offset=".96" stop-color="#557384"/><stop offset="1" stop-color="#345061"/>
+          </radialGradient>
+          <linearGradient id={id('handle')} x1="0" y1="0" x2=".26" y2="1">
+            <stop stop-color="#fcf5de"/><stop offset=".36" stop-color="#fdfcf5"/><stop offset=".65" stop-color="#d4d9d1"/>
+            <stop offset=".89" stop-color="#82969c"/><stop offset="1" stop-color="#e2cfaa"/>
+          </linearGradient>
+          <radialGradient id={id('milk')} cx=".34" cy=".28" r=".73">
+            <stop stop-color="#fffdf7"/><stop offset=".53" stop-color="#fff9e8"/><stop offset=".82" stop-color="#f7ebcf"/>
+            <stop offset=".92" stop-color="#e6d8bf"/><stop offset=".99" stop-color="#f7f4e2"/><stop offset="1" stop-color="#bcb6a4"/>
+          </radialGradient>
+          <path id={id('jug')} d="M-118-68 Q-114-91-144-134 Q-151-146-135-141 Q-76-119-52-126 A136 136 0 1 1-118-68Z"/>
+          <path id={id('loop')} d="M120 3 C152-10 190-6 201 15 C227 61 178 127 114 118 Q94 115 80 97 L102 72 C138 114 215 47 166 25 Q145 20 117 40Z"/>
+          <clipPath id={id('milk-clip')}><circle r="109"/></clipPath>
+          <!-- The aperture stays with the china; only the projected panes travel. -->
+          <radialGradient id={id('falloff')}>
+            <stop offset=".48" stop-color="white"/>
+            <stop offset=".72" stop-color="white" stop-opacity=".72"/>
+            <stop offset="1" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <mask id={id('aperture')} maskUnits="userSpaceOnUse" x="-212" y="-212" width="424" height="424">
+            <circle r="212" fill={paint('falloff')}/>
+          </mask>
+          <linearGradient id={id('sunset')} x1="0" y1="0" x2=".2" y2="1">
+            <stop stop-color="#fff7b3" stop-opacity=".5"/>
+            <stop offset=".46" stop-color="#ffb444" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#eb7134" stop-opacity=".17"/>
+          </linearGradient>
+          <radialGradient id={id('ember')}>
+            <stop stop-color="#fffde4"/><stop offset=".1" stop-color="#fff59f"/>
+            <stop offset=".27" stop-color="#ffab34" stop-opacity=".73"/>
+            <stop offset=".58" stop-color="#ff9935" stop-opacity=".23"/>
+            <stop offset="1" stop-color="#ff8c25" stop-opacity="0"/>
+          </radialGradient>
+          <g id={id('swell')} fill="none">
+            <path d="M-103-7C-98-67-46-93 13-91S107-51 102 7S48 96-6 92S-111 54-103-7" stroke="#ba9e77" stroke-width="3.5"/>
+            <path d="M-101-6C-96-66-40-92 13-88S104-49 100 8S47 93-7 89S-108 53-101-6" stroke="#fff" stroke-width="5.5"/>
+            <path d="M-97-42Q-72-91-7-96 M25 93 Q72 82 90 50" stroke="#b2c7c6" stroke-width="2"/>
+          </g>
+          <linearGradient id={id('jade')} x1=".24" y1="0" x2=".65" y2="1">
+            <stop stop-color="#dcea8c"/><stop offset=".27" stop-color="#89ca71"/><stop offset=".51" stop-color="#319566"/>
+            <stop offset=".52" stop-color="#147060"/><stop offset=".82" stop-color="#094e4d"/><stop offset="1" stop-color="#269873"/>
+          </linearGradient>
+          <path id={id('blade')} d="M0 0C14-32 38-34 86-20C63-12 42 27 0 0Z"/>
+          <clipPath id={id('blade-clip')}><use href={ref('blade')}/></clipPath>
+          <g id={id('leaf')}>
+            <use href={ref('blade')} fill={paint('jade')} stroke="#92c884" stroke-width="1.2"/>
+            <g clip-path={paint('blade-clip')}>
+              {series(25).map(i => <path d="M-4-22Q10-14 0 0Q4 0 22 13" transform={`translate(${3 * i} ${round(4 * Math.sin(i / 6) - i * .64)})`}
+                fill="none" stroke={i % 4 ? '#163d38' : '#f0fca7'} stroke-width={i % 4 ? '.65' : '1.15'} opacity={i % 4 ? '.43' : '.73'}/>)}
+              <use href={ref('blade')} fill={paint('stipple')} opacity=".45"/>
+            </g>
+            <path d="M-5 1Q29 2 79-18 M8-10Q23-29 53-25" fill="none" stroke="#ddf698" stroke-width="1.45"/>
+          </g>
+          <path id={id('branch')} d="M-16 13C18 1 7-22 61-53S170-70 227-98"/>
+          <radialGradient id={id('amber')} cx=".65" cy=".69" r=".66" fx=".77" fy=".82">
+            <stop stop-color="#fff595"/><stop offset=".15" stop-color="#ffca32"/><stop offset=".4" stop-color="#f19010"/>
+            <stop offset=".67" stop-color="#cc5308"/><stop offset=".86" stop-color="#90260b"/><stop offset=".95" stop-color="#631a0f"/>
+            <stop offset="1" stop-color="#d46112"/>
+          </radialGradient>
+          <linearGradient id={id('caramel')} x1=".36" y1=".04" x2=".8" y2="1">
+            <stop stop-color="#631407"/><stop offset=".43" stop-color="#a52b04" stop-opacity=".28"/>
+            <stop offset=".82" stop-color="#ff9c02" stop-opacity=".74"/><stop offset="1" stop-color="#fff795"/>
+          </linearGradient>
+          <g id={id('bead')}>
+            <circle r="5" fill="#ffc42e" fill-opacity=".49" stroke="#8a3309" stroke-width=".9"/>
+            <path d="M-4-2Q-3-5 1-4 M5 1 Q4 5 1 5" fill="none" stroke="#fff8c6" stroke-width="1.5"/>
+            <circle cx="-2" cy="-2" r="1.3" fill="#fff"/>
+          </g>
+          <g id={id('drop')}>
+            <ellipse cx="4" cy="6" rx="20" ry="16" fill={paint('shade')}/>
+            <ellipse rx="15" ry="14" fill={paint('amber')} stroke="#ffbe42"/>
+            <path d="M-13 1Q1-6 7-12Q-13-13-13 1" fill="#ffe188" opacity=".58"/>
+            <path d="M-11-4Q-8-10-3-10 M8 8L4 10" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.5"/>
+          </g>
+          <path id={id('fold')} d="M-69 24C-48 84 42 84 64 19C80-43 7-72-30-43C-67-14-26 38 7 20C26 10 20-11 11-14C45-4 23 47-19 35C-66 23-72-35-26-56C36-87 91-24 70 36C45 101-55 93-69 24Z"/>
+          <linearGradient id={id('silver')} x1="0" x2="1" y1="0" y2=".08">
+            <stop stop-color="#132d3b"/><stop offset=".14" stop-color="#86989a"/><stop offset=".23" stop-color="#fff6cd"/>
+            <stop offset=".29" stop-color="#fffef3"/><stop offset=".46" stop-color="#98b0b8"/><stop offset=".58" stop-color="#587381"/>
+            <stop offset=".73" stop-color="#203342"/><stop offset=".83" stop-color="#d6b97e"/><stop offset=".93" stop-color="#fff9e9"/><stop offset="1" stop-color="#596a71"/>
+          </linearGradient>
+          <radialGradient id={id('mirror')} cx=".28" cy=".2" r=".86">
+            <stop stop-color="#fffce4"/><stop offset=".32" stop-color="#babbb1"/><stop offset=".56" stop-color="#7a9399"/>
+            <stop offset=".71" stop-color="#2c4752"/><stop offset=".84" stop-color="#163340"/><stop offset=".91" stop-color="#659798"/>
+            <stop offset="1" stop-color="#ffdec3"/>
+          </radialGradient>
+          <path id={id('stem')} d="M-14 47 Q-6 67-9 83 Q-5 148-16 222 C-18 243-29 255-17 273 Q-10 281 0 285 Q10 281 17 273 C29 255 18 243 16 222 Q5 148 9 83 Q6 67 14 47Z"/>
+          <path id={id('bowl')} d="M0 61 C-62 61-52-65 0-65 C52-65 62 61 0 61Z"/>
+          <clipPath id={id('spoon-clip')}><use href={ref('bowl')} transform="scale(.9)"/></clipPath>
+          <g id={id('chase')} fill="none" stroke="#502e20" stroke-width="1.3">
+            <path d="M0 86 Q2 180 11 229 T0 272 Q-20 258 0 236 T0 209 M0 252 Q4 253 6 247 C8 264-10 262 0 255"/>
+            {series(14).map(i => <path d="M0 0Q6-3 6-9Q1-9 0 0" transform={`translate(0 ${240 - i * 7}) scale(${round(1.23 - .055 * i)})`} fill="#577073"/>)}
+          </g>
+        </defs>
+        <g class="py-linen">
+          <use href={ref('cloth')} y="9" fill="#06151d" opacity=".65"/>
+          <use href={ref('cloth')} fill={paint('linen')}/>
+          <path d="M-42 269Q165 221 334 165T-42 269 M-214 452Q83 344 301 305Q164 324-214 452" fill="#5d9182" opacity=".52"/>
+          <g fill="none" stroke="#d69660">
+            <use href={ref('hem')} y="-32" stroke-width="3"/>
+            <use href={ref('hem')} y="-19" stroke="#aa4a32" stroke-width="15"/>
+            <use href={ref('hem')} y="-19" stroke-dasharray="2 4" stroke-width="8"/>
+            <use href={ref('hem')} y="-6" stroke-width="2.5"/>
+            <use href={ref('hem')} stroke-dasharray="5 3"/>
+          </g>
+          <use href={ref('cloth')} fill={paint('weave')}/>
+        </g>
+        <g fill="none" stroke="#d8b372" stroke-width="1.35">
+          <g class="py-wide">
+            <path d="M111 128H283 M197 128V141 M109 432H333L398 382 M916 432H1088 M992 432V425 M1094 128H890L824 102"/>
+            <path d="M191 141l6-7 6 7-6 7z M392 382l6-6 6 6-6 6z M986 425l6-6 6 6-6 6z M818 102l6-6 6 6-6 6z"/>
+          </g>
+          <g class="py-tall" stroke-width="3">
+            <path d="M115 195H320L393 248 M781 195H1034 M118 1488H414 M776 1488H1072"/>
+            <path d="M382 248l11-11 11 11-11 11z M898 195l12-12 12 12-12 12z M254 1488l12-12 12 12-12 12z M912 1488l12-12 12 12-12 12z"/>
+          </g>
+        </g>
+        <g class="py-salt" data-py-object="0" transform="translate(197 282)">
+          <use href={ref('saucer')} transform="scale(.61)"/>
+          <path d="M-93 23Q-94-34-24-72 Q68-85 98 12 Q95 72 18 86 Q-56 93-93 23Z" fill="#47616e" filter={paint('soft')} opacity=".72"/>
+          <path d="M-93-21L-80-40-66-43-61-59-33-72-29-82 7-83 22-72 42-81 68-49 82-21 97 1 89 20 64 56 32 65 5 76-22 60-61 64-78 46-91 11Z" fill={paint('salt-bed')}/>
+          {crystals.map((transform, i) => <use href={ref('crystal')} transform={transform} opacity={i % 5 ? '.91' : '.62'}/>)}
+          {series(44).map(i => {
+            const a = i * 2.18;
+            const r = i % 4 ? 85 + 22 * grain(i) : 130 + 14 * grain(i);
+            return <use href={ref('crystal')} transform={`translate(${round(r * Math.cos(a))} ${round(r * Math.sin(a) * .95)}) rotate(${i * 29}) scale(${round(.17 + .48 * grain(i + 60))})`}/>;
+          })}
+          <path d="M-94-6Q-53-108 55-54Q-5-49-32 2T-94-6Z" fill="#fffce2" opacity=".24"/>
+          <g class="py-sparks">
+            <use href={ref('star')} x="-42" y="-41"/><use href={ref('star')} transform="translate(20 -7) scale(.65)"/>
+            <use href={ref('star')} transform="translate(-77 20) scale(.48)"/>
+          </g>
+        </g>
+        <g class="py-honey" data-py-object="2" transform="translate(992 284)">
+          <use href={ref('saucer')} transform="scale(.64)"/>
+          <ellipse rx="120" ry="118" cx="10" cy="14" fill={paint('shade')} opacity=".67"/>
+          <circle r="111" fill="#bb641c" fill-opacity=".55" stroke="#fffae1" stroke-width="3"/>
+          <circle r="106" stroke={paint('gold')} stroke-width="9" fill={paint('amber')}/>
+          {series(44).map(i => <path d="M-7-108L0-94 7-108 2-101-5-100Z" transform={`rotate(${round(i * 360 / 44)})`} stroke="#fff6bf" fill={i % 3 ? '#ffe7b2' : '#cf713b'} opacity=".7"/>)}
+          <circle r="97" fill={paint('amber')} stroke="#8a350b" stroke-width="1.8"/>
+          <path d="M-96-4A96 96 0 0 1 82-50 C58-59 24-83-26-62 S-72-5-96-4" fill={paint('caramel')}/>
+          <path d="M-86 39Q12 107 89-30Q104 20 63 68 Q-32 132-86 39" fill="#ffb326" opacity=".38"/>
+          <g class="py-fold">
+            <use href={ref('fold')} fill={paint('caramel')} stroke="#85230b" stroke-opacity=".38" stroke-width="1.5"/>
+            <use href={ref('fold')} transform="scale(.69) rotate(143)" fill={paint('caramel')} opacity=".67"/>
+            <path d="M-58 46Q-12 90 39 54 M-42-44Q2-75 47-44 M45-19Q59 4 41 28 M-17 20Q0 32 18 13" fill="none" stroke="#ffda62" stroke-width="2.7" stroke-linecap="round" opacity=".8"/>
+            <path d="M-60-14Q-70 22-22 46 M29-52Q76-31 56 23" fill="none" stroke="#8c230a" stroke-width="3.8" opacity=".55"/>
+          </g>
+          {series(37).map(i => {
+            const a = i * 2.4;
+            const r = 34 + grain(i) * 57;
+            return <use href={ref('bead')} transform={`translate(${round(r * Math.cos(a))} ${round(r * Math.sin(a))}) scale(${round(.18 + .96 * grain(i + 20) ** 3)})`}/>;
+          })}
+          <path d="M-85-28A87 87 0 0 1-42-79L-18-65Q-54-50-56-16Z M-38-81Q-25-87-8-87L4-71-12-68Z" fill="#fff8d4" opacity=".46"/>
+          <path d="M-89-26A93 93 0 0 1-52-78 M-42-83L-33-87 M89 18 Q83 52 56 70" stroke="#fffbdc" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M-98-51A111 111 0 0 1-28-107 M102 47Q87 89 45 100" stroke="#fff" stroke-width="3" fill="none"/>
+          <use href={ref('drop')} transform="translate(119 89) scale(.89)"/>
+          <use href={ref('drop')} transform="translate(142 68) scale(.44)"/>
+          <use href={ref('drop')} transform="translate(-142 -60) scale(.62)"/>
+        </g>
+        <g class="py-centre" transform="translate(570 241)">
+          <g data-py-object="1">
+            <use href={ref('saucer')}/>
+            <use href={ref('loop')} transform="translate(1 16)" fill="#0a2431" opacity=".73" filter={paint('soft')}/>
+            <ellipse cx="6" cy="22" rx="181" ry="176" fill={paint('shade')}/>
+            <g transform="translate(-18 -12)">
+              <use href={ref('loop')} y="8" fill={paint('edge')} stroke="#795124" stroke-width="2"/>
+              <use href={ref('loop')} fill={paint('handle')} stroke={paint('gold')} stroke-width="3.3"/>
+              <path d="M130 15Q193-9 196 37T143 103 M150 10L160 23 M157 8L166 21" fill="none" stroke={paint('gold')} stroke-width="2.8"/>
+              <path d="M182 11Q217 33 186 80" fill="none" stroke="white" stroke-width="4"/>
+              <use href={ref('jug')} y="14" fill={paint('edge')} stroke="#6d7c7b" stroke-width="1.8"/>
+              <use href={ref('jug')} fill={paint('china')} stroke={paint('gold')} stroke-width="5"/>
+              <use href={ref('jug')} transform="scale(.953)" fill={paint('well')} stroke="white" stroke-width="3.7"/>
+              <use href={ref('jug')} transform="scale(.92)" fill="none" stroke={paint('gold')} stroke-width="1.7"/>
+              <path d="M-117-90L-135-129-73-108Q-87-91-117-90" fill={paint('hatch')} opacity=".42"/>
+              <circle r="118" fill={paint('stipple')} opacity=".27"/>
+              <circle r="112" fill="#a8ac9b"/>
+              <circle r="110" fill={paint('milk')} stroke="#fffdf0" stroke-width="2"/>
+              <g clip-path={paint('milk-clip')}>
+                <g transform="translate(-4 14)">
+                  <use class="py-wave" href={ref('swell')} transform="scale(.36)" opacity=".29"/>
+                  <use class="py-wave" href={ref('swell')} transform="scale(.65)" opacity=".32"/>
+                  <use class="py-wave" href={ref('swell')} transform="scale(.96)" opacity=".2"/>
+                </g>
+                <path d="M-99-32Q-78-92-33-94L-42-61Q-82-49-83-31Z M-28-95Q-12-101 3-98L-4-76-38-62Z" fill="#fff" opacity=".77"/>
+                <path d="M-80 68Q-36 112 28 98T100 24" fill="none" stroke="white" stroke-width="5" opacity=".86"/>
+                {series(22).map(i => <circle transform={`rotate(${i < 16 ? 118 + i * 2.3 : -120 + i * 1.5})`} cy={round(96 + grain(i) * 10)} r={round(.86 + grain(i + 40) * 2)} fill="#fffef6" stroke="#d8c8a8" stroke-width=".95"/>)}
+              </g>
+              <path d="M-139-135 L-103-121 M-125-55 A138 138 0 0 0-135 16 M126 51Q113 82 93 96" fill="none" stroke="#fffde8" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g transform="translate(-18 -12)" pointer-events="none" aria-hidden="true">
+            <g mask={paint('aperture')}>
+              <g transform="rotate(-31) skewY(11)">
+                <g class="py-window" opacity="0">
+                  <g filter={paint('soft')}>
+                    <path d="M-104-270H-19V-30H-104Z M1-270H104V-30H1Z M-104-14H-19V270H-104Z M1-14H104V270H1Z" fill={paint('sunset')}/>
+                    <path d="M-9-270V270 M-104-22H104" fill="none" stroke="#28354c" stroke-width="17" opacity=".2"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g class="py-glint" transform="rotate(-27)">
+              <g transform="translate(136 0)">
+                <circle r="46" fill={paint('ember')}/>
+                <path d="M-5-37 Q8 0-4 33 Q1 2-5-37" fill="#fff6b0"/>
+                <path d="M-14-24 Q-10-4-12 13 M-13 18L-14 22" fill="none" stroke="#fff7d3" stroke-width="2" stroke-linecap="round"/>
+                <use href={ref('star')} transform="rotate(17) scale(.83 1.15)"/>
+              </g>
+            </g>
+          </g>
+          <g data-py-object="3" transform="translate(70 -83) scale(.73 .9)">
+            <g class="py-shoot">
+              <g transform="translate(9 15)" fill="#07252a" opacity=".43" filter={paint('soft')}>
+                <use href={ref('branch')} stroke="#092125" stroke-width="7" fill="none"/>
+                {leaves.map(([x,y,a,s]) => <use href={ref('blade')} transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}/>)}
+              </g>
+              <use href={ref('branch')} fill="none" stroke="#254939" stroke-linecap="round" stroke-width="8"/>
+              <use href={ref('branch')} fill="none" stroke="#96bd62" stroke-linecap="round" stroke-width="4.7"/>
+              <use href={ref('branch')} y="-2" fill="none" stroke="#f9dd73" stroke-width="1.5"/>
+              {leaves.map(([x,y,a,s]) => (
+                <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>
+                  <use class="py-leaf" href={ref('leaf')}/>
+                </g>
+              ))}
+              <path d="M115-71Q130-90 123-119 M187-87Q220-85 224-61" stroke="#edc46c" stroke-width="2" fill="none"/>
+              <path d="M123-116Q110-124 123-136Q134-128 123-116 M224-67Q236-62 226-50Q215-54 224-67" fill={paint('gold')} stroke="#ffeda4"/>
+              <g fill="#9ddfc0" fill-opacity=".5" stroke="#faffdf">
+                <circle cx="79" cy="-108" r="5"/><circle cx="159" cy="-56" r="6.5"/><circle cx="169" cy="-60" r="2.5"/>
+              </g>
+              <use href={ref('star')} transform="translate(156 -60) scale(.57)"/>
+            </g>
+          </g>
+        </g>
+        <g class="py-spoon">
+          <g class="py-cast" transform="translate(11 16)" fill="#03131e" opacity=".68" filter={paint('soft')}>
+            <use href={ref('bowl')}/><use href={ref('stem')}/>
+          </g>
+          <use href={ref('stem')} fill={paint('silver')} stroke="#203641" stroke-width="3"/>
+          <use href={ref('stem')} fill="none" stroke={paint('gold')} stroke-width="2.1"/>
+          <use href={ref('stem')} transform="scale(.8 1)" fill={paint('hatch')} opacity=".62"/>
+          <path d="M-5 87Q-4 166-14 234T-9 275 M6 86Q6 182 17 243" fill="none" stroke="#fffde4" stroke-width="2"/>
+          <use href={ref('chase')}/><use href={ref('chase')} transform="scale(-1 1)"/>
+          <path d="M-13 73L-9 68H9L13 73 9 85H-9Z" fill={paint('gold')} stroke="#62371c" stroke-width="1.2"/>
+          <path d="M-11 73H11M-8 81H8" stroke="#fff4c6" stroke-width="2"/>
+          <path d="M0 243L8 253 0 267-8 253Z" fill={paint('jade')} stroke={paint('gold')} stroke-width="2"/>
+          <use href={ref('bowl')} y="2.5" fill="#293a3d" stroke="#19252b" stroke-width="2"/>
+          <use href={ref('bowl')} fill={paint('silver')} stroke={paint('gold')} stroke-width="2"/>
+          <use href={ref('bowl')} transform="scale(.915)" fill={paint('mirror')} stroke="#fffadf" stroke-width="1.6"/>
+          <g clip-path={paint('spoon-clip')}>
+            <path d="M-37-18Q-16 0 2-1T41 13L44 72H-41Z" fill={paint('stipple')} opacity=".42"/>
+            <path d="M-42-35Q-15-28 5-48T56-43V-75H-45Z" fill="#1e3a42" opacity=".7"/>
+            <g class="py-scoop py-brine">
+              {series(43).map(i => {
+                const r = 29 * Math.sqrt(i / 43);
+                return <use href={ref('crystal')} transform={`translate(${round(r * Math.cos(i * 2.4))} ${round(6 + 1.25 * r * Math.sin(i * 2.4))}) rotate(${i * 49}) scale(.6)`}/>;
+              })}
+            </g>
+            <path class="py-scoop py-cream" d="M-41-16Q0-48 39-26L42 63H-40Z" fill={paint('milk')}/>
+            <g class="py-scoop py-syrup">
+              <path d="M-40-25Q-25-50 1-35T44-41V62H-40Z" fill={paint('amber')}/>
+              <use href={ref('fold')} transform="translate(0 8) scale(.44 .51)" fill={paint('caramel')}/>
+              <use href={ref('bead')} x="12" y="27"/>
+            </g>
+            <path d="M-26 30C-40 9-29-39-9-46Q-24-28-18-4Q-28 5-26 30" fill="white" opacity=".65"/>
+            <path d="M14-48Q32-32 32-6 M-11 49Q12 55 26 34" fill="none" stroke="#fff6d1" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <path d="M-40-17Q-34-59-5-64 M39 12Q38 37 22 52" stroke="white" stroke-width="2.7" fill="none"/>
+        </g>
+      </svg>
+      {labels.map((label, i) => (
+        <button class={`py-key py-${keys[i]}-key`} type="button" data-py-key={i} disabled aria-describedby={id(`note-${i}`)}
+          style={`--py-letters:${label.length}`}>
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
+    <figcaption class="py-caption">
+      {notes.map((note, i) => (
+        <span class="py-note" id={id(`note-${i}`)} data-py-note={i}>
+          <b>{labels[i]}</b> {note}
+        </span>
+      ))}
+    </figcaption>
+  </figure>
+</div>

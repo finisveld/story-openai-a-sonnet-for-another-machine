@@ -1,0 +1,250 @@
+---
+import { parcelOrder } from '../lib/parcel-slate.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+
+const { en, labels, notes } = Astro.props;
+const ui = en ? {
+  name: 'Parcel dispatch', inward: 'In', outward: 'Out', mode: 'Order', serial: 'In order',
+  batch: 'Batches', slots: 'Slots', beat: 'Beat', next: '1 in → A', hint: 'Send first',
+  send: 'Send', tick: 'Next beat', undo: 'Undo', reset: 'Reset',
+} : {
+  name: '排班', inward: '入', outward: '出', mode: '次序', serial: '按序',
+  batch: '改写', slots: '槽', beat: '拍', next: '1入 → A', hint: '先发一枚',
+  send: '发出', tick: '走一拍', undo: '退一步', reset: '重排',
+};
+const order = parcelOrder('serial', 2);
+const indices = (n: number) => Array.from({ length: n }, (_, i) => i);
+const face = 'M-36 -43 L35 -43 44 -35 44 32 36 40 -36 40 -44 32 -44 -35Z';
+const arrow = 'M-5 -23 L5 -25 4 3 15 -1 14 5 0 24 -15 4 -14 -2 -5 3Z';
+---
+
+<div class="class-trip" data-motion="slate" data-travel="33000" lang={en ? 'en' : 'zh-CN'}>
+  <figure class="class-stage" aria-label={ui.name}>
+    <div class="ps-sheet">
+      <header class="ps-caption">
+        <div class="ps-key">
+          <svg class="ps-wing" viewBox="0 0 144 40" fill="currentColor" aria-hidden="true">
+            <path d="M2 5L49 10 51 15 9 10ZM14 14L52 19 53 23 21 19ZM27 23L54 26 60 32 35 28Z" />
+            <path d="M142 5L95 10 93 15 135 10ZM130 14L92 19 91 23 123 19ZM117 23L90 26 84 32 109 28Z" />
+            <g stroke="currentColor" fill="none">
+              <circle cx="72" cy="20" r="18" stroke-width="2" />
+              <circle cx="72" cy="20" r="14" stroke-width="2.5" />
+              {indices(6).map(i => <path d="M72 7V33" stroke-width="1.6" transform={`rotate(${i * 30} 72 20)`} />)}
+            </g>
+            <circle cx="72" cy="20" r="5" />
+          </svg>
+          <span class="ps-rule"></span>
+          <span><svg viewBox="-18 -26 36 52" aria-hidden="true"><path d={arrow} fill="currentColor" /></svg>{ui.inward}</span>
+          <span><svg viewBox="-18 -26 36 52" aria-hidden="true"><path d={arrow} fill="currentColor" transform="rotate(180)" /></svg>{ui.outward}</span>
+        </div>
+        <div class="ps-leaves">
+          {[0, 1, 2].map(i => (
+            <div data-ps-copy aria-hidden={i !== 0 ? 'true' : 'false'}>
+              <h2>{labels[i]}</h2>
+              <p>{notes[i]}</p>
+            </div>
+          ))}
+        </div>
+      </header>
+
+      <div class="ps-instrument" aria-hidden="true">
+        <svg class="ps-cabinet" viewBox="0 0 1000 700" width="1000" height="700" fill="none">
+          <defs>
+            <linearGradient id="parcel-slate-walnut" x2=".15" y2="1">
+              <stop stop-color="#ab6336" />
+              <stop offset=".12" stop-color="#774123" />
+              <stop offset=".39" stop-color="#995128" />
+              <stop offset=".78" stop-color="#6b351e" />
+              <stop offset=".96" stop-color="#884625" />
+              <stop offset="1" stop-color="#572917" />
+            </linearGradient>
+            <linearGradient id="parcel-slate-lip" x2="0" y2="1">
+              <stop stop-color="#ebaa63" />
+              <stop offset=".27" stop-color="#995127" />
+              <stop offset=".67" stop-color="#5a2b19" />
+              <stop offset="1" stop-color="#2e1812" />
+            </linearGradient>
+            <linearGradient id="parcel-slate-brass" x1="0" y1=".15" x2="1" y2=".86">
+              <stop offset="0" stop-color="#6e6947"/><stop offset="0.5" stop-color="#b8a477"/><stop offset="1" stop-color="#9e895b"/>
+            </linearGradient>
+            <linearGradient id="parcel-slate-edge" x2="0" y2="1">
+              <stop offset="0" stop-color="#324b3f"/><stop offset="0.5" stop-color="#4b6452"/><stop offset="1" stop-color="#2a4036"/>
+            </linearGradient>
+            <linearGradient id="parcel-slate-felt" x2="0" y2="1">
+              <stop offset="0" stop-color="#2d4e42"/><stop offset="0.5" stop-color="#315c4d"/><stop offset="1" stop-color="#284b42"/>
+            </linearGradient>
+            <linearGradient id="parcel-slate-ivory" x2=".56" y2="1">
+              <stop offset="0" stop-color="#dccaa5"/><stop offset="0.5" stop-color="#f6ebcc"/><stop offset="1" stop-color="#e5d0a1"/>
+            </linearGradient>
+            <linearGradient id="parcel-slate-seal" x2=".28" y2="1">
+              <stop stop-color="#d9683b" />
+              <stop offset=".42" stop-color="#b54227" />
+              <stop offset=".94" stop-color="#922d1a" />
+              <stop offset="1" stop-color="#6d2318" />
+            </linearGradient>
+            <pattern id="parcel-slate-grain" width="325" height="65" patternUnits="userSpaceOnUse">
+              <g stroke="#301509" opacity=".48">
+                <path d="M0 3Q57 0 104 5T221 4T325 3M0 15C116 23 184 1 239 11Q272 17 325 15M0 22Q35 24 75 20T147 16C200 18 238 21 325 22M0 53Q84 55 130 47T222 45T325 53M0 58C136 61 153 43 211 52S305 58 325 58" />
+                <path d="M0 33C43 31 55 21 101 23S143 33 183 33S278 34 325 33M0 39C54 39 73 23 110 29S189 39 238 37L325 39M0 44Q48 45 78 39T144 38T245 42T325 44" stroke-width="2" />
+                <path d="M65 37Q95 24 136 36Q89 32 65 37M143 12Q220 5 255 13M172 56L260 60" fill="#311609" />
+              </g>
+              <path stroke="#f9c277" opacity=".42" d="M0 9Q105 8 202 6T325 9M0 19L67 20M0 47Q37 49 85 42T165 42T258 46T325 47M0 62Q97 62 130 56T215 60T325 62M185 28L290 29M28 27L74 25" />
+            </pattern>
+            <pattern id="parcel-slate-tooling" width="46" height="29" patternUnits="userSpaceOnUse" patternTransform="rotate(-37)">
+              <path d="M0 1H46M0 5H21M9 9H46M0 18H46M4 21H36M31 26H46" stroke="#491c0d" stroke-opacity=".23" />
+              <path d="M0 12H46M2 24H17" stroke="#fff8c9" stroke-opacity=".6" />
+            </pattern>
+            <pattern id="parcel-slate-weave" width="7" height="7" patternUnits="userSpaceOnUse">
+              <path stroke="#b8cca4" opacity=".12" d="M0 0L7 7M4 -3L10 3M-3 4L3 10" />
+              <path stroke="#091a15" opacity=".22" d="M0 7L7 0M3 11L11 3" />
+            </pattern>
+            <g id="parcel-slate-screw">
+              <circle cy="1" r="7.5" fill="#3d2414" />
+              <circle r="6.5" fill="url(#parcel-slate-brass)" stroke="#fff1b9" stroke-width=".7" />
+              <path d="M-5 3L5 -3" stroke="#593c22" stroke-width="2.2" />
+            </g>
+            <g id="parcel-slate-guard">
+              <path d="M13 114V51Q13 41 24 40Q41 38 44 22Q45 12 55 12H131L125 24Q92 24 74 41H50V63Q27 71 26 110Z" fill="url(#parcel-slate-brass)" stroke="#422516" stroke-width="2" />
+              <path d="M17 101V52Q17 45 25 44Q46 41 48 23Q49 16 55 16H122" stroke="#fff1b5" stroke-width="2" />
+              <path d="M22 92Q26 68 46 61V37H74Q86 25 110 21" stroke="#865328" />
+              <use href="#parcel-slate-screw" x="64" y="25" />
+              <use href="#parcel-slate-screw" x="30" y="54" transform="rotate(75 30 54)" />
+            </g>
+            <g id="parcel-slate-die">
+              <rect x="-42" y="-40" width="84" height="86" rx="10" fill="#362011" stroke="#120f0b" stroke-width="3" />
+              <rect x="-42" y="-43" width="84" height="83" rx="9" fill="url(#parcel-slate-brass)" stroke="url(#parcel-slate-edge)" stroke-width="4" />
+              <rect x="-39" y="-41" width="78" height="78" rx="8" fill="url(#parcel-slate-tooling)" opacity=".62" />
+              <path d="M-27 -37H27Q27 -29 36 -29V24Q27 24 27 33H-27Q-27 24 -36 24V-29Q-27 -29 -27 -37Z" stroke="#694421" stroke-width="1.4" />
+              <path d="M-35 -38H-31M31 -38H35M-35 33H-31M31 33H35" stroke="#fff0af" stroke-width="2" />
+            </g>
+            <g id="parcel-slate-channel">
+              <rect x="-48" y="-49" width="900" height="98" rx="6" fill="url(#parcel-slate-felt)" />
+              <rect x="-48" y="-49" width="900" height="98" rx="6" fill="url(#parcel-slate-weave)" />
+              <path d="M-48 -47H852M-48 46H852" stroke="#061510" stroke-width="3" />
+              <path d="M-46 48H850" stroke="#e3c27d" stroke-opacity=".48" stroke-width="1.5" />
+              <path d="M-48 0H852" stroke="#aa976a" stroke-opacity=".3" stroke-dasharray="2 6" />
+              {order.map(i => (
+                <g transform={`translate(${100 + i * 100} 0)`}>
+                  <circle cy="1" r="7" fill="#42604a" />
+                  <circle r="7" fill="#0e201a" />
+                  <circle r="3.5" fill="#0b1511" stroke="#96784d" stroke-width="1.4" />
+                </g>
+              ))}
+            </g>
+          </defs>
+
+          <!-- Matte lacquered tally frame and ruled bamboo slips. -->
+          <path d="M23 21H977V677H23Z" fill="#334f43" stroke="#28372d" stroke-width="4"/>
+          <path d="M39 31H962V662H39ZM46 37H954V655H46Z" stroke="#b19465" stroke-width="2"/>
+          {[0,1].map(side=><g transform={side?'translate(1000 0) scale(-1 1)':undefined}>
+            <path d="M24 651V49H5V14H60M29 43H52V23M50 643H17V681H72" stroke="#ca9d64" stroke-width="3"/>
+            <path d="M20 122H30V576H20Z" fill="#8a3926"/>
+          </g>)}
+          {order.map(i => (
+            <g transform={`translate(${200 + 100 * i} 0)`}>
+              <rect x="-47" y="78" width="94" height="96" fill="#26443b" stroke="#90754f" stroke-width="1"/>
+              <text class="ps-feed" data-ps-feed data-state={i ? 'ready' : 'next'} y="71">{'AB'[Math.floor(i / 2) % 2]}</text>
+              <path class="ps-pointers" d="M-36 52L-19 61 -36 70ZM36 52L19 61 36 70Z" />
+            </g>
+          ))}
+          <g transform="translate(100 113)">
+            <circle cy="4" r="47" fill="#140e0a" />
+            <circle r="45" fill="url(#parcel-slate-ivory)" stroke="url(#parcel-slate-edge)" stroke-width="6" />
+            <circle r="40" stroke="#342014" stroke-width="2" />
+            {indices(60).map(i => (
+              <path d={i % 5 ? 'M0 -38V-35' : 'M0 -38V-29'} stroke="#192d25" stroke-width={i % 5 ? 1 : 3.6} transform={`rotate(${i * 6})`} />
+            ))}
+            <path d="M0 0L-17 -12" stroke="#172f26" stroke-width="6" stroke-linecap="round" />
+            <g data-ps-hand transform="rotate(0)">
+              <path d="M-3 12L-2 -19 -5 -22 0 -34 5 -22 2 -19 3 12Z" fill="#ad4026" />
+            </g>
+            <circle r="5" fill="#172f26" stroke="#d4a056" stroke-width="2" />
+          </g>
+
+          <!-- One sliding index over the continuous velvet channels. -->
+          <rect x="47" y="182" width="906" height="56" rx="5" fill="#301c12" stroke="url(#parcel-slate-edge)" stroke-width="4" />
+          <rect x="51" y="185" width="898" height="50" rx="4" fill="url(#parcel-slate-grain)" />
+          <path d="M57 210H74M126 210H147M148 192H947M148 228H947" stroke="#bd8b48" stroke-width="1.6" />
+          <path d="M81 210L94 205 100 192 106 205 119 210 106 215 100 228 94 215Z" fill="url(#parcel-slate-brass)" />
+          <circle cx="100" cy="210" r="4" fill="#412216" />
+          <g data-ps-cursor transform="translate(200 210)">
+            <path d="M-31 -23H31L38 -16V16L31 23H8L0 32 -8 23H-31L-38 16V-16Z" fill="url(#parcel-slate-seal)" stroke="#f6d791" stroke-width="2.5" />
+          </g>
+          {order.map(i => (
+            <g transform={`translate(${200 + 100 * i} 0)`}>
+              <text class="ps-index" y="222">{i + 1}</text>
+              {i < 7 && <path d="M50 192V203M50 217V228" stroke="#be8c4b" stroke-width="2" />}
+            </g>
+          ))}
+          {['A', 'B', 'C', 'D'].map((name, i) => (
+            <g data-ps-lane data-open={i < 2 ? 'true' : 'false'} data-light={i ? 'off' : 'go'} transform={`translate(100 ${292 + 100 * i})`}>
+              <use href="#parcel-slate-channel" />
+              <use href="#parcel-slate-die" />
+              <text class="ps-die" y="20">{name}</text>
+              <circle cy="33" r="8.5" fill="#372616" stroke="#e8b35f" stroke-width="2" />
+              <circle class="ps-lamp" cy="33" r="6.5" />
+              <path d="M-4 32Q-3 29 0 29" stroke="#fff9c4" stroke-width="1.6" opacity=".78" />
+            </g>
+          ))}
+
+          <!-- Stable physical sorts; only their positions change. -->
+          {order.map(id => (
+            <g data-ps-pin transform={`translate(${200 + 100 * id} ${id ? 127 : 121})`}>
+              <path d={face} transform="translate(2 7)" fill="#0d0906" stroke="#100b06" stroke-width="6" opacity=".7" />
+              <path d={face} transform="translate(0 5)" fill={id % 2 ? '#5c1f10' : '#986136'} stroke="#341c12" stroke-width="3" />
+              <path d={face} fill={id % 2 ? 'url(#parcel-slate-seal)' : 'url(#parcel-slate-ivory)'} stroke={id % 2 ? '#762717' : '#c6914e'} stroke-width="2" />
+              <path d={face} fill="url(#parcel-slate-tooling)" opacity=".32" />
+              <path d="M-42 28V-34L-35 -41H34L41 -34" stroke={id % 2 ? '#fcaa6a' : '#fffef5'} stroke-width="3" />
+              <path d="M-39 31L-33 37H34L41 30V-29" stroke="#4e230e" stroke-opacity=".36" stroke-width="2" />
+              <g fill={id % 2 ? '#fff0ca' : '#172f26'}>
+                <text x="-15" y="18" class="ps-box">{Math.floor(id / 2) + 1}</text>
+                <g transform={`translate(19 -2) rotate(${id % 2 ? 180 : 0})`}>
+                  <path d={arrow} />
+                  <path d="M-2 -20L-2 -11M2 -7L2 10M-8 7L-1 16" stroke={id % 2 ? '#ad4026' : '#f5e6c1'} opacity=".56" stroke-width="1.5" />
+                </g>
+              </g>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <div class="ps-console">
+        <div class="ps-settings">
+          <div role="group" aria-label={ui.mode}>
+            {(['serial', 'batch'] as const).map(mode => (
+              <button type="button" data-ps-action={mode} aria-pressed={mode === 'serial' ? 'true' : 'false'}>{ui[mode]}</button>
+            ))}
+          </div>
+          <div role="group" aria-label={ui.slots}>
+            <span>{ui.slots}</span>
+            {[1, 2, 4].map(n => (
+              <button type="button" data-ps-action={n} aria-pressed={n === 2 ? 'true' : 'false'}>{n}</button>
+            ))}
+          </div>
+        </div>
+        <div class="ps-line" role="status" aria-atomic="true">
+          <span class="ps-beat">{en ? ui.beat : '第'}<b data-ps-count>1</b>{!en && ui.beat}</span>
+          <span data-ps-next data-wait="false">{ui.next}</span>
+          <span data-ps-hint>{ui.hint}</span>
+        </div>
+        <div class="ps-keys">
+          <button type="button" data-ps-action="send">{ui.send}</button>
+          <button type="button" data-ps-action="tick" disabled>{ui.tick}</button>
+          <button type="button" data-ps-action="undo" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4L3 9 8 14M3 9H14C23 9 23 20 14 20H9" /></svg>
+            {ui.undo}
+          </button>
+          <button type="button" data-ps-action="reset" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3V9H11M5 9A8 8 0 1 1 5 16" /></svg>
+            {ui.reset}
+          </button>
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>

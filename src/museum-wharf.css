@@ -1,0 +1,375 @@
+.class-trip[data-motion="harbour"] > .class-stage {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.class-trip[data-motion="harbour"] .mw-page {
+  --mw-pulp: #f8f5ea;
+  --mw-ink: #172f26;
+  --mw-red: #ad4026;
+  --mw-type: var(--song, 'Songti SC', 'Noto Serif CJK SC', serif);
+  --mw-latin: var(--roman, Georgia, 'Times New Roman', serif);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  color: var(--mw-ink);
+  background: var(--mw-pulp);
+  font-family: var(--mw-type);
+}
+
+.class-trip[data-motion="harbour"] .mw-page[lang="en"] { --mw-type: var(--mw-latin); }
+
+/* Only the picture flexes. With an auto-height figure the basis becomes the
+   printed plate's natural height. No sticky position or scroll range here. */
+.class-trip[data-motion="harbour"] .mw-art {
+  container: wharf / size;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1 1 clamp(21rem, 45vw, 58rem);
+  min-height: 0;
+  width: 100%;
+  background: linear-gradient(#071f20 0%, #14352f 31%, #386052 55%, #bb975c 74%);
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .class-trip[data-motion="harbour"] .mw-art { flex-basis: min(145vw, 70svh); }
+}
+
+.class-trip[data-motion="harbour"] .mw-art svg {
+  display: block;
+  max-width: none;
+  overflow: visible;
+  font-family: var(--mw-latin);
+}
+
+.class-trip[data-motion="harbour"] .mw-art > svg,
+.class-trip[data-motion="harbour"] .mw-festoons,
+.class-trip[data-motion="harbour"] .mw-festoons > svg {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  --mw-water: 28%;
+}
+
+.class-trip[data-motion="harbour"] .mw-art > .mw-sky {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(100% - var(--mw-water));
+  overflow: hidden;
+}
+
+.class-trip[data-motion="harbour"] .mw-moon {
+  left: 16%;
+  top: 39%;
+  width: min(19cqw, 21cqh);
+  transform: translate(-50%, -50%);
+}
+
+.class-trip[data-motion="harbour"] .mw-art > .mw-bank {
+  left: 0;
+  bottom: var(--mw-water);
+  width: 100%;
+  height: min(24cqw, 27cqh);
+}
+
+.class-trip[data-motion="harbour"] .mw-art > .mw-sea,
+.class-trip[data-motion="harbour"] .mw-art > .mw-sheen {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: var(--mw-water);
+}
+
+.class-trip[data-motion="harbour"] .mw-sea {
+  background: linear-gradient(#436253, #193c35 32%, #0b2928 74%, #0b211f);
+}
+
+.class-trip[data-motion="harbour"] .mw-hall {
+  width: min(92cqw, 100cqh);
+  left: 50%;
+  bottom: var(--mw-water);
+  transform: translateX(-50%);
+}
+
+.class-trip[data-motion="harbour"] .mw-junk {
+  width: min(24.5cqw, 47cqh);
+  left: max(2%, 50% - 114cqh);
+  bottom: 19%;
+}
+
+.class-trip[data-motion="harbour"] .mw-ship {
+  width: min(33cqw, 67cqh);
+  right: max(.7%, 50% - 119cqh);
+  bottom: 20%;
+}
+
+.class-trip[data-motion="harbour"] .mw-sheen {
+  background: linear-gradient(transparent 35%, #041c197a);
+}
+
+.class-trip[data-motion="harbour"] .mw-art > .mw-lights {
+  --mw-shrink: 1;
+  left: 0;
+  bottom: calc(var(--mw-water) - 2%);
+  width: 100%;
+  height: 46%;
+}
+
+/* The cords and the hanging points share y = 4u(1-u) * sag. */
+.class-trip[data-motion="harbour"] .mw-festoons {
+  --sag: 6.5cqh;
+  --interval: 0px;
+  inset: 0;
+}
+
+.class-trip[data-motion="harbour"] .mw-festoons > .mw-cord {
+  left: 0;
+  top: calc(var(--row) * var(--interval));
+  width: 100%;
+  height: var(--sag);
+}
+
+.class-trip[data-motion="harbour"] .mw-festoons > .mw-cord:nth-child(2) { display: none; }
+
+.class-trip[data-motion="harbour"] .mw-paper {
+  width: min(8.6cqw, 13.15cqh);
+  left: var(--x);
+  top: calc(var(--y) * var(--sag));
+  transform-origin: 50% 0;
+  transform: translateX(-50%) rotate(var(--lean));
+}
+
+.class-trip[data-motion="harbour"] .mw-paper text {
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: normal;
+}
+
+.class-trip[data-motion="harbour"] .mw-art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--fibre, radial-gradient(#ffe4a4 0.55px, transparent .9px) 0 0 / 3px 3px);
+  mix-blend-mode: soft-light;
+  opacity: .4;
+}
+
+/* Measure the actual illustration, NOT the screen: wrapping a translated
+   caption or changing the host stage height can change the composition. */
+@container wharf (max-aspect-ratio: 1/1) or (max-width: 420px) {
+  .class-trip[data-motion="harbour"] .mw-art > svg { --mw-water: 32%; }
+  .class-trip[data-motion="harbour"] .mw-moon { top: 41.5%; width: min(21cqw, 16.8cqh); }
+  .class-trip[data-motion="harbour"] .mw-hall { width: min(97cqw, 77cqh); }
+  .class-trip[data-motion="harbour"] .mw-ship { width: min(49cqw, 33cqh); right: 0; bottom: 14.7%; }
+  .class-trip[data-motion="harbour"] .mw-junk { width: min(36cqw, 29cqh); bottom: 14%; }
+  .class-trip[data-motion="harbour"] .mw-art > .mw-lights { height: 36%; }
+  .class-trip[data-motion="harbour"] .mw-festoons {
+    --sag: 3.9cqh;
+    --interval: min(23.6cqw, 15.5cqh);
+  }
+  .class-trip[data-motion="harbour"] .mw-festoons > .mw-cord:nth-child(2) { display: block; }
+  .class-trip[data-motion="harbour"] .mw-paper {
+    width: min(15.5cqw, 10cqh);
+    left: var(--mx);
+    top: calc(var(--my) * var(--sag) + var(--row) * var(--interval));
+    transform: translateX(-50%) rotate(var(--mlean));
+  }
+}
+
+@container wharf (max-width: 850px) {
+  .class-trip[data-motion="harbour"] .mw-art > .mw-lights { --mw-shrink: .78; }
+}
+@container wharf (max-width: 520px) {
+  .class-trip[data-motion="harbour"] .mw-art > .mw-lights { --mw-shrink: .54; }
+  /* The eight bright openings need dark piers even after rasterisation. */
+  .class-trip[data-motion="harbour"] .mw-recess { opacity: 1; }
+  .class-trip[data-motion="harbour"] .mw-column { opacity: .32; }
+  .class-trip[data-motion="harbour"] .mw-kept .mw-mullion { opacity: .45; }
+}
+
+/* On a narrow plate, keep the two cords even if a long caption has made
+   the picture a little wider than tall. The finial fits between days 7–8. */
+@container wharf (max-width: 420px) {
+  .class-trip[data-motion="harbour"] .mw-hall { width: min(98cqw, 90cqh); }
+  .class-trip[data-motion="harbour"] .mw-festoons {
+    --sag: min(4.6cqw, 3.6cqh);
+    --interval: min(22.5cqw, 16.6cqh);
+  }
+  .class-trip[data-motion="harbour"] .mw-paper { width: min(15cqw, 11.5cqh); }
+}
+
+/* The three folios sit on a single hairline, not in individual boxes. */
+.class-trip[data-motion="harbour"] .mw-caption {
+  flex: none;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(14px, 2.6svh, 34px) 4% max(3.4svh, 16px, env(safe-area-inset-bottom));
+  background: var(--fibre, none), var(--mw-pulp);
+  text-align: center;
+}
+
+.class-trip[data-motion="harbour"] .mw-caption::before {
+  content: '';
+  position: absolute;
+  inset: -7px 0 auto;
+  height: 8px;
+  background: var(--mw-pulp);
+  clip-path: polygon(0 68%, 5% 32%, 9% 60%, 18% 5%, 23% 49%, 31% 63%, 41% 30%, 45% 68%, 52% 52%, 59% 65%, 69% 18%, 72% 47%, 84% 8%, 90% 44%, 93% 67%, 100% 33%, 100% 100%, 0 100%);
+}
+
+.class-trip[data-motion="harbour"] .mw-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 84rem;
+  margin: 0 auto;
+}
+
+.class-trip[data-motion="harbour"] .mw-tag {
+  appearance: none;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  white-space: normal;
+  justify-items: center;
+  align-items: center;
+  row-gap: clamp(4px, .65svh, 10px);
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: #415448;
+  background: transparent;
+  opacity: 1;
+  font: inherit;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: normal;
+  -webkit-text-fill-color: currentColor;
+}
+
+.class-trip[data-motion="harbour"] .mw-tag:enabled { cursor: pointer; }
+.class-trip[data-motion="harbour"] .mw-tag:focus-visible { outline: 2px solid var(--mw-red); outline-offset: 3px; }
+/* Pointer position and a previously focused folio must not tint a recording. */
+html.directing .class-trip[data-motion="harbour"] .mw-tag { pointer-events: none; outline: none; }
+.class-trip[data-motion="harbour"] .mw-tag[aria-pressed="true"] { color: var(--mw-red); }
+@media (hover: hover) {
+  html:not(.directing) .class-trip[data-motion="harbour"] .mw-tag:enabled:hover { color: var(--mw-red); }
+}
+
+.class-trip[data-motion="harbour"] .mw-folio {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: .85em;
+  font: 600 clamp(13px, 1.85svh, 19px)/1 var(--mw-latin);
+  color: #86652d;
+}
+
+.class-trip[data-motion="harbour"] .mw-folio::before,
+.class-trip[data-motion="harbour"] .mw-folio::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #a2824e91;
+}
+
+.class-trip[data-motion="harbour"] .mw-title {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding-inline: .2em;
+  font: 600 clamp(17px, min(3.35vw, 5.4svh), 56px)/1.17 var(--mw-type);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.class-trip[data-motion="harbour"] [lang="en"] .mw-title {
+  font-size: clamp(17px, min(2.9vw, 5svh), 54px);
+  font-weight: 500;
+}
+
+.class-trip[data-motion="harbour"] .mw-tag .mw-mark {
+  display: block;
+  width: min(48%, 9em);
+  height: clamp(5px, .9svh, 9px);
+  visibility: hidden;
+}
+
+.class-trip[data-motion="harbour"] .mw-tag[aria-pressed="true"] .mw-mark { visibility: visible; }
+
+/* All three notes participate in sizing, even when not painted. No scroll
+   remeasurement, lost line or layout shift on a change of moment. */
+.class-trip[data-motion="harbour"] .mw-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font: 400 clamp(15px, min(1.7vw, 2.7svh), 23px)/1.46 var(--mw-type);
+  max-width: 55em;
+  margin: clamp(8px, 1.65svh, 20px) auto 0;
+}
+
+.class-trip[data-motion="harbour"] .mw-notes > p {
+  grid-area: 1 / 1;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  max-width: none;
+  font: inherit;
+  color: var(--mw-ink);
+  text-align: center;
+  text-indent: 0;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.class-trip[data-motion="harbour"] .mw-notes > [aria-hidden="true"] { visibility: hidden; }
+
+@media (max-width: 760px) {
+  .class-trip[data-motion="harbour"] .mw-title,
+  .class-trip[data-motion="harbour"] [lang="en"] .mw-title {
+    font-size: clamp(17px, 4.95vw, 25px);
+    padding-inline: .16em;
+  }
+  .class-trip[data-motion="harbour"] .mw-caption { padding-inline: 3.7%; }
+  .class-trip[data-motion="harbour"] .mw-notes { font-size: clamp(15px, 4vw, 18px); }
+}
+
+@media (max-width: 360px) {
+  .class-trip[data-motion="harbour"] .mw-caption { padding-block: 12px max(12px, env(safe-area-inset-bottom)); }
+  .class-trip[data-motion="harbour"] .mw-title,
+  .class-trip[data-motion="harbour"] [lang="en"] .mw-title { font-size: 16px; }
+  .class-trip[data-motion="harbour"] .mw-notes { line-height: 1.35; }
+}
+
+@media (max-height: 480px) {
+  .class-trip[data-motion="harbour"] .mw-caption { padding-block: 8px 10px; }
+  .class-trip[data-motion="harbour"] .mw-tag { row-gap: 2px; }
+  .class-trip[data-motion="harbour"] .mw-notes { font-size: 14px; margin-top: 4px; }
+}
+
+/* The fixed settings button reserves the last 68px. Keep both rows clear
+   throughout the scroll, including the 5px keyboard focus ring and rounding.
+   Use the side margin rather than taking another row out of the illustration. */
+@media (max-width: 760px), (max-width: 960px) and (max-height: 480px) {
+  html:not(.recording) .class-trip[data-motion="harbour"] .mw-caption {
+    padding-right: max(74px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Leave room for eight full-width characters per folio at 568 × 320. */
+@media (max-width: 760px) and (max-height: 480px) and (orientation: landscape) {
+  html:not(.recording) .class-trip[data-motion="harbour"] .mw-title {
+    font-size: clamp(16px, 3.2vw, 20px);
+  }
+}

@@ -1,0 +1,152 @@
+---
+const { en = false, labels = [], notes = [], instance = 'default' } = Astro.props;
+const isEnglish = en === true || en === 'true';
+const labelLimit = isEnglish ? 22 : 8;
+const noteLimit = isEnglish ? 90 : 36;
+const textAt = (list, index, limit) => String(Array.isArray(list) ? list[index] ?? '' : '').slice(0, limit);
+const stageLabels = [0, 1, 2].map(index => textAt(labels, index, labelLimit));
+const stageNotes = [0, 1, 2].map(index => textAt(notes, index, noteLimit));
+
+const ns = String(instance ?? 'default').trim().replace(/[^a-zA-Z0-9_-]+/g, '-') || 'default';
+const svgPrefix = 'replay-prism-' + ns;
+const lensClipId = svgPrefix + '-lens-clip';
+const columns = 8;
+const cellWidth = 80;
+const cellHeight = 42;
+const gapX = 12;
+const gapY = 10;
+const gridX = 76;
+const gridY = 112;
+const cells = Array.from({ length: 53 }, (_, index) => {
+  const column = index % columns;
+  const row = Math.floor(index / columns);
+  const x = gridX + column * (cellWidth + gapX);
+  const y = gridY + row * (cellHeight + gapY);
+  const cx = x + cellWidth / 2;
+  const cy = y + cellHeight / 2;
+  const markOffset = (index % 5) * 7;
+  return {
+    index,
+    x,
+    y,
+    cx,
+    cy,
+    mark: `M ${x + 12} ${y + 12 + markOffset / 5} L ${x + 32 + markOffset} ${y + 29} M ${x + 48} ${y + 12} L ${x + 67 - markOffset / 2} ${y + 28}`
+  };
+});
+
+const firstCell = cells[0];
+const barWidthA = 380 * 0.334;
+const barWidthB = 380 * 0.402;
+---
+
+<div
+  class="class-trip replay-prism"
+  data-motion="replay"
+  data-travel="18000"
+  data-locale={isEnglish ? 'en' : 'zh'}
+  data-phase="moments"
+  data-focus-mode="auto"
+>
+  <figure class="class-stage">
+    <div class="prism-layout">
+      <div class="prism-copy" aria-live="polite">
+        <div class="prism-copy-stage" data-stage-copy="moments">
+          <p class="prism-index">01 / 03</p>
+          <h2>{stageLabels[0]}</h2>
+          <p class="prism-note">{stageNotes[0]}</p>
+        </div>
+        <div class="prism-copy-stage" data-stage-copy="specimens">
+          <p class="prism-index">02 / 03</p>
+          <h2>{stageLabels[1]}</h2>
+          <p class="prism-note">{stageNotes[1]}</p>
+        </div>
+        <div class="prism-copy-stage" data-stage-copy="replay">
+          <p class="prism-index">03 / 03</p>
+          <h2>{stageLabels[2]}</h2>
+          <p class="prism-note">{stageNotes[2]}</p>
+        </div>
+      </div>
+
+      <div class="prism-art" data-art>
+        <svg class="prism-svg" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMid meet" role="img" aria-label={isEnglish ? '53 selected frames' : '53 格选定时刻'}>
+          <defs>
+            <clipPath id={lensClipId} clipPathUnits="userSpaceOnUse">
+              <circle cx="0" cy="0" r="55" />
+            </clipPath>
+          </defs>
+          <rect class="prism-paper" x="18" y="18" width="1164" height="644" rx="2" />
+          <path class="prism-crop" d="M 42 82 V 42 H 82 M 1118 42 H 1158 V 82 M 42 598 V 638 H 82 M 1118 638 H 1158 V 598" />
+          <path class="prism-hairline" d="M 76 88 H 1124 M 76 494 H 1124" />
+          <text class="prism-count" x="1124" y="72" text-anchor="end">53</text>
+          <circle class="prism-seal" cx="76" cy="67" r="5" />
+
+          <g class="prism-grid" data-grid>
+            {cells.map(cell => (
+              <g
+                class="prism-cell"
+                data-frame={cell.index}
+                data-state={cell.index === 0 ? 'active' : 'future'}
+                data-focus={cell.index === 0 ? 'true' : 'false'}
+                data-cx={cell.cx}
+                data-cy={cell.cy}
+                role="button"
+                tabindex="0"
+                aria-label={`${cell.index + 1} / 53`}
+                aria-pressed={cell.index === 0 ? 'true' : 'false'}
+              >
+                <rect class="cell-paper" x={cell.x} y={cell.y} width={cellWidth} height={cellHeight} rx="1" />
+                <path class="cell-mark" d={cell.mark} />
+                <circle class="cell-pin" cx={cell.x + 11} cy={cell.y + 10} r="2" />
+              </g>
+            ))}
+          </g>
+
+          <g class="prism-specimens" data-specimens aria-hidden="true">
+            <g class="prism-specimen" data-specimen="a">
+              <rect class="specimen-sheet" x="70" y="518" width="500" height="112" rx="2" />
+              <path class="specimen-rule" d="M 94 544 H 546" />
+              <text class="specimen-name" x="94" y="540">A</text>
+              <text class="specimen-percent" x="546" y="548" text-anchor="end">33.4%</text>
+              <rect class="specimen-track" x="94" y="578" width="380" height="10" rx="5" />
+              <rect class="specimen-bar" data-percent="33.4" data-track-width="380" x="94" y="578" width={barWidthA} height="10" rx="5" />
+              <path class="specimen-tick" d="M 94 576 V 590 M 474 576 V 590" />
+            </g>
+            <g class="prism-specimen" data-specimen="b">
+              <rect class="specimen-sheet" x="630" y="518" width="500" height="112" rx="2" />
+              <path class="specimen-rule" d="M 654 544 H 1106" />
+              <text class="specimen-name" x="654" y="540">B</text>
+              <text class="specimen-percent" x="1106" y="548" text-anchor="end">40.2%</text>
+              <rect class="specimen-track" x="654" y="578" width="380" height="10" rx="5" />
+              <rect class="specimen-bar" data-percent="40.2" data-track-width="380" x="654" y="578" width={barWidthB} height="10" rx="5" />
+              <path class="specimen-tick" d="M 654 576 V 590 M 1034 576 V 590" />
+            </g>
+          </g>
+
+          <g class="prism-lens" data-lens data-frame="0" transform={`translate(${firstCell.cx} ${firstCell.cy})`} aria-hidden="true">
+            <circle class="lens-shadow" cx="7" cy="9" r="58" />
+            <circle class="lens-halo" cx="0" cy="0" r="58" />
+            <g class="lens-window" clip-path={`url(#${lensClipId})`}>
+              <rect class="lens-card" data-lens-card x="-43" y="-31" width="86" height="62" rx="1" />
+              <path class="lens-mark" data-lens-mark d="M -31 -11 L -6 13 M 5 -12 L 27 12" />
+              <circle class="lens-pin" data-lens-pin cx="-30" cy="-20" r="3" />
+            </g>
+            <circle class="lens-ring" cx="0" cy="0" r="58" />
+            <path d="M-20 -69Q23 -74 50 -50M-18 69Q-62 52 -68 17M21 67Q63 55 69 3" fill="none" stroke="#9e4834" stroke-width="2"/>
+            <path d="M-6 57L0 70L6 57Z" fill="#9e4834"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="prism-foot">
+        <span class="prism-foot-mark" aria-hidden="true">—</span>
+        <span class="prism-foot-ui">{isEnglish ? 'SELECTED / 53' : '选定 / 53'}</span>
+        <button class="prism-replay" type="button" aria-label={isEnglish ? 'Replay the sequence' : '回看这组印样'}>
+          <span>{isEnglish ? 'REPLAY' : '回看'}</span>
+          <span class="prism-arrow" aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+  </figure>
+</div>
+

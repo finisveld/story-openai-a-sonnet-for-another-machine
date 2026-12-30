@@ -1,0 +1,212 @@
+---
+import { inkDeskFrame } from '../lib/ink-desk.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  times: string[];
+}
+
+const { en, labels, notes, times } = Astro.props;
+const still = inkDeskFrame(1).parts;
+const sequence = ['I', 'II', 'III'];
+const sheets = ['A', 'B', 'A'];
+const prefix = `InkDesk-${en ? 'en' : 'zh'}-${times.join('').replace(/:/g, '')}-`;
+const id = (name: string) => prefix + name;
+const link = (name: string) => '#' + id(name);
+const paint = (name: string) => `url(${link(name)})`;
+const series = (n: number) => Array.from({ length: n }, (_, i) => i);
+
+---
+
+<div class="class-trip ink-desk" data-motion="drafts" data-travel="22000" lang={en ? 'en' : 'zh'}>
+  <figure class="class-stage">
+    <div class="ink-plate" data-ink-plate>
+      <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id={id('paper')} x2="1" y2=".25"><stop stop-color="#edd9aa"/><stop offset=".15" stop-color="#f3e8cb"/><stop offset=".64" stop-color="#fff1d4"/><stop offset="1" stop-color="#f0dcac"/></linearGradient>
+          <pattern id={id('fibre')} width="79" height="59" patternUnits="userSpaceOnUse">
+            <path d="M4 14L3 38M30 29L29 59M56 35V47M74 0V5" stroke="#846236" stroke-opacity=".12"/>
+          </pattern>
+          <g id={id('pin')}><path d="M-8-16H8V9L0 6L-8 9Z" fill="#9c301e"/></g>
+          <g id={id('spray')} fill="#172e28">
+            <path d="M0 0Q39-30 132-166L98-122Q93-106 59-69Z" />
+            <path d="M22-21Q60-30 86 53Q69 14 22-21M39-37Q58-110 160-102Q116-98 39-37M68-77Q102-112 163-150Q128-148 68-77M50-57Q43-106 59-138Q53-57 50-57M104-127Q100-148 148-207Q134-153 104-127"/>
+            <path d="M41-41Q75-88 149-29Q84-57 41-41M100-121Q126-153 199-167Q159-140 100-121M86-101Q71-125 83-208Q66-200 86-101"/>
+          </g>
+          {sequence.map((number, i) => (
+            <g id={id('mark' + i)} fill={i ? '#ad4026' : '#172f26'} stroke={i ? '#ad4026' : '#172f26'}>
+              <rect x="-73" y="-20" width="146" height="40" rx="1" fill="none" stroke-width="2.6" />
+              <path d="M-69-9q7 0 7-7H62q0 7 7 7V9q-7 0-7 7H-62q0-7-7-7ZM-42-16V16" fill="none" stroke-width="1.2" />
+              <g stroke="none" font-weight="700" text-anchor="middle">
+                <text x="-55" y="5" font-size="14">{number}</text>
+                <text x="12" y="7" font-size="21" textLength="98" lengthAdjust="spacingAndGlyphs">{times[i]}</text>
+              </g>
+            </g>
+          ))}
+        </defs>
+
+        <g transform="translate(-50 30)" fill="none" stroke="#192e28">
+          {series(7).map(i=><path d={`M${i*64-42} -520 V368`} stroke-width={i%2?9:3}/>)}
+          <path d="M-1300 60H360M-1300 76H360M-1300 359H360" stroke-width="11"/>
+        </g>
+        <g transform="translate(10 33)" opacity=".83">
+          <use href={link('spray')} transform="translate(222 -146) scale(-1 -1) rotate(7)"/>
+          <use href={link('spray')} transform="translate(22 88) scale(1 -1) rotate(-14)"/>
+          <use href={link('spray')} transform="translate(272 -39) scale(-.62 -.62) rotate(18)"/>
+          <path d="M155-224Q145-126 -82 114L-40 92Q115-65 155-224" fill="#17342d"/>
+        </g>
+        <!-- A hanging silk register is the destination for both notes. -->
+        <g transform="translate(600 -10)">
+          <path d="M-285-620V337H286V-620" fill="#2b433a" stroke="#192925" stroke-width="9"/>
+          <path d="M-270-620V318H270V-620" fill="#416451" stroke="#b7ad7c" stroke-width="2"/>
+          <path d="M-252-620V301H252V-620" fill="#244c43" stroke="#c0ad79" stroke-width="1.7"/>
+          <path d="M-250 65H250M-250 73H250M-250 295H250" stroke="#d5c68c" opacity=".73"/>
+          {series(21).map(i=><path d={`M${i*24-240} 0V291`} stroke="#d2c89a" opacity=".15"/>)}
+          <path d="M-310 335H310" stroke="#1c2620" stroke-width="18"/>
+          <path d="M-287 330H287" stroke="#ba9869" stroke-width="3"/>
+          <path d="M-54 39H54" stroke="#b4472c" stroke-width="4"/>
+        </g>
+        <g class="ink-box">
+          <path d="M901 205l104-99 102 99v91H901Z" fill="#884633" stroke="#523d2d" stroke-width="3"/>
+          <path d="M906 204l99-92 96 92v81H906Z" fill="#e7daaf"/>
+          <path d="M933 203h146v85H933z" fill="#172e27"/>
+          <g transform="translate(948 200)">
+            <path data-ink-part="flap" {...still.flap} d="M0 0H116L111 18H5Z" fill="#ae3f23" />
+          </g>
+          <path d="M877 206Q957 193 1006 104Q1049 190 1132 206L1102 225Q1004 232 906 225Z" fill="#253c34" stroke="#15281f" stroke-width="3"/>
+          {series(12).map(i=><path d={`M1006 116L${901+19*i} 215`} stroke="#7c8972" opacity=".65"/>)}
+          <path d="M894 216Q1010 237 1118 216M906 298H1105" fill="none" stroke="#b48753" stroke-width="5"/>
+        </g>
+        <!-- Inkwell and carved inkstone share the brush's resting coordinates. -->
+        <path d="M-1200 313H270L292 359H906L922 313H2620V1220H-1200Z" fill="#492c22"/>
+        <path d="M-1200 318H264L288 368H913L929 318H2600V1000H-1200Z" fill="#79503b"/>
+        {series(53).map(i=><path d={`M-800 ${333+i*7}q${730+i} ${i%8-12} 1260 0t920 0 1200 1`} fill="none" stroke={i%3?'#443527':'#d6ac74'} stroke-width={i%3?1:2} opacity=".34"/>)}
+        <g class="ink-bottle">
+          <path d="M149 431L160 401Q233 386 326 400L343 493Q249 517 138 494Z" fill="#242924" stroke="#30281e" stroke-width="5"/>
+          <path d="M149 432L160 398Q231 383 326 396L339 477Q247 502 143 477Z" fill="#536056" stroke="#232a23" stroke-width="5"/>
+          <path d="M159 469Q222 405 324 468Q246 491 159 469" fill="#344940"/>
+          <ellipse cx="246" cy="412" rx="55" ry="14" fill="#11201c"/>
+          <path d="M209 404Q243 393 284 404" stroke="#bdbea7" stroke-width="2" fill="none"/>
+        </g>
+        <g transform="translate(46 484) rotate(-9)">
+          {series(3).map(i=><g transform={`translate(0 ${i*-18})`}>
+            <rect x="-104" y="0" width="215" height="22" fill="#dfd2ad" stroke="#3a4a42" stroke-width="3"/>
+            <path d="M-104-32H111V0H-104Z" fill="#24433e" stroke="#3a4a42" stroke-width="3"/>
+            <path d="M-100 9H98M-100 13H101" stroke="#948259" opacity=".65"/>
+          </g>)}
+        </g>
+        <!-- A stays a single piece of paper. Both imprints are in its own coordinates. -->
+        <g data-ink-part="original" {...still.original}>
+          <path d="M-161-95H165L182-80V125H-161Z" fill="#120e08" opacity=".38" />
+          <path d="M-168-109L-112-110L-97-108L-65-110H146L168-86V109L86 110L55 108L22 110H-168L-167 48L-169 8Z" fill={paint('paper')} stroke="#c29a5c" stroke-width="2" />
+          <path d="M144-108L139-77L167-86Z" fill="#ae7944" opacity=".5" />
+          <path d="M146-110V-86H168Z" fill="#fff6d4" />
+          <path d="M-151-93H128M-151 92H151M-151 23H151" stroke="#9d5b37" stroke-width="1.5" opacity=".75" />
+          <path d="M-151-88H122M-151 97H151M-151 27H151" stroke="#b17d4a" opacity=".55" />
+          <g transform="translate(-99 -33)">
+            <rect x="-45" y="-44" width="90" height="88" fill="none" stroke="#a54a29" stroke-width="2" />
+            <path d="M-38-19V-37H-20M20-37H38V-19M38 19V37H20M-20 37H-38V19" stroke="#a54a29" stroke-width="3" fill="none" />
+            <text y="25" text-anchor="middle" fill="#172f26" font-size="76" font-weight="700">A</text>
+          </g>
+          <g fill="none" stroke="#21332a" stroke-width="3.8" stroke-dasharray="1 1">
+            <path data-ink-part="line1" {...still.line1} pathLength="1" d="M-32-59l9-7-3 9q14-11 15-3t12-3l-1 6 13-7 4 6 10-3q-1 7 16-5l-2 8 17-4 4 5 11-9-1 6 8 2 13-7 1 6 13-3 6 4 19-4" />
+            <path data-ink-part="line2" {...still.line2} pathLength="1" d="M-32-28q20-4 14-9t-4 9l20-3 4 4 19-6-6 6 12-5 15 3 10-7 1 7 8-4 17 4 9-5 6 6q10-14 7-5t32 3" />
+            <path data-ink-part="line3" {...still.line3} pathLength="1" d="M-32 3l15-8-3 9 17-7 5 5 11-6 4 5 8-3 4 4 11-6 6 5 8-5 3 6Q64-8 66-2T83 0" />
+          </g>
+          <g data-ink-part="drafted" {...still.drafted}>
+            <use data-ink-read="0" href={link('mark0')} transform="translate(-81 62) rotate(2)" />
+          </g>
+          <g data-ink-part="published" {...still.published}>
+            <use data-ink-read="2" href={link('mark2')} transform="translate(85 62) rotate(-4)" />
+          </g>
+          <rect x="-167" y="-107" width="332" height="215" fill={paint('fibre')} opacity=".66" />
+          <g data-ink-part="pinA" {...still.pinA}><use href={link('pin')} y="-96" /></g>
+        </g>
+
+        <!-- B clears the press and is pinned before A is fed in. -->
+        <g class="ink-route">
+          <g data-ink-part="second" {...still.second}>
+            <path d="M-73-72H93V94H-73Z" fill="#120e08" opacity=".39" />
+            <rect class="ink-foreground" x="-83" y="-82" width="166" height="164" rx="2" fill="#efcf93" stroke="#bc8546" stroke-width="2" />
+            <path d="M-75-63H75M-75-58H75M-75 16H75M-75 74H75" stroke="#a25c37" />
+            <text x="-40" y="3" font-weight="700" text-anchor="middle" font-size="66" fill="#172f26">B</text>
+            <g stroke="#3d412b" fill="none" stroke-width="3.6">
+              <path d="M1-41l9-5-2 8 13-6 3 4 17-6-2 6 13-4 10 3M1-21l6 2 14-5 11 4 8-4 7 4 13-5 8 5M1-1l8-5 8 3 8-5 4 5 16-3" />
+            </g>
+            <g data-ink-part="firstPost" {...still.firstPost}>
+              <use data-ink-read="1" href={link('mark1')} transform="translate(0 46) rotate(-2)" />
+            </g>
+            <rect x="-82" y="-81" width="164" height="162" fill={paint('fibre')} opacity=".72" />
+            <g data-ink-part="pinB" {...still.pinB}><use href={link('pin')} y="-70" /></g>
+          </g>
+        </g>
+        <g class="ink-pen ink-foreground">
+          <g data-ink-part="quill" {...still.quill}>
+            <path d="M0-238q18-30 0-42q-18 11 0 42" stroke="#85432c" stroke-width="4" fill="none"/>
+            <rect x="-8" y="-244" width="16" height="195" rx="4" fill="#bd8852" stroke="#34271f" stroke-width="2"/>
+            <path d="M-4-239V-55M3-191V-69" stroke="#e5c992" stroke-width="1.7"/>
+            <path d="M-8-238H8M-9-191H9M-9-187H9M-9-76H9M-9-71H9" stroke="#503c2c" stroke-width="2.7"/>
+            <path d="M-10-66H10V-39H-10Z" fill="#252925" stroke="#132821"/>
+            <path d="M-10-57H10M-10-43H10" stroke="#b39253" stroke-width="2.7"/>
+            <path d="M-10-38H10Q20-19 0 0Q-15-24-10-38" fill="#151c18" stroke="#100f0d"/>
+            <path d="M-9-38H9L6-25L1-30L-1-16L-4-26L-9-20Z" fill="#958366"/>
+            <path d="M4-38Q9-16 0 0" stroke="#cfac75" stroke-width="1" fill="none"/>
+            <!-- A little finger room around the nib, in its moving local axes. -->
+            <rect data-ink-read="0" x="-26" y="-51" width="52" height="62" rx="18" fill="none" />
+          </g>
+        </g>
+
+        <!-- A stone chop rises on a silk loop. The rotating elements are
+             the knot, the two halves of a carved flower and its counterweight. -->
+        <g transform="translate(855 420)">
+          <g data-ink-part="crank" {...still.crank}>
+            <path d="M0-3H-116V4H0Z" fill="#2e2820"/>
+            <path d="M0 0H-118" stroke="#bba476" stroke-width="2"/>
+          </g>
+          <g transform="translate(-6 -4)">
+            <path d="M-19-14Q0-39 21-14L21 115H-19Z" fill="#173b32" stroke="#15281c" stroke-width="4"/>
+            <g data-ink-part="wheel" {...still.wheel}>
+              {series(8).map(i=><path transform={`rotate(${45*i})`} d="M0 0Q-10-12 0-25Q10-12 0 0" stroke="#705a38" stroke-width="1.5" fill="#b99f6d"/>)}
+            </g>
+            <g data-ink-part="pinion" {...still.pinion}><path d="M0-8L8 0L0 8L-8 0Z" fill="#822f19"/></g>
+            <path d="M-32 110H32L47 127H-46Z" fill="#25483e" stroke="#162923" stroke-width="4"/>
+          </g>
+        </g>
+        <g data-ink-part="shoe" {...still.shoe} class="ink-foreground">
+          <path d="M-18-55L-14-77L0-85L15-77L18-55" fill="#496454" stroke="#3f462e" stroke-width="3"/>
+          <path d="M-26-58H26V-3H-26Z" fill="#8b9b7a" stroke="#4e583f" stroke-width="2"/>
+          <path d="M-20-53H20V-8H-20Z" fill="none" stroke="#dfc993" stroke-width="2"/>
+          <path d="M-26 0H26" stroke="#9f3622" stroke-width="6"/>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="ink-caption">
+      <div class="ink-pages">
+        {sequence.map((number, i) => (
+          <div class="ink-entry" data-ink-page>
+            <div class="ink-folio">{number} · {sheets[i]} <time datetime={times[i]}>{times[i]}</time></div>
+            <strong class="ink-label">{labels[i]}</strong>
+            <p class="ink-note" id={id('note' + i)}>{notes[i]}</p>
+          </div>
+        ))}
+      </div>
+      <div class="ink-register">
+        <div class="ink-impressions">
+          {sequence.map((number, i) => (
+            <button type="button" class="ink-seal" data-ink-stop
+              aria-label={`${number} · ${sheets[i]} · ${labels[i]} · ${times[i]}`}
+              aria-describedby={id('note' + i)}>
+              <span class="ink-ring">
+                <span class="ink-index">{number} · {sheets[i]}</span>
+                <time datetime={times[i]}>{times[i]}</time>
+              </span>
+            </button>
+          ))}
+        </div>
+        <span class="ink-guide">{en ? 'Select a stamp to revisit' : '按戳复看'}</span>
+      </div>
+    </figcaption>
+  </figure>
+</div>

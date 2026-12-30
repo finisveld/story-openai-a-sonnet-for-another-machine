@@ -1,0 +1,70 @@
+---
+const {quill, valve, en=false} = Astro.props;
+---
+<section id="sonnet-reader" aria-label={en?"Who would read it?":"一九四九年，谁来读这首诗"}>
+  <div class="folio-stack">
+    <article class="front newsprint">
+      <div class="composition">
+        <div class="folio">
+          <span lang="en"><b>Finisveld</b> <i>Story</i></span>
+          <span>{en?"A question, rephrased":"史料重排　·　编者拟问"}</span>
+        </div>
+        <header class="mast">
+          <time datetime="1949-06-09"><small>THURSDAY</small>9 June 1949</time>
+          <h2 lang="en">Geoffrey Jefferson</h2>
+          <div>{en?"Medicine":"李斯特演讲"}<small>{en?'NEUROSURGERY':'LISTER ORATION'}</small></div>
+        </header>
+        <div class="byline"><span>{en?"The Lister Oration":"杰弗里·杰斐逊"}</span></div>
+        <div class="lead">
+          <figure><img src={quill} alt={en?"Quill and ink":"羽毛笔与墨水瓶"}/><figcaption>Fig. I　The Pen.</figcaption></figure>
+          <div class="opener">
+            <p>{en?<>Can a machine write<br/>a sonnet out of feeling?</>:<>机器能有感而发，<br/>写出十四行诗吗？</>}</p>
+            <p lang="en">“…because of thoughts and emotions felt…”</p>
+          </div>
+        </div>
+        <div class="columns" lang="en" aria-hidden="true">
+          <section><h3>The Lister Oration</h3>On the ninth of June, Geoffrey Jefferson spoke at the Royal College of Surgeons of England. How far could a mechanical mind be compared with a human one?</section>
+          <section><h3>Thought and Feeling</h3>A sonnet, he suggested, could put the matter to a curious test. Where did the first line come from? Did the writer feel anything in the act of composing it?</section>
+          <section><h3>The Mechanical Mind</h3>There was another question in the lecture. Once the poem was finished, would its author know it had written the words on the page?</section>
+        </div>
+        <div class="tail">
+          <span>I</span><a href="#reply">{en?"Turn the page":"翻页读回信"} <svg viewBox="0 0 18 20"><path d="M9 1v17m-7-7 7 7 7-7"/></svg></a>
+          <span lang="en">June 1949</span>
+        </div>
+      </div>
+    </article>
+    <div class="verso" aria-hidden="true"><div class="bleed"></div></div>
+    <div class="cast-shadow" aria-hidden="true"></div>
+    <article class="letter">
+      <div class="waypoint" id="reply"></div>
+      <div class="letter-inside">
+        <div class="mast-letter"><span>{en?"The Times · Excerpt":"《泰晤士报》刊载　·　节译"}</span><time datetime="1949-06-11">11 June 1949</time></div>
+        <div class="letter-core">
+          <div class="hand">
+            <p class="dateline">{en?"Two days later, Turing had a reader in mind.":"两天后，图灵想到了读诗的那一位。"}</p>
+            {!en && <p class="response">机器写的十四行诗，<br/>另一台机器会更懂得欣赏。</p>}
+            <p class="english" lang="en">“…a sonnet written by a machine<br class="narrow-break"/> will be better<br class="wide-break"/> appreciated by <i id="given">another machine</i>.”</p>
+            <p class="signed"><i lang="en">Alan Turing</i>{en?"":"　艾伦·图灵"}</p>
+          </div>
+          <figure>
+            <div class="post" aria-hidden="true"><span>FINISVELD</span><b>11 JUN</b>1949</div>
+            <img src={valve} alt={en?"Engraving of a valve":"电子管版画"}/><figcaption>Fig. II　The Valve.</figcaption>
+          </figure>
+        </div>
+        <div class="tail"><span>II</span><a href="#report-title">{en?"77 years on":"读到七十七年后"} <svg viewBox="0 0 18 20"><path d="M9 1v17m-7-7 7 7 7-7"/></svg></a><span lang="en">June 1949</span></div>
+      </div>
+    </article>
+    <article class="title-leaf">
+      <div class="waypoint" id="report-title"></div>
+      <div class="title-core">
+        <small lang="en">OpenAI　·　23 December 2026</small>
+        <h1><span lang="en"><span>A sonnet for </span><i id="taken">another machine</i><sup><a href="#note-one" aria-label={en?"Footnote one":"题名脚注一"}>1</a></sup></span>{!en && <b>给另一个机器的十四行诗</b>}</h1>
+        <p>{en?<>Seventy-seven years later, Turing’s reply turned up<br/>in the first footnote of a research report.</>:<>七十七年后，图灵的这句话，<br/>成了一份研究报告标题旁的第一条脚注。</>}</p>
+        <div class="title-choices">
+          <a class="advance" href="#textbook">{en?"Six days earlier":"回到六天前"} <svg viewBox="0 0 18 20"><path d="M9 1v17m-7-7 7 7 7-7"/></svg></a>
+        </div>
+      </div>
+    </article>
+    <i class="carry" aria-hidden="true">another machine</i>
+  </div>
+</section>

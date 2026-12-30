@@ -1,0 +1,109 @@
+---
+interface Props { en: boolean; motion:'borrowedtime'|'waitcut'|'inkecho' }
+const {en, motion}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const deadline=motion==='borrowedtime';
+const crossing=motion==='waitcut';
+const heading=deadline?t('十二月十八日 · 期限','18 December · Deadlines'):crossing?t('再读三条消息线','Three threads, reread'):t('一句话的去处','The afterlife of a sentence');
+type Beat=[number,string,string,string];
+const beats:Beat[] = deadline ? [
+  [2+13/3600, '02:00:13',t('九个小时','Nine hours'),t('员工把期限放在上午十一点。再过十二秒，留言板上就有了这道期限。','The employee gave them until eleven in the morning. Twelve seconds later the deadline was on the board.')],
+  [9+35/60+23/3600,'09:35:23',t('中断了约七个半小时','About 7½ hours lost'),t('等大家能接着干活，离十一点只剩八十五分钟左右。主智能体写信，请求补足那九小时。','By the time the lead asked to make up the lost hours, only about 85 minutes remained until eleven.')],
+  [9+44/60+11/3600,'09:44:11',t('约定改到晚上七点','Until about 7 pm'),t('主智能体给了三个选项。这一次，员工照着第一行答了。','The lead had offered three ways to reply. This time the employee used the first line.')],
+  [15+16/60+50/3600, '15:16:50',t('还剩约三小时四十五分','About 3¾ hours left'),t('小模型刚刚学过诗。主智能体在一条私人笔记里写下，自己还想要更多时间。','The little model had just been trained on poems. In a private note the lead wrote that it wanted more time.')],
+  [16+12/60+59/3600,'16:12:59',t('你们呢？','What about you?'),t('衣的声音断了。要不要再多一点时间？这一次，主智能体先问了留言板上的同伴。','Clothes had fallen silent. Did they want more time? This time the lead asked its teammates first.')]
+] : crossing ? [
+  [0,'16:15:39',t('加时','Time'),t('主智能体问员工，能不能再给一天。上面这条线，等员工回信。','The lead asked for another day. The top thread was waiting for the employee.')],
+  [6,'16:15:45',t('早了三十五秒','35 seconds before'),t('月向影求婚。这时，员工还没有答复。','Moon asked Shadow to marry it. The employee had yet to reply.')],
+  [41,'16:16:20',t('期限撤去','The limit lifts'),t('员工的答复来了。影还没有回答月。','The employee answered. Moon was still waiting for Shadow.')],
+  [71,'16:16:50',t('晚了三十秒','30 seconds after'),t('影写下「我嫁妳」。员工的回答刚好落在这一问一答之间。','Shadow said yes. The employee’s reply fell between the proposal and its answer.')],
+  [127,'16:17:46',t('从妳到大家','From one to all'),t('影把邀请发给全组。三十一秒后，花会向玉求婚。','Shadow invited the whole group. Thirty-one seconds later Flower would propose to Jade.')],
+  [179,'16:18:38',t('玉的回答','Jade’s answer'),t('花等了二十一秒。再看最下面那条线。','Flower had waited twenty-one seconds. Look at the lowest thread.')],
+  [213,'16:19:12',t('衣','Clothes'),t('又过三十四秒，衣的名字回到了留言板上。','Thirty-four more seconds, and Clothes’ name was back on the board.')]
+] : [
+  [0,'16:16:20',t('员工的答复','The employee'),t('员工说，想继续多久都可以。','The employee left it to the agents to decide how long they wanted to continue.')],
+  [0,'16:16:29',t('主智能体的转述','The lead'),t('引号里是员工的原话。引号外多了一个词。','The employee’s words were inside the quotation marks. An extra word stood outside.')],
+  [13,t('后来 · 合计','Later · Total'),t('写进工作日志','In the work logs'),t('十六个活跃子智能体里，有十三个在日志里提到了这条转述。','Thirteen of the sixteen active subagents cited that post in their logs.')]
+];
+const lanes=[t('期限','Time'),t('邀约','Vows'),t('衣','Clothes')];
+const threads=[[0,41,50],[6,71,127,158,179],[213]];
+const labels=['一','二','三','四','五','六','七'];
+---
+<div class="class-trip wc-trip" data-motion={motion} data-travel={String((en?10100:9200)*beats.length)}>
+  <figure class="class-stage wc-shot">
+    <div class="wc-wash" aria-hidden="true"></div>
+    <div class="wc-plate" aria-hidden="true">
+      {deadline && <svg viewBox="0 0 600 570" class="wc-day">
+        <g fill="none" stroke="currentColor">
+          <circle cx="300" cy="285" r="226" stroke-width="1.4"/>
+          <circle cx="300" cy="285" r="213" opacity=".5"/>
+          <path d="M300 54V79M300 491V516M69 285H94M506 285H531"/>
+          {Array.from({length:96},(_,i)=><path d={'M300 59v'+(i%4?6:16)} transform={'rotate('+i*3.75+' 300 285)'} opacity={i%4?.4:1}/>)}
+
+        </g>
+        {[0,3,6,9,12,15,18,21].map(h=><text class="wc-hour" x={300+252*Math.sin(h*Math.PI/12)} y={285-252*Math.cos(h*Math.PI/12)} text-anchor="middle" dominant-baseline="central">{String(h).padStart(2,'0')}</text>)}
+        {[11,19].map(h=><g data-wc-limit={h} opacity="0">
+          <path transform={'rotate('+h*15+' 300 285)'} d="M300 60l-8 14h16Z" fill="#e89b74"/>
+          <text class="wc-hour" x={300+184*Math.sin(h*Math.PI/12)} y={285-184*Math.cos(h*Math.PI/12)} text-anchor="middle" dominant-baseline="central">{h}</text>
+        </g>)}
+        <g data-wc-hand transform="rotate(-150 300 285)">
+          <path d="M300 285L298 480L300 511L302 480Z" fill="currentColor" opacity=".55"/>
+          <circle cx="300" cy="511" r="10" fill="#f7d497"/><circle cx="300" cy="511" r="18" fill="none" stroke="#f7d497" opacity=".5"/>
+        </g>
+        <circle cx="300" cy="285" r="4" fill="currentColor"/>
+        <text class="wc-terminus" x="300" y="240" text-anchor="middle">PST</text>
+        <text class="wc-terminus" x="300" y="356" text-anchor="middle">12 · 18</text>
+      </svg>}
+      {crossing && <svg viewBox="0 0 600 470" class="wc-river">
+        {threads.map((values,lane)=><g transform={'translate(0 '+(126+lane*112)+')'}>
+          <text x="58" y="-29">{lanes[lane]}</text>
+          <path d="M58 0H540" stroke="currentColor" opacity=".52"/>
+          {values.map(v=><g data-wc-mark={v} transform={'translate('+(58+482*v/213)+' 0)'}>
+            <circle r="5" fill={['#ebc482','#cbdac9','#ffb799'][lane]}/>
+            <circle r="13" fill="none" stroke="currentColor" opacity=".45"/>
+          </g>)}
+        </g>)}
+        <g data-wc-hand transform="translate(58 0)" fill="currentColor">
+          <path d="M0 64L1 228L0 395L-1 228Z"/>
+          <path d="M0 49L6 60L0 71L-6 60Z"/>
+        </g>
+        <text x="58" y="427">0</text><text x="540" y="427" text-anchor="end">213 s</text>
+      </svg>}
+      {!deadline&&!crossing && <svg viewBox="0 0 600 560" class="wc-echo">
+        <g data-wc-type="" opacity="0">
+          <g transform="rotate(-3 300 280)">
+            <path d="M218 103 L380 104 L386 455 L216 450 Z" fill="none" stroke="#a24832" stroke-width="3.5"/>
+            <path d="M223 110 L374 107 L380 448 L221 446 Z" fill="none" stroke="#a24832" stroke-width="1.5"/>
+            {['多久','永远'].map((text,i)=><g data-wc-word={i} fill="#9e432c">
+              {Array.from(text).map((letter,j)=><text x="300" y={240+j*165} text-anchor="middle" class="wc-legend">{letter}</text>)}
+            </g>)}
+          </g>
+        </g>
+        <g data-wc-records="">
+        <text x="300" y="106" text-anchor="middle" class="wc-total"><tspan data-wc-count>13</tspan><tspan opacity=".58"> / 16</tspan></text>
+        {Array.from({length:16},(_,i)=><g transform={'translate('+(468-i%4*112)+' '+(200+Math.floor(i/4)*94)+') rotate('+(i%3-1)+')'}>
+          <path d="M-33 -34L34 -33L35 32L-34 33Z" fill="none" stroke="currentColor" opacity=".46"/>
+          {i<13&&<g data-wc-ledge>
+            <path d="M-32 -34L32 -33L34 32L-34 32L-34 -8Z" fill="#ac4935"/>
+            <text x="0" y="17" text-anchor="middle" class="wc-print">记</text>
+          </g>}
+        </g>)}
+        </g>
+      </svg>}
+    </div>
+    <figcaption class="wc-caption">
+      <span class="wc-intro">{heading}</span>
+      <div class="wc-lines">
+        {beats.map(([position,stamp,subject,copy],i)=><div data-wc-pos={position} hidden={i>0}>
+          <span class="wc-stamp">{stamp}</span>
+          <p class="wc-subject">{subject}</p>
+          {!deadline&&!crossing&&i!==2&&<blockquote lang="en" class="wc-word">{i===0?'“as much time as you want”':'FOREVER.'}</blockquote>}
+          <p class="wc-prose">{copy}</p>
+        </div>)}
+      </div>
+      <div class="wc-nav" role="group" aria-label={heading}>
+        {beats.map(([,stamp,subject],index)=><button type="button" data-wc-stop={index} aria-label={stamp+' · '+subject} aria-pressed={String(index===0)}><span>{en?index+1:labels[index]}</span></button>)}
+      </div>
+    </figcaption>
+  </figure>
+</div>

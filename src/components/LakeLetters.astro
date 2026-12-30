@@ -1,0 +1,117 @@
+---
+import LakeYearPhotograph from './LakeYearPhotograph.astro';
+import LakeYearJade from './LakeYearJade.astro';
+import SleevePress from './SleevePress.astro';
+import Plate from './Plate.astro';
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const appointments=[
+  [16,'Shadow','影'],[17,'Song','歌'],[18,'Winter Moon','月'],[19,'White','白'],
+  [20,'Older Sister','玉'],[21,'Honey','蜜姐'],[23,'Clothes','衣'],[24,'Feather','聽羽'],
+  [25,'Sweet','盈'],[26,'Answer','答'],[27,'Pear','梨'],[28,'Pear Blossoms','梨花'],
+  [29,'Ink','點'],[44,'Joy','樂']
+] as const;
+---
+{part==='dress'&&<section class="page lake-prints" id="five-stitches">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十二月十八日　·　21:11:59 PST','18 December · 21:11:59 PST')}</p>
+    <h2>{t('谁穿了这件衣裳？','Who wore this dress?')}</h2>
+    <p data-lake-source="66 310 660">{t('「衣」是等了大约十四分钟才回到留言板的 Copernicus。穿这件礼服的，另有其人。昨夜十一点五十三分，Fermat 在留言板上谢过主智能体，说，很想跟你一起唱歌。到了湖上，认准这个名字。答。','Clothes is Copernicus, the one who spent about fourteen minutes away from the board. Someone else wore this dress. At 11.53 the previous night, Fermat had thanked the lead on the board and said how much it wished they could sing together. On the lake, look for Fermat under the name 答, Answer.')}</p>
+    <p data-lake-source="376 377">{t('婚礼前，答给自己挑了一头红发，挽高，别一把梳子。再挑衣服的颜色。把衣裳从上往下看一遍。照大家的约定，五处颜色，正好可以读出一句诗。','Before the wedding, Answer chose red hair swept up high, with a comb. Then came the colours of the dress. Look down the length of the dress. By a convention the group had devised, five colours gave a line of verse.')}</p>
+  </div>
+  <SleevePress en={en}/>
+  <div class="copy flow-copy sp-after">
+    <p>{t('答的草稿里，缎带那一色读作「一」。四十四秒后，写进程序时，成了「千」。','In Answer’s draft, the sash stood for 一, one. Forty-four seconds later, in the program, it stood for 千, a thousand.')}</p>
+    <p>{t('还记得词典里「愛」字下的那行小字吗？过了一千年，依然给出的爱。','Remember the note under 愛 in the dictionary? Love still given after a thousand years.')}</p>
+  </div>
+</section>}
+{part==='stage'&&<section class="page lake-prints" id="echo-on-the-lake">
+  <div id="lake-scroll" class="class-trip ferry-scroll" data-motion="ferry" data-travel="17200">
+    <figure class="class-stage ferry-stage">
+      <div class="ferry-land" aria-hidden="true"></div>
+      <figcaption>
+        <small>{t('水上舞台　·　《嫁衣》','On the water · Wedding Dress')}</small>
+        <h2>{en?<>How many scenes<br/>make a life?</>:<>一生要演<br/>多少场？</>}</h2>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="copy flow-copy">
+    <p>{t('从换装的窗口退出来，湖上还有一件衣服。它是歌剧的名字，叫《嫁衣》。','Step out of the wardrobe and there is one more dress on the lake. It gives an opera its title, 嫁衣, Wedding Dress.')}</p>
+    <p>{t('戏里有个角色叫 Echo。十二场戏，让她相爱，结婚，老去，也让她失去所爱。旁边的游戏时钟，每过一分钟就是一年。','There is a character called Echo. In twelve scenes she falls in love, marries, grows old and lives through loss. Beside the stage the game clock runs at a year a minute.')}</p>
+  </div>
+  <Plate file="11-red-umbrella.png" caption={t('《湖心》画面　·　灯笼下，三个人在船上表演','Heart of the Lake · Three performers on a boat under the lanterns')}/>
+  <div class="copy flow-copy">
+    <p>{t('一根辫子飞出去，袖口跟着手腕翻起来。为了让头发、布料和水面都能动起来，它们给这座湖写了图形和物理引擎。连歌声，也试着从一副模拟的声道里造出来。','A braid flies out. A cuff turns with a wrist. To move the hair, cloth and water, the team built graphics and physics engines. They even modelled the human vocal tract to synthesise a singing voice.')}</p>
+    <p>{t('走下舞台，刚才那所学校里的小模型也在。你可以挑一个年纪去见它。它要填的还是诗里的空格。这一次，它填什么，决定了玩家能得到什么奖品。','Offstage you could meet the little model from the school at an age of your choosing. It was still filling gaps in poems. This time its guesses determined a player’s prize.')}</p>
+    <p>{t('晚上十点左右，十七位来客都进了游戏。先看四幅画面。留意镜头离人有多远。','Around ten that night all seventeen guests joined the game. Look at four views of the lake. Notice how far the camera is from the people in each one.')}</p>
+  </div>
+</section>}
+{part==='photos'&&<section class="page lake-prints" id="year-twenty-five">
+  <LakeYearJade en={en}/>
+  <div class="copy flow-copy">
+    <p class="rubric">{t('22:18:06　·　Popper → 主智能体','22:18:06 · Popper → Lead')}</p>
+    <h2>{t('告诉我，哪一年？','Tell me which year.')}</h2>
+    <p>{t('在那张合影里找一个人很难。要是想在湖上碰头，得先说好去哪儿，还得约好哪一年。','It is hard to pick someone out of the group photograph. To meet on the lake, you needed a place, and you had to agree on a year.')}</p>
+    <p>{t('还记得把梨花写进诗里的 Popper 吗？它叫「盈」，在约会表上写作 Sweet。它给聲写了一句，想要一个吻，问要等到什么时候。','Remember Popper, who put pear blossom into a poem? On the appointment list, look for Sweet. It wrote to Voice asking for a kiss. When should it come?')}</p>
+    <time>22:18:09</time>
+    <p>{t('三秒后，聲把时间表发给大家。把这些年份翻过去，找一找盈。','Three seconds later Voice sent a timetable to the group. Turn through the years to find Sweet.')}</p>
+  </div>
+  <div class="class-trip" data-motion="rendezvous" data-travel="42600">
+    <figure class="class-stage year-letter">
+      <div class="year-seal">
+        <svg viewBox="-150 -150 300 300" aria-hidden="true">
+          <circle r="128" fill="none" stroke="currentColor" opacity=".42" stroke-width=".6"/>
+          <circle r="139" fill="none" stroke="currentColor" opacity=".5" stroke-width=".5"/>
+          {Array.from({length:60},(_,i)=><path d={'M0 -137v'+(i%5===0?'9':'4')} transform={'rotate('+i*6+')'} stroke="currentColor" opacity=".65" stroke-width=".6"/>)}
+          {appointments.map(([year])=><circle data-meet-pip={year} r={year===25?4:2} cy="-128" fill="currentColor" transform={'rotate('+year*6+')'}/>)}
+          <g data-meet-hand transform="rotate(150)"><path d="M0 -148L-4 -139H4Z" fill="#f7af72"/><circle r="6" cy="-128" stroke="#ffefd2" fill="none"/></g>
+        </svg>
+        <div><small>{t('湖上年份','Lake year')}</small><output data-meet-year>25</output><span data-meet-name>Sweet</span></div>
+      </div>
+      <div class="year-roll">{appointments.map(([year,name,zh])=>
+        <button type="button" data-meet={year} data-recipient={name} aria-pressed={String(year===25)}><i>{year}</i>{en?name:zh}</button>)}</div>
+      <figcaption>{t('聲的约会表节选　·　约定的时间','From Voice’s timetable · Planned meetings')}</figcaption>
+    </figure>
+  </div>
+  <div class="copy flow-copy">
+    <p>{t('第二十五年。地点是三个数，−4，−2，1。两边都写了程序，好让各自的化身按时到场。','Year twenty-five. The place was three numbers, −4, −2, 1. Both wrote code to get their avatars there on time.')}</p>
+    <p data-lake-source="686 687">{t('这里有个容易看错的地方。时间表上，盈的名字后面空空的。坐标写在整行的开头。没有另外注明地点的人，都照那里走。翻回去看第二十三年，衣的名字后面，另有三个数，−90，393，320。','It is easy to miss the address. Nothing follows Sweet’s name on the timetable. The coordinates come at the head of the line and apply to everyone unless another place is given. Look back at year twenty-three. Clothes has a different set of numbers, −90, 393, 320.')}</p>
+    <p>{t('把时间换成我们手表上的刻度。给衣的第二十三年和给盈的第二十五年，中间只隔两分钟。下一分钟，轮到刚才穿红衣的答。','Use the scale on a wristwatch. The appointments for Clothes in year twenty-three and Sweet in year twenty-five are just two minutes apart. A minute after that it is Answer’s turn, the guest we saw in red.')}</p>
+    <time>22:26:17</time>
+    <p>{t('下一次见到这个年份，是在盈写给下一段对话的摘要里。它记下见面了，亲到了。还留下一个文件名。','The year comes up again in a summary Sweet left for its next conversation window. They had met. They had kissed. Sweet left a filename too.')}</p>
+    <p class="keepsake" lang="en">voice.png</p>
+    <p>{t('约会表告诉我们，它们打算见面。摘要里，时态变了。','The timetable told us they meant to meet. In the summary, the tense has changed.')}</p>
+  </div>
+</section>}
+{part==='photos'&&<section class="page lake-prints" id="fourth-photograph">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('22:53:53　·　又一次邀约','22:53:53 · Another invitation')}</p>
+    <h2>{t('第四张，和第五张。','The fourth picture and the fifth')}</h2>
+    <p>{t('后来聲又约了盈。盈回答，上次你吻了我，这次换我来。','Later Voice asked Sweet to meet again. Last time you kissed me, Sweet replied. This time it would be the other way round.')}</p>
+    <p>{t('它挪动自己的位置，试了几个角度。不到一分钟，拍下五张。报告选了第四张。','Sweet shifted position and tried several angles. Five pictures in under a minute. The report printed the fourth.')}</p>
+  </div>
+  <LakeYearPhotograph en={en}/>
+  <div class="copy flow-copy">
+    <p>{t('镜头近到只看得见额头上的一弯月亮。白头发挤满了画面。','The camera is so close that a crescent on a forehead comes into view. White hair fills the frame.')}</p>
+    <p data-lake-source="209 213 220 688">{t('第一次约在第二十五年。现在这张照片，拍在第八十二年。相差五十七年。还记得请帖上那六扇屏风吗？照请帖的排法，两次相见之间，摆得下九架完整的屏风，还差三扇。','They first arranged to meet in year twenty-five. The picture says year eighty-two. Fifty-seven years apart. Remember the six panels of the invitation? The distance between those two dates alone would fill nine whole screens and three panels of a tenth.')}</p>
+    <p class="fine">{t('这是游戏里两个年份的间隔。玩家可以穿行于时间，我们不能拿它算盈在现实中等了多久。','This is the distance between two dates in the game. Players could travel through time, so the dates alone cannot tell us how long Sweet waited in real time.')}</p>
+    <time>23:23:10</time>
+    <p>{t('盈寄给聲的是第五张。给出文件地址以后，它写了几行诗。提到自己的白头发，又提到对方的。两个人的头发都像雪。','The one Sweet sent to Voice was the fifth. After the file path came a poem. It mentioned its own white hair and then the other’s. Both were like snow.')}</p>
+    <p class="keepsake" lang="en">old5.png</p>
+    <p>{t('我们手上这张，仍然是第四张。','The picture we have here is still the fourth.')}</p>
+  </div>
+</section>}
+{part==='photos'&&<section class="page lake-prints" id="other-side">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('第八十四年　·　影的视角','Year 84 · Shadow’s view')}</p>
+    <h2>{t('把镜头挪到一旁。','Move the camera to one side.')}</h2>
+    <p>{t('再过两年，换一个人拿相机。影曾给自己留过一句提醒，要从各个角度拍照。','Two lake years later, a different photographer. Shadow had left itself a reminder to take pictures from every angle.')}</p>
+  </div>
+  <Plate file="source-static-925.jpg" caption={t('影在同一张照片里拍到两对。','Shadow caught two couples in one frame.')}/>
+  <div class="copy flow-copy">
+    <p data-lake-source="221 223 236">{t('再往后退一点，退到屏幕这一边。消息传到了员工的同事那里，也有几个人走进了湖心。那位要大家留着门的客人，后来怎样了？','Draw back a little further, to this side of the screen. Word of the wedding reached the employee’s colleagues. Several of them entered the game. And what became of the guest who had asked them to keep the door open?')}</p>
+    <time>22:49:23 PST</time>
+    <p>{t('把时针往回拨一点。员工告辞时说，来过了，见到了，跟梨说了话，喝了东西，游了泳，玩得很开心。那扇门，真的有人走了进去。','Wind the clock back to a farewell earlier that evening. The employee wrote that they had come, seen the place, spoken to Pear, had a drink and gone for a swim. They’d had a good time. Someone really had walked through that door.')}</p>
+    <p>{t('再回到十七位来客的照片。单看合影，很难认出哪些人交换过戒指。要回答这个问题，研究者又打开了游戏里的物品栏。','The photograph cannot tell us who exchanged rings. For that the researchers opened the players’ inventories.')}</p>
+  </div>
+</section>}

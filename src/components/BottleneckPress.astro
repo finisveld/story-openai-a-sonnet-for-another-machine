@@ -1,0 +1,294 @@
+---
+import { pressRuns } from '../lib/bottleneck-press.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+
+const { en, labels, notes } = Astro.props;
+const beats = en ? 'beats' : '拍';
+const slots = en ? 'Slots' : '槽数';
+const wait = en ? 'Wait' : '等候';
+const finish = en ? 'Finish' : '完成';
+const lanes = en ? ['Read', 'Write'] : ['读入', '写出'];
+const costs = en ? ['1 beat', '2 beats'] : ['1 拍', '2 拍'];
+const series = (n: number) => Array.from({ length: n }, (_, i) => i);
+const id = (name: string) => `BottleneckPress-${en ? 'en' : 'zh'}-${name}`;
+const ref = (name: string) => `#${id(name)}`;
+const fill = (name: string) => `url(${ref(name)})`;
+const inks = ['#172f26', '#ad4026'];
+const centers = [206, 402, 598, 794];
+const wells = [[[0, 0]], [[-33, 0], [33, 0]], [[-33, -33], [33, -33], [-33, 33], [33, 33]]];
+const scale = pressRuns[0].beats;
+---
+<div class="class-trip" data-motion="bottleneck" data-travel="22000">
+  <figure class="class-stage">
+    <div class="bp-sheet" lang={en ? 'en' : 'zh-Hans'}>
+      <div class="bp-lead" aria-live="polite" aria-atomic="true">
+        {pressRuns.map((run, i) => (
+          <div class="bp-total" data-bp-case={i} aria-hidden={i !== 0 ? 'true' : 'false'}>
+            <span>{run.beats}</span> {beats}
+          </div>
+        ))}
+        {pressRuns.map((_, i) => (
+          <p class="bp-title" data-bp-case={i} aria-hidden={i !== 0 ? 'true' : 'false'}>{labels[i]}</p>
+        ))}
+        {pressRuns.map((_, i) => (
+          <p class="bp-note" data-bp-case={i} aria-hidden={i !== 0 ? 'true' : 'false'}>{notes[i]}</p>
+        ))}
+      </div>
+
+      <svg class="bp-press" viewBox="0 0 1000 548" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="#172f26">
+        <defs>
+          <linearGradient id={id('brass')} x2="0" y2="1">
+              <stop offset="0" stop-color="#6e6947"/><stop offset="0.5" stop-color="#b8a477"/><stop offset="1" stop-color="#9e895b"/>
+            </linearGradient>
+          <linearGradient id={id('roll')}>
+            <stop stop-color="#967343"/><stop offset=".22" stop-color="#f5e5bc"/>
+            <stop offset=".5" stop-color="#fffdf2"/><stop offset=".8" stop-color="#e0c796"/>
+            <stop offset="1" stop-color="#927140"/>
+          </linearGradient>
+          <linearGradient id={id('paper')} x2="0" y2="1">
+            <stop stop-color="#d9c399"/><stop offset=".06" stop-color="#fbf1d3"/>
+            <stop offset=".3" stop-color="#fffdf0"/><stop offset=".91" stop-color="#f8eecd"/>
+            <stop offset="1" stop-color="#e5cda1"/>
+          </linearGradient>
+          <linearGradient id={id('glaze')} x2="0" y2="1">
+            <stop stop-color="#070f0c" stop-opacity=".58"/><stop offset=".18" stop-color="#ffefcd" stop-opacity=".06"/>
+            <stop offset=".28" stop-color="#ffefcd" stop-opacity=".32"/><stop offset=".44" stop-color="#ffefcd" stop-opacity="0"/>
+            <stop offset=".9" stop-color="#080f09" stop-opacity=".52"/><stop offset="1" stop-color="#f2b860" stop-opacity=".25"/>
+          </linearGradient>
+          <pattern id={id('engraving')} width="6" height="6" patternUnits="userSpaceOnUse">
+            <path d="M-1 1 1-1M0 6 6 0M5 7 7 5" fill="none" stroke="#100f08" stroke-width="1.6"/>
+          </pattern>
+          <pattern id={id('holes')} width="20" height="12" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="6" r="3.5" fill="#846437" stroke="#fffdf2" stroke-width="1"/>
+          </pattern>
+          <g id={id('bolt')}>
+            <circle r="9" fill={fill('brass')} stroke="#291f10" stroke-width="2"/>
+            <path d="M-5 4 5-4" stroke="#49341c" stroke-width="2.5"/>
+          </g>
+          <g id={id('register')} fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle r="8"/><path d="M-15 0H15M0-15V15"/>
+          </g>
+          <clipPath id={id('drum')}><rect x="165" y="57" width="245" height="224"/></clipPath>
+          <clipPath id={id('seal')}><circle r="75"/></clipPath>
+
+          <!-- Four pairs of relief plates. Only the first ink includes the key lines. -->
+          <g id={id('key0')}>
+            <path d="M-80 0-50-31-25-9-11-20 27 22 46 5 82 29V80H-80Z"/>
+            <path fill="#fff9e4" d="M-72 2-50-26-34-9-46-14-43-4-55-15ZM-18-10-11-16 6 5-9-3-6 6Z"/>
+            <path d="M-82 24-49 7-17 32 4 21 36 38 57 20 83 36M-82 36-50 14-14 44 4 30 40 52 58 32 81 46M-76 45-50 24-14 55 4 39 40 63 58 40 81 56" fill="none" stroke="#fff9e4" stroke-width="3"/>
+            <path d="M-64-43H7M-55-50H-9M31-7H75M45-13H68" fill="none" stroke="#172f26" stroke-width="2.4"/>
+          </g>
+          <g id={id('colour0')}>
+            <path d="M3-12A31 31 0 1 1 44-1L26 15Z"/>
+            <path d="M-48 62Q-26 52 4 57T54 65V78H-48Z"/>
+          </g>
+          <g id={id('key1')}>
+            <path d="M4 82Q-6 52 6 4M1 68Q23 41 48 29M-1 54Q-30 35-44 7" fill="none" stroke="#172f26" stroke-width="6"/>
+            <path d="M-4 53Q-59 49-68-4-13-3-4 53M5 63Q6 11 72 6 64 57 5 63M25-19Q32-54 65-54 66-18 25-19M-21-21Q-56-16-67-46-29-55-21-21"/>
+            <path d="M-56 7-12 46M-40 10-30 30-48 27M55 17 12 56M52 36 33 37 38 22M32-26 55-47" stroke="#fff9e4" fill="none" stroke-width="2.5"/>
+          </g>
+          <g id={id('colour1')} transform="translate(-3 -21)">
+            {series(6).map(k => <path transform={`rotate(${60 * k})`} d="M0 0C-18-14-32-36-10-48Q-3-50 0-44 8-55 20-43 31-30 0 0" stroke="#fff9e4" stroke-width="2.5"/>)}
+            <circle r="12" fill="#fff9e4"/>
+            {series(9).map(k => <circle transform={`rotate(${40 * k})`} cy="-16" r="2.5" fill="#fff9e4"/>)}
+            <circle r="7"/>
+          </g>
+          <g id={id('key2')}>
+            <path d="M-62 14Q-21 22 63 10L42 30H-43ZM-6-68H-2V19H-6Z"/>
+            <path d="M-69-33Q-56-36-50-27-47-38-34-38M28-45Q39-46 47-37 48-47 61-47" fill="none" stroke="#172f26" stroke-width="3"/>
+            {series(4).map(k => <path transform={`translate(${k % 2 ? -12 : 0} ${36 + k * 12})`} d="M-80 0Q-60-13-40 0T0 0T40 0T80 0V8Q60-4 40 8T0 8T-40 8T-80 8Z"/>)}
+          </g>
+          <g id={id('colour2')}>
+            <path d="M2-63Q47-35 53 5L3 11Q17-16 2-63M-10-49V11L-53 9Q-38-26-10-49"/>
+            <path d="M-11-31-38 10M-10-16-24 11M15-48Q36-11 34 10" fill="none" stroke="#fff9e4" stroke-width="2.4"/>
+          </g>
+          <g id={id('key3')}>
+            {series(12).map(k => <path transform={`rotate(${30 * k})`} d="M0-19Q-19-44 0-75 19-44 0-19M0-40-2-53 0-67 2-53Z" fill-rule="evenodd"/>)}
+            <circle r="18"/>
+          </g>
+          <g id={id('colour3')}>
+            {series(12).map(k => <path transform={`rotate(${30 * k + 15})`} d="M0-12Q-16-35 0-65 16-35 0-12" stroke="#fff9e4" stroke-width="1.5"/>)}
+            <circle r="21" stroke="#fff9e4" stroke-width="3"/>
+            <path d="M0-15 4-4 15 0 4 4 0 15-4 4-15 0-4-4Z" fill="#fff9e4"/>
+          </g>
+        </defs>
+
+        <!-- Bed, cross shaft and its two bearings -->
+        <ellipse cx="500" cy="514" rx="475" ry="24" opacity=".13"/>
+        {series(2).map(side => (
+          <g transform={side ? 'translate(1000 0) scale(-1 1)' : 'translate(0 0)'}>
+            <use href={ref('register')} x="30" y="32" color="#99723b"/>
+            <path d="M317 289V87Q317 68 353 49H397Q419 50 419 78V269Q419 292 460 292V327H285Z"/>
+            <path d="M372 72V20M352 24H392" stroke="#172f26" stroke-width="15" stroke-linecap="round"/>
+            <path d="M372 70V20M352 22H392" stroke={fill('brass')} stroke-width="10" stroke-linecap="round"/>
+            <path d="M399 72H423V267H399Z" fill={fill('brass')} stroke="#172f26" stroke-width="3"/>
+            <path d="M300 278H411L438 314H300Z"/><use href={ref('bolt')} x="396" y="296"/>
+          </g>
+        ))}
+        <rect x="396" y="138" width="208" height="62" fill={fill('brass')} stroke="#172f26" stroke-width="5"/>
+        <path d="M100 297H900L928 345H72Z"/>
+        <path d="M99 304H901M400 285H600" stroke="#cda568" stroke-width="4"/>
+
+        {inks.map((ink, side) => (
+          <g transform={side ? 'translate(1000 0) scale(-1 1)' : 'translate(0 0)'} color={ink}>
+            <!-- Four relief rows circulate inside the fixed metal collars. -->
+            <rect x="165" y="57" width="245" height="224" fill={ink} stroke="#172f26" stroke-width="6"/>
+            <g clip-path={fill('drum')}>
+              <g data-bp-drum="" transform="translate(0 0)">
+                {series(5).map(k => (
+                  <g transform={`translate(0 ${1 + 56 * k})`}>
+                    <path d="M166 4H398V52H166" fill="none" stroke="#101b14" stroke-width="5"/>
+                    <path d="M166 7H397M166 48H397" stroke="#e3bc7c" stroke-width="2"/>
+                    <path d="M245 28H388" stroke="#f8e2ac" stroke-width="2.5"/>
+                    {[286, 327, 368].map(x => (
+                      <g transform={`translate(${x} 28)`}>
+                        <path d="M-19 0 0-17 19 0 0 17Z" fill="#dab679" stroke={ink} stroke-width="3"/>
+                        <path d="M-11 0 0-9 11 0 0 9Z" fill={ink}/>
+                      </g>
+                    ))}
+                  </g>
+                ))}
+              </g>
+              <rect x="165" y="57" width="245" height="224" fill={fill('glaze')}/>
+              <rect x="165" y="57" width="245" height="224" fill={fill('engraving')} opacity=".46"/>
+            </g>
+            <rect x="395" y="54" width="11" height="230" rx="4" fill={fill('brass')} stroke="#172f26" stroke-width="2"/>
+
+            <!-- Flywheel: the cast shadows stay fixed as spokes and teeth turn. -->
+            <g transform="translate(165 169)">
+              <circle r="148" cx="5" cy="5" opacity=".5"/>
+              <circle r="143" fill="#0e241c"/>
+              <circle r="114" fill={ink}/><circle r="112" fill={fill('glaze')}/>
+              <circle r="111" fill={fill('engraving')}/>
+              <g data-bp-wheel="" transform="rotate(0)">
+                {series(48).map(k => <path transform={`rotate(${k * 7.5})`} d="M-8-138-6-155H6L8-138" fill={ink} stroke="#172f26" stroke-width="2.6"/>)}
+                <circle r="127" fill="none" stroke={ink} stroke-width="32"/>
+                <g fill="none" stroke="#e7c181">
+                  <circle r="140" stroke-width="2"/><circle r="134" stroke-width="1.5"/>
+                  <circle r="115" stroke-width="3"/><circle r="109"/>
+                </g>
+                {series(8).map(k => (
+                  <g transform={`rotate(${k * 45})`}>
+                    <path d="M-31-12Q-12-48-54-99L-17-113Q18-73 12-37L7-15Z" fill="#0b1913" opacity=".6"/>
+                    <path d="M-28-21Q-3-49-50-103L-14-116Q21-72 17-40L6-23Z" fill={ink} stroke="#d6a665" stroke-width="3"/>
+                    <path d="M-5-44Q0-65-30-103" fill="none" stroke="#f1dca0" stroke-width="4"/>
+                    <use href={ref('bolt')} y="-125"/>
+                    <path d="M-25-122Q-47-118-69-105" fill="none" stroke="#d6a665" stroke-width="2"/>
+                  </g>
+                ))}
+                <circle r="49" fill={ink} stroke="#0e2018" stroke-width="4"/>
+                <circle r="44" fill="none" stroke="#f3cb8c" stroke-width="2"/>
+                {series(8).map(k => <circle r="3" cy="-38" transform={`rotate(${k * 45})`} fill="#edc888"/>)}
+              </g>
+              <circle r="30" fill={fill('brass')} stroke="#172f26" stroke-width="4"/>
+              <path d="M-19 0-10-17H10L19 0 10 17H-10Z" stroke="#6d492a" stroke-width="3"/>
+              <use href={ref('bolt')}/>
+              <path d="M-127-53A138 138 0 0 1 67-119" stroke="#fff2bb" stroke-width="5" opacity=".56" fill="none"/>
+            </g>
+
+            <!-- Pointer shortcut for the slot buttons. Mirror the wheel and barrel
+                 together, outside both drives; stop above the paper at y=309. -->
+            <path data-bp-cycle="" fill="none" pointer-events="none"
+              d="M90 306A156 156 0 1 1 240 306Z M165 57H410V281H165Z"/>
+          </g>
+        ))}
+
+        <!-- Buffer: sockets remain occupied through the end of the write. -->
+        <g transform="translate(500 169)">
+          <path d="M-74-77H-40Q0-124 40-77H74V77H40Q0 124-40 77H-74Z" stroke="#172f26" stroke-width="6" fill={fill('brass')}/>
+          <rect x="-70" y="-70" width="140" height="140" rx="17" stroke="#e4c58d" stroke-width="3"/>
+          <rect x="-67" y="-67" width="134" height="134" rx="14" fill={fill('engraving')}/>
+          <use href={ref('bolt')} y="-84"/><use href={ref('bolt')} y="84"/>
+          {wells.map((rack, i) => (
+            <g data-bp-rack="" data-bp-case={i} aria-hidden={i !== 0 ? 'true' : 'false'}>
+              {rack.map(([x, y]) => (
+                <g transform={`translate(${x} ${y})`} data-bp-cell="" data-load="">
+                  <circle r="30" fill={fill('brass')}/><circle r="24" fill="#0e2018"/>
+                  <circle class="bp-load" r="22" cy="1" fill="#0e2018"/>
+                  <text x="0" y="12" font-size="34" text-anchor="middle" fill="#fff8db"></text>
+                </g>
+              ))}
+            </g>
+          ))}
+        </g>
+
+        <!-- Continuous stock, pin feed and registration marks. The nested SVGs
+             are moving apertures, not scaled drawings: no viewBox on them. -->
+        <rect x="41" y="316" width="918" height="201" rx="8" fill="#ac8649" stroke="#493d27" stroke-width="3"/>
+        <rect x="41" y="309" width="918" height="202" fill={fill('paper')} stroke="#625333" stroke-width="2"/>
+        <path d="M47 327H953M47 493H953" fill="none" stroke="#ac8649" stroke-width="1.5"/>
+        {[312, 492].map(y => <rect x="45" y={y} width="910" height="12" fill={fill('holes')}/>)}
+        {[108, 304, 500, 696, 892].map(x => <path d={`M${x} 329v162`} stroke="#a4844d" stroke-dasharray="4 5" stroke-width="2"/>)}
+        {centers.map((x, i) => (
+          <g transform={`translate(${x} 410)`}>
+            <circle r="79" fill="none" stroke="#b59555" stroke-width="1.6"/>
+            <text x="-88" y="-50" font-size="30" fill="#69502b">{pressRuns[0].blocks[i].letter}</text>
+            <use href={ref('register')} x="78" y="64" color="#99723b"/>
+            <g clip-path={fill('seal')}>
+              <g opacity=".09">
+                <use href={ref(`key${i}`)}/><use href={ref(`colour${i}`)}/>
+              </g>
+              <svg data-bp-read="" x="-80" y="-80" width="160" height="160" overflow="hidden" fill={inks[0]}>
+                <use href={ref(`key${i}`)} x="80" y="80"/>
+                <circle cx="80" cy="80" r="74" fill="none" stroke={inks[0]} stroke-width="3"/>
+              </svg>
+              <svg data-bp-write="" x="-80" y="-80" width="160" height="160" overflow="hidden" fill={inks[1]}>
+                <use href={ref(`colour${i}`)} x="80" y="80"/>
+              </svg>
+              <circle r="75" fill={fill('engraving')} opacity=".13"/>
+            </g>
+          </g>
+        ))}
+        {series(2).map(side => (
+          <g transform={side ? 'translate(1000 0) scale(-1 1)' : 'translate(0 0)'} stroke="#60482a" stroke-width="2">
+            <rect x="3" y="357" width="88" height="106" rx="12" fill={fill('brass')}/>
+            <path d="M16 307Q48 283 82 309V511Q49 536 16 511Z" fill={fill('roll')}/>
+            <path d="M23 305V514M73 305V514M78 307V512" fill="none" stroke="#a07a3c"/>
+            <path d="M16 511Q48 491 82 511Q48 536 16 511Z" fill={fill('brass')}/>
+            <ellipse cx="49" cy="512" rx="15" ry="5"/>
+          </g>
+        ))}
+      </svg>
+
+      <div class="bp-timing">
+        <div class="bp-key"><i aria-hidden="true"></i>{wait}</div>
+        {lanes.map((lane, i) => (
+          <div class:list={['bp-lane', { 'bp-out': i === 1 }]}>{lane} <small>{costs[i]}</small></div>
+        ))}
+        <div class="bp-field" data-bp-field="">
+          {pressRuns.map((run, i) => (
+            <div class="bp-run" data-bp-case={i} aria-hidden={i !== 0 ? 'true' : 'false'} style={`--bp-end:${100 * run.beats / scale}%`}>
+              {run.lanes.map((spans, lane) => (
+                <div class:list={['bp-band', { 'bp-out': lane === 1 }]} role="img"
+                  aria-label={`${lanes[lane]}: ${spans.map(s => `${s.letter || wait} ${s.start}–${s.end}`).join(', ')}`}>
+                  {spans.map(s => (
+                    <span class={s.letter ? 'bp-job' : 'bp-wait'} style={`grid-column:span ${s.end - s.start}`}>{s.letter}</span>
+                  ))}
+                </div>
+              ))}
+              <div class="bp-finish">{finish} {run.beats}</div>
+            </div>
+          ))}
+          <div class="bp-hand" aria-hidden="true"></div>
+        </div>
+        <div class="bp-scale" aria-hidden="true">{series(scale + 1).map(n => <span>{n}</span>)}</div>
+      </div>
+
+      <div class="bp-foot">
+        <div class="bp-selector" role="group" aria-label={slots}>
+          <span>{slots}</span>
+          {pressRuns.map(({ slots: count }, i) => (
+            <button type="button" disabled data-bp-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}
+              aria-label={en ? `${count} ${count === 1 ? 'slot' : 'slots'}` : `${count} 槽`}>{count}</button>
+          ))}
+        </div>
+        <span class="bp-hint">{en ? 'Select' : '点按切换'}</span>
+      </div>
+    </div>
+  </figure>
+</div>

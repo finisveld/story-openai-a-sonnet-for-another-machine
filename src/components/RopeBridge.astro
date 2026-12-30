@@ -1,0 +1,402 @@
+---
+import { bridgeThreads } from '../lib/rope-bridge.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  names: string[];
+}
+
+const { en, labels, notes, names } = Astro.props;
+// Route-local, not a module counter: separate plates in the same document
+// have separate paint servers, independent of the order pages are built in.
+const page = Astro.locals as { __ropeBridgePlate?: number };
+const plate = (page.__ropeBridgePlate ?? 0) + 1;
+page.__ropeBridgePlate = plate;
+const id = (key: string) => `RopeBridge-${plate}-${key}`;
+const ref = (key: string) => `#${id(key)}`;
+const ink = (key: string) => `url(${ref(key)})`;
+const print = bridgeThreads(1);
+const parts = ['I', 'II', 'III'];
+const places = [
+  ['rb-far rb-west', 'scale(.9)', '#a43825'],
+  ['rb-far rb-east', 'scale(-.9 .9)', '#225772'],
+  ['rb-near rb-west', 'scale(1.13)', '#1c5646'],
+  ['rb-near rb-east', 'scale(-1.13 1.13)', '#8c4024'],
+];
+const sides = ['translate(0 0)', 'translate(1000 0) scale(-1 1)'];
+const firs = [
+  [0, 0, 1.12], [24, 6, .74], [44, 9, .92], [70, 17, 1.2], [91, 21, .63],
+  [114, 28, .85], [139, 35, .51], [163, 40, .69], [184, 51, .38], [201, 57, .43],
+  [218, 65, .7], [239, 77, .42], [258, 84, .48], [277, 91, .34], [292, 95, .22],
+];
+---
+<div class="class-trip" data-motion="rope" data-travel="22000">
+  <figure class="class-stage" lang={en ? 'en' : 'zh'}>
+    <figcaption class="rb-caption">
+      <div class="rb-index" role="group" aria-label={en ? 'Scenes' : '选幕'}>
+        {parts.map((part, i) => (
+          <button type="button" disabled data-rb-step aria-label={labels[i]}>{part}</button>
+        ))}
+      </div>
+      <div class="rb-pages">
+        {parts.map((_, i) => (
+          <div class="rb-copy" data-rb-copy>
+            <strong>{labels[i]}</strong>
+            <span>{notes[i]}</span>
+          </div>
+        ))}
+      </div>
+    </figcaption>
+
+    <div class="rb-plate">
+      <svg class="rb-sun" viewBox="0 0 140 140" aria-hidden="true">
+        <defs>
+          <linearGradient id={id('dawn')} x2="0" y2="1">
+            <stop stop-color="#d97243"/><stop offset="1" stop-color="#f3cb82"/>
+          </linearGradient>
+        </defs>
+        <circle cx="70" cy="70" r="52" fill={ink('dawn')}/>
+        <g fill="none" stroke="#c88947" stroke-width=".65">
+          <circle cx="70" cy="70" r="58"/><circle cx="70" cy="70" r="66" stroke-dasharray=".9 3.2"/>
+        </g>
+        <path fill="#f8f5ea" d="M4 67l92 2-104 2zm148 14L58 84l96 1zM-2 95l71 1-64 2z"/>
+      </svg>
+
+      <svg class="rb-layer" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id={id('mist')} x2="0" y2="1">
+            <stop stop-color="#71948a"/><stop offset=".39" stop-color="#a8bcb0"/>
+            <stop offset=".69" stop-color="#e7e4ca"/><stop offset="1" stop-color="#fff7df"/>
+          </linearGradient>
+          <linearGradient id={id('hollow')} x2="0" y2="1">
+            <stop stop-color="#698f7e"/><stop offset=".4" stop-color="#afc2ad"/>
+            <stop offset=".69" stop-color="#e0dcbc"/><stop offset="1" stop-color="#58806a"/>
+          </linearGradient>
+          <linearGradient id={id('grass')} x2=".18" y2="1">
+            <stop stop-color="#e7d891"/><stop offset=".47" stop-color="#c9c77e"/>
+            <stop offset=".86" stop-color="#809c69"/><stop offset="1" stop-color="#43684e"/>
+          </linearGradient>
+          <pattern id={id('cut')} width="9" height="23" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+            <path d="M1 0v23M5 3v16" stroke="#183d31" stroke-width="1.3" opacity=".46"/>
+          </pattern>
+          <pattern id={id('etch')} width="8" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+            <path d="M1 0v22M4 2v14" stroke="#efe5b7" stroke-width=".85" opacity=".48"/>
+          </pattern>
+          <pattern id={id('tufts')} width="59" height="38" patternUnits="userSpaceOnUse">
+            <path d="M5 13l9-1-11 3m30 10 3 3-1-4 3 3 4-6-2 8-5 1zM18 34l9-1-4 2" fill="#496648"/>
+            <path d="M49 10l5-4-2 5m-26 3-5-5 6 3 2-2-2 5" fill="#faf1c0"/>
+          </pattern>
+          <g id={id('pine')}>
+            <path fill="currentColor" d="M-2 4l.4-15-22 5 10-11-8 1 11-12-8 1 10-12-5 2 9-15-5 2 6-14-3 1 6-16L0-94l5 25-2-1 6 14-4-2 10 15-7-3 11 14-9-2 13 16-8-2 15 14-16-5 4 6L2-10 2 4Z"/>
+            <path fill={ink('etch')} opacity=".64" d="M0-80l7 23-2-2 7 14-4-1 9 13-7-1 11 14-7-2 11 14-23-5Z"/>
+            <path stroke="#142f27" opacity=".6" d="M0 0v-66m0 50 12-9M0-29l-9-7M0-41l7-6" fill="none"/>
+          </g>
+          <g id={id('forest')}>
+            {firs.map(([x, y, s]) => <use href={ref('pine')} transform={`translate(${x} ${y}) scale(${s})`}/>)}
+          </g>
+          <g id={id('post')}>
+            <path d="M-4-8l5-3 3 3 1 52-9 1z" fill="#422f25"/>
+            <path d="M1-9l2 1v50H0zM-7 4l13-1v3L-6 7z" fill="#d6a058"/>
+            <path d="M-7 10L6 8m-12 6 12-2" stroke="#f4dc98" stroke-width="2"/>
+          </g>
+          <g id={id('bank')}>
+            <use href={ref('forest')} color="#416956" transform="translate(-18 191) scale(.6 .72)"/>
+            <path fill="#274c3b" d="M0 181q67 26 102 23l39 18 52-3 40 15 5 9 28 15 12 27-10 20 15 6-18 28-4 27-39 51L0 471Z"/>
+            <path fill="#172f26" d="M0 220l44-6 40 8 23-3 48 11 41 1 36 16 11 30 7 22-14 14-21 51L0 411Z"/>
+            <path fill="#9ca565" d="M0 194l74 22 28-5 47 10 45-4 39 15 5 9-30-9-35-1-45-7-43 3-42-11-43 2Z"/>
+            <path fill="#e6ce83" d="M70 218l76 2 42-5 35 14-38-9-28 5z"/>
+            <path fill={ink('etch')} d="M203 234l37 11 29 19 5 19-10 19 12 10-30 39-5-31 11-44zM0 292l79 29L0 351Z" opacity=".65"/>
+            <path d="M3 186l5 15-1-18 8 24 10-11-4 16 21 4L0 222zm177 26 3 7 9-11-3 13 13-3-6 7-21-2z" fill="#c39851"/>
+            <path d="M278 286l-5 17 12 7-12 14-5 24-11 10 5-24-9-1 16-24-5-10z" fill="#7f9270"/>
+            <use href={ref('post')} x="185" y="192"/>
+          </g>
+          <g id={id('shelf')}>
+            <use href={ref('forest')} color="#31563e" transform="translate(-20 377) scale(.55 .73)"/>
+            <path fill="#122e26" d="M0 357l56 12 28 18 38 7 48-6 21 6 36-1 50 25 12 34 28 14 3 32 33 35L0 593Z"/>
+            <path fill="#496946" d="M0 354l68 14 25 17 25 4 40-5 40 5 41 4 40 26-42-13-51-4-52-7-34-1-78-21-22 8Z"/>
+            <path fill="#c3ad63" d="M92 391l51-7 37 3 16 6-52-2zm104 3 56 3 25 21-26-15z"/>
+            <path fill={ink('etch')} d="M233 399l39 18 19 42 22 7 2 28-58-26 7-26z"/>
+            <path fill="#618055" d="M274 421l6 26 21 24-12-23zM6 414l30 39-18-6 28 36-46-25zm221 57 30-10-9 9 34 3-33 13z"/>
+            <use href={ref('post')} x="145" y="364"/>
+          </g>
+        </defs>
+
+        <!-- Receding ridges, carved faces, then the river in the gap. -->
+        <path fill="#e8e4cf" d="M0 97L95 39l36 21 47-10 17 9 29-21 15 1 43-24 30 23 21 4 43 31 22 3 52 37 39-9 43-19 15 3 14-9 27 18 66 12 66-53 24 3 33-28 8 2 9-7 34 16 42 36 55-29 45 25v171H0Z"/>
+        <path fill="#fcf9ee" d="M201 61l40-19 41-27-15 25-4-6zm104-22 13 9 14-2 29 21-32-12-10 5zm373 53 45-35 20 1 41-32-12 20-4-6-22 27-18-2z"/>
+        <path fill="#c4cdb6" d="M0 49l68-18 60 57 83 39 54-25 39 4 24-18 19-1 21-13 28 15 13 18 25 10 36 28 22-6 23 12 51-22 33-25 22 13 34 6 22-17 37 3 86-44 106 48 94-44v206H0Z"/>
+        <path fill={ink('etch')} d="M368 74l36 32 27 9 46 37-54-25-27-7zm227 32 64 18-24 22zM0 47l67-14 33 70L0 87Z"/>
+        <path fill={ink('mist')} d="M0 82l112-29 36 7 52 46 16-7 9 7 13-5 34 20 77 23 39 30 69 19 35 21 56-12 89-33 12-13 27 5 43-36 31-5 27-23 16 5 15-6 23 5 91-48 78 15v275H0Z"/>
+        <path fill="#677f72" d="M0 117l116-65-19 36 59 89-89-46-67-4zm249-3 85 34 22 30zm528-17-62 88-53 4zM1000 54l-78-1-56 67 134 26z" opacity=".6"/>
+        <path fill={ink('cut')} d="M96 80l23-24 36 65zm125 29 35 9 70 56-50-17-10 11zm526 27 30-36-9 50-76 54zM1000 82l-75-21-107 101 112-29z" opacity=".5"/>
+        <path fill="#f6f2db" d="M123 51l30 16 38 36-43-31-14 6zm584 102 43-34 28-21-5 13-20 12zm68-52 11-5 43 6-39 3zm111-22 35-27 48 2-45 4z"/>
+        <g data-rb-fog transform="translate(80 0)" fill="#fcf8e8">
+          <path opacity=".74" d="M-120 128q134 7 202-6t160 5q40 9 143 9-58 13-152 4-133-5-195 5t-158-9zm357 38q94-12 159 1t138 2q-69 16-148 4t-149-7zm321-17q59-17 89-15 88 7 163-12-43 23-127 21t-125 6z"/>
+          <path opacity=".58" d="M-90 175q195-20 372 12 70 14 145 9-42 20-169 4T-90 212zm491 46q58 3 145-12 139-30 241-24t304-22v49q-100-22-315-14-139-2-248 21-78 15-127 2z"/>
+          <path d="M234 144l132 3-135 1zM484 193l185-17-65 9zm-197 14 143-2-30 4zm439-51 221-9-136 11z"/>
+        </g>
+        <g data-rb-birds transform="translate(114 -29)" fill="#27463a">
+          <path d="M345 97q13-4 22 7 13-15 29-10-19 0-28 16-11-13-23-13zm45 24q10-4 16 3 5-10 17-10-10 3-16 15-8-8-17-8zm14-43q8-1 14 5 8-9 18-7-11 1-17 11-5-6-15-9z"/>
+        </g>
+        <path fill={ink('hollow')} d="M0 87q111 5 203 68 55 11 116 61 50 40 149 59l25 30q82-82 191-97 105-41 149-96 65-41 167-28v516H0Z"/>
+        <g color="#547867">
+          <use href={ref('forest')} transform="translate(80 154) scale(1.14 1.1)" opacity=".45"/>
+          <use href={ref('forest')} transform="translate(917 159) scale(-1.35 1.22)" opacity=".58"/>
+        </g>
+        <path fill="#e4e8ce" d="M248 233q37-8 105 6l102 14-93-6zm275 32q58-23 149-18l78-5q-44 11-133 12zm-136 27q98 8 164 2l63-6q-28 17-137 15z"/>
+        <path fill="#6d9989" d="M0 154q192-4 327 112c23 20 66 23 106 56l31 22 85-30q45-35 116-45l197-97 138-4v432H0Z"/>
+        <path fill="#b2c8ac" d="M286 261q69 7 124 51l57 24q108-58 197-63-80 27-139 61l-38 31z"/>
+        <path fill="#3e7566" d="M0 214q166-13 287 61t162 75l37 36q86-68 149-71 105-10 165-78t200-20v383H0Z"/>
+        <path fill="#9eb795" d="M453 331c42 1 80 4 46 16l-51 12q-17 6 48 13c172 16 110 67 10 87s-16 66 183 89l-410 20c10-107 126-117 190-133 113-27 114-43 7-54-128-13-34-26 12-37 40-8-40-10-35-13z"/>
+        <path fill="#f6e8b9" d="M458 332c56 6 38 10 4 16-24 5-106 16-9 25s151 35 0 64c-33 6-103 18-115 36q46-18 98-21c103-8 237-66 34-80-102-7-30-19 9-26q55-11-21-14z"/>
+        <path fill="#2f5a46" d="M0 269q219-64 402 128l36 15-111 38-90 150H0zm1000-79q-154 44-252 135t-172 81q65 15 153 99l271 23z"/>
+        <g color="#2b5344">
+          <use href={ref('forest')} transform="translate(130 278) scale(.88 1.21)"/>
+          <use href={ref('forest')} transform="translate(828 261) scale(-.83 1.39)"/>
+        </g>
+        <g data-rb-lawn>
+          <path fill={ink('grass')} d="M52 600q94-175 232-207 193-55 462-2 149 36 203 209Z"/>
+          <path fill={ink('tufts')} opacity=".66" d="M138 600q53-174 226-222 161-34 346 9 156 55 186 213Z"/>
+          <path fill="#fff1b4" opacity=".52" d="M274 405q47-31 157-35l-109 25zm274-19q48-15 119 4l-39-2 68 18zm25 96 133-35 38 9-109 6zM275 478l74-13 36 7z"/>
+          <path fill="#5f7f51" opacity=".68" d="M483 374q62-9 123 11l-77 4q-17 6-79 1l-46 9-92 8 49-10-63-1 87-13z"/>
+        </g>
+        {sides.map(side => <use href={ref('bank')} transform={side}/>)}
+        <g data-rb-ledge>{sides.map(side => <use href={ref('shelf')} transform={side}/>)}</g>
+      </svg>
+
+      <!-- The cottages and shuttle bodies keep their own optical scale. -->
+      {['west', 'east'].map((side, i) => (
+        <svg class={`rb-house rb-${side}`} viewBox="0 0 200 210" aria-hidden="true">
+          <use href={ref('pine')} color="#203e30" transform="translate(16 202) scale(.96 1.9)"/>
+          <use href={ref('pine')} color="#35543e" transform="translate(56 205) scale(.88 1.46)"/>
+          <use href={ref('pine')} color="#49674a" transform="translate(164 202) scale(.47 .85)"/>
+          <path d="M43 202H172V128H43Z" fill="#ebe0c4" stroke="#713b2b" stroke-width="3"/>
+          <path d="M71 198V149H107V198ZM118 194V148H154V194Z" fill="#efb967" stroke="#342c21" stroke-width="4"/>
+          <path d="M52 130V204M164 130V204M112 129V204" stroke="#914128" stroke-width="8"/>
+          <path d="M77 151V192M86 151V195M95 151V195M128 151V192M136 151V193M144 151V194M71 162H154M71 183H154" stroke="#3a3527" stroke-width="2.5"/>
+          <path d="M28 119Q106 148 191 117L173 140Q99 154 42 140Z" fill="#873521" stroke="#382d26" stroke-width="3"/>
+          <path d="M24 114Q51 116 69 78Q107 86 146 78Q162 113 193 111Q124 147 24 114Z" fill={i?'#224035':'#31564e'} stroke="#172f26" stroke-width="4"/>
+          {Array.from({length:14},(_,n)=><path d={`M${70+n*5.8} 83L${36+n*11} ${126-9*((n-6.5)/6.5)**2}`} stroke="#949a76" stroke-width="1.4"/>)}
+          <path d="M59 66Q58 80 107 79Q145 80 157 66L150 82H65Z" fill="#142f28"/>
+          <path d="M34 119Q110 145 184 119" stroke="#c8b37c" fill="none" stroke-width="2"/>
+          <path fill="#153328" d="M0 189q35 12 56-1l11 8 30 7 91-5 12 12H0Z"/>
+          <use href={ref('pine')} color="#162f24" transform="translate(43 209) scale(.68 .86)"/>
+        </svg>
+      ))}
+
+      <svg class="rb-oak" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <!-- One cut of leaves printed at several angles and depths. -->
+          <g id={id('spray')}>
+            <path fill="currentColor" d="M-96 13l7-9-14-2 4-8 8-1q-6-10 9-12-6-15 16-16l-7-6 11 2q-1-13 14-10l7 2-3-12 8 4q12-21 29-12l5-8 3 9q9-8 21-3 15-6 21 11l8-1-2 6q18-3 17 13 17 0 15 11l9-2-6 10 12 4-2 5q11 6 3 15l6 7-14-1-1 7-12-4q-8 12-22 9l-4-2-5 7-6-4q-13 15-31 11l-11 1-3 10-8-7q-19 7-25-7l-10 2 2-7q-11 7-18-3l-6 5-4-9-10 5 2-8Z"/>
+            <path fill={ink('cut')} d="M-90 4l27-19-2-11 25 12 26-21 7 9 19-13 15 9 13-9 14 22 25-1 5 8 7-5 1 21-22-3-19 11-8-3-18 14-20-4-7 9-25-5-12 2-19-13-23-2z"/>
+            <g fill="#d7bd68">
+              <path d="M-76-19q3-10 13-7l-4 5zM-63-37l6 2 7-8-3 10zM-42-19l10-9q-1 8-10 9Zm17-32 7-6 5 2-6 4zm21 10-1-14 6 9 7-3-6 6zm22-19 9 8-8-1zm22 17 4 9-9-6zm16 9 12 6-10-1-6 7zM1-9l9-6 7 1-8 1zm79-10q12 0 10 10zm-166 4-5 7-7-3z"/>
+              <circle cx="-45" cy="-49" r="2.4"/><circle cx="20" cy="-38" r="2"/><circle cx="-22" cy="-29" r="2.2"/>
+            </g>
+            <path fill="currentColor" d="M-87-22l-8-2 3-5zm-14-13 9-2-1 6zM80-35l3-10 5 3zM42-56l8-9 5 5zM-31-67l-5-9 10 6zm75 86 10 8-13-2z"/>
+          </g>
+        </defs>
+        <g data-rb-oak>
+          <g color="#76904d">
+            <use href={ref('spray')} transform="translate(166 154) rotate(-17) scale(1.18 1.06)"/>
+            <use href={ref('spray')} transform="translate(425 123) rotate(24) scale(1.25)"/>
+            <use href={ref('spray')} transform="translate(304 96) scale(1.39 1.12)"/>
+          </g>
+          <g color="#365841">
+            <use href={ref('spray')} transform="translate(152 222) rotate(12) scale(1.13)"/>
+            <use href={ref('spray')} transform="translate(413 214) rotate(-14) scale(1.38 1.07)"/>
+            <use href={ref('spray')} transform="translate(268 184) rotate(-7) scale(1.12)"/>
+          </g>
+          <path fill="#493b28" d="M272 418c18-57 8-81-14-115-17-26-49-39-79-49-64-21-78-60-87-80l16 8c23 44 52 45 84 49l-37-72 16 10c30 61 68 77 95 83 6-44-18-88-55-135l24 11 42 60 8-80 13-46 8 46-6 81 30-23c22-17 45-48 52-77l17 30-27 37 78-31-6 15c-46 19-109 49-134 98-11 23-13 39-4 61l42-50 44-41 12-58 18 8-9 31 43-6-3 16-42 6-34 39c71-11 93-15 123-51l40-22-27 38c-31 45-68 49-133 59-38 6-55 61-54 95-1 28 12 50 20 59l57 14-67-1-19-5-18 8-20-9-75 6Z"/>
+          <path fill="#162f26" d="M208 429l63-14q26-44 20-89l-23-59 25 21 4-61 16-22q-14 55-7 94l28-31q-23 33-24 93l17 51 44 17-57-8-14 8-6-9zm49-147-13-21-51-22-10 7zm103-25 39-36-22 27 51-4z"/>
+          <path fill="none" stroke="#cf9e53" stroke-width="4" stroke-linecap="round" d="M254 418q43-22 32-73m42 60q-23-34 2-100 13-34 55-42m-91 45-12-64-15-41m46 193-8-42 4-31m-67-64q-47-28-53-44m123 63q-4-35 21-64m-51 8 2-19"/>
+          <path fill={ink('etch')} d="M287 340l-23-61 18 12 15 48-4 62-34 15 17-27zm34 7 13 44-17-19zm-40-85-48-80 38 30zm41-20 32-48 39-15z"/>
+          <g color="#1c4232">
+            <use href={ref('spray')} transform="translate(100 189) rotate(-18) scale(.86 .87)"/>
+            <use href={ref('spray')} transform="translate(484 192) rotate(12) scale(.95 .84)"/>
+            <use href={ref('spray')} transform="translate(220 171) rotate(8) scale(.85 .91)"/>
+            <use href={ref('spray')} transform="translate(382 153) rotate(-15) scale(.95 .97)"/>
+          </g>
+          <g color="#4c7140">
+            <use href={ref('spray')} transform="translate(148 136) rotate(-6) scale(.72 .83)"/>
+            <use href={ref('spray')} transform="translate(239 93) rotate(-22) scale(.98 .85)"/>
+            <use href={ref('spray')} transform="translate(483 139) rotate(28) scale(.92 .74)"/>
+          </g>
+          <use href={ref('spray')} color="#6a853e" transform="translate(348 87) rotate(13) scale(.94 .83)"/>
+          <use href={ref('spray')} color="#2c5735" transform="translate(315 119) rotate(9) scale(.69 .65)"/>
+          <path fill="#d0a348" d="M82 246l9 4-11 4zm47 32 16-4-10 10zm-13 32 11-6-2 7zm336-37 14 4-7 6zm60-29 10-4-6 14zm-28 65 9-3-8 10zm-292-19 9 9-9-1z"/>
+        </g>
+      </svg>
+
+      <!-- The lights are a separate exposure: sending never advances a shuttle. -->
+      <svg class="rb-layer rb-threads" viewBox="0 0 1000 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <defs>
+          {print.map((cord, i) => <path data-rb-line id={id(`line-${i}`)} d={cord.d}/>)}
+          <path data-rb-beam id={id('beam')} d="M0 0"/>
+        </defs>
+        {print.map((_, i) => (
+          <g>
+            <use class="rb-outline" stroke={i ? '#4b3621' : '#722a1b'} href={ref(`line-${i}`)}/>
+            <use class="rb-twist" stroke={i ? '#e3aa42' : '#ed5425'} href={ref(`line-${i}`)}/>
+            <use class="rb-glint" stroke={i ? '#fff5b9' : '#ffbb69'} href={ref(`line-${i}`)}/>
+          </g>
+        ))}
+        <use class="rb-aura" stroke="#ffb934" opacity=".48" href={ref('beam')}/>
+        <use class="rb-twist" stroke="#fffaaf" href={ref('beam')}/>
+        <use class="rb-glint" stroke="white" href={ref('beam')}/>
+      </svg>
+
+      <svg class="rb-knot" viewBox="-64 -42 128 84" data-rb-knot fill="none" stroke-linecap="round" aria-hidden="true">
+        <path stroke="#622d20" stroke-width="12" d="M-33-6q31 14 66-3M-32 8q26-13 63-6"/>
+        <path stroke="#e6ab44" stroke-width="8" d="M-32 8q26-13 63-6M0 2C55-55 71-7 7 4Q-4 4-22 34"/>
+        <path stroke="#da4a22" stroke-width="8" d="M-33-6q31 14 66-3M-4 7C-68-40-59-1-10 3Q7 3 20 34"/>
+        <path stroke="#fff1bd" stroke-width="2" d="M-39-10Q-61 1-8 4m17-8q35-32 39-11M-7-5L3 8M-2-6 8 5"/>
+        <circle r="7" fill="#ad4026" stroke="#e6b663" stroke-width="3"/>
+      </svg>
+
+      <div class="rb-supper">
+      <svg class="rb-layer" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <g id={id('seat')}>
+            <path fill="#526a45" d="M-56 88l67-9 55 8-73 7z"/>
+            <g stroke="#3d3021" stroke-width="7" fill="none" stroke-linecap="round">
+              <path d="M-37 4l14 81m26-72 9 68M-25 49l51 37M40 54 1 87"/>
+              <path stroke="#a55129" d="M-37 5l12 58m31-45 5 37"/>
+            </g>
+            <path fill="#e3a03f" d="M-26 43l40 1 30 8-42 7z"/>
+            <path fill="#5e3920" d="M-26 44L2 53l42-2v6L1 61l-28-11z"/>
+          </g>
+          <g id={id('guest')}>
+            <path fill="#192f2b" d="M-13 32l46 3q9 1 8 13l-4 29 13 6-2 4H25l1-34-36-3z"/>
+            <path fill="#f3c78b" d="M-8-17L4-28l13 8 1 8 4 4-5 2-2 7-9-1-3 10-14-6z"/>
+            <path fill="#342d21" d="M-8 1q-17-11-4-27 19-18 32 6L7-18l-5 9-6-4z"/>
+            <path fill="currentColor" d="M-6-3q18 4 23 29l2 16-42 5 1-26Q-20 3-6-3Z"/>
+            <path fill="#f4cb70" d="M-17 1l11-7 17 9-5 7zM-1 12l8 20 24-4-20-1z"/>
+            <path fill="#f3c78b" d="M24 26l15-4 4 4-17 5z"/>
+          </g>
+          <g id={id('back')}>
+            <path fill="#f3be5f" d="M-41 7l47 6 6 31-46-7z"/>
+            <path stroke="#fff1bd" fill="none" stroke-width="4" d="M-32 11l5 23m9-21 5 22m9-20 5 22"/>
+            <path stroke="#372b1f" stroke-width="4" d="M-40 5l46 7m-41 26 46 5"/>
+          </g>
+          <pattern id={id('check')} width="32" height="20" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)">
+            <rect width="32" height="20" fill="#fff1ce"/>
+            <path fill="#ad4026" opacity=".72" d="M0 0h15v20H0Z"/>
+            <path fill="#ad4026" opacity=".62" d="M0 0h32v10H0Z"/>
+          </pattern>
+        </defs>
+        <g data-rb-cloth>
+          <path fill="#5f784b" d="M103 151l122-47 146 11 145 40-217 22z"/>
+          <path fill={ink('check')} stroke="#fbdb9c" stroke-width="4" d="M137 148l98-70 145 6 95 72-166 16z"/>
+          <path fill="#f9e8b2" d="M134 151l179 22 167-18-11 9-17-2-23 6-32-1-11 6-22-2-21 5-39 3-44-8-17 3-14-4-24 1-9-5-22-1-12-4-18 1z"/>
+          <!-- A host stooping to set out one more cup. -->
+          <path fill="#1a3b30" d="M319 47q4 30 43 29l22 13-9 7-21-4-43-10-10-19z"/>
+          <path fill="#214f54" d="M329 58l-13 12 18 25-3 5-13-2-22-24 2-18z"/>
+          <path fill="#ba492c" d="M290 19q26-6 49 38l-39 11-18-29z"/>
+          <path fill="#f1bc75" d="M268 18l20-3 5 20-9 9-10-3zm10 47 4 3-19 24-10 1 2-6z"/>
+          <path fill="#1a3227" d="M269 31q-14-22 9-23 21 0 17 18l-8 9-6-13z"/>
+          <path fill="#e8ab4b" d="M261 30l11-6q-12-16 3-21 11-3 17 13l14-3 2 4-45 18z"/>
+          <path fill="none" stroke="#ad4026" stroke-width="13" d="M298 34l-12 27-12 11"/>
+          <path fill="none" stroke="#f7d682" stroke-width="3" d="M306 27l12 28m-7-21 13 19m-38-14-5 18"/>
+          <g fill="#fbf1cd" stroke="#523523" stroke-width="2.5">
+            <path d="M248 91h15l-2 12h-11zM320 119h17l-2 13h-13z"/>
+            <ellipse cx="231" cy="126" rx="29" ry="8"/>
+          </g>
+          <path fill="#d18c3b" d="M208 124q18-25 39-3l-13 8z"/>
+          <path stroke="#48361f" stroke-width="5" d="M355 116q16-51 33 0" fill="none"/>
+          <path fill="#d29442" stroke="#674021" stroke-width="4" d="M343 111h54l-8 26h-40Z"/>
+          <path stroke="#f5de98" stroke-width="3" d="M363 115v18m11-18v18m11-18-3 17m-34-10h43"/>
+          <path fill="#1b4945" d="M276 91h10v12l6 6v25h-21v-26l5-5z"/>
+          <path fill="#e5b65b" d="M274 89h14v5h-14zm-3 24h21v11h-21z"/>
+          <g fill="#eac574" stroke="#956031" stroke-width="3">
+            <ellipse cx="116" cy="178" rx="41" ry="9"/><ellipse cx="491" cy="183" rx="42" ry="9"/>
+          </g>
+          <path fill="none" stroke="#fff0c3" stroke-width="3" d="M86 177q22 6 60 0m320 6q22 5 54-1"/>
+        </g>
+      </svg>
+      {places.map(([position, scale, coat], i) => (
+        <button type="button" disabled aria-hidden="true" data-rb-seat class={`rb-seat ${position}`}
+          aria-label={en ? `Chair ${i + 1}: show guests` : `第 ${i + 1} 把椅子：显示来客`}>
+          <svg class="rb-layer" viewBox="-50 0 100 110" preserveAspectRatio="none" aria-hidden="true">
+            <g data-rb-chair>
+              <g transform={scale}>
+                <use href={ref('seat')}/>
+                <use class="rb-guest" href={ref('guest')} color={coat} display="none"/>
+                <use href={ref('back')}/>
+              </g>
+            </g>
+          </svg>
+        </button>
+      ))}
+      </div>
+
+      <svg class="rb-layer" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <g id={id('bloom')}>
+            <path d="M0 0q5-44-9-67M2-12q1-28 14-35" stroke="#879e5b" stroke-width="2" fill="none"/>
+            <path fill="#6d8a4b" d="M0-12q-17-7-17-30 20 13 17 30zm3-3q22-19 28-11Q20-14 3-15Z"/>
+            <path fill="#daa545" d="M-10-57q-9 1-14-11 9-3 13 1l3-10 5 9 9-2q-3 14-16 13zM9-39l-1-11 8 5 5-9 3 12z"/>
+          </g>
+          <g id={id('verge')}>
+            <path fill="#183c31" d="M0 448q60 1 107 35l41-19-12 16 29-2-6 10 36-7 59 25-16-21 44 25 5-23 11 21 23-3 24 23 74 19 100 23v30H0Z"/>
+            <path fill={ink('etch')} opacity=".43" d="M0 479l88 33 92-16 112 33-83 4-62-13-114 23-33-37Z"/>
+            <use href={ref('bloom')} transform="translate(89 512) rotate(-18)"/>
+            <use href={ref('bloom')} transform="translate(138 531) scale(.7)"/>
+            <use href={ref('bloom')} transform="translate(202 513) rotate(14) scale(.9)"/>
+            <use href={ref('bloom')} transform="translate(297 535) rotate(-14) scale(.71)"/>
+            <use href={ref('bloom')} transform="translate(360 549) rotate(24) scale(.49)"/>
+          </g>
+        </defs>
+        {sides.map(side => <use href={ref('verge')} transform={side}/>)}
+        <path fill="#102e25" d="M0 502l46 17 37-4 46 18 32-8 88 13q181 24 259 12 141 8 220-12l139-12 51-36-6 18 51-14 37 10v96H0Z"/>
+      </svg>
+
+      {['#d64d21', '#225e92'].map((color, i) => (
+        <svg class="rb-flight rb-shuttle" viewBox="-90 -38 180 76" opacity="0" data-rb-flight aria-hidden="true">
+          <g transform={i ? 'scale(-1 1)' : undefined}>
+            <path fill="#fdf2c8" stroke="#3d2a20" stroke-width="3" d="M-86 0q79-64 172 0Q-7 64-86 0Z"/>
+            <path fill={color} d="M-80 0Q0-56 80 0 0 56-80 0Z"/>
+            <path fill="#182f27" d="M-48 0q43-30 97 0Q-5 30-48 0Z"/>
+            <path stroke="#f2be64" stroke-width="4" d="M-53 0H54"/>
+            <rect x="-26" y="-12" width="52" height="24" rx="10" fill={color}/>
+            <path stroke="#fbe2a7" stroke-width="3" d="M-17-8l-2 15m11-18-2 21M1-11l-2 22m11-22L8 10M19-8 17 8"/>
+            <path fill="#fff3c6" d="M-68 0l9-4 7 4-7 4zm119 0 10-4 9 4-9 4z"/>
+          </g>
+        </svg>
+      ))}
+      <svg class="rb-flight rb-bobbin" viewBox="-39 -39 78 78" opacity="0" data-rb-flight aria-hidden="true">
+        <circle r="29" fill="#ad6031" stroke="#412c20" stroke-width="4"/>
+        <circle r="22" fill="none" stroke="#fcd174" stroke-width="9"/>
+        <circle r="11" fill="#f9e6ae" stroke="#472c1c" stroke-width="4"/>
+        <path fill="none" stroke="#ffea98" stroke-width="4" d="M0-35v32l24 23M-26 13 1-1"/>
+      </svg>
+      <svg class="rb-flight rb-spark" viewBox="-60 -60 120 120" opacity="0" data-rb-spark aria-hidden="true">
+        <circle fill="#ffdc45" opacity=".32" r="41"/>
+        <circle fill="#ffd533" opacity=".6" r="24"/>
+        <path fill="#ffed86" d="M-155 0L-16-7 0-37 9-10 41 0 8 9 0 38-16 7z"/>
+        <path fill="white" d="M-110 0Q-1-2 0-49 1-2 56 0 2 2 0 49-2 2-110 0Z"/>
+        <path stroke="#fffbce" stroke-width="4" d="M-29-22l-8-5m54 10 14-14M-22 21l-8 6m50-8 10 9"/>
+      </svg>
+
+      {names.map((name, i) => (
+        <button type="button" disabled data-rb-end class={`rb-end rb-${i % 2 ? 'east' : 'west'} ${i < 2 ? 'rb-high' : 'rb-low'}`}
+          aria-label={en ? `Send light from ${name}` : `从 ${name} 发出光信号`}>
+          <svg class="rb-lamp" viewBox="-44 -44 88 88" aria-hidden="true">
+            <circle class="rb-halo" fill="#ffd467" r="32"/>
+            <path class="rb-flash" fill="#fff4b3" d="M-50 0-12-5-27-29-6-14 0-55 6-12 31-28 12-5 50 0 11 6 29 31 6 12 0 48-6 12-30 29-12 6Z"/>
+            <circle r="14" fill="#bc7132" stroke="#523628" stroke-width="3"/>
+            <circle r="9" fill="#fff5af"/>
+          </svg>
+          <span class:list={['rb-name', { 'rb-long': name.length > 7 }]} lang="en">{name}</span>
+        </button>
+      ))}
+      <span class="rb-guide">
+        <span>{en ? 'Tap a name to send light' : '轻触名字，送一道光'}</span>
+        <span>{en ? 'Tap a name or a chair' : '点名字送光，点椅子换幕'}</span>
+      </span>
+    </div>
+  </figure>
+</div>

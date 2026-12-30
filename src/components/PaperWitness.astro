@@ -1,0 +1,303 @@
+---
+interface Props {
+  en: boolean;
+  mast: string;
+  dates: string[];
+  labels: string[];
+  notes: string[];
+}
+
+const { en, mast, dates, labels, notes } = Astro.props;
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const round = (v: number) => Math.round(v * 10) / 10;
+// Approximate set width in serif ems, including the difference between a
+// narrow date and capitals. CSS also limits each line by the available height.
+function measure(text: string) {
+  return Math.max(1, round(Array.from(text).reduce((n, c) => n + (
+    /[\s.,:;!'’ilIjt]/.test(c) ? .32 : /[MWmw]/.test(c) ? .92 :
+    /[A-Z]/.test(c) ? .72 : /[ -~]/.test(c) ? .52 : 1
+  ), 0)));
+}
+
+// Two banks of individual barbs, following the bend of the rachis. A few
+// barbs split into tufts instead of reaching the common outline.
+function plume(side: number) {
+  const spine = (x: number) => -.00122 * x * (304 - x);
+  return range(116).map(i => {
+    const u = i / 116;
+    const x = round(304 * u);
+    const fullness = Math.sin(Math.PI * Math.pow(u, .84));
+    const nick = [17, 18, 39, 74, 75, 96].includes(i + side) ? .67 : 1;
+    const h = (side < 0 ? 52 : 44) * Math.pow(fullness, .74) * nick + 2 * Math.sin(i * 3.5);
+    const dx = Math.min(304 - x, 24 + 37 * fullness + Math.sin(i * .74) * 5);
+    const y = round(spine(x));
+    const endY = round(spine(x + dx) + side * h);
+    return `M${x} ${y} Q${round(x + dx * .45)} ${round(y + side * h * .8)} ${round(x + dx)} ${endY} Q${round(x + dx * .37)} ${round(y + side * h * .72)} ${round(x - 3.3)} ${y}Z`;
+  });
+}
+const upper = plume(-1);
+const lower = plume(1);
+// Fine, interrupted lines on the reverse of the folded newsprint.
+const leading = range(46).map(i => `M0 ${i * 4}h${i % 7 ? 183 - (i * 7) % 11 : 126 + i}`).join('');
+---
+<div class="class-trip" data-motion="witness" data-travel="34500">
+  <figure class="class-stage">
+    <div class="pw-desk" lang={en ? 'en' : 'zh'}>
+      <svg class="pw-dies" width="0" height="0" aria-hidden="true">
+        <defs>
+          <pattern id="pw-burin" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+            <path d="M1 0V4" stroke="#102e39" stroke-width="1.25"/>
+          </pattern>
+          <pattern id="pw-cross" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-31)">
+            <path d="M1 0V5M0 2H5" stroke="#102e39" stroke-width=".85"/>
+          </pattern>
+          <pattern id="pw-screen" width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r=".8" fill="#744221"/><circle cx="3.5" cy="3.5" r=".8" fill="#744221"/>
+          </pattern>
+          <linearGradient id="pw-brass">
+            <stop stop-color="#713828"/><stop offset=".12" stop-color="#c1813b"/>
+            <stop offset=".31" stop-color="#ffe2a0"/><stop offset=".46" stop-color="#d09c4c"/>
+            <stop offset=".69" stop-color="#a55e32"/><stop offset=".88" stop-color="#673421"/>
+            <stop offset="1" stop-color="#e6b760"/>
+          </linearGradient>
+          <linearGradient id="pw-glass">
+            <stop stop-color="#0b3a43"/><stop offset=".08" stop-color="#428276"/>
+            <stop offset=".19" stop-color="#b2cfb6"/><stop offset=".37" stop-color="#669687"/>
+            <stop offset=".68" stop-color="#295762"/><stop offset=".9" stop-color="#143441"/>
+            <stop offset="1" stop-color="#5c9289"/>
+          </linearGradient>
+          <linearGradient id="pw-enamel" x2="0" y2="1">
+            <stop stop-color="#0c2a36"/><stop offset=".5" stop-color="#175666"/><stop offset="1" stop-color="#091e2a"/>
+          </linearGradient>
+          <radialGradient id="pw-amber">
+            <stop stop-color="#fff18c"/><stop offset=".3" stop-color="#ffbc38" stop-opacity=".94"/>
+            <stop offset=".65" stop-color="#f58b21" stop-opacity=".5"/><stop offset="1" stop-color="#ffac36" stop-opacity="0"/>
+          </radialGradient>
+          
+          <g id="pw-fleur" fill="currentColor">
+            <path d="M0 0C-21-30-35-8-17-9Q-7-8 0 0M0 0Q-16-15 0-28Q16-15 0 0M0 0C21-30 35-8 17-9Q7-8 0 0"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" d="M-52 0Q-38-18-23-6T0 0Q8 6 23-6T52 0"/>
+            <circle cy="7" r="3"/>
+          </g>
+          <g id="pw-star" fill="currentColor"><path d="M0-14Q1-1 8 0Q1 1 0 14Q-1 1-8 0Q-1-1 0-14"/></g>
+          <g id="pw-ground" fill="none" stroke="#173441">
+            {range(14).map(i => (
+              <path opacity={.78 - i * .04} d={`M${-149 + i * 5} ${2 * i}q${126 - i * 5} 4 ${300 - i * 10} 0m7 0h${13 + (i * 15) % 23}m-356 0h19`} />
+            ))}
+            <path stroke-width="2" d="M-190 5h32m-14 5h29m-50 8h56m261-5h81m-358 9h257m34 1h34"/>
+          </g>
+          <g id="pw-leaf" fill="currentColor">
+            <path d="M0 0q18-13 40-5T85-3Q62-1 44-6T0 0M10-5Q17-20 35-18Q30-10 10-5M33-7Q48-22 61-13Q54-7 33-7M24-6Q42 5 60 1Q42 12 24-6"/>
+            <circle cx="89" cy="-4" r="2.7"/>
+          </g>
+          <g id="pw-crest" fill="none" stroke="currentColor">
+            <path d="M0 58V0H58M7 49V25Q25 25 25 7H49M10 9Q9 20 16 15Q19 10 10 9Z"/>
+            <path d="M3 75V46C4 20 41 32 34 40C28 48 20 7 46 3H75"/>
+          </g>
+          <path id="pw-rows" d={leading} fill="none" stroke="currentColor" stroke-width="1.55" stroke-dasharray="5 1 13 1 6 2 8 1 20 1 11 2"/>
+        </defs>
+      </svg>
+      <div class="pw-inlay" aria-hidden="true">
+        {range(4).map(i => (
+          <svg viewBox="0 0 76 76" class={`pw-corner pw-corner-${i}`}><use href="#pw-crest"/></svg>
+        ))}
+      </div>
+      <div class="pw-frame">
+        <div class="pw-camera">
+          <div class="pw-mail pw-under" aria-hidden="true">
+            <div class="pw-wallet">
+              <div class="pw-lining"></div>
+            </div>
+          </div>
+
+          <div class="pw-sheet">
+            <div class="pw-half pw-recto">
+              <div class="pw-headline">
+                <svg viewBox="0 0 92 36" aria-hidden="true"><use href="#pw-leaf" transform="translate(91 22) scale(-1 1)"/></svg>
+                <svg viewBox="0 0 1000 122" role="img" aria-label={mast}>
+                  <text x="500" y="96" text-anchor="middle" textLength={Math.min(992, measure(mast) * 104)} lengthAdjust="spacingAndGlyphs">{mast}</text>
+                </svg>
+                <svg viewBox="0 0 92 36" aria-hidden="true"><use href="#pw-leaf" transform="translate(1 22)"/></svg>
+              </div>
+              <div class="pw-dateline">
+                {dates.map(date => <span style={{ '--pw-em': measure(date) }}>{date}</span>)}
+                <svg viewBox="-56 -33 112 46" aria-hidden="true"><use href="#pw-fleur"/></svg>
+              </div>
+              <div class="pw-questions">
+                {notes.slice(0, 2).map(note => (
+                  <p style={{ '--pw-em': measure(note) }} data-compact={measure(note) <= 15 ? 'yes' : 'no'}>{note}</p>
+                ))}
+              </div>
+            </div>
+
+            <div class="pw-half pw-plates" aria-hidden="true">
+              <div class="pw-print">
+                <svg class="pw-art" viewBox="0 0 290 330">
+                  <g class="pw-inkwell" transform="translate(-105 10)" stroke="#132f3b" stroke-linejoin="round">
+                    <use href="#pw-ground" transform="translate(145 283) scale(.86 .86)"/>
+                    <path fill="#132f3b" d="M24 283Q92 274 191 279L260 290Q140 303 49 295Z"/>
+                    <path d="M78 149H142V169Q144 176 167 185L187 208V269L169 287H52L31 269V208L49 185Q76 172 78 169Z" fill="url(#pw-glass)" stroke-width="4"/>
+                    <path fill="#ffefb6" d="M37 206L51 189L85 173L67 193L56 206Z"/>
+                    <path fill="url(#pw-burin)" d="M116 171L144 176L169 187L184 207H146ZM34 215H183V270L169 282H50L34 267Z"/>
+                    <path fill="url(#pw-enamel)" stroke-width="2" d="M36 219Q60 209 89 217T183 214V266L165 277H56L36 264Z"/>
+                    <path d="M38 208L57 212L64 269L38 261ZM63 213H151L146 271H68Z" fill="url(#pw-cross)"/>
+                    <path fill="#102f3c" d="M140 179L160 190L172 209L165 268L148 278L169 278L182 265V206L168 188Z"/>
+                    <path fill="none" stroke="#e0d392" stroke-width="2.3" d="M52 187L68 205H154L170 188M66 210H154L150 271L140 278H73L67 269ZM43 219L47 254M176 220L172 260M53 268L61 275M53 282H167"/>
+                    <g fill="none" stroke="#9ac5b0">
+                      {range(14).map(i => <path d={`M${70 + i * 5} 219l1 ${39 - i * 2}M${151 + i * 1.4} 212v42`}/>)}
+                    </g>
+                    <path fill="#fff0bb" stroke="none" d="M68 219L86 220L78 231L75 257L71 254ZM41 211L48 214L50 244ZM88 267L137 265L144 268L100 270Z"/>
+                    <path fill="url(#pw-brass)" stroke-width="3" d="M72 152Q111 159 147 152V171Q118 187 72 171Z"/>
+                    <g fill="none" stroke-width="1.6">
+                      {range(4).map(i => <path d={`M73 ${154 + 5 * i}Q109 ${168 + 5 * i} 146 ${154 + 5 * i}`}/>)}
+                    </g>
+                    <path d="M68 145H151V154C151 168 68 168 68 154Z" fill="url(#pw-glass)" stroke-width="3"/>
+                    <ellipse cx="109.5" cy="145" rx="42" ry="10.5" fill="#f0d790" stroke-width="3"/>
+                    <ellipse cx="109.5" cy="145" rx="33" ry="6.5" fill="#0b2836"/>
+                    <path d="M81 146Q91 141 115 143" fill="none" stroke="#8dbbad" stroke-width="2"/>
+                    <path fill="none" stroke-width="2" d="M27 277H15M34 282H1M194 290H231m5 0h20M88 298H43M62 142Q69 132 98 130"/>
+                  </g>
+                  <g class="pw-pen" transform="translate(143 215) rotate(-40)">
+                    <g fill="#12323d">
+                      <path fill="#317467" d="M0 0Q80-62 172-78Q254-77 304 0Q235 35 142 11Q68-4 0 0"/>
+                      <path fill="#153947" d="M0 0Q122-58 304 0Q201 35 122 5Q44-3 0 0"/>
+                      <path d={upper.join('')}/>
+                      <path fill="#619782" d={lower.join('')}/>
+                      <path fill="#efe1b7" opacity=".85" d={upper.filter((_, i) => i % 3 === 1).join('')}/>
+                      <path d={lower.filter((_, i) => i % 4 === 1).join('')}/>
+                      <path fill="#f7ebc5" d={lower.filter((_, i) => i % 6 === 0).join('')}/>
+                      <path d="M3-2Q16-29 42-41Q22-22 3-2M20-10Q54-50 83-59L38-23M172-28Q217-17 249 12L202-9M-4 3Q23 1 44 10Q24-2-4 3"/>
+                      <g stroke="#143944" fill="none" stroke-width="1.25">
+                        <path d="M-7 1Q5-31 35-39M1-8Q12-33 21-39M30-24Q62-62 98-70M72-49Q125-89 186-82M132-78Q235-100 286-26M1 3Q24 9 50 4M89 4Q132 20 162 13M206 21Q277 23 299 4"/>
+                      </g>
+                      <path fill="#f3dfa2" stroke="#112f36" stroke-width="1.65" d="M-56 17Q80-46 233-22L304 0Q133-51-51 28Z"/>
+                      <path d="M-47 18Q97-35 193-25Q60-28-44 23Z"/>
+                    </g>
+                    <g stroke="#102d39" stroke-linejoin="round">
+                      <path d="M-31 3Q-36 21-27 22L-48 32L-56 12Z" stroke-width="2.4" fill="url(#pw-brass)"/>
+                      <path d="M-38 5L-33 24M-43 9L-39 26M-49 10L-45 28" fill="none" stroke-width="1.65"/>
+                      <path d="M-89 20Q-73 15-63 5L-49 13L-47 28L-64 36Q-72 25-89 20Z" stroke-width="2.7" fill="#e4aa47"/>
+                      <path d="M-86 20L-57 19L-50 27L-63 32Z" fill="url(#pw-burin)"/>
+                      <path fill="none" stroke-width="1.8" d="M-89 20L-64 19M-59 10Q-48 18-57 27"/>
+                      <circle cx="-64" cy="19" r="3.5" fill="#112e39"/>
+                      <path d="M-80 18L-65 10L-63 13Z" fill="#fff9c6" stroke="none"/>
+                    </g>
+                  </g>
+                  <g fill="#102e3b" class="pw-drops" transform="translate(-105 10)">
+                    <path d="M192 278Q198 287 194 290Q183 294 192 278Z"/>
+                    <ellipse cx="218" cy="296" rx="12" ry="3.2"/><circle cx="239" cy="285" r="2.8"/>
+                    <ellipse cx="278" cy="303" rx="4.6" ry="2.2"/><circle cx="256" cy="300" r="1.55"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="pw-print">
+                <svg class="pw-art" viewBox="105 -10 290 330">
+                  <defs>
+                    <path id="pw-bulb" d="M195 223C192 197 169 175 167 124C165 89 181 84 181 65Q179 22 233 18Q246 17 250 4Q253 16 267 18Q321 22 319 65C319 84 335 89 333 124C331 175 308 197 305 223Q250 240 195 223Z"/>
+                    <path id="pw-wire" d="M222 181V83L237 153L250 82L263 153L278 83V181"/>
+                  </defs>
+                  <g fill="none" stroke="#9d4b2d">
+                    <circle cx="250" cy="133" r="124" stroke-dasharray=".5 4" stroke-linecap="round" stroke-width="1.6"/>
+                    <circle cx="250" cy="133" r="118" opacity=".55" stroke-dasharray="31 6 2 7"/>
+                    {range(80).map(i => (
+                      <path transform={`rotate(${i * 4.5} 250 133)`} d={`M${350 + i % 6} 133h${i % 4 ? 13 : 21}M380 133h${i % 3 ? 8 : 29}`} stroke-width={i % 4 ? .85 : 1.8}/>
+                    ))}
+                    <path d="M37 133H148M352 133H463M69 127H111M389 139H435M103 77L76 66M391 77L422 65M385 202L428 223M107 206L70 226"/>
+                  </g>
+                  <g color="#ac4e2d">
+                    <use href="#pw-star" x="66" y="106"/><use href="#pw-star" x="433" y="157"/>
+                    <use href="#pw-star" x="131" y="238"/><use href="#pw-star" x="380" y="37"/>
+                  </g>
+                  <g class="pw-hot">
+                    <ellipse cx="250" cy="132" rx="211" ry="162" fill="url(#pw-amber)"/>
+                    <circle cx="250" cy="134" r="131" fill="url(#pw-screen)" opacity=".38"/>
+                  </g>
+                  <use href="#pw-ground" transform="translate(260 283)"/>
+                  <g stroke="#122f3d" stroke-linejoin="round" stroke-width="2.6">
+                    {range(5).map(i => <path fill="url(#pw-brass)" d={`M${202 + i * 21} 257h11v${27 + i % 2 * 9}q-5 8-11 0Z`}/>)}
+                    <use href="#pw-bulb" fill="url(#pw-glass)" stroke-width="4.4"/>
+                    <path fill="#f4d898" opacity=".7" d="M241 24Q191 27 193 67Q186 96 180 125Q185 168 201 200L297 201Q328 132 316 100L306 61Q307 28 265 25Z"/>
+                    <path fill="url(#pw-burin)" stroke="none" d="M260 19Q319 18 320 74C347 135 318 171 307 220H291Q319 120 296 76Q302 27 260 19M182 75Q163 112 174 146L192 193Q161 103 199 74Z"/>
+                    <ellipse fill="#bd7737" cx="250" cy="209" rx="48" ry="10"/>
+                    <path d="M216 209L222 79H278L284 209M249 214V47" fill="none" stroke-width="5"/>
+                    <path d="M204 57Q249 40 296 57L290 64H210ZM202 190Q250 202 298 190L291 181H209Z" fill="url(#pw-brass)"/>
+                    <path d="M206 73Q250 63 294 73V173Q250 185 206 173Z" fill="url(#pw-enamel)"/>
+                    <g stroke="#72968a" stroke-width="1">
+                      {range(16).map(i => <path d={`M${210 + i * 5.3} 74v99`}/>)}
+                    </g>
+                    <path fill="url(#pw-brass)" d="M201 68H215V179H201ZM285 68H299V179H285Z"/>
+                    <path fill="none" stroke-width="3" d="M218 70L201 58V187L218 176M282 70L299 58V187L282 176"/>
+                    {range(8).map(i => <path fill="none" stroke="#82432b" stroke-width="2" d={`M210 ${80 + i * 12}q40 11 81 -4`}/>)}
+                    <ellipse cx="250" cy="125" rx="74" ry="100" fill="#a84029" stroke="none" class="pw-hot"/>
+                    <ellipse cx="250" cy="125" rx="62" ry="81" fill="url(#pw-amber)" stroke="none" class="pw-hot"/>
+                    <g fill="none" stroke-linecap="round">
+                      <use href="#pw-wire" stroke="#923e21" stroke-width="8"/>
+                      <use href="#pw-wire" stroke="#f9ae3c" stroke-width="5.5"/>
+                      <use href="#pw-wire" stroke="#fffdd8" stroke-width="3.2" class="pw-hot"/>
+                    </g>
+                    <path fill="none" d="M184 73Q197 58 208 59M292 59Q308 61 316 73M190 178Q209 198 201 221M311 174Q294 201 299 223"/>
+                    <g stroke="none" fill="#fffbdb">
+                      <path d="M186 78Q183 25 236 24Q188 37 194 76Q164 124 195 181Q156 128 186 78M202 45L222 32L216 45L197 64ZM306 93Q327 120 301 178Q336 119 306 93M181 110L188 92Q180 142 193 155Q173 129 181 110"/>
+                      <circle cx="269" cy="32" r="4"/><circle cx="278" cy="36" r="2"/>
+                    </g>
+                    <path fill="url(#pw-enamel)" stroke-width="4" d="M184 222H316V258Q303 282 250 278Q196 280 184 258Z"/>
+                    <path fill="url(#pw-brass)" d="M182 213Q250 229 318 213V230Q250 247 182 230Z"/>
+                    <path fill="url(#pw-burin)" d="M184 218Q250 235 316 218V226Q250 242 184 226Z"/>
+                    <path fill="none" stroke="#beaa65" stroke-width="1.3" d="M188 237Q250 253 312 237M188 259Q250 281 312 259M188 254Q250 275 312 254"/>
+                    {range(21).map(i => <path stroke="#70a093" stroke-width="1" d={`M${190 + i * 6} ${239 + Math.sin(i * Math.PI / 20) * 8}v12`}/>)}
+                    <path fill="#d9c384" d="M194 243L214 247V261L194 256Z"/>
+                    <circle cx="292" cy="251" r="4.8" fill="#d69942"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="pw-colophon">
+                <svg viewBox="-56 -33 112 46"><use href="#pw-fleur"/></svg>
+              </div>
+            </div>
+            <div class="pw-verso" aria-hidden="true">
+              <svg viewBox="0 0 800 200" preserveAspectRatio="none">
+                {range(4).map(i => <use href="#pw-rows" x={200 * i + 9} y="9"/>)}
+              </svg>
+            </div>
+            <!-- Pointer equivalents of the three keyboard-accessible slips. -->
+            <div data-pw-column="0" aria-hidden="true" hidden></div>
+            <div data-pw-column="1" aria-hidden="true" hidden></div>
+          </div>
+
+          <div class="pw-mail pw-over" aria-hidden="true">
+            <div class="pw-wallet">
+              <div class="pw-pocket"></div>
+              <div class="pw-lid">
+                <div class="pw-flap"></div>
+                <svg class="pw-seal" viewBox="-40 -40 80 80">
+                  <path d="M-32 -32L-3 -31L12 -33L31 -32L33 29L26 32L-32 32Z" fill="#a43b27"/>
+                  <g stroke="#f1dfbd" stroke-width="2.5" stroke-linecap="round" fill="none">
+                    <path d="M-25 -2V-25H26V21M26 25H-25V2"/>
+                    <path d="M-16 16L-7 -5L15 -13L5 0L19 6L3 7L-3 18L-3 8L-19 4L-7 -5L-16 -14L-7 -12"/>
+                  </g>
+                </svg>
+              </div>
+              <svg class="pw-cancel" viewBox="0 0 326 160" fill="none" stroke="currentColor">
+                <g stroke-width="2.5">
+                  {range(5).map(i => <path d={`M6 ${54 + i * 14}q29 -11 58 0t58 0t58 0`}/>)}
+                  <circle cx="244" cy="80" r="71" stroke-width="4" stroke-dasharray="99 2 9 1 128 4 49 1"/>
+                  <circle cx="244" cy="80" r="61" stroke-dasharray="2 3" stroke-width="6"/>
+                  <circle cx="244" cy="80" r="54"/>
+                </g>
+                <path fill="currentColor" stroke="none" d="M194 111L221 88Q219 70 198 46Q223 50 239 73Q244 47 276 35Q254 56 255 73Q267 64 273 70L292 69L275 76Q252 94 232 92L210 121L218 101Z"/>
+                <path stroke="#dec999" stroke-width="1.7" d="M210 55L228 77L218 58M249 73Q255 49 267 46M221 92L239 82"/>
+                <path stroke-width="2" d="M233 110H271M227 116H262M235 122H252"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="pw-shade" aria-hidden="true"></div>
+        <p class="pw-note" style={{ '--pw-em': measure(notes[2]) }}>{notes[2]}</p>
+        {labels.map((label, i) => (
+          <button type="button" class="pw-mark" aria-pressed={i === 2 ? 'true' : 'false'} style={{ '--pw-em': measure(label) }}>{label}</button>
+        ))}
+      </div>
+    </div>
+  </figure>
+</div>

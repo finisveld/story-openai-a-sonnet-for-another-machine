@@ -1,4 +1,9 @@
 # Local research copies, work in progress and render output
+.vault/
+.dev.vars*
+.cloudflare/
+public/openai-a-sonnet-for-another-machine/assets/community/
+public/openai-a-sonnet-for-another-machine/assets/report/
 research/archive/
 research/work/
 private/
@@ -7,6 +12,8 @@ private/
 .checks/
 dist/
 node_modules/
+.astro/
+.yarn/
 __pycache__/
 *.pyc
 *.tmp

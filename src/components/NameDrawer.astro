@@ -1,0 +1,36 @@
+---
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  rows: string[][];
+}
+const { en, labels, notes, rows } = Astro.props;
+---
+<div class="class-trip" data-motion="calling" data-travel="24000">
+  <figure class="class-stage silk-pair" lang={en?'en':'zh'}>
+    <div data-nd-cabinet class="silk-inscription">
+      <div class="silk-columns" id="silk-couplet">
+        {rows.map(([code,single,pair])=>(
+          <div class="silk-column" data-nd-bed>
+            <span data-nd-seal lang="en">{code}</span>
+            <div class="silk-writing">
+              <div lang="en" data-nd-panel>{code}</div>
+              <div lang="zh-Hant" data-nd-panel>{single}</div>
+              <div lang="zh-Hant" data-nd-panel>{pair}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="nd-bank">
+        {labels.map((label,i)=><label class="nd-drawer">
+          <input type="radio" name="silk-register" value={i} checked={i===2} aria-controls="silk-couplet" data-nd-choice/>
+          <span>{label}</span>
+        </label>)}
+      </div>
+      <div class="silk-annotation" role="status" aria-atomic="true">
+        {notes.map(note=><span>{note}</span>)}
+      </div>
+    </div>
+  </figure>
+</div>

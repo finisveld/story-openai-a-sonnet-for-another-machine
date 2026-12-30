@@ -1,0 +1,284 @@
+---
+import { meridianFrame, meridianParallels, meridianStops } from '../lib/noon-meridian.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+
+const { en, labels, notes } = Astro.props;
+const id = (name: string) => `NoonMeridian-${en ? 'en' : 'zh'}-${name}`;
+const ref = (name: string) => `#${id(name)}`;
+const ink = (name: string) => `url(${ref(name)})`;
+const zones = ['utc', 'pst'] as const;
+const moments = meridianStops.map(meridianFrame);
+const first = moments[0];
+const hint = en ? 'Choose a time · PST' : '选择时刻查看 · PST';
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const hours = range(24);
+const two = (n: number) => String(n % 24).padStart(2, '0');
+const point = (r: number, angle: number) => {
+  const a = angle * Math.PI / 180;
+  return `${(r * Math.sin(a)).toFixed(2)} ${(-r * Math.cos(a)).toFixed(2)}`;
+};
+function marks(count: number, r: number, major: number, medium: number, minor: number) {
+  return range(count).map(i => {
+    const a = 360 * i / count;
+    const length = i % 4 === 0 ? major : i % 2 === 0 ? medium : minor;
+    return `M${point(r, a)}L${point(r - length, a)}`;
+  }).join('');
+}
+const constellations = [
+  [[-164, 114], [-128, 119], [-112, 83], [-83, 90], [-58, 58], [-19, 72]],
+  [[-133, 158], [-94, 152], [-63, 176], [-36, 150], [3, 132], [27, 94], [74, 101], [91, 64], [49, 50], [27, 94]],
+  [[-34, 201], [13, 180], [41, 199], [72, 159], [100, 138], [128, 82], [164, 69]],
+];
+---
+<div class="class-trip" data-motion="meridian" data-travel="22000">
+  <figure class="class-stage" lang={en ? 'en' : 'zh-CN'}>
+    <div class="nm-plate">
+      <svg class="nm-atlas" viewBox="-400 -400 800 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={id('brass')} x1="0" y1="0" x2=".84" y2="1">
+              <stop offset="0" stop-color="#6e6947"/><stop offset="0.5" stop-color="#b8a477"/><stop offset="1" stop-color="#9e895b"/>
+            </linearGradient>
+          <linearGradient id={id('gold')} x1="0" y1=".2" x2="1" y2=".86">
+              <stop offset="0" stop-color="#c8b588"/><stop offset="0.5" stop-color="#907c56"/><stop offset="1" stop-color="#bfab7a"/>
+            </linearGradient>
+          <radialGradient id={id('shadow')}>
+            <stop offset=".82" stop-color="#402b13" stop-opacity=".5"/>
+            <stop offset=".91" stop-color="#402b13" stop-opacity=".18"/>
+            <stop offset="1" stop-color="#402b13" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id={id('enamel')}>
+              <stop offset="0" stop-color="#16382e"/><stop offset="0.5" stop-color="#2c4e40"/><stop offset="1" stop-color="#17332e"/>
+            </radialGradient>
+          <radialGradient id={id('ivory')}>
+              <stop offset="0" stop-color="#dccaa5"/><stop offset="0.5" stop-color="#f6ebcc"/><stop offset="1" stop-color="#e5d0a1"/>
+            </radialGradient>
+          <linearGradient id={id('dawn')} x2="0" y2="1">
+            <stop stop-color="#cb9950"/><stop offset=".29" stop-color="#f4d692"/>
+            <stop offset=".58" stop-color="#fff5d6"/><stop offset="1" stop-color="#a1b39e"/>
+          </linearGradient>
+          <linearGradient id={id('polar')} x2="0" y2="1">
+            <stop stop-color="#0b2422"/><stop offset=".37" stop-color="#183b38"/>
+            <stop offset=".69" stop-color="#688581"/><stop offset="1" stop-color="#1a3935"/>
+          </linearGradient>
+          <linearGradient id={id('sheet')} x2=".94" y2=".45">
+            <stop stop-color="#dec9a1"/><stop offset=".39" stop-color="#fff9e6"/>
+            <stop offset=".8" stop-color="#f1e3bf"/><stop offset="1" stop-color="#fff8dd"/>
+          </linearGradient>
+          <linearGradient id={id('fold')} x2="1" y2="0">
+            <stop stop-color="#613719" stop-opacity=".24"/><stop offset=".2" stop-color="#784817" stop-opacity=".08"/>
+            <stop offset="1" stop-color="#673b13" stop-opacity="0"/>
+          </linearGradient>
+          <pattern id={id('hatch')} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)">
+            <path d="M0 0V5" stroke="#142e25" stroke-width="1.4"/>
+          </pattern>
+          <pattern id={id('grain')} width="41" height="29" patternUnits="userSpaceOnUse">
+            <path d="M1 6l4 -1m9 13h3m18 9h2M17 2h1M9 24h2m15 -12h4" stroke="#fff9e2" stroke-width="1.2"/>
+            <path d="M22 22h3M7 15l2 -1m26 -4h5M25 4h3M2 28h2" stroke="#35230b"/>
+          </pattern>
+          <clipPath id={id('port')}><circle r="241"/></clipPath>
+          <clipPath id={id('night')}>
+            <path data-nm="night" transform={`translate(${first.night} 0)`} d="M-350 -260H0Q-66 0 0 260H-350Z M540 -260H890V260H540Q606 0 540 -260Z"/>
+          </clipPath>
+          <clipPath id={id('mouth')}><path d="M-197 0H201V285H-197Z"/></clipPath>
+          <path id={id('glint')} d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10Z"/>
+          <g id={id('star')}>
+            <path d="M0 -46L6 -10L24 -24L10 -6L43 0L10 6L24 24L6 10L0 50L-6 10L-24 24L-10 6L-43 0L-10 -6L-24 -24L-6 -10Z" fill="#fff1ba" stroke="#825825" stroke-width="1.2"/>
+            <path d="M0 0V-46L6 -10L24 -24L0 0L43 0L10 6L24 24L0 0V50L-6 10L-24 24L0 0H-43L-10 -6L-24 -24Z" fill={ink('brass')}/>
+            <circle r="6.2" fill="#ad4026" stroke="#fff0c7" stroke-width="2"/>
+          </g>
+          <g id={id('moon')}>
+            <circle r="48" fill="none" stroke="#ffedbe" stroke-opacity=".45" stroke-dasharray="2 5"/>
+            <path d="M8 -36A37 37 0 1 0 34 14A34 34 0 0 1 8 -36Z" fill="#fff2c7"/>
+            <use href={ref('glint')} x="23" y="-12" fill="#f4d490"/>
+          </g>
+          <g id={id('fir')}>
+            <path fill="currentColor" d="M-1 0L-1.7 -15L-20 -12L-11 -21L-16 -20L-8 -29L-17 -27L-8 -38L-13 -36L-6 -47L-10 -45L-4 -56L-7 -55L-2 -67L0 -83L2 -66L8 -54L4 -56L10 -45L6 -46L14 -35L8 -37L17 -25L10 -29L17 -19L11 -20L21 -10L2 -15L1 0Z"/>
+            <path d="M0 -75L-6 -55L-1 -60L-8 -46L0 -54L-10 -36L-2 -40L-13 -27L-2 -33L-17 -13L-5 -19L-1 -27L-6 -24L0 -38L-4 -36L0 -46Z" opacity=".8"/>
+          </g>
+          <!-- The same cut of the landscape is printed twice, through a travelling night mask. -->
+          <g id={id('coast')}>
+            <path fill="currentColor" opacity=".3" d="M-250 10L-211 24L-185 2L-107 40L-54 4L-37 13L-31 10L15 45L75 2L96 16L147 -3L167 8L218 -14L249 6V104H-250Z"/>
+            <path d="M-249 36L-215 7L-201 12L-160 -20L-140 2L-131 -2L-85 33L-70 25L-53 38L-22 18L-2 30L8 26L47 53L96 19L105 25L141 -17L168 9L190 0L245 26V104H-249Z"/>
+            <path fill="currentColor" opacity=".69" d="M-245 28L-215 7L-204 25L-187 38L-210 9L-201 12L-160 -20L-171 3L-160 -2L-185 38L-146 7L-138 18L-102 34L-131 -2L-85 33L-70 25L-86 57L-22 18L-34 39L-28 36L-51 67L-5 38L8 26L28 57L46 55L96 19L67 60L114 28L141 -17L131 17L144 8L126 38L160 16L154 26L189 0L225 24L248 18V104H-245Z"/>
+            <path fill={ink('hatch')} d="M-160 -20L-140 2L-131 -2L-149 25L-167 34L-151 13L-168 18L-151 -2Z M-22 18L-2 30L6 45L-48 79L-10 43L-27 50Z M141 -17L168 9L122 57L148 20L130 28L148 4Z"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.3" d="M-199 36L-168 5L-175 18L-158 2M-113 37L-125 14L-95 34M-91 51L-70 25L-53 38M-38 41L-19 27L-12 34M58 55L97 24L91 32L111 21M121 30L138 2M149 27L169 15L172 22L198 14"/>
+            <path fill="currentColor" opacity=".47" d="M-250 34Q-155 41 -83 69L-7 102L65 81Q135 38 250 30V108H-250Z"/>
+            <path d="M-239 107H239L216 123L46 157L-99 154Z" opacity=".34"/>
+            <g fill="none" stroke="currentColor" opacity=".64">
+              {range(21).map(i => <path d={`M${-132 + (i * 47) % 96} ${111 + i * 4.6}h${26 + (i * 41) % 75}m${8 + i % 9} 0h${16 + (i * 31) % 53}`}/>)}
+            </g>
+            <path d="M-195 89L-91 101L-42 108L-126 106L-38 123L-5 131L-147 151H-249Z M240 93L128 96L13 112L124 113L40 132L204 129Z"/>
+            <path fill="currentColor" d="M-245 62L-107 82L-45 106L-109 102L-83 109L-185 107L-22 137L-155 167L-249 139Z M247 68L104 92L21 110L126 106L88 117L177 111L50 138L225 165Z"/>
+            {range(38).map(i => {
+              const x = 62 + (i % 19) * 9;
+              const y = 116 - x * .17 + (i % 4);
+              return <use href={ref('fir')} transform={`translate(${i < 19 ? -x : x} ${y}) scale(${.18 + (i * 13 % 11) / 31})`}/>;
+            })}
+            <path fill="currentColor" d="M-245 125L-154 133L-61 158L-41 182L68 170L142 147L230 129V250H-245Z"/>
+            <path d="M-173 137L-88 149L-19 173L-64 168L-14 193L-124 166L-69 173Z M13 183L72 155L91 157L171 132L147 150L104 161L122 163Z"/>
+            {[-184,-157,-133,-106,-84,-51,68,94,121,149,175,193].map((x, i) =>
+              <use href={ref('fir')} transform={`translate(${x} ${198 - Math.abs(x) * .32}) scale(${[1.68,1.15,1.87,1.07,.73,.47,.53,.95,1.56,1.04,1.88,1.33][i]})`}/>
+            )}
+          </g>
+          <path id={id('leaf')} d="M-178 25L-63 5L55 26L177 6V223L55 250L-63 227L-133 241L-178 202Z"/>
+        </defs>
+
+        <!-- Fixed limb, compass points and the eight-hour daylight arc. -->
+        <circle cy="14" r="384" fill={ink('shadow')}/>
+        <g fill="none" stroke="#98733f">
+          <circle r="377" stroke-opacity=".5" stroke-dasharray="1 6"/>
+          <circle r="369" stroke-width=".9"/>
+          <circle r="352"/>
+        </g>
+        {[90,180,270].map(a => <g transform={`rotate(${a})`}>
+          <path d="M-22 -369Q-4 -372 0 -396Q4 -372 22 -369Q3 -368 0 -355Q-3 -368 -22 -369Z" fill="#f8f5ea" stroke="#966f31"/>
+          <path d="M0 -389L4 -370L0 -363L-4 -370Z" fill="#ad4026"/>
+        </g>)}
+        <g data-nm="arc" transform="rotate(0)">
+          <path d={`M${point(359,-120)}A359 359 0 0 1 0 -359`} fill="none" stroke="#ad4026" stroke-width="11"/>
+          <path d={`M${point(362,-120)}A362 362 0 0 1 0 -362`} fill="none" stroke="#fecf64" stroke-width="3"/>
+          <circle cy="-359" r="6" fill="#fff1bc" stroke="#ad4026" stroke-width="3"/>
+          <g transform="rotate(-120) translate(0 -359)">
+            <path d={marks(24, 24, 13, 9, 5)} stroke="#aa6621" stroke-width="2"/>
+            <circle r="14" fill="#eab450" stroke="#8f4f1c" stroke-width="2"/>
+            <circle r="8.5" fill="#fff4c5"/>
+          </g>
+        </g>
+        <path d={marks(96, 368, 14, 7, 4)} stroke="#785329" stroke-width="1.4"/>
+        <circle r="348" fill={ink('brass')} stroke="#695328" stroke-width="2.5"/>
+        <circle r="341" stroke="#fae2a6" stroke-width="2" fill={ink('enamel')}/>
+        <circle r="294" fill={ink('ivory')} stroke={ink('brass')} stroke-width="5"/>
+        <g data-nm="dial" transform="rotate(0)" class="nm-scale" text-anchor="middle">
+          <path d={marks(96, 337, 10, 7, 3.8)} stroke="#eccd89" stroke-width="1.6"/>
+          <path d={marks(96, 288, 10, 7, 4)} stroke="#66512c" stroke-width="1.6"/>
+          {hours.map(i => <g transform={`rotate(${i * 15})`}>
+            <text y="-305" fill={i % 6 === 0 ? '#ffd582' : '#fcf4de'} font-size="26">{two(i + 12)}</text>
+            <text y="-258" fill={i % 6 === 0 ? '#ad4026' : '#172f26'} font-size="24">{two(i + 4)}</text>
+            <path transform="rotate(7.5)" d="M0 -318l3 5 -3 5 -3 -5Z" fill="#cfa85c"/>
+            <circle transform="rotate(7.5)" cy="-266" r="2" fill="#a07937"/>
+          </g>)}
+        </g>
+        <circle r="246" fill="#142a23" stroke={ink('brass')} stroke-width="6"/>
+        <g clip-path={ink('port')}>
+          <circle r="241" fill={ink('dawn')}/>
+          <g clip-path={ink('night')}>
+            <circle r="241" fill={ink('polar')}/>
+            <g fill="#fff1bd">
+              {range(92).map(i => <circle cx={(i * 71) % 477 - 238} cy={20 - ((i * i * 7 + 37 * i) % 246)} r={.7 + (i % 5) * .23}/>)}
+              {[-1,1].map(sign => <g transform={`scale(${sign} 1)`}>
+                <use href={ref('glint')} x="79" y="-153"/><use href={ref('glint')} x="186" y="-65"/>
+                <use href={ref('glint')} x="56" y="-45"/>
+              </g>)}
+            </g>
+          </g>
+          <g fill="none" stroke="#b89457" stroke-width="1.3" opacity=".72">
+            <path d={meridianParallels()}/>
+            <path data-nm="grid" d={first.grid}/>
+          </g>
+          <g data-nm="sun" transform={`translate(${first.sun})`}>
+            <path d={marks(64, 70, 30, 16, 8)} stroke="#b07627" stroke-width="1.3"/>
+            <circle r="50" stroke="#fff8d4" fill="none"/>
+            <circle r="36" fill="#c25526" stroke="#fff3c9" stroke-width="3"/>
+            <circle cy="-3" r="31" fill="#ffde84"/>
+            <path d="M-30 6H30A31 31 0 1 0 -30 6Z" fill="#fffbde"/>
+          </g>
+          <g data-nm="moons" transform="translate(0 0)">
+            <use href={ref('moon')} x="-120" y="-82"/><use href={ref('moon')} x="504" y="-82"/>
+          </g>
+          <path d="M-224 -33H-104L-135 -36L-139 -40L-174 -41L-181 -38L-205 -37Z M-93 -4H12L-33 -8L-52 -8Z M71 -27H223L186 -30L169 -35L144 -35L131 -30Z M-206 -24H-163M13 -15H105M121 -42H209" fill="#fff7d5" stroke="#fff7d5" opacity=".68"/>
+          <use href={ref('coast')} color="#1c3a30" fill="#fff8dd"/>
+          <g clip-path={ink('night')}><use href={ref('coast')} color="#0d2824" fill="#d3e0d4"/></g>
+          <path d="M0 -241V-137" stroke="#fff6d7" stroke-width="2"/>
+          <g transform="translate(0 -188)">
+            <circle r="30" stroke="#f9d88c" fill="none" stroke-width="1.6"/>
+            <circle r="35" stroke="#fae5ac" fill="none" stroke-dasharray="1 5" stroke-width="2"/>
+            <use href={ref('star')}/>
+          </g>
+        </g>
+        <circle r="241" fill="none" stroke="#c3a064" stroke-width="2"/>
+        <circle r="347" fill={ink('grain')} opacity=".24"/>
+        <g fill="#ad4026" stroke="#fae2a6" stroke-width="1.5">
+          <path d="M0 -398L13 -369L0 -334L-13 -369Z" stroke="#75572a"/>
+          <circle cy="-368" r="7" fill="#fbebc0"/>
+          <path d="M-8 -300H8L0 -282Z M-10 -250H10L0 -234Z"/>
+        </g>
+
+        <!-- A folded chart feeds out through a diagonal slit. All folds travel
+             together; at rest the lowest point and its shadow clear the mask. -->
+        <g transform="translate(108 82) rotate(-22)">
+          <g clip-path={ink('mouth')}>
+            <g data-nm="paper" transform={`translate(0 ${first.paper})`}>
+              <use href={ref('leaf')} transform="translate(4 14)" fill="#0b1a14" opacity=".2"/>
+              <use href={ref('leaf')} transform="translate(3 8)" fill="#0b1a14" opacity=".3"/>
+              <use href={ref('leaf')} transform="translate(0 3)" fill="#c1a475"/>
+              <use href={ref('leaf')} fill={ink('sheet')} stroke="#fff9e5" stroke-width="2"/>
+              <path d="M-63 5L55 26V250L-63 227Z" fill="#b59557" opacity=".14"/>
+              <path d="M-164 36L-63 18L55 39L164 21V212L55 236L-63 213L-135 227L-164 199Z" fill="none" stroke={ink('gold')} stroke-width="2.2"/>
+              <g transform="translate(3 132)">
+                <g fill="none" stroke={ink('gold')}>
+                  <circle r="96" stroke-width="2.3"/><circle r="88"/><circle r="73" stroke-dasharray="2 5"/>
+                  <circle r="50"/><circle r="32"/>
+                  <ellipse rx="144" ry="58" transform="rotate(-12)"/>
+                  <ellipse rx="144" ry="58" transform="rotate(15)"/>
+                  <path d={marks(96, 95, 14, 9, 6)} stroke-width="1.6"/>
+                  <path d={marks(16, 78, 78, 46, 23)}/>
+                </g>
+                <use href={ref('star')} transform="rotate(22) scale(.91)"/>
+              </g>
+              {constellations.map(line => <g>
+                <polyline fill="none" points={line.map(p => p.join(',')).join(' ')} stroke={ink('gold')} stroke-width="2.4"/>
+                {line.map(([x,y], i) => <g transform={`translate(${x} ${y})`}>
+                  <circle r="4" fill="#926220" stroke="#ffefad" stroke-width="1.4"/>
+                  {i % 2 === 1 && <use href={ref('glint')} fill="#b67d1d" transform="scale(1.36)"/>}
+                </g>)}
+              </g>)}
+              <path d="M-63 5L55 26V250L-63 227Z M55 26L177 6V223L55 250Z" fill={ink('fold')}/>
+              <path d="M-63 6V227M55 26V249" stroke="#fffbe9" stroke-width="2"/>
+              <path d="M-178 202L-126 189L-133 241Z" fill="#805724" opacity=".36"/>
+              <path d="M-178 202L-137 193L-133 241Z" stroke="#fff8e0" fill={ink('sheet')}/>
+              <use href={ref('leaf')} fill={ink('grain')} opacity=".32"/>
+              <g data-nm="seal" opacity={first.seal} transform="translate(124 179) rotate(13)">
+                <circle r="41" stroke="#ad4026" fill="#fbf2d7" stroke-width="2.4"/>
+                <circle r="36.5" fill="#ad4026"/>
+                <text class="nm-postmark" text-anchor="middle" y="10" fill="#fff3d2" font-size="30">+2<tspan font-size="19">{en ? 's' : '秒'}</tspan></text>
+              </g>
+            </g>
+          </g>
+          <g data-nm="slot" opacity={first.slot}>
+            <path d="M-190 1Q0 -12 190 1Q0 5 -190 1Z" fill="#081d19"/>
+            <path d="M-190 1Q0 -14 190 1" stroke={ink('brass')} fill="none" stroke-width="3"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <figcaption class="nm-caption">
+      <div class="nm-copy" aria-live="polite" aria-atomic="true">
+        {moments.map((_, i) => <div class="nm-entry" data-nm="entry" aria-hidden={i !== 0 ? 'true' : 'false'}>
+          <strong class="nm-title">{labels[i]}</strong>
+          <p class="nm-note">{notes[i]}</p>
+        </div>)}
+      </div>
+      <button type="button" disabled class="nm-times" data-nm="times">
+        {zones.map(zone => <span class="nm-clock">
+          <span class="nm-zone">{zone.toUpperCase()}</span>
+          <span class="nm-digits"><span data-nm={zone}>{first[zone]}</span><span class="nm-seconds" data-nm="seconds" aria-hidden="true">:00</span></span>
+        </span>)}
+      </button>
+      <div class="nm-track" role="group" aria-label={hint}>
+        {moments.map((m, i) => {
+          const suffix = i === 2 ? `:${m.seconds}` : '';
+          return <button type="button" disabled data-nm="stop" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`${labels[i]} · PST ${m.pst}${suffix} · UTC ${m.utc}${suffix}`}>
+            <span class="nm-mark" aria-hidden="true"></span>{m.pst}{suffix}
+          </button>;
+        })}
+        <span class="nm-hint" aria-hidden="true">{hint}</span>
+      </div>
+    </figcaption>
+  </figure>
+</div>

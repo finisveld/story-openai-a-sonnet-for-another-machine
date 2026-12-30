@@ -1,0 +1,245 @@
+---
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  instance?: string | number;
+}
+
+const { en, labels, notes, instance = 'main' } = Astro.props;
+// One stable namespace per placement. Escape the escape marker itself so that
+// distinct keys (including punctuation and CJK) don't collapse to the same ID.
+const key = String(instance).replace(/[^a-zA-Z0-9-]/g, ch => `_${ch.charCodeAt(0).toString(16)}_`);
+const prefix = `rail-voices-${key}-`;
+const id = (name: string) => prefix + name;
+const ref = (name: string) => `#${id(name)}`;
+const paint = (name: string) => `url(${ref(name)})`;
+const prompt = en ? 'Switch reader' : '切换读稿人';
+const colours = ['#172f26', '#ad4026', '#8a5c19'];
+// Size the names as a set, allowing for wide capitals as well as CJK ems.
+function measure(label: string) {
+  return Array.from(label).reduce((width, ch) => {
+    if (!en || /[MWmw]/.test(ch)) return width + 1;
+    if (/[A-Z]/.test(ch)) return width + .78;
+    return width + (/[ iljtfr]/.test(ch) ? .4 : .58);
+  }, 0);
+}
+const fit = Math.min(16, 77 / Math.max(1, ...labels.map(measure)));
+
+// Local coordinates are in the unfolded 250 x 304 leaf. Each triplet gives
+// three actual baselines in its exposed area, in the order of the readers.
+const leaves = [
+  { x: 196, y: 207, angle: -12, size: 1.02, right: false, lines: [105, 161, 63] },
+  { x: 468, y: 185, angle:   5, size: 1,    right: true,  lines: [147, 63, 105] },
+  { x: 750, y: 205, angle:  11, size: 1.01, right: false, lines: [63, 119, 161] },
+  { x: 178, y: 429, angle:   6, size: 1,    right: false, lines: [147, 91, 63] },
+  { x: 762, y: 428, angle:  -9, size: 1.01, right: true,  lines: [91, 147, 63] },
+  { x: 204, y: 655, angle: -10, size: 1,    right: false, lines: [203, 77, 147] },
+  { x: 712, y: 652, angle:  10, size: 1,    right: true,  lines: [119, 203, 161] },
+  { x: 446, y: 664, angle:   4, size: 1,    right: true,  lines: [175, 231, 147] },
+  { x: 467, y: 425, angle:  -6, size: 1.12, right: false, lines: [147, 231, 91] }
+];
+
+// Broken strokes, not text or a font. Lock the grain and type to the paper,
+// independent of the instance namespace, viewport and scroll direction.
+let seed = 719;
+function pick(n: number) {
+  seed = (seed * 48271) % 2147483647;
+  return seed % n;
+}
+const sorts = en ? [
+  'v-4l2 1v3', 'v-6m0 5h2', 'v-3h2v3z', 'v-4h4v4m-2-3v3',
+  'v-4m0-1v-1', 'v-4h2m-2 2h2', 'v-5h2v5', 'v-4l2 4 1-4'
+] : [
+  'v-6h5v6zm2-6v6m-2-3h5', 'v-4m0-2h5m-3 1v5m0-3h3v3',
+  'h5m-3 0v-6m-2 1h5m-4 2h3', 'v-6m2 1h3v4h-3v-2h3',
+  'v-2m0-3h5m-3-1v4m-1 2l4-3', 'm0-5h5m-3-1v3m-2 1h5m-4 2h3'
+];
+function setting() {
+  let d = '';
+  for (let row = 0; row < 4; row++) {
+    for (let x = 0; x < 211;) {
+      const sort = pick(sorts.length);
+      d += `M${x} ${10 + row * 14 + pick(2)}${sorts[sort]}`;
+      x += (en ? (sort === 3 ? 6 : 4) : 8) + (pick(en ? 5 : 12) ? 0 : 4);
+    }
+  }
+  return d;
+}
+const type = setting();
+const flecks = Array.from({ length: 130 }, () =>
+  `M${pick(117)} ${pick(103)}l${1 + pick(5)} ${pick(4) - 2}`).join('');
+function paragraphs(page: number) {
+  return Array.from({ length: 17 }, (_, n) => {
+    const paragraph = (page + 4) % 7 + 5;
+    const end = n === paragraph || n === 16;
+    const inset = n === 0 || n === paragraph + 1 ? 16 : 0;
+    const length = (end ? 113 + pick(54) : 191 + pick(12)) - inset;
+    return `M${24 + inset} ${42 + n * 14}h${length}v14h-${length}z`;
+  }).join('');
+}
+const pages = leaves.map((leaf, i) => ({ ...leaf, linesOfType: paragraphs(i) }));
+---
+<div class="class-trip" data-motion="reviews" data-travel="18000">
+  <figure class="class-stage">
+    <figcaption class="rv-copy" lang={en ? 'en' : 'zh'}>
+      <div class="rv-heading" id={id('prompt')}>
+        <svg viewBox="0 0 120 68" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 33Q36 24 60 39Q83 24 108 33L108 52Q77 48 60 61Q42 48 12 52Z" stroke-width="1.7" />
+          <path d="M6 37L4 57Q38 52 56 63Q60 67 64 63Q87 51 116 57L114 37M60 39V59M16 38Q35 32 55 43M65 43Q85 32 104 38M16 43Q35 38 55 48M65 48Q85 38 104 43M16 47Q35 43 55 53M65 53Q85 43 104 47" />
+          <path d="M36 21Q60 1 84 21Q60 41 36 21Z" stroke-width="1.8" />
+          <circle cx="60" cy="21" r="8.4"/><circle cx="60" cy="21" r="4.8" fill="currentColor" />
+          <path d="M60 1V7M45 4L48 9M75 4L72 9M30 12L36 15M90 12L84 15M23 21H30M90 21H97" stroke-width="1.5" />
+        </svg>
+        <span class="rv-static">{en ? 'Readers' : '读稿人'}</span>
+        <span class="rv-switch">{prompt}</span>
+      </div>
+      <div class="rv-voices" role="group" aria-labelledby={id('prompt')} style={`--rv-fit:${fit}cqi`}>
+        {colours.map((colour, i) => (
+          <Fragment>
+            <button type="button" data-rv-choice disabled aria-describedby={id(`note-${i}`)}
+              style={`--rv-accent:${colour};--rv-row:${i + 1}`}>
+              <svg class="rv-number" viewBox="0 0 36 50" aria-hidden="true">
+                <path class="rv-flag" d="M1 1H35V48L18 38L1 48Z" fill="none" stroke="currentColor" stroke-width="1.2" />
+                <path d="M5 5H31M5 8H31" stroke="currentColor" stroke-width=".8"/>
+                {Array.from({length:i + 1}, (_, j) => (
+                  <path transform={`translate(${18 - i * 4 + j * 8} 0)`} fill="currentColor"
+                    d="M-3 15H3V15.8Q1 15.8 1 17V30Q1 31.3 3 31.3V32H-3V31.3Q-1 31.3-1 30V17Q-1 15.8-3 15.8Z" />
+                ))}
+              </svg>
+              <span class="rv-name">{labels[i]}<svg class="rv-stroke" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M1 11Q91-2 258 5Q118 3 6 13ZM58 9Q119 4 213 7L240 9Q134 6 58 9Z" fill="currentColor" />
+              </svg></span>
+            </button>
+            <div data-rv-note id={id(`note-${i}`)} style={`--rv-accent:${colour}`}>
+              <svg viewBox="0 0 40 34" fill="currentColor" aria-hidden="true">
+                <path d="M17 1Q1 8 1 23C1 36 17 36 17 25Q17 18 9 18Q8 10 18 4ZM38 1Q22 8 22 23C22 36 38 36 38 25Q38 18 30 18Q29 10 39 4Z"/>
+              </svg>
+              <p>{notes[i]}</p>
+            </div>
+          </Fragment>
+        ))}
+      </div>
+      <svg class="rv-tail" viewBox="0 0 180 28" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M1 14H49C74 14 72 1 63 4C48 9 76 29 90 14C104 29 132 9 117 4C108 1 106 14 131 14H179M31 17H55Q76 17 82 9M98 9Q104 17 125 17H149"/>
+        <path d="M90 1Q91 8 97 10Q91 13 90 21Q89 13 83 10Q89 8 90 1" fill="currentColor" />
+      </svg>
+    </figcaption>
+
+    <div class="rv-desk" aria-hidden="true">
+      <svg class="rv-art" viewBox="0 0 960 850" preserveAspectRatio="xMidYMid meet" fill="none" stroke-linejoin="round">
+        <defs>
+          <linearGradient id={id('stock')} x1="0" y1="0" x2=".86" y2="1">
+            <stop stop-color="#dfd1b6"/><stop offset=".034" stop-color="#f9f4e4"/>
+            <stop offset=".33" stop-color="#fffdf1"/><stop offset=".8" stop-color="#f3ecd9"/>
+            <stop offset=".95" stop-color="#ebe0c5"/><stop offset="1" stop-color="#fffbed"/>
+          </linearGradient>
+          <linearGradient id={id('metal')}>
+            <stop stop-color="#70421c"/><stop offset=".16" stop-color="#d59549"/>
+            <stop offset=".3" stop-color="#fff4be"/><stop offset=".52" stop-color="#d6a659"/>
+            <stop offset=".79" stop-color="#96632a"/><stop offset="1" stop-color="#e5be73"/>
+          </linearGradient>
+          <linearGradient id={id('film')} x2=".92" y2=".13">
+            <stop stop-color="#fffbd7" stop-opacity=".12"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".39" stop-color="#fff" stop-opacity=".42"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".7" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fdf9e4" stop-opacity=".4"/>
+          </linearGradient>
+          <pattern id={id('grain')} width="117" height="103" patternUnits="userSpaceOnUse">
+            <path d={flecks} stroke="#725632" stroke-width=".9" opacity=".16"/>
+            <path d={flecks} transform="translate(-1 1)" stroke="#fff" opacity=".52"/>
+          </pattern>
+          <pattern id={id('type')} width="216" height="56" patternUnits="userSpaceOnUse">
+            <path d={type} stroke="#252921" stroke-width={en ? 1.1 : 1.02} stroke-linecap="square"/>
+          </pattern>
+          <path id={id('leaf')} d="M0 0L92 .8L250 0L249.5 189L250 304Q176 302 110 304L0 303L.9 62Z"/>
+          <g id={id('paper')}>
+            <use href={ref('leaf')} fill={paint('stock')} stroke="#c8b895" stroke-width="1.2"/>
+            <use href={ref('leaf')} fill={paint('grain')} />
+            <path d="M2 1H248M2 1L3 302M7 300L180 302" stroke="#fffdf5" stroke-width="1.7" opacity=".86"/>
+            <path d="M16 12V289M19 12V289M10 38H239M10 282H239" stroke="#ae4c37" opacity=".6" stroke-width=".85"/>
+            <path d="M24 34H229M24 286H229" stroke="#754f29" stroke-width=".7" opacity=".6"/>
+            <path d="M27 18H38V29H27ZM29 21H35M29 24H33M31 18V28" stroke="#ac4028" stroke-width="1.4" opacity=".78"/>
+            <path d="M45 21H70M72 21H86M45 26H54M56 26H73M197 25H222" stroke="#4f4835" stroke-width="2" opacity=".58"/>
+            <path d="M104 294H116M134 294H146M122 294L125 291L128 294L125 297Z" stroke="#4b4031" opacity=".65"/>
+            <path d="M8 154Q87 150 155 154T246 154" stroke="#b49970" opacity=".14" stroke-width="2"/>
+            <path d="M8 156Q87 152 155 156T246 156" stroke="#fffef8" opacity=".78" stroke-width="2"/>
+          </g>
+          <g id={id('clip')} stroke-linecap="round">
+            <path d="M1 -11V39M14 -11V39M1 1H14M1 22H14" stroke="#9e4330" stroke-width="2.8"/>
+            <path d="M1 6L14 12 1 17M13 27L2 33" stroke="#763725" stroke-width="1.4"/>
+          </g>
+        </defs>
+
+        {/* A length of waxed binding thread, mostly lost under the manuscripts. */}
+        <path id={id('thread')} d="M34 480C88 656-11 795 68 784C149 773 17 612 133 406S399 27 649 95C818 142 900 17 922 79S872 223 727 297"/>
+        <use href={ref('thread')} stroke="#903527" stroke-width="3" />
+
+        {pages.map(({ x, y, angle, size, right, lines, linesOfType }, i) => (
+          <g data-rv-sheet={lines.join(' ')} transform={`translate(${x} ${y}) rotate(${angle}) scale(${size}) translate(-125 -152)`}>
+            <g>
+              <g fill="#120f06">
+                <use href={ref('leaf')} transform="translate(7 14)" opacity=".1"/>
+                <use href={ref('leaf')} transform="translate(5 10)" opacity=".15"/>
+                <use href={ref('leaf')} transform="translate(3 6)" opacity=".26"/>
+                <use href={ref('leaf')} transform="translate(1 3)" opacity=".36"/>
+              </g>
+              <g>
+                <use href={ref('paper')}/>
+                <use href={ref('leaf')} fill={i % 2 ? '#ba7542' : '#867449'} opacity={i === 8 ? 0 : .055 + (i % 4) * .019}/>
+                <path d={linesOfType} fill={paint('type')} opacity={.76 + (i % 3) * .055}/>
+                <g transform={`translate(236 ${58 + (i * 39) % 142}) rotate(${i % 2 ? -5 : 4})`} stroke="#43392a" stroke-linecap="round" opacity=".69">
+                  <path d="M-3 0Q1-3 2 3L0 26Q1 32 4 34Q0 35 0 42L-2 54L-6 56M4 2L3 18M-4 64L4 70M-3 70L3 64" stroke-width="1.4"/>
+                  <path d="M-1 77Q7 72 2 81T3 84L-4 92L4 89L-2 98M-2 101L2 99" />
+                </g>
+                <path transform={`translate(${31 + (i % 3) * 34} ${126 + (i * 14) % 140})`} d="M0 1Q40-1 80 1M54 3L93 2M97-4L102 2L110-13M102 3L108-7" stroke="#4b4739" opacity=".58" stroke-width="1.6"/>
+                {(i === 0 || i === 6 || i === 8) && <use href={ref('clip')} transform={`translate(${i === 6 ? 38 : 167} -1) rotate(${i === 0 ? 9 : -5})`}/>}
+                {(i === 2 || i === 5 || i === 7) && <g>
+                  <path d="M220 304L250 272L249 304Z" fill="#bba580"/>
+                  <path d="M219 303L246 275L218 272Z" fill="#7f5f32" opacity=".28"/>
+                  <path d="M220 303Q225 288 220 275Q234 278 250 272Z" fill="#fff9e3" stroke="#ceb990"/>
+                </g>}
+                <g transform={right ? 'translate(250 0) scale(-1 1)' : undefined}>
+                  <g class="rv-slider" style={`--rv-start:${lines[0]}px;--rv-shift:${i % 2 ? 14 : -14}px;--rv-rest:${i === 8 ? 1 : 0}`}>
+                    <g transform={`rotate(${i % 2 ? -.9 : .8}) scale(${.78 + ((i * 7 + 6) % 9) * .035} 1)`}>
+                      <path d="M-23-11H181V16H-23L-16 2Z" fill="#503319" opacity=".18"/>
+                      <path d="M-24-14H180V13H-24L-17 0Z" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-opacity=".7"/>
+                      <path d="M-24-14H7V13H-24L-17 0Z" fill="currentColor"/>
+                      <path d="M-24-14H180V13H-24L-17 0Z" fill={paint('film')}/>
+                      <path d="M-22-12H179M-10-10V9M-6-10V9" stroke="#fff3cb" stroke-width="1.1" opacity=".78"/>
+                      <path d="M9-13V12M174-13V12" stroke="currentColor" opacity=".78"/>
+                      <path class="rv-glint" d="M13-10H172V10H13Z" fill="#fff8ce"/>
+                      <g class="rv-proof" stroke="currentColor" stroke-linecap="round" stroke-width="2.5">
+                        <path class="rv-trace" pathLength="1" stroke-dasharray="1" stroke-width="2.1"
+                          d="M182-22C214-32 194-2 220-6C201-3 225 23 199 26Q177 30 170 24"/>
+                        <path class="rv-ring" d="M151-6C122-22 48-14 42-1C35 17 144 14 156 4C170-9 122-18 81-11M155 7Q169 14 182 13L198 19M193 12L200 20L190 21"/>
+                        <path class="rv-caret" d="M30 8Q89 5 152 8M60 11L128 10M86 20L92 9L98 19M167-12L179 5M163-1L183-7M166 5L179-12"/>
+                        <path class="rv-bracket" d="M68-12L54-12L55 12L67 11M140-12L153-13L151 12L139 12M72 8Q106 4 130 7M162-3L175 9L197-18L176 6"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        ))}
+
+        {/* Lacquer, ferrule, exposed cedar and a graphite point. */}
+        <g transform="translate(937 355) rotate(14)">
+          <path d="M-10 4H14V404L2 462L-10 404Z" transform="translate(5 6)" fill="#0c0b08" opacity=".36" stroke="#080905" stroke-opacity=".32" stroke-width="7"/>
+          <path d="M-12 9Q-12 0-6 0H6Q12 0 12 9V408L0 462L-12 408Z" fill="#842e20"/>
+          <path d="M-12 35H-6V409H-12Z" fill="#dc7043"/>
+          <path d="M-6 35H6V409H-6Z" fill="#b44225"/>
+          <path d="M6 35H12V409H6Z" fill="#671f19"/>
+          <path d="M-10 39V391M-6 79V405" stroke="#ffa06b" opacity=".65"/>
+          <path d="M-12 12H12V38H-12ZM-12 42H12V45H-12ZM-12 49H12V51H-12Z" fill={paint('metal')}/>
+          <path d="M-12 16H12M-12 20H12M-12 31H12M-12 35H12" stroke="#775024"/>
+          <path d="M0 61L4 69L0 77L-4 69ZM0 90V191M-3 111V151M3 111V151M-4 203L4 203M-4 209H4" stroke="#efbf70"/>
+          <path d="M-12 405Q-11 397-6 402Q0 391 6 402Q10 397 12 406L0 462Z" fill="#eabe82"/>
+          <path d="M6 402Q10 397 12 406L0 462ZM-12 405L-6 402L0 462Z" fill="#86512c" opacity=".68"/>
+          <path d="M-4 410L-2 431M3 409L1 438" stroke="#ac7749"/>
+          <path d="M-3.8 444Q0 441 3.8 444L0 462Z" fill="#292523"/>
+        </g>
+      </svg>
+    </div>
+  </figure>
+</div>

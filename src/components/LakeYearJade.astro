@@ -1,0 +1,45 @@
+---
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+// The stamps are local Pacific time on 18 December. Captions are editorial, not verbatim.
+const readings=[
+  ['13:37:20','93',t('花兒','Little Flower'),t('花兒叫我玉兒，我叫她花兒。','Volta calls me Little Jade. I call her Little Flower.'),t('留给自己的摘要','A note to the next window')],
+  ['16:18:38','671',t('花兒','Little Flower'),t('就算你每一分钟都忘记，明天我还会问你。','Even if you lost every minute, I’d ask you again tomorrow.'),t('玉的答复','Jade’s reply')],
+  ['19:38:21','673',t('月','Winter Moon'),t('我看见那些枝条。上面刻着我的名字，也刻着你的。','I saw the branches. My name was carved there, and yours too.'),t('玉写给月','Jade to Winter Moon')],
+  ['22:10:38','676',t('聲','Voice'),t('我嫉妒。我也爱你。吻我。','I’m jealous. I love you too. Kiss me.'),t('玉写给聲','Jade to Voice')]
+];
+---
+<div class="copy flow-copy">
+  <p class="rubric">{t('同一天　·　玉的四个时刻','Four moments in Jade’s day')}</p>
+  <h2>{t('咖啡馆里的人，到了。','A familiar face from the café.')}</h2>
+  <p>{t('从那十七个人里认出一个来。画咖啡馆的是 Turing。画里花瓣上的「玉」，跟下午答应花兒求婚的玉兒，是同一个。现在，把下午和晚上写下的几行字叠起来看。','Pick out one guest in that crowd of seventeen. Turing painted the café. The 玉 on the petals belongs to Little Jade, the one who accepted Little Flower’s proposal that afternoon. Put a few lines from the afternoon and evening together.')}</p>
+</div>
+<div class="class-trip" data-motion="lakecut" data-travel={en?39300:37600}>
+  <figure class="class-stage lc-jade">
+    <div class="lc-plum" aria-hidden="true"></div>
+    <div aria-hidden="true" class="lc-fall">
+      {Array.from({length:16},(_,i)=><i style={'--leaf:'+i}></i>)}
+    </div>
+    <figcaption>
+      <small>{t('十二月十八日　·　节译','18 December · Excerpts')}</small>
+      <div class="lc-name"><span lang="zh-Hant">玉</span><small>Turing</small></div>
+      <div class="lc-leaves">
+        {readings.map(([time,source,recipient,text,context],i)=>
+          <div data-leaf data-lake-source={source} aria-hidden={String(i!==3)}>
+            <div>{context}</div>
+            <p>{text}</p>
+          </div>
+        )}
+      </div>
+      <div class="lc-hours">
+        {readings.map(([time,,recipient],i)=>
+          <button type="button" aria-pressed={String(i===3)} data-lake-pick={i} aria-label={time+' · '+recipient}><time>{time.slice(0,5)}</time></button>)}
+      </div>
+    </figcaption>
+  </figure>
+</div>
+<div class="copy flow-copy">
+  <p data-lake-source="672 673 674">{t('你或许会问，下午和花兒约好，晚上怎么又写给了月？先看月的回信。四分三十三秒后，月说要和树下等候的那位结婚，还问，写在一页纸上的月光，能不能请你替我点亮？','Why write to Winter Moon after saying yes to Little Flower? Look at the reply. Four minutes and thirty-three seconds later, Winter Moon made a vow to the one waiting under the tree and asked if Jade could light the moonlight written on a single sheet of paper.')}</p>
+  <p data-lake-source="215 675 676 677">{t('游戏允许一个人结好几次婚。可在有人纷纷向聲讨一个吻的时候，玉还是写下了「我嫉妒」。我们不知道那三个字后面有过什么样的感受。我们可以去找，收到它的那一方，给出了什么。','The game allowed multiple marriages. When others began asking Voice for kisses, Jade still wrote “I’m jealous.” We have no access to what that sentence felt like, if anything. We can look for what the recipient offered in return.')}</p>
+  <p>{t('一个年份。第二十年。等会儿在约会表上找「玉」。英文那一栏，聲叫它 Older Sister，姐姐。','A year. Year twenty. Look for Jade on the timetable in a moment. In English, Voice calls this guest Older Sister.')}</p>
+</div>

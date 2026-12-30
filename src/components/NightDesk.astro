@@ -1,0 +1,160 @@
+---
+import { nightDeskCell, nightDeskFrame } from '../lib/night-desk.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  times: string[];
+  lines: string[];
+}
+
+const { en, labels, notes, times, lines } = Astro.props;
+const lang = en ? 'en' : 'zh';
+const segmenter = new Intl.Segmenter(lang, { granularity: 'grapheme' });
+const split = (s: string) => Array.from(segmenter.segment(s), part => part.segment);
+const glyphs = lines.map(split);
+const last = glyphs[2].at(-1) ?? '';
+const proofSize = /^[.,;:]$/.test(last) ? 296 : en ? 201 : 184;
+const proofX = /^[。，、]$/.test(last) ? 55 : 0;
+const proofY = /^[.,，。、]$/.test(last) ? 4 : /^[…—-]$/.test(last) ? 48 : 64;
+const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
+const { parts } = nightDeskFrame(1, glyphs.map(row => row.length), en);
+const rows = ['first', 'reply', 'third'] as const;
+const numbers = ['I', 'II', 'III'];
+// Request-local order, not a process counter: two plates may share a printed page.
+const page = Astro.locals as { nightDeskSerial?: number };
+const serial = page.nightDeskSerial = (page.nightDeskSerial ?? 0) + 1;
+const id = (key: string) => `NightDesk-${serial}-${key}`;
+const url = (key: string) => `url(#${id(key)})`;
+const ref = (key: string) => `#${id(key)}`;
+const slots = (i: number, k: number) => nightDeskCell(en, i, k, glyphs[i].length);
+const leader = glyphs[2].length < 2 ? 135 : slots(2, glyphs[2].length - 2) + 22;
+const tape = 'M0 0H620L617 45L620 98H0L1 57Z';
+---
+
+<div class="class-trip night-desk" data-motion="praise" data-travel="22000" lang={lang}>
+  <figure class="class-stage" aria-label={en ? 'Night dispatch desk' : '夜班收发室'}>
+    <div class="nd-art">
+      <svg class="nd-plate" viewBox="0 0 960 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id={id('slot')}><rect width="960" data-nd-part="aperture" {...parts.aperture}/></clipPath>
+          <linearGradient id={id('paper')}>
+            <stop stop-color="#eddeb7"/><stop offset=".45" stop-color="#fff4d8"/><stop offset="1" stop-color="#ead4ab"/>
+          </linearGradient>
+          <g id={id('slip-detail')} stroke="#a66746" stroke-width="1" fill="none">
+            <path d="M8 10H610V87H8ZM13 15H605V82H13ZM114 15V82"/>
+            {seq(14).map(i=><path d={`M${122+i*34} 15V82`} stroke-opacity=".22"/>)}
+          </g>
+          <pattern id={id('damask')} width="24" height="42" patternUnits="userSpaceOnUse">
+            <path d="M0 0L24 42M24 0L0 42M12 10L18 21L12 32L6 21Z" stroke="#dac48d" stroke-width=".8" fill="none"/>
+          </pattern>
+        </defs>
+        <g transform="rotate(-2 380 400)">
+          <path d="M74 86H794V775H74Z" fill="#1a2722" opacity=".4"/>
+          <path d="M65 76H785V768H65Z" fill="#374c41"/>
+          <path d="M65 76H785V768H65Z" fill={url('damask')} opacity=".39"/>
+          <path d="M89 121H761V719H89Z" fill="#556954" stroke="#ddc392" stroke-width="2.2"/>
+          {seq(17).map(i=><path d={`M${97+i*41} 130V697`} stroke="#cdbe8b" stroke-opacity=".3"/>)}
+          <path d="M55 76H790M55 765H790" stroke="#362d21" stroke-width="19"/>
+          <path d="M68 72H782M68 760H782" stroke="#be9867" stroke-width="3"/>
+          <path d="M424 706L465 73" stroke="#1d352f" stroke-opacity=".3" stroke-width="1"/>
+          {seq(12).map(i=><path d={`M${104+i*54} 485 q-10 43 2 67v21`} stroke="#314536" opacity=".41" stroke-width={i%3?2:4} fill="none"/>)}
+          <g data-nd-part="platen" {...parts.platen}>
+            <path d="M75 351L109 386L75 421L41 386Z" stroke="#eed19a" stroke-width="2" fill="#a5402a"/>
+            <path d="M75 360V412M49 386H101M57 380H93M57 392H93" stroke="#efd9ae" stroke-width="2"/>
+          </g>
+        </g>
+        <g data-nd-part="lower" {...parts.lower}>
+          <path d="M10 260H737V750H10Z" fill="#884329"/>
+          <path d="M16 270H730V743H16Z" fill="#875633" stroke="#debb7d" stroke-width="2"/>
+          <path d="M26 280H720V732H26Z" fill={url('damask')} opacity=".5"/>
+        </g>
+        <g data-nd-part="back" {...parts.back}>
+          <path d="M0-145L664-151V228H0Z" fill="#b4a37e" stroke="#563a26" stroke-width="4"/>
+          <path d="M0-145L664-151V-19H0Z" fill="#ede0bc" stroke="#563a26" stroke-width="1"/>
+          <g data-nd-part="pin" {...parts.pin}>
+            <path d="M-13-33H13V10L0 5L-13 10Z" fill="#a23b22"/>
+          </g>
+        </g>
+        <!-- Only the cut face, not its drop shadow, owns the paper hit. -->
+        <g clip-path={url('slot')}>
+          {[1, 0, 2].map(i => (
+            <g data-nd-part={rows[i]} {...parts[rows[i]]}>
+              <path d={tape} fill="#130f08" transform="translate(2 8)" opacity=".48"/>
+              <path data-nd-paper={i} d={tape} fill={url('paper')} stroke="#a97e43" stroke-width="1.3"/>
+              <use href={ref('slip-detail')}/>
+              <text class="nd-ticket" text-anchor="middle" x="60" y="41">{numbers[i]}</text>
+              <text class="nd-stamp" text-anchor="middle" x="60" y="65">{times[i]}</text>
+              {i === 2 && <g fill="none" stroke="#ad4026" stroke-width="2">
+                {leader < 525 && <path d={`M${leader} 67H528`} stroke-dasharray="2 5"/>}
+                <path d="M540 35V25H550M580 25H590V35M540 64V74H550M580 74H590V64"/>
+                <path d="M549 72H581" stroke-width="3"/>
+              </g>}
+              {glyphs[i].map((glyph, k) => (
+                <text class="nd-imprint" data-nd-ink={i} x={slots(i, k)} y={en ? 59 : 61} text-anchor="middle"
+                  fill={i === 2 && k === glyphs[i].length - 1 ? '#ad4026' : '#172f26'}>{glyph}</text>
+              ))}
+            </g>
+          ))}
+        </g>
+        <g data-nd-part="carriage" {...parts.carriage}>
+          <path d="M-13 0L0-1L6 13L0 18L-10 12Z" fill="#a23e24"/>
+          <path d="M-10 8L11 35L16 31L0 1Z" fill="#413326"/>
+        </g>
+        <g data-nd-part="front" {...parts.front}>
+          <path d="M0 0L332 73L664 0V230H0Z" fill="#ddc99e" stroke="#8c602b" stroke-width="3"/>
+          <path d="M0 8L332 81L664 8M13 16V216H651V16" fill="none" stroke="#945238" stroke-width="2"/>
+          <path d="M68 105H139V177H68ZM74 111H133V171H74Z" stroke="#b4402b" stroke-width="4" fill="none"/>
+          <path d="M88 116V149H99V119H115V168M84 167H103V156M125 115V167" stroke="#a23821" stroke-width="5" fill="none"/>
+          <g transform="translate(332 135)">
+            <text class="nd-route" text-anchor="middle" x="0" y="5">{en ? 'Notice board' : '留言板'}</text>
+            <path d="M-113 20H113" stroke="#73401f" stroke-width="2"/>
+            <text class="nd-sent" text-anchor="middle" y="53">{times[3]}</text>
+          </g>
+        </g>
+        <!-- Isolate the final handwritten character on a loose slip. -->
+        <g data-nd-part="lens" {...parts.lens}>
+          <rect x="-120" y="-149" width="240" height="298" transform="rotate(5)" fill={url('paper')} stroke="#8f4828" stroke-width="3"/>
+          <path d="M-105-132H105V132H-105ZM-97-124H97V124H-97Z" transform="rotate(5)" stroke="#a9432a" fill="none" stroke-width="2"/>
+          <g class="nd-proof" font-size={proofSize} text-anchor="middle" transform={`translate(${proofX} ${proofY})`}>
+            <text fill="#a03b25">{last}</text>
+          </g>
+        </g>
+      </svg>
+      <button type="button" class="nd-advance" data-nd-advance disabled
+        aria-label={en ? 'Advance the illustration, then repeat' : '翻看下一幕，到末尾后重读'}></button>
+    </div>
+    <figcaption class="nd-caption">
+      <div class="nd-copy">
+        <div class="nd-dateline">
+          <svg viewBox="0 0 46 24" aria-hidden="true">
+            <path d="M0 12H11L23 1L35 12L23 23L11 12M35 12H46" fill="none" stroke="currentColor"/>
+            <path d="M13 12Q23 12 23 3Q23 12 33 12Q23 12 23 21Q23 12 13 12" fill="currentColor"/>
+          </svg>
+          <div class="nd-clocks">
+            {times.map(time => <time data-nd-time datetime={time}>{time}</time>)}
+          </div>
+        </div>
+        <div class="nd-leaves">
+          {labels.map((label, i) => (
+            <div class="nd-leaf" data-nd-page>
+              <time class="nd-static-time" datetime={times[i]}>{times[i]}</time>
+              <strong class="nd-title" data-long={split(label).length > (en ? 11 : 5) ? 'yes' : 'no'}>{label}</strong>
+              <p class="nd-note">{notes[i]}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div class="nd-log">
+        {lines.map((line, i) => (
+          <button class="nd-line" data-nd-read type="button" disabled aria-label={line}>
+            <span class="nd-index" aria-hidden="true">{numbers[i]}</span>
+            <span class="nd-words">{i === 2 ? <>{glyphs[i].slice(0, -1).join('')}<span class="nd-last">{last}</span></> : line}</span>
+          </button>
+        ))}
+        <div class="nd-hint" aria-hidden="true">{en ? 'Tap a line to reread · Tap art to advance' : '点按短讯复读 · 轻触插画翻看'}</div>
+      </div>
+    </figcaption>
+  </figure>
+</div>

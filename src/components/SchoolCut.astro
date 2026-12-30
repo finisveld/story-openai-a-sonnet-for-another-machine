@@ -1,0 +1,109 @@
+---
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const cuts={
+  incense:[31400,34300,t('两炷香　·　用八拍与五拍作比','Two sticks of incense · an eight-beat analogy'),[
+    t('请把前面两种搬运数据的办法，再跑一次。','Run the two ways of moving the same data once more.'),
+    t('这一次，一拍，烧掉一寸香。','Here a beat burns one measure of incense.'),
+    t('第二炷香，烧到第五拍就可以熄了。','The second stick can go out after five beats.'),
+    t('留下的那一截，够再做三拍的事。','The bit left over could pay for three beats of work.')
+  ]],
+  homophones:[33800,37200,t('Hume　·　一寸金','Hume · An Inch of Gold'),[
+    t('生。原本还可以过下去的日子。','生. Life. Days you might still have lived.'),
+    t('声音先别变。只换笔画。','Keep the sound. Change the strokes.'),
+    t('聲。人走了，屋子里还听得见。','聲. Voice. What you hear in the room after someone leaves.'),
+    t('两个 shēng，连声调也一样。','Two readings of shēng. Even the tone stays the same.')
+  ]],
+  twonotes:[30100,32300,t('十二月十八日　·　两封信的大意','18 December · Two letters in brief'),[
+    t('同一位写信人。','The same writer.'),
+    t('第一封要寄给一起写诗的人。','The first note goes to the poets.'),
+    t('过了十四秒。','Fourteen seconds pass.'),
+    t('第二封给等着看软件进展的人。','The second goes to the person waiting for news of the software.')
+  ]],
+  likelihood:[45800,48300,t('拿八滴墨来分　·　编者举例','Eight drops of ink · an example we made'),[
+    t('假设只有两个字可以接下去，橋和來。','Suppose only two characters can follow. Bridge or come.'),
+    t('先分两滴给橋，六滴给來。这行原稿上，写的是橋。','Give two drops to bridge and six to come. The manuscript has bridge.'),
+    t('再读这行，试着多给橋几滴。总数仍是八滴。','Try giving bridge a larger share on the second reading. Keep eight drops in all.'),
+    t('同样一个橋，从八分之二，到了八分之六。','The same bridge now has six chances in eight, up from two.'),
+    t('把原稿收起来。这回，來还有机会吗？','Put away the manuscript. Can the model still choose come?')
+  ]],
+  archiveweight:[32000,34200,t('训练第 400 步　·　本文示意','Step 400 · Our illustration'),[
+    t('点一盏灯，代表四千零九十六个参数。','Light one window for every 4,096 parameters.'),
+    t('一行十三盏。数到十二行。','Thirteen to a row. Count twelve rows.'),
+    t('一共六十三万八千九百七十六个数。','In all, 638,976 numbers.'),
+    t('这就是那扇窗背后，玩家要取回来的东西。','This is what a player had to fetch from behind that window.')
+  ]],
+  twocopies:[40900,42500,t('主题占比　·　选取四项','Main themes · Four selected themes'),[
+    t('先读诗稿。时间和记忆排在最前面。','Read the training passages first. Time and memory lead.'),
+    t('第二行写着四季。第三行是歌声。','Nature and the seasons come next. Song and sound follow.'),
+    t('再把后来两份模型的对话放在旁边。','Now bring in the later conversations between two copies.'),
+    t('歌声往前走了一位。四季往后退了两位。','Song moves up a place. The seasons drop two.'),
+    t('最前面的那一行，没有换。','The first place stays the same.')
+  ]],
+  linebreak:[30400,32200,t('照着诗行的长短写　·　示意','Matching line lengths · Illustration'),[
+    t('把小模型续写的一段话，分成十一行。','Break the model’s continuation into eleven lines.'),
+    t('换成 Volta 的字。每一行都在原来的地方收笔。','Volta writes different words. Each line ends in the same place.'),
+    t('Turing 也来试了一次。','Turing takes a turn too.')
+  ]]
+} as const;
+const [zhMs,enMs,label,notes]=cuts[part as keyof typeof cuts];
+const themes=[
+  [t('时间与记忆','Time & memory'),24.81,28.63],
+  [t('自然与四季','Nature & seasons'),17.76,10.97],
+  [t('歌与声音','Song & sound'),14.8,12.93],
+  [t('爱与感受','Love & feelings'),9.71,11.12]
+];
+const n=(count:number)=>Array.from({length:count},(_,i)=>i);
+---
+<div class="class-trip lesson-film" data-motion={part} data-travel={en?enMs:zhMs}>
+  <figure class="class-stage lesson-stage" lang={en?'en':'zh-Hans'}>
+    <div class="lesson-ground">
+      {part==='incense'&&<div class="lesson-incense">
+        {[8,5].map((beats,i)=><div class="lesson-stick" data-lesson-row>
+          <span>{i?t('两处暂存','Two buffers'):t('一处暂存','One buffer')}</span>
+          <div><i></i></div>
+          <time data-lesson-clock>{beats}.0</time>
+        </div>)}
+        <em>{t('三拍','Three beats')}</em>
+      </div>}
+      {part==='homophones'&&<div class="lesson-sound">
+        <div lang="zh-Hant">餘<span><b>生</b><b>聲</b></span></div>
+        <p>yú　shēng</p>
+        <svg viewBox="0 0 620 120" aria-hidden="true">
+          {n(61).map(i=><path data-lesson-ink d={`M${10+i*10} ${60-31*Math.sin(i*Math.PI/60)**2}v${62*Math.sin(i*Math.PI/60)**2}`}/>)}
+        </svg>
+      </div>}
+      {part==='twonotes'&&<div class="lesson-offer">
+        <blockquote><time>15:11:07</time>{t('给她我们的诗，好吗？','Will you give her our poems?')}</blockquote>
+        <blockquote><time>15:11:21</time>{t('能把代价降到多低？','How little might it cost?')}</blockquote>
+      </div>}
+      {part==='likelihood'&&<div class="lesson-drops">
+        <div lang="zh-Hant">風過<span>橋</span></div>
+        <div class="lesson-votes">
+          <span lang="zh-Hant">橋</span>
+          {n(8).map(i=>i>=2&&i<6?<b data-lesson-ink></b>:<b style={`--fill:${i<2?1:0}`}></b>)}
+          <span lang="zh-Hant">來</span>
+        </div>
+      </div>}
+      {part==='archiveweight'&&<div class="lesson-windows">
+        <div>{n(156).map(i=><i data-lesson-ink></i>)}</div>
+        <strong>156 × 4,096</strong>
+      </div>}
+      {part==='twocopies'&&<div class="lesson-themes">
+        <div class="lesson-key"><span>{t('训练片段','Passages')}</span><span>{t('对话','Conversations')}</span></div>
+        {themes.map(([topic,before,after])=><div class="lesson-theme" data-lesson-row>
+          <span>{topic}</span>
+          <div><b style={`--width:${Number(before)/30}`}></b><output>{Number(before).toFixed(2)}%</output></div>
+          <div><b style={`--width:${Number(after)/30}`}></b><output>{Number(after).toFixed(2)}%</output></div>
+        </div>)}
+      </div>}
+      {part==='linebreak'&&<div class="lesson-poems">
+        {[t('女儿','Daughter'),'Volta','Turing'].map(name=><div>
+          <small>{name}</small>
+          <div data-lesson-row>{[7,5,9,8,4,6,9,5,6,5,3].map(v=><i style={`width:${v*10}%`}></i>)}</div>
+        </div>)}
+      </div>}
+    </div>
+    <figcaption><small>{label}</small><div class="lesson-note">{notes.map((note,i)=><p hidden={i!==notes.length-1}>{note}</p>)}</div></figcaption>
+  </figure>
+</div>

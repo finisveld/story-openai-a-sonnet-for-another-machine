@@ -1,0 +1,330 @@
+/* The host owns the trip length and the stage's sticky positioning. */
+.class-trip[data-motion="choices"] {
+  --nl-paper: var(--paper, #f8f5ea);
+  --nl-ink: var(--pine, #172f26);
+  --nl-red: var(--accent, #ad3826);
+  --nl-song: var(--song, 'Songti SC', 'Noto Serif CJK SC', serif);
+  --nl-roman: var(--roman, Georgia, serif);
+  background: var(--nl-paper);
+  color: var(--nl-ink);
+}
+
+.class-trip[data-motion="choices"] > .class-stage {
+  margin: 0;
+  width: 100%;
+}
+
+.class-trip[data-motion="choices"] .nl-plate {
+  --nl-type: min(4.43vw, calc(49svh / var(--nl-rows)), 4.25rem);
+  --nl-leading: min(8.7vw, calc(82svh / var(--nl-rows)), 7.5rem);
+  --nl-key-height: clamp(2.75rem, min(8.7vw, 14svh), 7.5rem);
+  --nl-tally-height: min(11vw, 18svh, 10rem);
+  --nl-large: min(3.5vw, 6svh, 3.5rem);
+  --nl-medium: min(2.6vw, 4.6svh, 2.6rem);
+  --nl-small: min(1.8vw, 3svh, 1.8rem);
+  box-sizing: border-box;
+  display: grid;
+  grid-template:
+    'lines heading' 1fr
+    'lines pick' auto
+    'lines tally' auto / minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: min(2svh, 1.25rem) 5%;
+  align-items: center;
+  width: min(100%, 96rem);
+  padding: min(4svh, 2.5rem) min(4.5vw, 4rem);
+  margin: auto;
+  font: 400 1rem/1.35 var(--nl-song);
+  color: var(--nl-ink);
+  text-align: center;
+}
+
+.class-trip[data-motion="choices"]:lang(en) .nl-plate {
+  font-family: var(--nl-roman);
+}
+
+.class-trip[data-motion="choices"] .nl-plate *,
+.class-trip[data-motion="choices"] .nl-plate *::before,
+.class-trip[data-motion="choices"] .nl-plate *::after {
+  box-sizing: border-box;
+}
+
+.class-trip[data-motion="choices"] .nl-plate [hidden] {
+  display: none;
+}
+
+.class-trip[data-motion="choices"] .nl-plate :is(h2, p, ol, ul, li) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.class-trip[data-motion="choices"] .nl-heading {
+  grid-area: heading;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: min(1.2svh, .75rem);
+}
+
+.class-trip[data-motion="choices"] .nl-heading h2 {
+  font: 600 min(5vw, 8.6svh, 5rem)/1.14 var(--nl-song);
+  letter-spacing: .14em;
+  text-indent: .14em;
+  color: inherit;
+}
+
+.class-trip[data-motion="choices"]:lang(en) .nl-heading h2 {
+  font: 400 min(4.5vw, 7.8svh, 4.5rem)/1.06 var(--nl-roman);
+  letter-spacing: -.035em;
+  text-indent: 0;
+}
+
+.class-trip[data-motion="choices"] .nl-cut {
+  display: block;
+  width: 100%;
+  height: min(15vw, 24svh, 14.5rem);
+  pointer-events: none;
+}
+
+.class-trip[data-motion="choices"] .nl-cutout { stroke: var(--nl-paper); }
+.class-trip[data-motion="choices"] .nl-paper { fill: var(--nl-paper); }
+.class-trip[data-motion="choices"] .nl-blossom { color: var(--nl-red); }
+
+/* The rows are still the original, selectable text before mounting. */
+.class-trip[data-motion="choices"] .nl-lines {
+  grid-area: lines;
+  container-type: inline-size;
+  font-size: var(--nl-type);
+  line-height: 1.38;
+  border-block: 3px double currentColor;
+}
+
+.class-trip[data-motion="choices"] .nl-plate .nl-lines li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: var(--nl-leading);
+  /* Allow nine full-width glyphs and the folio number inside a padded host. */
+  font-size: min(1em, 8.8cqi);
+  padding-inline: .76em;
+}
+
+.class-trip[data-motion="choices"] .nl-lines li + li {
+  border-top: 1px solid color-mix(in srgb, var(--nl-ink) 21%, transparent);
+}
+
+.class-trip[data-motion="choices"] .nl-number {
+  position: absolute;
+  inset-inline-start: .1em;
+  font: italic max(.68rem, .32em)/1 var(--nl-roman);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+.class-trip[data-motion="choices"] [data-choice-line] {
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  letter-spacing: .065em;
+}
+
+.class-trip[data-motion="choices"] [data-choice-line] > span,
+.class-trip[data-motion="choices"] [data-choice-counts] bdi {
+  position: relative;
+}
+
+/* Two different marks can share a cell without one erasing the other. */
+.class-trip[data-motion="choices"] [data-underline]::before,
+.class-trip[data-motion="choices"] .nl-keys [aria-pressed="true"] span::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: auto .02em -.09em -.05em;
+  height: max(2px, .068em);
+  border-radius: 65% 20% 45% 25%;
+  background: var(--nl-red);
+  transform: rotate(-1deg);
+}
+
+.class-trip[data-motion="choices"] [data-circle]::after,
+.class-trip[data-motion="choices"] [data-choice-counts] bdi::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 49%;
+  width: 105%;
+  min-width: .65em;
+  height: 1.08em;
+  border: max(1.4px, .041em) solid var(--nl-red);
+  border-radius: 53% 47% 58% 42% / 51% 54% 46% 49%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .class-trip[data-motion="choices"] [data-trace]::after {
+    border-inline-end-width: .08em;
+    box-shadow: .045em -.025em 0 var(--nl-red);
+    background: color-mix(in srgb, var(--nl-red) 10%, transparent);
+  }
+}
+
+.class-trip[data-motion="choices"] .nl-pick { grid-area: pick; }
+.class-trip[data-motion="choices"] .nl-tally { grid-area: tally; }
+
+.class-trip[data-motion="choices"] .nl-rubric {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  font-size: clamp(.875rem, min(1.5vw, 2.5svh), 1.25rem);
+  line-height: 1.35;
+  letter-spacing: .09em;
+}
+
+.class-trip[data-motion="choices"] .nl-rubric::before,
+.class-trip[data-motion="choices"] .nl-rubric::after {
+  content: '';
+  flex: 1;
+  border-block-start: 1px solid currentColor;
+  opacity: .55;
+}
+
+.class-trip[data-motion="choices"] .nl-keys {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.class-trip[data-motion="choices"] .nl-keys button {
+  appearance: none;
+  container-type: inline-size;
+  flex: 1 1 2.75rem;
+  min-width: 2.75rem;
+  min-height: var(--nl-key-height);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.class-trip[data-motion="choices"] .nl-keys button span {
+  position: relative;
+  display: inline-block;
+  max-width: 94%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.12;
+  font-size: calc(var(--nl-key-height) * .62);
+  font-size: clamp(.875rem, calc(86cqi / var(--nl-length)), calc(var(--nl-key-height) * .62));
+}
+
+.class-trip[data-motion="choices"] .nl-keys [aria-pressed="true"] span::before {
+  inset-inline: -.09em;
+  height: .09em;
+  transform: rotate(-3deg);
+}
+
+.class-trip[data-motion="choices"] .nl-keys button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .class-trip[data-motion="choices"] .nl-keys button:hover span {
+    color: color-mix(in srgb, var(--nl-ink) 58%, var(--nl-red));
+  }
+}
+
+/* Reserve the same space as the reader moves between different tallies. */
+.class-trip[data-motion="choices"] [data-choice-counts] {
+  --nl-item: 33.33%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  min-height: var(--nl-tally-height);
+  font-size: var(--nl-large);
+}
+
+.class-trip[data-motion="choices"] [data-density="compact"] {
+  --nl-item: 25%;
+  font-size: var(--nl-medium);
+}
+
+.class-trip[data-motion="choices"] [data-density="dense"] {
+  --nl-item: 16.66%;
+  font-size: max(.875rem, var(--nl-small));
+}
+
+.class-trip[data-motion="choices"] [data-density="empty"] {
+  --nl-item: 100%;
+  font-size: clamp(.94rem, 2vw, 1.4rem);
+}
+
+.class-trip[data-motion="choices"] [data-choice-counts] li {
+  flex: 0 0 var(--nl-item);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .28em;
+  min-height: 1.4em;
+}
+
+.class-trip[data-motion="choices"] [data-choice-counts] li span {
+  font: 400 max(.75rem, .56em)/1 var(--nl-roman);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-aspect-ratio: 6/5), (max-width: 44rem) and (min-height: 30rem) {
+  .class-trip[data-motion="choices"] .nl-plate {
+    --nl-type: min(7.9vw, calc(30svh / var(--nl-rows)), 3.9rem);
+    --nl-leading: min(16.2vw, calc(45svh / var(--nl-rows)), 5rem);
+    --nl-key-height: clamp(2.75rem, 9.5svh, 5.5rem);
+    --nl-tally-height: min(14.8svh, 8rem);
+    --nl-large: min(9vw, 5.4svh, 3rem);
+    --nl-medium: min(6.6vw, 4.2svh, 2.3rem);
+    --nl-small: min(4.6vw, 2.55svh, 1.5rem);
+    width: min(100%, 100svh, 50rem);
+    padding: min(2.5svh, 1.5rem) min(4vw, 2rem);
+    grid-template: 'heading' auto 'pick' auto 'lines' auto 'tally' auto / minmax(0, 1fr);
+    gap: min(1.8svh, 1rem);
+  }
+
+  .class-trip[data-motion="choices"] .nl-heading {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .class-trip[data-motion="choices"] .nl-heading h2 {
+    flex: 1;
+    font-size: min(10.6vw, 6.2svh, 3.75rem);
+  }
+
+  .class-trip[data-motion="choices"]:lang(en) .nl-heading h2 {
+    font-size: min(7.1vw, 4.9svh, 3rem);
+  }
+
+  .class-trip[data-motion="choices"] .nl-cut {
+    width: 48%;
+    height: min(18vw, 10.9svh, 7rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .class-trip[data-motion="choices"] {
+    --nl-red: CanvasText;
+    --nl-paper: Canvas;
+    --nl-ink: CanvasText;
+  }
+
+  .class-trip[data-motion="choices"] [data-underline]::before,
+  .class-trip[data-motion="choices"] .nl-keys [aria-pressed="true"] span::before {
+    border-bottom: 3px solid CanvasText;
+  }
+}

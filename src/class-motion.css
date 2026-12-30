@@ -1,0 +1,25 @@
+.class-trip,
+.class-trip > .class-stage {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.class-trip > .class-stage {
+  margin: 0;
+}
+
+.moving .class-trip {
+  height: 285vh;
+  height: 285svh;
+}
+
+.moving .class-trip > .class-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+html.recording .class-trip :is(.vp-hint,.vl-hint,.prism-replay) {
+  visibility: hidden;
+}

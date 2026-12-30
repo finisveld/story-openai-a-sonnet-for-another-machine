@@ -1,0 +1,426 @@
+.class-trip[data-motion="rope"] {
+  --rb-paper: #f8f5ea;
+  --rb-ink: #172f26;
+  --rb-red: #ad4026;
+  --rb-brass: #ae8642;
+  --rb-type: var(--song, 'Songti SC', 'STSong', serif);
+  --rb-italic: var(--roman, Georgia, 'Times New Roman', serif);
+  background: var(--rb-paper);
+  color: var(--rb-ink);
+  min-width: 0;
+}
+
+/* The trip length, sticky positioning and moving stage height belong to the host. */
+.class-trip[data-motion="rope"] > .class-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  isolation: isolate;
+  color: var(--rb-ink);
+  background: var(--rb-paper);
+  line-height: 1.35;
+}
+
+html:not(.moving) .class-trip[data-motion="rope"] > .class-stage {
+  position: relative;
+}
+
+.class-trip[data-motion="rope"] > .class-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--fibre, none);
+  mix-blend-mode: multiply;
+  opacity: .58;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="rope"] button {
+  all: unset;
+  display: block;
+  box-sizing: border-box;
+  text-align: center;
+  -webkit-text-fill-color: currentColor;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.class-trip[data-motion="rope"] button:disabled {
+  pointer-events: none;
+  cursor: default;
+}
+
+.class-trip[data-motion="rope"] button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+.class-trip[data-motion="rope"] .rb-caption {
+  flex: none;
+  display: block;
+  width: min(87%, 92rem);
+  max-width: none;
+  padding: clamp(10px, 2.5svh, 44px) 0 clamp(8px, 2svh, 30px);
+  margin: 0 auto;
+  text-align: start;
+  font-family: var(--rb-type);
+  color: inherit;
+}
+
+.class-trip[data-motion="rope"] .rb-caption:lang(en) {
+  font-family: var(--rb-italic);
+}
+
+.class-trip[data-motion="rope"] .rb-index {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 clamp(4px, 1.7svh, 25px);
+  color: var(--rb-ink);
+  font: italic 18px/1 var(--rb-italic);
+}
+
+.class-trip[data-motion="rope"] .rb-index::before,
+.class-trip[data-motion="rope"] .rb-index::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--rb-brass);
+  opacity: .62;
+}
+
+.class-trip[data-motion="rope"] .rb-index button {
+  position: relative;
+  height: 44px;
+  width: clamp(46px, 4.5vw, 68px);
+}
+
+.class-trip[data-motion="rope"] .rb-index button[aria-pressed="true"],
+.class-trip[data-motion="rope"] .rb-index button:hover {
+  color: var(--rb-red);
+}
+
+.class-trip[data-motion="rope"] .rb-index button[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: calc(50% - 3px);
+  bottom: 2px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+
+.class-trip[data-motion="rope"] .rb-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.5em;
+}
+
+.class-trip[data-motion="rope"] .rb-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* All three copies contribute to the same grid track, even when hidden. */
+.class-trip[data-motion="rope"][data-rb-ready] .rb-copy {
+  grid-area: 1 / 1;
+}
+
+.class-trip[data-motion="rope"][data-rb-ready] .rb-low:disabled,
+.class-trip[data-motion="rope"] .rb-copy[aria-hidden="true"],
+html.recording .class-trip[data-motion="rope"] .rb-guide,
+html.directing .class-trip[data-motion="rope"] .rb-guide {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="rope"]:not([data-rb-ready]) :is(.rb-guide, .rb-index) {
+  display: none;
+}
+
+.class-trip[data-motion="rope"] .rb-copy strong {
+  font: 600 clamp(34px, min(5.4vw, 9.6svh), 89px)/1.14 var(--rb-type);
+  letter-spacing: .026em;
+}
+
+.class-trip[data-motion="rope"] .rb-copy strong:lang(en) {
+  font: 500 clamp(33px, min(4.4vw, 8svh), 70px)/1.02 var(--rb-italic);
+  letter-spacing: -.025em;
+}
+
+.class-trip[data-motion="rope"] .rb-copy span {
+  font-size: clamp(16px, min(1.66vw, 3.2svh), 25px);
+  line-height: 1.6;
+}
+
+.class-trip[data-motion="rope"] .rb-copy span:lang(en) {
+  font-size: clamp(17px, min(1.73vw, 3.15svh), 26px);
+  line-height: 1.32;
+}
+
+@media (max-width: 760px) {
+  .class-trip[data-motion="rope"] .rb-caption {
+    width: 90%;
+    padding: clamp(3px, 1.8svh, 24px) 0 clamp(4px, 1.2svh, 14px);
+    text-align: center;
+  }
+
+  .class-trip[data-motion="rope"] .rb-index {
+    margin-bottom: clamp(5px, 1.3svh, 16px);
+    font-size: 16px;
+  }
+
+  .class-trip[data-motion="rope"] .rb-copy {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    gap: clamp(6px, 1.2svh, 14px);
+  }
+
+  .class-trip[data-motion="rope"] .rb-copy strong {
+    font-size: clamp(26px, min(9.9vw, 6.3svh), 52px);
+  }
+
+  .class-trip[data-motion="rope"] .rb-copy strong:lang(en) {
+    font-size: clamp(22px, min(7.5vw, 5.5svh), 42px);
+    line-height: 1.08;
+  }
+
+  .class-trip[data-motion="rope"] .rb-copy span {
+    font-size: clamp(14px, min(4.1vw, 2.6svh), 19px);
+    line-height: 1.48;
+  }
+
+  .class-trip[data-motion="rope"] .rb-copy span:lang(en) {
+    font-size: clamp(14px, min(4.27vw, 2.65svh), 20px);
+    line-height: 1.32;
+  }
+}
+
+.class-trip[data-motion="rope"] .rb-plate {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  width: 100%;
+  height: clamp(420px, 50vw, 84svh);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 60% 52%, #f4dfb8 2%, transparent 53%);
+}
+
+html.moving .class-trip[data-motion="rope"] .rb-plate {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
+.class-trip[data-motion="rope"] .rb-plate svg {
+  position: absolute;
+  display: block;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="rope"] .rb-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.class-trip[data-motion="rope"] .rb-sun {
+  width: min(22%, 31cqh);
+  height: auto;
+  left: 63%;
+  top: 16%;
+  transform: translate(-50%, -50%);
+}
+
+.class-trip[data-motion="rope"] .rb-house {
+  width: min(20%, 33cqh);
+  height: auto;
+  top: 37.6%;
+  left: 9.8%;
+  transform: translate(-50%, -100%);
+}
+
+.class-trip[data-motion="rope"] .rb-house.rb-east {
+  left: 90.2%;
+  transform: translate(-50%, -100%) scaleX(-1);
+}
+
+.class-trip[data-motion="rope"] .rb-oak {
+  left: 50%;
+  top: 64.67%;
+  width: min(64%, 101cqh);
+  height: min(61%, 73cqw);
+  transform: translate(-50%, -100%);
+}
+
+.class-trip[data-motion="rope"] .rb-threads use {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.class-trip[data-motion="rope"] .rb-outline { stroke-width: 8; }
+.class-trip[data-motion="rope"] .rb-twist { stroke-width: 5; }
+.class-trip[data-motion="rope"] .rb-glint { stroke-width: 2; stroke-dasharray: 3 6; }
+.class-trip[data-motion="rope"] .rb-aura { stroke-width: 16; }
+
+.class-trip[data-motion="rope"] .rb-knot {
+  left: 50%;
+  top: 57%;
+  width: min(10.5%, 16cqh);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* Keep the picnic below the flights and the later signal buttons. Only a
+   visible chair can opt back into hit testing, never the entire clearing. */
+.class-trip[data-motion="rope"] .rb-supper {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  left: 50%;
+  top: 63%;
+  width: min(55%, 116cqh);
+  height: min(28.4%, 26cqw);
+  transform: translateX(-50%);
+}
+
+@container (aspect-ratio < 9/10) {
+  .class-trip[data-motion="rope"] .rb-supper { top: 67%; }
+}
+
+/* Local 100 x 110 viewports in the 600 x 200 supper. The art lives in the
+   actual buttons, so both axes retain the plate's scale and the 19-unit lift. */
+.class-trip[data-motion="rope"] .rb-seat {
+  position: absolute;
+  width: calc(100% / 6);
+  height: 55%;
+  transform: translateX(-50%);
+}
+
+.class-trip[data-motion="rope"] .rb-far.rb-west { left: calc(156% / 6); top: 5%; }
+.class-trip[data-motion="rope"] .rb-far.rb-east { left: calc(445% / 6); top: 6%; }
+.class-trip[data-motion="rope"] .rb-near.rb-west { left: calc(65% / 6); top: 27.5%; }
+.class-trip[data-motion="rope"] .rb-near.rb-east { left: calc(535% / 6); top: 28%; }
+.class-trip[data-motion="rope"] .rb-seat:enabled { pointer-events: auto; }
+.class-trip[data-motion="rope"] .rb-seat[aria-pressed="true"] .rb-guest { display: inline; }
+
+.class-trip[data-motion="rope"] .rb-flight {
+  z-index: 2;
+  height: auto;
+  transform: translate(-50%, -50%) scaleX(var(--rb-direction, 1));
+}
+
+/* Match the derivative in plate space after independent x and y scaling. */
+@supports (transform: rotate(atan2(1cqh, 1cqw))) {
+  .class-trip[data-motion="rope"] .rb-flight {
+    transform: translate(-50%, -50%) rotate(atan2(calc(var(--rb-rise, 0) * 1cqh), 1cqw)) scaleX(var(--rb-direction, 1));
+  }
+}
+
+.class-trip[data-motion="rope"] .rb-shuttle { width: min(18%, 26cqh, 184px); }
+.class-trip[data-motion="rope"] .rb-bobbin { width: min(10%, 11cqh, 76px); }
+.class-trip[data-motion="rope"] .rb-spark { width: min(17%, 22cqh); }
+
+/* The hit areas include both the light on the post and the printed name.
+   High lamp: (185,192); low lamp: (145,364), reflected on the east. */
+.class-trip[data-motion="rope"] .rb-end {
+  --rb-pin: 68.518519%;
+  position: absolute;
+  z-index: 1;
+  top: 28%;
+  width: 27%;
+  height: 20%;
+  color: var(--rb-paper);
+  font: italic 500 min(4.75cqw, 4.5cqh, 32px)/1.08 var(--rb-italic);
+}
+
+.class-trip[data-motion="rope"] .rb-low {
+  --rb-pin: 53.703704%;
+  top: 56.666667%;
+  /* Also keep the transparent part of the hit target clear of settings. */
+  max-height: calc(43.333333% - 68px);
+}
+
+.class-trip[data-motion="rope"] .rb-end.rb-west { left: 0; }
+.class-trip[data-motion="rope"] .rb-end.rb-east { right: 0; }
+.class-trip[data-motion="rope"] .rb-lamp {
+  top: 4cqh;
+  left: var(--rb-pin);
+  width: min(11cqw, 12cqh);
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.class-trip[data-motion="rope"] .rb-east .rb-lamp { left: calc(100% - var(--rb-pin)); }
+.class-trip[data-motion="rope"] .rb-halo { opacity: .23; }
+.class-trip[data-motion="rope"] .rb-flash { opacity: 0; }
+.class-trip[data-motion="rope"] .rb-end:is(:focus-visible, [aria-pressed="true"], [data-rb-receive]) {
+  color: #ffe59e;
+}
+
+.class-trip[data-motion="rope"] .rb-end:is(:focus-visible, [aria-pressed="true"], [data-rb-receive]) .rb-halo {
+  opacity: .76;
+}
+
+.class-trip[data-motion="rope"] .rb-end:is([aria-pressed="true"], [data-rb-receive]) .rb-flash { opacity: 1; }
+.class-trip[data-motion="rope"] .rb-end[data-rb-receive] .rb-lamp { transform: translate(-50%, -50%) scale(1.4); }
+
+.class-trip[data-motion="rope"] .rb-name {
+  display: block;
+  position: absolute;
+  top: 82%;
+  width: 84%;
+  transform: translateY(-50%);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px #102e25, 0 0 8px #102e25;
+}
+
+.class-trip[data-motion="rope"] .rb-long { font-size: min(3.8cqw, 4.3cqh, 30px); }
+.class-trip[data-motion="rope"] .rb-west .rb-name { left: 3%; }
+.class-trip[data-motion="rope"] .rb-east .rb-name { right: 3%; }
+.class-trip[data-motion="rope"] .rb-low .rb-name { top: min(14.6cqh, 100% - 1.08em); }
+
+@media (hover: hover) {
+  .class-trip[data-motion="rope"] .rb-end:enabled:hover .rb-name {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    text-decoration-color: #d4aa5d;
+  }
+}
+
+.class-trip[data-motion="rope"] .rb-guide {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(4px, 1.65cqh, 17px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 144px);
+  color: #f2dfaf;
+  font: 400 clamp(12px, 2.8cqh, 17px)/1.25 var(--rb-type);
+  text-align: center;
+  letter-spacing: .11em;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="rope"] .rb-guide > :last-child { display: none; }
+.class-trip[data-motion="rope"] .rb-supper:has(.rb-seat:last-child:enabled) ~ .rb-guide > :first-child { display: none; }
+.class-trip[data-motion="rope"] .rb-supper:has(.rb-seat:last-child:enabled) ~ .rb-guide > :last-child { display: inline; }
+
+.class-trip[data-motion="rope"] .rb-guide:lang(en) {
+  font-family: var(--rb-italic);
+  letter-spacing: .02em;
+}

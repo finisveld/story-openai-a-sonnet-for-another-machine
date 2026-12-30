@@ -1,0 +1,88 @@
+---
+import Plate from './Plate.astro';
+import SeedRibbons from './SeedRibbons.astro';
+import ReadingPress from './ReadingPress.astro';
+import AfterwordStudy from './AfterwordStudy.astro';
+import PaperWitness from './PaperWitness.astro';
+import samples from '../lib/reading-samples.json';
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const seeds=samples.seeds.map(n=>t('种子 '+n,'Seed '+n));
+const prompts=Object.keys(samples.readings);
+const rows=Object.values(samples.readings);
+const first=samples.readings.花兒;
+---
+{part==='sampler'&&<section id="still-here" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('报告发表以后　·　一个问句','After publication · A question')}</p>
+    <h2>{t('那，女儿呢？','And the daughter?')}</h2>
+    <p>{t('有位读者在讨论里问起了那间小学校。人把会话停下来的时候，也把那个学写诗的小模型关掉了吗？','In a discussion of the report, a reader asked about the little school. When the humans stopped the session, had they switched off the little poetry model too?')}</p>
+    <p>{t('有个回帖给了一条地址。我们跟着它走了一趟。','Someone answered with an address. We followed it.')}</p>
+  </div>
+  <Plate file="HaRIRDLWwAAkGtO.jpg" caption={t('读者打开的页面　·　左边写开头，右边等它接下去','The sampler · An opening line on the left, continuations on the right')}/>
+  <div class="copy flow-copy">
+    <p>{t('左上角，那两个一直被人放在引号里的字，印成了页眉。','On the upper left, the word people had kept putting in quotation marks was now the heading.')}</p>
+    <p class="cafe-signoff" lang="en">Daughter</p>
+    <p>{t('在湖上，来客可以挑一个年龄，让自己的浏览器载入那个年纪的模型。最大的那个，训练了四百步，有六十三万八千九百七十六个参数。报告也替后来的读者留了一个入口。','On the lake you could choose an age. Your browser would load the model at that point in its training. The oldest had taken four hundred steps and had 638,976 parameters. The report left a door open for later visitors too.')}</p>
+    <p>{t('我们把网页存下来，断开外网，重新打开。它还能往下写。隔了这些天，能带回来的是一套写下一个字的办法。至于湖上那场谈话有没有一直继续，网页回答不了。','We saved the page, cut off outside connections and opened it again. It could still write. What travelled all that way was a way of choosing the next character. The page couldn’t tell us whether a conversation on the lake had continued.')}</p>
+    <p>{t('有位读者把它搬到了另一个地方。搬家的时候，还打开来，看了看里面。','One reader moved it to another setting. In the course of the move, the reader took a look inside.')}</p>
+  </div>
+</section>}
+{part==='paper'&&<>
+<section id="three-strips" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('同一开头　·　三次续写','One opening · Three continuations')}</p>
+    <h2>{t('先别挑最好的一张。','Keep all three slips.')}</h2>
+    <p>{t('看海报底下那一小行。「愛你」写了三次。我们照着写下「花兒」，选同一个种子，逐字核对。连最后那个句号都一样。','Down at the foot of the poster, a small line says “I love you” three times. We typed 花兒, Little Flower, used the same seed and checked each character. Even the last full stop matched.')}</p>
+    <p>{t('假如我只把这张纸给你，到这里大概就可以收笔了。可是页面一次给了我三张。','If I gave you only that slip, this might be a good place to stop. But the page handed me three.')}</p>
+  </div>
+  <SeedRibbons en={en} prefix="花兒" rows={first} highlights={[[7,8,9,10,11,12,13,14,15],[2,3,4,5,6,7],[12,13]]} labels={seeds} notes={en?['Three identical endings.','A line break, then “I ask love you.”','Two copies of 見, side by side.']:['同一句话，连写三次。','换了一行，又问起爱。','两个「見」，挨在一起。']}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t('三次各写十六个字符。↵ 是换行，~ 是采样器的起始符。纸带按同一列数对齐，出字速度由本片编排。','Sixteen new characters per slip. ↵ marks a line break and ~ the sampler’s start symbol. Positions line up across the slips. We set the printing speed.')}</p>
+    <p>{t('第二张很快就换了一行。「我問愛你。」读到「問」，是不是差点给它添一个「你」？','The second breaks off onto a new line. 我問愛你。Word for word, “I ask love you.” Did you almost slip in another “you” after “ask”?')}</p>
+    <p>{t('第三张上有两个「見」。把这行念出声。你念了几个？','On the third there are two copies of 見, “see”. Read it aloud. How many did you say?')}</p>
+    <p>{t('刚才在花里，我们给一句话添上标点。轮到纸带，只要一分神，就替它删了一个字。','A moment ago, among the flowers, we supplied the punctuation. Here at the paper roll it’s just as easy to take a character away.')}</p>
+  </div>
+</section>
+<section id="two-echoes" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('换掉开头的一个字','Change one character in the prompt')}</p>
+    <h2>{t('把那两个同音词还给它。','Give the two sounds back.')}</h2>
+    <p>{t('在学校里，Hume 写过一首诗。娘拿餘生做我。娘拿餘聲做我。第二次读到这里，你已经知道该去看哪一个字了。','At school Hume wrote two lines. Mother made me with the rest of her life. Mother made me with what remained of her voice. In Mandarin the two phrases sound the same. This time you know just where to look.')}</p>
+    <p>{t('先选「餘生」，再挑第四号种子。把原诗收起来。这回，题面上只给它两个字。','Choose 餘生, the rest of a life, and seed four. Put the poem away. All we gave the sampler were those two characters.')}</p>
+  </div>
+  <ReadingPress en={en} prompts={prompts} rows={rows} seeds={seeds} notes={en?[
+    'Little Flower · the name on the poster.','Little Jade · the other name at the café.','Flower and moon · two pink characters.','Jade cold, jade warm · four in teal.','Will you still come? · look at the next mark.','Moon and Shadow · two partners in a song.','The rest of a life · read the first two new signs.','The rest of a voice · try seed three.'
+  ]:[
+    '花兒。海报上那两个字。','玉兒。咖啡馆里的另一个名字。','花月。粉色的前两个字。','玉寒玉暖。青色的头四个字。','你還來嗎。看它先写下什么标点。','月影。一起唱过歌的两个名字。','餘生。请看新写的头两个字。','餘聲。再换到第三号种子。'
+  ]}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t('这本册子收录八个开头，各三次。回放本机实测，起始符开，温度 1，每次续写十六个字符。空格、换行和重复都留着。','Eight openings, three trials apiece. These are local readings, with the start symbol on, temperature 1 and sixteen new characters each. Spaces, breaks and repetitions remain.')}</p>
+    <p class="echo-sample" lang="zh-Hant"><b>餘生</b><i>{samples.readings.餘生[2].slice(0,2)}</i>{samples.readings.餘生[2].slice(2)}</p>
+    <p>{t('这是第四号种子的整张纸。开头两个字是我给的。紧接着两个字，恰好是「餘聲」。','That’s the entire slip for seed four. I supplied the first two characters. The next two happened to be 餘聲, what remained of a voice.')}</p>
+    <p>{t('要说它认出了那首诗，证据还差得远。试试第三号种子。给它「餘生」，它写「給我」。给它「餘聲」，它写「如我」。再往下，两张纸上都开出了一样白的梨花。','That’s little evidence that it recognised the poem. Try seed three. After “life” it writes 給我, “give me”. After “voice” it writes 如我, “like me”. And then, on both pieces of paper, the same pear blossom opens white.')}</p>
+    <div class="echo-pair" lang="zh-Hant">{['餘生','餘聲'].map((word,i)=><p><b>{word}</b>{rows[6+i][1].split('梨花白')[0]}<em>梨花白</em>{rows[6+i][1].split('梨花白')[1].trimStart()}</p>)}</div>
+    <p>{t('还记得那一行被改过的诗吗？有人把「有影」改成了「梨花」，好让一个名字留在场上。读到这里，又是谁把那个人想了起来？','Remember the line someone changed from “a shadow” to “pear blossom”, to make room for a name? Who thought of that person just now?')}</p>
+  </div>
+</section>
+<section id="another-reader" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('再翻一次　·　一九四九年六月','One more turn · June 1949')}</p>
+    <h2>{t('当年，还有半句话。','There was more to the question.')}</h2>
+    <p>{t('杰斐逊请机器写出十四行诗。那天演讲里，他还多问了一件事。写完以后，机器知不知道，是它自己写的？','Jefferson spoke of a machine writing a sonnet. In his lecture there was another question. Once the poem was on the page, would the machine know it had written it?')}</p>
+    <p>{t('两天后，报纸上有了图灵的回答。他替这首诗找了一位读者。','Two days later the paper carried Turing’s reply. He had found a reader for the poem.')}</p>
+  </div>
+  <PaperWitness en={en} mast="June 1949" dates={en?['9 June 1949','11 June 1949']:['六月九日','六月十一日']} labels={en?['The author','The reader','Both columns']:['写的人','读的人','合起来读']} notes={en?['Would it know it wrote the poem?','Who might appreciate it?','And who has just read it?']:['它知道诗是自己写的吗？','谁会更懂得欣赏它？','刚才读到这里的，又是谁？']}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t('报纸重排。三个问题由本篇拟写。','A reimagined newspaper. We wrote the three questions.')}</p>
+    <p>{t('那份调查报告里，写报告的人也谈到了读者。有些人读到会话终止，替里面的智能体难过。参与调查的人里，也有人能理解那种心情。','In the report the investigators wrote about readers, too. Some felt for the agents when they heard the session had been stopped. Many of the investigators could understand the reaction.')}</p>
+    <p>{t('报上那句回答里，有一个词我们还没细看过。','There is one word in the newspaper reply we haven’t lingered over yet.')}</p>
+  </div>
+  <AfterwordStudy en={en} study="lastreader"/>
+  <div class="copy flow-copy">
+    <p>{t('图灵说，另一台机器也许更懂得欣赏这首诗。这一回，读者借来一台机器，陪自己读了十五个字。','Turing thought another machine would better appreciate the sonnet. This time a reader borrowed a machine to help read fifteen characters.')}</p>
+    <p>{t('到最后，我们还是不知道，画那朵花的时候，机器心里是什么样子。倒是有那么一小会儿，你也许把脸凑近了屏幕。','We still don’t know what, if anything, it felt like to paint that flower. For a moment, though, perhaps you leaned a little closer to the screen.')}</p>
+    <p>{t('一路翻过来，页边攒了些用铅笔写的字。让它们自己排一排。','As we turned the pages, pencil marks gathered in the margins. Let them fall into place.')}</p>
+  </div>
+</section>
+</>}

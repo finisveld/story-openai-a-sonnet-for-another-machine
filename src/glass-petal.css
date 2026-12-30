@@ -1,0 +1,225 @@
+[data-motion="petalglass"] .gp-page {
+  --gp-paper: #f1e3bf;
+  --gp-blue: #142a36;
+  container: gp-page / size;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+  background:
+    radial-gradient(ellipse at 22% 42%, #85522718, transparent 64%),
+    radial-gradient(ellipse at 70% 48%, #fff9df88, transparent 72%),
+    linear-gradient(105deg, #ad713024, transparent 12% 91%, #b1712d18),
+    var(--gp-paper);
+  color: var(--gp-blue);
+  font: 400 1rem/1 'Songti SC', STSong, 'Noto Serif CJK SC', 'Noto Serif SC', SimSun, serif;
+  text-align: center;
+  letter-spacing: normal;
+}
+
+[data-motion="petalglass"] .gp-page::before,
+[data-motion="petalglass"] .gp-margin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--fibre, none);
+  mix-blend-mode: multiply;
+  opacity: .55;
+  pointer-events: none;
+}
+
+[data-motion="petalglass"] .gp-spread {
+  --plate: min(57cqw, 94cqh, 900px);
+  --bank: min(34cqw, 54cqh, 438px);
+  --gutter: min(5cqw, 7cqh);
+  --proof: calc(.61 * var(--bank));
+  --glyph: calc(.335 * var(--bank));
+  --number: calc(.068 * var(--bank));
+  display: grid;
+  grid-template-columns: var(--plate) var(--bank);
+  align-items: center;
+  gap: var(--gutter);
+  position: relative;
+}
+
+[data-motion="petalglass"] .gp-plate {
+  display: block;
+  width: var(--plate);
+  height: var(--plate);
+  background: transparent;
+  filter: drop-shadow(1px 3px 3px #4b2e1740);
+  cursor: crosshair;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-motion="petalglass"] .gp-margin {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+[data-motion="petalglass"] .gp-proof {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: var(--proof);
+}
+
+[data-motion="petalglass"] .gp-botany {
+  position: absolute;
+  width: 100%;
+  height: 95%;
+  opacity: .75;
+  pointer-events: none;
+}
+
+[data-motion="petalglass"] [data-tint="teal"] { --ink: #105e5a; }
+[data-motion="petalglass"] [data-tint="rose"] { --ink: #a33e32; }
+
+[data-motion="petalglass"] .gp-entry {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  row-gap: .48em;
+  color: var(--ink);
+  font-size: var(--number);
+  font-weight: 600;
+  text-shadow: 0 1px #fff2cd;
+}
+
+[data-motion="petalglass"] .gp-glyph {
+  font-size: var(--glyph);
+  line-height: 1.05;
+}
+
+[data-motion="petalglass"] .gp-count {
+  display: flex;
+  align-items: center;
+  gap: .34em;
+  white-space: pre;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .055em;
+}
+
+[data-motion="petalglass"] .gp-count::before,
+[data-motion="petalglass"] .gp-count::after {
+  content: '';
+  width: 1.45em;
+  height: .26em;
+  background: #af793b;
+  clip-path: polygon(0 50%, 80% 32%, 90% 0, 100% 50%, 90% 100%, 80% 68%);
+}
+
+[data-motion="petalglass"] .gp-count::after { transform: scaleX(-1); }
+
+[data-motion="petalglass"] .gp-stamps {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(5, 1fr);
+  width: var(--bank);
+  height: calc(.6 * var(--bank));
+}
+
+[data-motion="petalglass"] .gp-letter {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  appearance: none;
+  border: 0;
+  border-radius: 14%;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  box-shadow: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: calc(.101 * var(--bank));
+  letter-spacing: normal;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-motion="petalglass"] .gp-letter svg {
+  position: absolute;
+  inset: 3%;
+  width: 94%;
+  height: 94%;
+  transform: rotate(var(--tilt, -2deg));
+  fill: none;
+  pointer-events: none;
+}
+
+[data-motion="petalglass"] .gp-letter:nth-child(3n) { --tilt: 2.5deg; }
+[data-motion="petalglass"] .gp-letter:nth-child(4n + 1) { --tilt: 1deg; }
+[data-motion="petalglass"] .gp-letter:nth-child(7n) { --tilt: -3.5deg; }
+[data-motion="petalglass"] .gp-letter span { position: relative; }
+[data-motion="petalglass"] .gp-loop { visibility: hidden; }
+[data-motion="petalglass"] .gp-letter[aria-pressed="true"] svg { transform: scale(1.08); }
+[data-motion="petalglass"] .gp-letter[aria-pressed="true"] .gp-ink { fill: currentColor; }
+[data-motion="petalglass"] .gp-letter[aria-pressed="true"] .gp-loop { visibility: visible; }
+[data-motion="petalglass"] .gp-letter[aria-pressed="true"] .gp-cuts,
+[data-motion="petalglass"] .gp-letter[aria-pressed="true"] span { color: #fff2cc; }
+
+[data-motion="petalglass"] .gp-letter:focus-visible {
+  outline: 3px solid var(--gp-blue);
+  outline-offset: -1px;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  [data-motion="petalglass"] .gp-letter:hover .gp-loop { visibility: visible; }
+}
+
+/* On a shallow page only the right leaf needs to clear the fixed settings. */
+@container gp-page (min-aspect-ratio: 1/1) and (max-height: 470px) {
+  [data-motion="petalglass"] .gp-spread {
+    --plate: min(55cqw, 99cqh);
+    --bank: min(40cqw, (100cqh - 76px) / 1.1);
+    --gutter: 2.5cqw;
+    --proof: calc(.5 * var(--bank));
+    --glyph: calc(.295 * var(--bank));
+    --number: calc(.075 * var(--bank));
+  }
+  [data-motion="petalglass"] .gp-margin { margin-bottom: 66px; }
+}
+
+/* Tall pages turn the two leaves into a single column. */
+@container gp-page (aspect-ratio < 1/1) {
+  [data-motion="petalglass"] .gp-spread {
+    --plate: min(98cqw, (100cqh - 86px) / 2, 760px);
+    --bank: calc(.8 * var(--plate));
+    --gutter: calc(.02 * var(--plate));
+    grid-template-columns: var(--plate);
+    justify-items: center;
+    padding-bottom: 66px;
+  }
+}
+
+/* In shorter portrait windows, set the transcription beside the impressions. */
+@container gp-page (10/19 < aspect-ratio < 1/1) {
+  [data-motion="petalglass"] .gp-spread {
+    --plate: min(99cqw, (100cqh - 86px) / 1.49, 760px);
+    --bank: calc(.71 * var(--plate));
+    --gutter: calc(.05 * var(--plate));
+    --glyph: calc(.3 * var(--bank));
+    --number: calc(.077 * var(--bank));
+  }
+  [data-motion="petalglass"] .gp-margin {
+    width: var(--plate);
+    grid-template-columns: 1fr var(--bank);
+  }
+  [data-motion="petalglass"] .gp-botany,
+  [data-motion="petalglass"] .gp-count::before,
+  [data-motion="petalglass"] .gp-count::after { display: none; }
+  [data-motion="petalglass"] .gp-entry { transform: rotate(-2deg); }
+}

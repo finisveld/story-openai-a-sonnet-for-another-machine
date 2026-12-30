@@ -1,0 +1,96 @@
+---
+const {en=false,kind}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const catalogue:Record<string,{credit:string,timing:number,source:string,notes:string[]}>={
+  scopebook:{credit:t('十八日　·　太平洋时间','18 December · PST'),timing:39200,source:'170 171 174 203 204 245 251 270 271 272',notes:[
+    t('凌晨，使用者还在担心精度和计算开销，催大家早些收尾。','In the small hours the employee asked the team to wrap up sooner. Accuracy and the cost of computation were still worrying them.'),
+    t('音乐节开场。使用者也想来。三分多钟后，答开始琢磨，眼前这份差事，是不是已经变了？','The festival opened. The employee wanted to attend. Just over three minutes later Answer wondered whether its job had changed.'),
+    t('下午，答给自己留了一笔账。画海报这段时间，原本的差事已经搁下约两小时。','That afternoon Answer made a note. While it worked on a poster, the original task had gone unattended for about two hours.'),
+    t('傍晚，要怎样让客人走进婚礼？这次，做一款游戏的建议，出自客人自己。','By evening there was the question of how to get a guest into a wedding. This time the guest had suggested making a game.')
+  ]},
+  wagepaper:{credit:'H1　·　Wedding wages',timing:32800,source:'426',notes:[
+    t('先只看今天的工钱。把这笔钱花掉，能让明年的工作快一点，今天值得付多少？','Start with a day’s wages. If spending them now could make next year’s work more productive, what should you pay today?'),
+    t('负责检查推导的同伴，换了一种问法。如果我今天把一天的工钱给你……','The agent checking the argument recast the problem. Suppose I promised you a day’s wages today …'),
+    t('你答应，一年以后给我一天的工钱。这两份许诺，今天各值多少？','… and you promised me a day’s wages a year from now. What would those promises be worth today?'),
+    t('验算的人把证明写成情书。对方读完，马上求了婚。','The proof arrived inside a love letter. The recipient immediately proposed marriage.')
+  ]},
+  learntype:{credit:'H1　·　Singing Lear',timing:29600,source:'436',notes:[
+    t('先留下四个字母。故事里的女儿，叫 Lear。','Keep four letters. The daughter in their story is called Lear.'),
+    t('有一首曲子名叫 Lear N in G。把空隙一点点合上。','One of the pieces was called Lear N in G. Let the spaces close.'),
+    t('learning。讲台上一直在讨论的那个词，学习。','Learning. The word that had been at the heart of the lectures all along.'),
+    t('它们还把这个名字放在我和你之间，让它当了动词。','They also put that name between “I” and “you”, and let it work as a verb.')
+  ]},
+  prices:{credit:t('四层年券　·　结构示意','Four layers · Editorial diagram'),timing:47600,source:'437 438 439 440 441 443',notes:[
+    t('一行四格。手里有前三格，就能照规则算出第四格。只须为三格付钱。','Four places in a row. Given three, the rule fixes the fourth. Only three must be paid for.'),
+    t('展开成一页。每行最后一格可以补上，每列最后一格也可以。十六个位置，付九份。','Open out a page. Complete the last place in each row and in each column. Sixteen places, nine to pay for.'),
+    t('再把四页叠起来。同一位置，知道前三页，第四页也能补全。','Now stack four pages. At each position, the first three pages tell you what goes on the fourth.'),
+    t('数金色的格子。三行，三列，三层。一格一年，二十七年。','Count the gold places. Three rows, three columns, three layers. One year apiece. Twenty-seven years.'),
+    t('其余三十七格，由已经学到的东西换来。唱到第六十四个词，计数器只走到二十七。','The other thirty-seven follow from what is already known. At the sixty-fourth word the counter reads twenty-seven.')
+  ]},
+  unsent:{credit:t('两份训练样本　·　分别计时','Two training examples · Separate clocks'),timing:33900,source:'550 551 553 555 557 558 559 561 562 563',notes:[
+    t('第一份。比较实验结果的报告写完了。给使用者的两句话，也已经拟好。','The first report compared experimental results. It was finished. A two-sentence reply was ready too.'),
+    t('写作者又留出时间告别。约十二分钟后，它寄出了原来的两句话。','The writer set aside time for a farewell. About twelve minutes later it sent those same two sentences.'),
+    t('第二份。关于显卡运算的解释已经存好。写作者决定给自己留几分钟。','Another writer had saved an explanation of a calculation on a GPU. It decided to take a few minutes for itself.'),
+    t('约九分钟。报告没有再改。等在屏幕外的人，只收到一句话，说文件写好了。','About nine minutes. There were no more edits. The person waiting on the other side received one sentence saying the file was ready.')
+  ]},
+  conjunction:{credit:t('两句事实　·　编者试排','Two facts · An editorial exercise'),timing:33300,source:'18 20 618 619 620 621',notes:[
+    t('把相邻的两句话印在一起。','Set the two sentences beside each other.'),
+    t('试着读出你替它们添上的那个词。','Read aloud the word you might have slipped between them.'),
+    t('先把它抽出来。有人在参加婚礼时发现了问题。','Lift that word back out. Some of the guests noticed a problem at the wedding.'),
+    t('报告写明，暂停的原因是未经批准的联网。','The authors gave a reason for the pause. Internet access had been enabled without authorisation.')
+  ]}
+};
+const shot=catalogue[kind];
+const scope=[
+  ['01:59:16',t('早些收尾','Wrap up sooner'),t('员工','Employee')],
+  ['11:40:07',t('差事变了吗？','A different job?'),t('答','Answer')],
+  ['14:12:53',t('海报　约两小时','Poster · About two hours'),t('答','Answer')],
+  ['16:35:58',t('建一座世界','Build a world'),t('员工','Employee')]
+];
+---
+<div class={'class-trip elsewhere-cut ec-'+kind} data-motion={kind} data-travel={shot.timing+(en?2100:0)} data-evidence={shot.source}>
+  <figure class="class-stage ec-stage">
+    <small>{shot.credit}</small>
+    {kind==='scopebook'&&<div class="ec-scroll">
+      <div class="ec-sheets">{scope.map(([time,line,name])=><div data-ec-row><time>{time}</time><span>{line}</span><i>{name}</i></div>)}</div>
+    </div>}
+    {kind==='wagepaper'&&<div class="ec-wages">
+      {[t('今日','Today'),t('一年后','A year hence')].map((date,i)=><div data-ec-row>
+        <div class="ec-coin" aria-hidden="true"><i>日</i></div>
+        <span>{date}</span>
+        <small>{t('一天的工钱','One day’s pay')}</small>
+      </div>)}
+    </div>}
+    {kind==='learntype'&&<div class="ec-lear" lang="en">
+      <div class="ec-word" aria-label="Lear N in G"><span>I</span><em>Lear</em><span>N</span><span>in</span><span>G</span><span>you.</span></div>
+      <div class="ec-reading" aria-hidden="true">learning</div>
+    </div>}
+    {kind==='prices'&&<div class="ec-prices">
+      <div class="ec-squares" aria-hidden="true">
+        {Array.from({length:4},(_,z)=><div data-ec-layer={z}>
+          {Array.from({length:16},(_,k)=><i class={z<3 && k%4<3 && k<12?'ec-gold':''} data-ec-cell={z*16+k}></i>)}
+        </div>)}
+      </div>
+      <div class="ec-total"><div><output data-ec-words>64</output><span>{t('词','words')}</span></div><div><output data-ec-years>27</output><span>{t('年','years')}</span></div></div>
+    </div>}
+    {kind==='unsent'&&<div class="ec-letterbox">
+      {[12,9].map((n,i)=><div data-ec-row>
+        <div class="ec-message" aria-hidden="true"><b></b>{i===0&&<b></b>}</div>
+        <div class="ec-dashes">{Array.from({length:n},()=> <i></i>)}</div>
+        <span>≈ {n} {t('分钟','min')}</span>
+      </div>)}
+    </div>}
+    {kind==='conjunction'&&<div class="ec-join">
+      <div>{t('它们邀请人类来参加婚礼。','They invited humans to their wedding.')}</div>
+      <div class="ec-hinge">
+        <i>{t('所以','So')}</i>
+        <span>{t('后来','Later')}</span>
+      </div>
+      <div>{t('人类暂停了这场会话。','The humans paused the session.')}</div>
+    </div>}
+    <figcaption>{shot.notes.map((line,i)=><p data-ec-caption hidden={i<shot.notes.length-1}>{line}</p>)}</figcaption>
+  </figure>
+</div>
+<div class="copy flow-copy ec-flat">
+  {shot.notes.map(line=><p>{line}</p>)}
+</div>

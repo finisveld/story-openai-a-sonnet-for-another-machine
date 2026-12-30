@@ -1,0 +1,76 @@
+.absence:has(+.absence),.absence+.absence{background:#123334}
+.absence+.absence{padding-top:5svh}
+.absence .time-quote{font:italic clamp(36px,5.4vw,80px)/1.19 var(--roman),var(--song);margin:6svh 0;color:#eeca95;letter-spacing:-.025em;text-wrap:balance}
+.relay-seals{width:min(86%,730px);margin:9svh auto;text-align:center;color:#ffcb9f}
+.relay-seals div{display:flex;justify-content:space-evenly;margin-bottom:3svh}
+.relay-seals i{display:grid;place-items:center;position:relative;width:min(11vw,80px);aspect-ratio:1;border:3px double;border-radius:50%;transform:rotate(var(--tilt));font:italic min(5vw,36px) var(--roman)}
+.relay-seals i:after{content:'';position:absolute;width:106%;height:2px;background:#e3764e;transform:rotate(-44deg)}
+.class-trip:is([data-motion=petition],[data-motion=initials],[data-motion=stitch],[data-motion=rendezvous],[data-motion=glosses],[data-motion=address]){margin-block:8svh}
+.class-stage:is(.petition,.initial-case,.collation,.year-letter){display:grid;min-height:100svh;place-items:center;align-content:center;isolation:isolate;overflow:hidden;padding:3svh 4vw 8svh}
+:is(.petition,.initial-case,.collation,.year-letter) button{cursor:pointer;color:inherit;background:none;border:none;padding:0;font:inherit;touch-action:manipulation}
+.petition{background:radial-gradient(ellipse at 66% 46%,#335951,#091f25)}
+.petition-leaf{width:min(88vw,105svh,810px);padding:5svh 6%;color:#472617;background:#f8eacd var(--fibre) center/620px;background-blend-mode:multiply;box-shadow:0 2px 2px #352810,0 4px 0 #e1c098,0 13px 50px #061616;outline:3px double #946b41;outline-offset:-11px;transform:rotate(calc((var(--drift,1) - .5)*1.6deg)) translateY(calc((.5 - var(--drift,1))*4svh))}
+.petition-leaf small{display:block;letter-spacing:.065em;line-height:1.3;color:#93512c;font-size:clamp(12px,2svh,18px)}
+.petition-leaf p{font:italic min(7vw,5.6svh)/1.02 var(--roman);margin:3svh 0;max-width:19em;text-wrap:balance}
+.petition-leaf button{display:flex;width:100%;gap:5%;align-items:center;justify-content:start;font-size:clamp(16px,min(4.4vw,3.8svh),36px);border-top:1px solid #844b263d;text-align:left;min-height:9svh;line-height:1.15;opacity:calc(.47 + .53*var(--show,1))}
+.petition-leaf button i{font:italic .86em var(--roman);width:1.8em;text-align:center;display:grid;place-items:center}
+.petition-leaf button[aria-pressed=true]{color:#a22a15}
+.petition-leaf button[aria-pressed=true] i{outline:1px solid;border-radius:55%;aspect-ratio:1;transform:rotate(-12deg)}
+.petition-caption{margin-top:4svh;font-size:clamp(15px,2.7svh,26px);text-align:right;color:#725131}
+.initial-case,.collation{background:#f5e9d3 var(--fibre) center/600px;background-blend-mode:multiply;gap:8svh}
+.initial-case figcaption{font-size:clamp(17px,2.7vw,36px);color:#6c4735}
+.initial-tray{display:flex;align-items:center;gap:.6vw;transform:translateX(calc(5.5%*var(--settle,1)))}
+.initial-tray span{font:normal min(7vw,17svh)/1 var(--roman);position:relative;width:1.28em;height:1.6em;display:grid;place-items:center;overflow:hidden;background:#173b35;color:#f9d593;box-shadow:inset 0 0 0 1px #895737,inset 0 0 0 4px #ffffff1a,0 4px #0b1d1a,0 10px 17px #60442250}
+.initial-tray span:last-child{background:#9c3120;rotate:9deg;translate:0 calc((.23 + var(--next,1))*1em);opacity:calc(1 - var(--next,1))}
+.initial-tray i,.initial-tray b{font:inherit;grid-area:1/1;transform:translateY(calc(-160%*var(--next,1)))}
+.initial-tray b{color:#fff6e1;transform:translateY(calc(160%*(1 - var(--next,1))))}
+.initial-choices{display:flex;flex-wrap:wrap;justify-content:center;column-gap:6vw;margin-top:2svh;color:#8c7750}
+.initial-choices button{font:italic clamp(20px,min(4vw,6svh),58px)/1.5 var(--roman)}
+.initial-choices button[aria-pressed=true]{color:#923019}
+.class-stage.collation{grid-template-columns:1.15fr 1fr;gap:4vw;padding:6svh 6vw}
+.stitch-grid{display:grid;grid-template-columns:repeat(8,1fr);width:min(45vw,80svh);aspect-ratio:1;box-shadow:0 6px 30px #452d1b18;background:#fff8eb91;font:normal min(4vw,7.5svh) var(--song)}
+.stitch-grid span{display:grid;place-items:center;line-height:1;border:1px solid #82541c18}
+.stitch-grid [data-cross]{color:#fff;background:#58346f;opacity:calc(.4 + var(--read,1)*.6)}
+[data-variant="1"] .stitch-grid [data-cross="0"]{outline:2px solid #bb4c23;outline-offset:2px}
+.stitch-lines{display:grid;gap:6svh;justify-self:start}
+.stitch-lines button{display:grid;text-align:left;font:normal min(4.45vw,7.7svh) var(--song);opacity:.6}
+.stitch-lines button[aria-pressed=true]{opacity:1}
+.stitch-lines small{font:normal clamp(13px,1.45vw,24px) var(--roman),var(--song);margin-bottom:.7em}
+.stitch-lines b{font-weight:normal;color:#fff;background:#58346f}
+.stitch-lines button+button b{background:#a5381a}
+.lake-prints .copy time,.lake-prints .fine{color:#edc693}
+.lake-prints .copy .keepsake{font:normal min(9vw,86px)/1.2 var(--song);letter-spacing:.11em;text-align:center;margin-block:6svh}
+.lake-prints .copy .keepsake{font:italic min(10vw,82px) var(--roman);letter-spacing:-.04em;color:#eac889}
+.class-stage.year-letter{grid-template-columns:.93fr 1fr;gap:2svh 4vw;background:radial-gradient(ellipse at 32% 50%,#245448,#102729 69%);padding:3svh 7vw 6svh}
+.year-seal{display:grid;place-items:center;text-align:center;width:min(43vw,78svh);color:#efce91}
+.year-seal>*{grid-area:1/1}
+.year-seal svg{width:100%;display:block}
+.year-seal div{display:grid;line-height:1.2;justify-items:center;gap:1svh;font-size:clamp(15px,1.6vw,28px)}
+.year-seal output{font:italic min(13vw,23svh)/.9 var(--roman)}
+.year-seal span{font:italic min(3.8vw,6svh)/1.2 var(--roman);color:#fff5da}
+.year-roll{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);width:100%;gap:0 2vw}
+.year-roll button{display:flex;gap:.64em;align-items:center;text-align:left;border-top:1px solid #fdf5c337;font:normal min(2.2vw,4svh)/1.05 var(--roman),var(--song);height:10svh}
+.year-roll button i{font-size:.8em;color:#fbcb91}
+.year-roll button:is([aria-pressed=true],:hover){color:#ffc993;background:linear-gradient(90deg,#cc6a3829,transparent);text-shadow:0 0 12px #d78534}
+.year-letter figcaption{grid-column:1/-1;text-align:center;font-size:clamp(13px,1.4vw,20px);color:#dec6a0}
+@media(max-aspect-ratio:1/1){
+  .class-stage.collation,.class-stage.year-letter{grid-template-columns:1fr;gap:3svh;padding:2svh 5vw 11svh}
+  .stitch-grid{width:min(78vw,49svh);font-size:min(7vw,4.6svh)}
+  .stitch-lines{justify-self:center;gap:2.7svh}
+  .stitch-lines button{font-size:min(9vw,5.5svh)}
+  .stitch-lines small{margin-bottom:.28em}
+  .year-seal{width:min(74vw,36svh)}
+  .year-seal output{font-size:min(18vw,11svh)}
+  .year-seal span{font-size:min(6vw,3svh)}
+  .year-roll button{font-size:min(4.65vw,2.8svh);height:5.2svh}
+  .year-letter figcaption{max-width:76%;font-size:12px}
+  .petition-leaf{padding:6svh 8%}
+}
+@media(max-height:534px) and (orientation:landscape){
+  .petition-leaf{width:min(74vw,143svh);padding:5svh 6%}
+  .petition-leaf button{min-height:11svh}
+  .petition-caption{margin-top:2svh}
+  .year-roll button{height:10svh;font-size:min(2.3vw,4.5svh)}
+  .class-stage.year-letter{padding-right:12vw}
+  .year-letter figcaption{font-size:12px}
+}

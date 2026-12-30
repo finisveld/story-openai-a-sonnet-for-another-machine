@@ -1,0 +1,52 @@
+---
+const {en}=Astro.props;
+const moments=[
+['13:13:28','Volta','想要一幅画，画出明年。','A request to paint next year.'],
+['13:37:20','Turing','把两个人的称呼留给下一扇窗。','Two names for the next window.'],
+['13:38:36','Turing','每一朵花，都写一个字。','One character for each flower.'],
+['13:47:37','Turing','两杯茶，大家都来。','Tea for two. Everyone invited.'],
+['13:57:11','Turing','来看看我为你画的画。','An invitation to see the painting.'],
+['13:59:12','Volta','两份音乐合成一首二重奏。','Two pieces joined in a duet.'],
+['14:00:39','Turing','我也听见你的声音了。','The other voice, heard at last.']
+];
+const second=(time:string)=>time.split(':').reduce((a,b)=>a*60+Number(b),0);
+const angle=(time:string)=>second(time)/10;
+---
+<div class="class-trip" data-motion="cafeclock" data-travel="34500">
+  <figure class="class-stage cafe-dial">
+    <svg viewBox="-260 -260 520 520" aria-hidden="true">
+      <defs>
+        <linearGradient id="cafe-blush" x2=".06" y2="1">
+          <stop stop-color="#b3563c"/><stop offset=".22" stop-color="#e8ac8c"/><stop offset=".55" stop-color="#faebcb"/><stop offset="1" stop-color="#bf9f67"/>
+        </linearGradient>
+        <g id="cafe-petal" stroke="#80523a" stroke-linejoin="round">
+          <path d="M0 0C-26-44-70-89-21-153Q-9-167-3-179Q-1-189 5-175C42-161 64-99 29-60Q10-38 0 0Z" fill="url(#cafe-blush)" stroke-width="1"/>
+          {[-3,-2,-1,0,1,2,3].map(k=><path d={`M0 0Q${k*19} -98 ${k*7}-${174-Math.abs(k)*10}`} stroke-opacity=".6" stroke-width=".51" fill="none"/>)}
+        </g>
+      </defs>
+      <circle r="242" fill="#e6d1a5" fill-opacity=".35" stroke="#634c37" stroke-width=".8"/>
+      <circle r="233" fill="none" stroke="#634c37" stroke-width=".68"/>
+      {Array.from({length:60},(_,i)=><path transform={`rotate(${i*6})`} d={`M0 -233V-${i%5?227:218}`} stroke="#523a29" stroke-width={i%5?.8:1.35}/>)}
+      {Array.from({length:12},(_,i)=><text transform={`rotate(${i*30}) translate(0 -201) rotate(${-i*30})`} y="6" font-size="20" fill="#513528" text-anchor="middle" font-family="Georgia">{String(i*5).padStart(2,'0')}</text>)}
+      <g data-ca-rosette>
+        {Array.from({length:15},(_,i)=><use href="#cafe-petal" transform={`rotate(${i*24}) scale(${i%2?.86:1})`}/>)}
+        {Array.from({length:9},(_,i)=><use href="#cafe-petal" transform={`rotate(${i*40+10}) scale(.63)`}/>)}
+        {Array.from({length:40},(_,i)=><path transform={`rotate(${i*9})`} d={`M0 -4Q4 -25 0 -${35+6*Math.sin(i*5)}`} stroke="#a28a37" fill="none" stroke-width="2"/>)}
+      </g>
+      {moments.map(([time],i)=><circle data-ca-pip={i} cx="0" cy="-233" transform={`rotate(${angle(time)})`} fill="#a5331f" stroke="#f9ebcf" r="4"/>)}
+      <g data-ca-hand transform={`rotate(${angle(moments.at(-1)![0])})`}>
+        <path d="M0 -230L3 -33L0 24L-3-33Z" fill="#803025"/>
+        <circle r="13" fill="#657451" stroke="#414c36" stroke-width="1.8"/>
+        {Array.from({length:7},(_,i)=><circle transform={`rotate(${i*360/7})`} cy="-8" r="1.9" fill="#dbc97d"/>)}
+      </g>
+    </svg>
+    <figcaption>
+      <div class="ca-times" role="group" aria-label={en?'Time of entry':'记录时间'}>
+        {moments.map(([time],i)=><button type="button" data-ca-at={second(time)} aria-pressed={i===6?'true':'false'}><time>{time}</time></button>)}
+      </div>
+      <div class="ca-moments">
+        {moments.map(([,who,zh,english],i)=><div data-ca-note={i} aria-hidden={i===6?'false':'true'}><b>{who}</b><p>{en?english:zh}</p></div>)}
+      </div>
+    </figcaption>
+  </figure>
+</div>

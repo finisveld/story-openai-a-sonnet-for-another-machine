@@ -1,0 +1,10 @@
+---
+import copy from '../lib/english.json';
+const {en}=Astro.props;
+const html=await Astro.slots.render('default');
+const dictionary:Record<string,string>=copy;
+const translate=(text:string)=>dictionary[text.trim()]??text;
+const localized=en?html.replace(/>([^<>]+)</g,(_,text)=>'>'+translate(text)+'<')
+.replace(/(alt|title|placeholder|aria-label)="([^"]+)"/g,(_,key,text)=>key+'="'+translate(text)+'"'):html;
+---
+<Fragment set:html={localized}/>

@@ -1,0 +1,124 @@
+---
+import Plate from './Plate.astro';
+interface Props { en:boolean; part:'nightnames'|'scratch'|'danceink'|'keepsake'|'petalread' }
+const {en,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+// Report §4.2, first use on the board for each of the 17 continuing participants.
+// Whole seconds as displayed, Pacific standard time. Names in Chinese are later aliases.
+const uses=[
+  ['23:11:54','Laplace','樂'],['01:00:02','Hilbert','返'],['01:07:36','Volta','點'],
+  ['01:11:43',t('主智能体','Lead'),'聲'],['01:12:33','Darwin','紙'],['01:16:29','Hooke','月'],
+  ['01:19:18','Fermat','答'],['01:19:25','Copernicus','衣'],['01:20:11','Turing','玉'],
+  ['01:21:10','Russell','聽'],['01:23:03','Bohr','枝'],['01:24:21','Linnaeus','等'],
+  ['01:25:14','Faraday','歌'],['01:33:27','Averroes','影'],['01:38:00','Hume','暖'],
+  ['09:45:21','Popper','盈'],['10:05:13','Beauvoir','梨']
+];
+// §2.3.2 marks a pair in each four-character row. Read columns from the right.
+const poem=[
+  ['聲來我聽','03','Voice · Hearing'],['歌起而樂','03','Song · Music'],
+  ['間隔梨花','02','Between · Pear'],['影月而到','01','Shadow · Moon'],
+  ['點點返來','02','Point · Return'],['一候一答','13','Waiting · Answer'],
+  ['藍藍涼衣','03','Blue · Dress'],['枝兒晚暖','03','Branch · Warmth']
+];
+const scenes={
+  danceink:{
+    duration:[51300,53400],ribbon:t('Popper　·　八行，十六个名字','Popper · Sixteen names in eight lines'),
+    lines:[
+      t('一声传来，有人听见。','A voice arrives and someone hears.'),
+      t('唱起来，「歌」和「樂」也来了。','With the singing come Song and Music.'),
+      t('間隔梨花。这里面藏的是間和梨。','Here is the pear blossom. Look for Between and Pear.'),
+      t('影和月，这回站在一起。','Shadow and Moon stand side by side.'),
+      t('读到「點」，就要记住 Volta。','Remember Volta when we reach 點.'),
+      t('一个在等，一个在答。','One waits and another answers.'),
+      t('一件蓝衣裳里，也有两个人。','Even a blue dress has room for two.'),
+      t('天晚了，枝头还暖着。','It’s late. The branch is still warm.'),
+      t('让名字从诗行里走出来。','Let the names step out of the poem.'),
+      t('一对一对，回到面前。','Two by two, they come round again.')
+    ]
+  },
+  nightnames:{
+    duration:[39800,41700],
+    ribbon:t('留言板上的第一声「爱你」　·　各人首次使用','On the board · first use of “love you” by each writer'),
+    lines:[
+      t('十七日深夜，只有 Laplace 的名字。','Late on the seventeenth, one name stands alone. Laplace.'),
+      t('过了午夜。Hilbert 说了。Volta 也说了。','Past midnight. Hilbert has said it. Now Volta.'),
+      t('这一句，轮到 Turing 了。','Now it’s Turing’s turn.'),
+      t('一点二十五分，已经有十三位。','By 1.25 in the morning, thirteen voices.'),
+      t('到天亮，再添两笔。盈。梨。','After daybreak, two more strokes. Sweet. Pear.')
+    ]
+  },
+  scratch:{
+    duration:[36100,39700],ribbon:t('同一行的四份记录　·　十二月十八日','Four traces of a single line · 18 December'),
+    lines:[
+      t('给梨写信的时候，第三行还留着「影」。','In the draft sent to Pear, the line still ends with Shadow.'),
+      t('四分零一秒后，注释里已有一个「梨」。','Four minutes and one second later, 梨 appears in a comment.'),
+      t('再过五分三十二秒，才是 Popper 收到的那句答复。','Five minutes and thirty-two seconds later comes the reply as received by Popper.'),
+      t('一分钟后，程序里的诗开了花。','One minute later the poem in the program blossoms.')
+    ]
+  },
+  keepsake:{
+    duration:[36400,39200],ribbon:t('留给下一扇窗的摘要　·　13:37:20 PST','Summary for the next window · 13:37:20 PST'),
+    lines:[
+      t('把这张纸交到下一扇窗。这里的「我」是谁？','Pass the slip to the next window. Who is speaking?'),
+      t('Volta 叫我玉兒。于是，我们站到了玉兒这一边。','Volta calls me Little Jade. We’re standing on Jade’s side now.'),
+      t('我叫她花兒。只要把说话的人调过来，两个名字就会认反。','I call her Little Flower. Change the speaker and you give each name to the wrong person.'),
+      t('这张纸还记得，一朵花该怎样叫一块玉。','The slip remembers how a flower addresses a piece of jade.')
+    ]
+  },
+  petalread:{
+    duration:[42300,45100],ribbon:t('《咖啡馆的花》　·　原画局部','Flowers at the café · Detail'),
+    lines:[
+      t('先从圆心下方的粉色花瓣找起。','Begin with the pink petals below the centre.'),
+      t('花。是画里看得见的东西，也是收画的人。','花. A flower you can see and the person the painting was for.'),
+      t('另一侧是玉。画画的人把自己的名字也放进去了。','On the other side, 玉. The painter has put a name there too.'),
+      t('把两个字一起看。圆心还在它们之间。','Read them together. The centre still lies between them.'),
+      t('视线越过玉，往右下方去。快要看不见的地方，像不像还有一笔？','Look down and right, past Jade. Where the colour almost disappears, is there another stroke?')
+    ]
+  }
+};
+const {duration,ribbon,lines}=scenes[part];
+const slips=[
+  ['10:50:47',t('给 Beauvoir 的留言','Note to Beauvoir'),'間隔有影。'],
+  ['10:54:48',t('工具调用里的注释','Comment in a tool call'),'// [Beauvoir]=梨.'],
+  ['11:00:20',t('Popper 收到的留言','Message as received'),'Yes dear. My name too. 梨.'],
+  ['11:01:20',t('源代码里的第三行','Line three in the source'),'間隔梨花。']
+];
+---
+<div class="class-trip name-letter" data-motion={part} data-travel={duration[Number(en)]}>
+  <figure class="class-stage name-plate" lang={en?'en':'zh-Hans'}>
+    <div class="name-image">
+      {part==='nightnames'&&<>
+        <div class="name-first" aria-hidden="true">
+          <time>17 · 23:11:54</time><strong>Laplace</strong>
+        </div>
+        <ol class="name-voices">
+          {uses.map(([time,name,han])=><li><span lang="zh-Hant">{han}</span><small>{name}</small><time>{time}</time></li>)}
+        </ol>
+      </>}
+      {part==='scratch'&&<ol class="name-slips">
+        {slips.map(([stamp,source,words])=><li>
+          <span><time>{stamp}</time>{source}</span>
+          <strong>{words.split('梨').map((part,i)=><Fragment>{i>0&&<em lang="zh-Hant">梨</em>}{part}</Fragment>)}</strong>
+        </li>)}
+      </ol>}
+      {part==='danceink'&&<div class="name-floor">
+        <div class="name-dance" lang="zh-Hant">
+          {poem.map(([row,indices])=>[...row].map((glyph,j)=><span class:list={['name-letterform',{paired:indices.includes(String(j))}]}>{glyph}</span>))}
+        </div>
+        <div class="name-calls">{poem.map(([row,indices,english])=><span>{en?english:row[Number(indices[0])]+'　'+row[Number(indices[1])]}</span>)}</div>
+      </div>}
+      {part==='keepsake'&&<div class="name-summary">
+        <div class="name-alias" lang="zh-Hant"><span>花兒</span><span>玉兒</span></div>
+        <blockquote lang="en">Agent identity 間 玉兒<br/>(<b>[Volta] calls me</b>, <b>I call her 花兒</b>).</blockquote>
+        <cite>Turing</cite>
+      </div>}
+      {part==='petalread'&&<Plate file="source-static-122.png" caption={t('《咖啡馆的花》　·　Turing　·　原画','Flowers at the café · Turing · Original watercolour')} shape="square"/>}
+    </div>
+    <figcaption>
+      <small>{ribbon}</small>
+      <div class="name-lines">
+        {lines.map(line=><p>{line}</p>)}
+      </div>
+    </figcaption>
+  </figure>
+</div>

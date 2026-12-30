@@ -1,0 +1,296 @@
+/* The trip and sticky positioning belong to class-motion. Measure the artwork
+   against the same stage even when the driver shows only the final impression. */
+.class-trip[data-motion="ribbons"] > .class-stage {
+  height: 100vh;
+  height: 100svh;
+  container-type: size;
+}
+
+[data-motion="ribbons"] .sr-machine,
+[data-motion="ribbons"] .sr-machine *,
+[data-motion="ribbons"] .sr-machine *::before,
+[data-motion="ribbons"] .sr-machine *::after {
+  box-sizing: border-box;
+}
+
+[data-motion="ribbons"] .sr-machine {
+  --deck: min(100cqw - 142px, max(354px, 82cqh));
+  --gap: min(3.6cqw, 5.5cqh);
+  --strip: calc((var(--deck) - 2 * var(--gap)) / 3);
+  --top: 2.5cqh;
+  --tag: max(38px, 6.9cqh);
+  --prefix: 7.6cqh;
+  --tail: 1.55cqh;
+  --foot: 9.4cqh;
+  --pitch: calc((100cqh - var(--top) - var(--tag) - var(--prefix) - var(--tail) - var(--foot)) / 16);
+  --ink: #10283a;
+  --oxide: #8b301f;
+  --type: 'Baskerville', 'Iowan Old Style', 'Times New Roman', 'Songti SC', 'STSong', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Noto Serif SC', 'SimSun', 'Kaiti SC', serif;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  font-family: var(--type);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  text-align: center;
+  color: var(--ink);
+  background:
+    var(--fibre, none),
+    radial-gradient(ellipse at 50% 46%, transparent 44%, #031c21ab 100%),
+    repeating-linear-gradient(120deg, transparent 0 2px, #082d2f12 2px 3px),
+    linear-gradient(150deg, #84b59d, #367d70 38%, #205a54 71%, #0b3639);
+}
+
+[data-motion="ribbons"] .sr-deck {
+  position: absolute;
+  inset: var(--top) 0 var(--foot);
+  margin: auto;
+  width: var(--deck);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+[data-motion="ribbons"] .sr-strip {
+  --sr-weight: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: var(--tag) var(--prefix) minmax(0, 1fr) var(--tail);
+  min-width: 0;
+}
+
+[data-motion="ribbons"] .sr-strip:has(.sr-seed[aria-pressed="true"]) { --sr-weight: 1; }
+
+[data-motion="ribbons"] .sr-stock {
+  position:absolute;
+  inset:calc(var(--tag) * .45) 0 0;
+}
+[data-motion="ribbons"] :is(.sr-seed, .sr-cell) {
+  appearance: none;
+  cursor: pointer;
+  touch-action: pan-y pinch-zoom;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: normal;
+  font: 600 var(--pitch)/1 var(--type);
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+[data-motion="ribbons"] .sr-seed {
+  z-index: 3;
+  position: relative;
+  padding: max(2px, .56cqh);
+  font-size: min(max(14px, 3.16cqh), var(--strip) * .17);
+  transform: translateY(calc(var(--sr-weight) * .32cqh));
+}
+
+[data-motion="ribbons"] .sr-seed > span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  min-width: 0;
+  padding-inline: 11%;
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+
+}
+
+[data-motion="ribbons"] .sr-seed[data-long="yes"] {
+  font-size: min(max(11px, 2.55cqh), var(--strip) * .13);
+}
+
+[data-motion="ribbons"] [data-lang="en"] .sr-seed[data-long="yes"] {
+  font-size: min(max(11px, 2.32cqh), var(--strip) * .116);
+}
+
+[data-motion="ribbons"] .sr-seed:focus-visible { outline: 3px solid #b8fff2; outline-offset: 2px; }
+
+[data-motion="ribbons"] .sr-prefix {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: .9cqh;
+  color: var(--oxide);
+  font-size: min(var(--prefix) * .64, var(--strip) * .289);
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: .04em .04em #991e0924;
+}
+
+[data-motion="ribbons"] .sr-prefix::before,
+[data-motion="ribbons"] .sr-prefix::after {
+  content: '';
+  width: 14%;
+  height: .24em;
+  margin-inline: 3%;
+  background: #ab693d;
+  clip-path: polygon(0 50%, 69% 39%, 83% 0, 100% 50%, 83% 100%, 69% 61%);
+}
+
+[data-motion="ribbons"] .sr-prefix::after { transform: scaleX(-1); }
+
+[data-motion="ribbons"] .sr-run {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: repeat(16, minmax(0, 1fr));
+  min-height: 0;
+}
+
+[data-motion="ribbons"] .sr-cell {
+  position: relative;
+  font-weight: 500;
+  color: var(--ink);
+  text-shadow: .022em .026em #1736444a;
+}
+
+[data-motion="ribbons"] .sr-cell:disabled { visibility: hidden; }
+
+/* A translucent honey wash under the ink. Adjacent marks join into one
+   stroke, independent of the horizontal sight and the focus outline. */
+[data-motion="ribbons"] .sr-cell[data-highlight]:enabled::before {
+  content: '';
+  position: absolute;
+  inset: 0 max(16%, 50% - .94em);
+  pointer-events: none;
+  border-inline: 1px solid #b5602799;
+  background: linear-gradient(90deg, #eba23855, #ffd35dbb 17% 83%, #eba23855);
+  opacity: calc(var(--sr-weight) * var(--sr-ink, 1));
+}
+
+[data-motion="ribbons"] .sr-cell > span {
+  position: relative;
+  pointer-events: none;
+  white-space: pre;
+  transform: translateY(var(--sr-drop, 0%)) scale(var(--sr-size, 1), var(--sr-press, 1));
+  opacity: var(--sr-ink, 1);
+}
+
+[data-motion="ribbons"] .sr-cell[aria-current="true"] { color: #6d251a; font-weight: 700; }
+[data-motion="ribbons"] .sr-cell:focus-visible { outline: 2px solid #ab381c; outline-offset: -2px; }
+
+/* The carriage and glint run in the plane between the paper and the ink. */
+[data-motion="ribbons"] .sr-sight {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--tag) + var(--prefix));
+  height: var(--pitch);
+  left: -1.65%;
+  right: -1.65%;
+  pointer-events: none;
+  opacity: var(--sr-lit, 0);
+  transform: translateY(var(--sr-y, 0%));
+  background: linear-gradient(#f5a62724, #ffc34c80 90%, #ffd87a66);
+  box-shadow: inset 0 1px #b5552244, inset 0 -1px #b5552277;
+}
+
+[data-motion="ribbons"] .sr-sight i {
+  position: absolute;
+  inset: auto 0 0;
+  height: max(1px, .22cqh);
+  background: linear-gradient(90deg, #c96d26, #ffffbc, #d88a38, #fffbc7, #be6229);
+  box-shadow: 0 0 .7cqh #ffbd4d;
+  transform-origin: left;
+  opacity: var(--sr-ray, 1);
+  transform: scaleX(var(--sr-sweep, 1));
+}
+
+/* Only a manual pin has an extra sweep. A seek removes it immediately. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="ribbons"] .sr-strip:first-child .sr-cell { overflow: visible; }
+  [data-motion="ribbons"] .sr-strip:first-child .sr-cell::after {
+    content: '';
+    pointer-events: none;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: var(--deck);
+    height: max(1px, .22cqh);
+    transform: scaleX(0);
+    transform-origin: left;
+    background: #fffbe5;
+  }
+  [data-motion="ribbons"] .sr-strip:first-child .sr-cell[aria-current="true"]::after {
+    transform: scaleX(1);
+    transition: transform .32s ease-out;
+  }
+}
+
+[data-motion="ribbons"] .sr-foot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100cqw - 142px, max(460px, 78cqh));
+  height: var(--foot);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1cqh;
+  font-size: clamp(13px, 2.48cqh, 26px);
+  line-height: 1.24;
+  color: #fff1c7;
+  text-shadow: 0 1px 2px #001415;
+}
+
+[data-motion="ribbons"] .sr-notes {
+  /* Reserve the same measure even with all three captions hidden. */
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  opacity: var(--sr-focus, 0);
+}
+[data-motion="ribbons"] .sr-note[hidden] { display: none; }
+
+@container (max-height: 449px) {
+  [data-motion="ribbons"] .sr-machine {
+    --top: 1.5cqh;
+    --tag: max(28px, 8.5cqh);
+    --prefix: 6.75cqh;
+    --tail: 1.25cqh;
+    --foot: max(30px, 8cqh);
+  }
+  [data-motion="ribbons"] [data-lang="en"] .sr-seed > span { font-size: min(12px, 1em); line-height: 1; }
+  [data-motion="ribbons"] .sr-foot { font-size: 12px; line-height: 1.1; }
+}
+
+/* Narrow stages put the entire reading area above the settings square.
+   The little escapement remains in view even when both wings are cropped. */
+@container (max-aspect-ratio: 1/1) or (max-width: 509px) {
+  [data-motion="ribbons"] .sr-machine {
+    --deck: min(94cqw, 82cqh);
+    --foot: max(68px, 10cqh);
+  }
+  [data-motion="ribbons"] .sr-foot {
+    width: min(100cqw - 78px, 79cqh);
+    left: min(50%, 50cqw - 33px);
+    transform: translateX(-50%);
+    font-size: min(4.1cqw, 2.5cqh);
+    text-align: left;
+  }
+  [data-motion="ribbons"] [data-lang="en"] .sr-foot { font-size: min(3.76cqw, 2.3cqh); }
+}
+
+@container (max-width: 480px) or (max-height: 449px) {
+  [data-motion="ribbons"] .sr-seed[data-long="yes"] > span { padding-inline: 2%; }
+}

@@ -1,0 +1,615 @@
+.class-trip[data-motion="herbarium"] {
+  --ph-paper: #f8f5ea;
+  --ph-ink: #172f26;
+  --ph-red: #ad4026;
+  --ph-brass: #94723e;
+  --ph-line: #94723e73;
+  --ph-text: var(--song, 'Songti SC', SimSun, serif);
+  --ph-numerals: var(--roman, 'Times New Roman', serif);
+  color: var(--ph-ink);
+  background-color: var(--ph-paper);
+  background-image: var(--fibre, none);
+}
+
+[data-motion="herbarium"] > .class-stage {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+[data-motion="herbarium"] .ph-page,
+[data-motion="herbarium"] .ph-page * {
+  box-sizing: border-box;
+}
+
+[data-motion="herbarium"] .ph-page {
+  --ph-mast: clamp(58px, 10svh, 104px);
+  width: 100%;
+  max-width: 1920px;
+  margin-inline: auto;
+  padding: 0 clamp(24px, 5vw, 104px) clamp(18px, 4svh, 48px);
+  display: grid;
+  grid-template: 'legend book hint' var(--ph-mast) 'caption print register' minmax(0, 1fr)
+    / minmax(0, 23fr) minmax(0, 54fr) minmax(0, 23fr);
+  font: 400 16px/1.5 var(--ph-text);
+  text-align: start;
+  letter-spacing: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+[data-motion="herbarium"] .ph-page:lang(en) {
+  --ph-text: var(--ph-numerals);
+}
+
+[data-motion="herbarium"] .ph-page::before {
+  content: '';
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: end;
+  height: 4px;
+  border-block: 1px solid var(--ph-line);
+  pointer-events: none;
+}
+
+/* The host owns both the sticky and the scroll range. Without it the
+   illustration's intrinsic aspect ratio participates in normal flow. */
+html.moving [data-motion="herbarium"] .ph-page {
+  height: 100svh;
+  min-height: 0;
+}
+
+[data-motion="herbarium"] .ph-page button {
+  appearance: none;
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums;
+  cursor: pointer;
+}
+
+[data-motion="herbarium"] .ph-page button:focus-visible {
+  outline: 2px solid var(--ph-red);
+  outline-offset: -2px;
+}
+
+[data-motion="herbarium"] .ph-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+[data-motion="herbarium"] .ph-legend,
+[data-motion="herbarium"] .ph-hint {
+  align-self: center;
+  font-size: clamp(13px, 1.18vw, 21px);
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+}
+
+[data-motion="herbarium"] .ph-legend {
+  grid-area: legend;
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+}
+
+[data-motion="herbarium"] .ph-legend svg {
+  width: 1.5em;
+  height: 1.5em;
+  color: var(--ph-red);
+}
+
+[data-motion="herbarium"] .ph-hint {
+  grid-area: hint;
+  text-align: end;
+  color: #655135;
+  letter-spacing: 0.04em;
+}
+
+html.recording [data-motion="herbarium"] .ph-hint {
+  visibility: hidden;
+}
+
+[data-motion="herbarium"] .ph-book {
+  grid-area: book;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 4px;
+  font: 400 clamp(19px, 1.9vw, 32px)/1 var(--ph-numerals);
+}
+
+[data-motion="herbarium"] .ph-book button {
+  display: grid;
+  isolation: isolate;
+  place-items: center;
+  width: clamp(46px, 5.4vw, 92px);
+  height: 100%;
+}
+
+[data-motion="herbarium"] .ph-book button::before {
+  content: '';
+  position: absolute;
+  width: 1.62em;
+  height: 1.62em;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+
+[data-motion="herbarium"] .ph-book button[aria-pressed="true"] {
+  color: var(--ph-paper);
+}
+
+[data-motion="herbarium"] .ph-book button[aria-pressed="true"]::before {
+  background: var(--ph-red);
+  border-color: var(--ph-red);
+  box-shadow: inset 0 0 0 2px var(--ph-paper), inset 0 0 0 3px var(--ph-red);
+}
+
+/* All five texts measure into the same grid tracks. A plate turn, even
+   between one- and two-line titles, cannot move the illustration. */
+[data-motion="herbarium"] [data-ph-current="false"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+[data-motion="herbarium"] .ph-caption {
+  grid-area: caption;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: center;
+  gap: clamp(14px, 2.7svh, 36px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-motion="herbarium"] .ph-caption h3,
+[data-motion="herbarium"] .ph-caption p {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  color: inherit;
+  font-weight: 400;
+}
+
+[data-motion="herbarium"] .ph-caption h3 {
+  grid-area: 1 / 1;
+  align-self: end;
+  font-size: clamp(28px, min(4.08vw, 7.3svh), 80px);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+[data-motion="herbarium"] .ph-caption:lang(en) h3 {
+  font-size: clamp(27px, min(3.72vw, 6.35svh), 76px);
+}
+
+[data-motion="herbarium"] .ph-caption p {
+  grid-area: 2 / 1;
+  max-width: 24em;
+  font-size: clamp(15px, min(1.4vw, 2.6svh), 26px);
+  line-height: 1.72;
+  letter-spacing: 0.025em;
+}
+
+[data-motion="herbarium"] .ph-caption:lang(en) p {
+  font-size: clamp(16px, min(1.53vw, 2.8svh), 27px);
+  line-height: 1.42;
+  letter-spacing: normal;
+}
+
+[data-motion="herbarium"] .ph-total {
+  grid-area: 3 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: clamp(18px, 3svh, 34px);
+  margin-top: 0.4em;
+  position: relative;
+  color: var(--ph-red);
+}
+
+[data-motion="herbarium"] .ph-total::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4.8em;
+  height: 5px;
+  background: var(--ph-brass);
+  clip-path: polygon(0 50%, 5% 0, 10% 40%, 100% 45%, 100% 60%, 10% 65%, 5% 100%);
+}
+
+[data-motion="herbarium"] .ph-total span {
+  grid-area: 1 / 1;
+  font-size: clamp(14px, 1.25vw, 22px);
+  letter-spacing: 0.15em;
+}
+
+[data-motion="herbarium"] .ph-total strong {
+  grid-area: 2 / 1;
+  font: 400 clamp(70px, min(9.35vw, 16svh), 174px)/1.04 var(--ph-numerals);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.055em;
+}
+
+[data-motion="herbarium"] .ph-print {
+  grid-area: print;
+  position: relative;
+  margin: clamp(10px, 2svh, 30px) 0 0;
+  min-height: 0;
+  min-width: 0;
+  align-self: stretch;
+  user-select: none;
+}
+
+[data-motion="herbarium"] .ph-sheet {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+html.moving [data-motion="herbarium"] .ph-sheet {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+[data-motion="herbarium"] .ph-compass,
+[data-motion="herbarium"] .ph-sun,
+[data-motion="herbarium"] .ph-ground {
+  color: var(--ph-brass);
+  opacity: 0.52;
+}
+
+[data-motion="herbarium"] .ph-sun {
+  opacity: 0.38;
+}
+
+[data-motion="herbarium"] .ph-stock {
+  pointer-events: none;
+}
+
+[data-motion="herbarium"] [data-ph-bough] {
+  cursor: pointer;
+  color: #38533e;
+}
+
+[data-motion="herbarium"] [data-ph-leaf] {
+  color: #2b4b37;
+}
+
+[data-motion="herbarium"] [data-ph-spray] > g:nth-child(3n) [data-ph-leaf] {
+  color: #506749;
+}
+
+[data-motion="herbarium"] [data-ph-selected="true"],
+[data-motion="herbarium"] [data-ph-selected="true"] [data-ph-leaf] {
+  color: var(--ph-ink);
+}
+
+[data-motion="herbarium"] [data-ph-pin] {
+  color: var(--ph-brass);
+}
+
+[data-motion="herbarium"] .ph-disc {
+  fill: var(--ph-paper);
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+[data-motion="herbarium"] .ph-ring {
+  stroke: currentColor;
+  stroke-width: 0.7;
+}
+
+[data-motion="herbarium"] [data-ph-pin] text {
+  font: 400 28px/1 var(--ph-numerals);
+  fill: var(--ph-ink);
+}
+
+[data-motion="herbarium"] [data-ph-selected="true"] [data-ph-pin] {
+  color: var(--ph-red);
+}
+
+[data-motion="herbarium"] [data-ph-selected="true"] .ph-disc {
+  fill: currentColor;
+}
+
+[data-motion="herbarium"] [data-ph-selected="true"] .ph-ring {
+  stroke: var(--ph-paper);
+}
+
+[data-motion="herbarium"] [data-ph-selected="true"] text {
+  fill: var(--ph-paper);
+}
+
+[data-motion="herbarium"] .ph-register {
+  grid-area: register;
+  align-self: center;
+  justify-self: end;
+  width: 80%;
+  border-block: 1px solid var(--ph-line);
+  font: 400 clamp(21px, min(2.25vw, 4.2svh), 40px)/1 var(--ph-numerals);
+}
+
+[data-motion="herbarium"] .ph-head,
+[data-motion="herbarium"] .ph-register button {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.3em minmax(0, 1fr) 2.1em;
+  height: clamp(36px, 6.55svh, 78px);
+  width: 100%;
+}
+
+[data-motion="herbarium"] .ph-head {
+  font: 400 clamp(14px, 1.25vw, 22px)/1.2 var(--ph-text);
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--ph-line);
+  letter-spacing: 0.08em;
+}
+
+[data-motion="herbarium"] .ph-head span:last-child {
+  text-align: end;
+}
+
+[data-motion="herbarium"] .ph-beat {
+  grid-area: 1 / 1;
+  text-align: center;
+  font-size: 0.84em;
+}
+
+[data-motion="herbarium"] .ph-rule {
+  grid-area: 1 / 2;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--ph-line) 0 1px, transparent 1px 5px);
+}
+
+[data-motion="herbarium"] .ph-value {
+  grid-area: 1 / 3;
+  text-align: end;
+}
+
+[data-motion="herbarium"] .ph-register button[aria-pressed="true"] {
+  color: var(--ph-red);
+}
+
+[data-motion="herbarium"] .ph-register button[aria-pressed="true"] .ph-rule {
+  background: currentColor;
+  height: 2px;
+}
+
+[data-motion="herbarium"] .ph-register button[aria-pressed="true"] .ph-value {
+  font-size: 1.22em;
+}
+
+@media (hover: hover) {
+  [data-motion="herbarium"] .ph-register button:hover,
+  [data-motion="herbarium"] .ph-book button[aria-pressed="false"]:hover,
+  [data-motion="herbarium"] [data-ph-bough]:hover [data-ph-pin] {
+    color: var(--ph-red);
+  }
+
+  [data-motion="herbarium"] [data-ph-bough]:hover .ph-disc {
+    stroke-width: 3;
+  }
+}
+
+@media (max-height: 600px) and (min-width: 760px) {
+  [data-motion="herbarium"] .ph-page {
+    --ph-mast: 48px;
+    padding-bottom: 16px;
+  }
+
+  [data-motion="herbarium"] .ph-caption {
+    row-gap: 9px;
+  }
+
+  [data-motion="herbarium"] .ph-total {
+    margin-top: 0;
+    padding-top: 12px;
+  }
+
+  [data-motion="herbarium"] .ph-register {
+    margin-bottom: 56px;
+  }
+
+  [data-motion="herbarium"] .ph-register button,
+  [data-motion="herbarium"] .ph-head {
+    height: min(7.7svh, 40px);
+  }
+}
+
+@media (max-width: 759px), (max-aspect-ratio: 10/11) {
+  [data-motion="herbarium"] .ph-page {
+    --ph-mast: clamp(50px, 8svh, 82px);
+    padding: 0 4.5vw;
+    grid-template:
+      'book book' var(--ph-mast)
+      'caption caption' auto
+      'print print' minmax(0, 1fr)
+      'register register' clamp(72px, 11svh, 108px)
+      'legend .' 36px
+      'hint .' 32px
+      / minmax(0, 1fr) 68px;
+  }
+
+  [data-motion="herbarium"] .ph-book {
+    justify-content: space-evenly;
+    font-size: clamp(19px, 5vw, 28px);
+  }
+
+  [data-motion="herbarium"] .ph-book button {
+    width: 17%;
+  }
+
+  [data-motion="herbarium"] .ph-legend,
+  [data-motion="herbarium"] .ph-hint {
+    text-align: start;
+    font-size: clamp(12px, 3.4vw, 16px);
+  }
+
+  [data-motion="herbarium"] .ph-hint {
+    align-self: start;
+    padding-left: 2.2em;
+  }
+
+  [data-motion="herbarium"] .ph-caption {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    padding-top: clamp(8px, 1.2svh, 18px);
+    gap: clamp(4px, 0.7svh, 10px) 8px;
+  }
+
+  [data-motion="herbarium"] .ph-caption h3 {
+    align-self: center;
+    font-size: clamp(23px, 7.6vw, 54px);
+  }
+
+  [data-motion="herbarium"] .ph-caption:lang(en) h3 {
+    font-size: clamp(21px, 6.7vw, 48px);
+  }
+
+  [data-motion="herbarium"] .ph-caption p,
+  [data-motion="herbarium"] .ph-caption:lang(en) p {
+    grid-column: 1 / -1;
+    max-width: none;
+    font-size: clamp(13px, 3.7vw, 22px);
+    line-height: 1.42;
+  }
+
+  [data-motion="herbarium"] .ph-total {
+    grid-area: 1 / 2;
+    padding: 0;
+    margin: 0;
+    text-align: end;
+    min-width: clamp(62px, 19vw, 120px);
+    grid-template-columns: auto;
+  }
+
+  [data-motion="herbarium"] .ph-total::before {
+    display: none;
+  }
+
+  [data-motion="herbarium"] .ph-total span {
+    font-size: clamp(12px, 3.2vw, 18px);
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    align-self: end;
+  }
+
+  [data-motion="herbarium"] .ph-total strong {
+    font-size: clamp(33px, 9.6vw, 70px);
+    line-height: 1;
+  }
+
+  [data-motion="herbarium"] .ph-print {
+    margin: clamp(5px, 1.3svh, 18px) 0;
+  }
+
+  [data-motion="herbarium"] .ph-register {
+    display: grid;
+    grid-template-columns: clamp(46px, 13vw, 94px) repeat(7, minmax(0, 1fr));
+    align-self: stretch;
+    width: 100%;
+    font-size: clamp(20px, 5.8vw, 34px);
+  }
+
+  [data-motion="herbarium"] .ph-head,
+  [data-motion="herbarium"] .ph-register button {
+    height: 100%;
+    grid-template: minmax(0, 0.92fr) 1px minmax(0, 1.08fr) / minmax(0, 1fr);
+  }
+
+  [data-motion="herbarium"] .ph-head {
+    border: 0;
+    font-size: clamp(12px, 3.3vw, 18px);
+    letter-spacing: 0.02em;
+  }
+
+  [data-motion="herbarium"] .ph-head span:last-child {
+    grid-row: 3;
+    text-align: start;
+  }
+
+  [data-motion="herbarium"] .ph-rule {
+    grid-area: 2 / 1;
+    margin: 0 0.22em;
+  }
+
+  [data-motion="herbarium"] .ph-value {
+    grid-area: 3 / 1;
+    text-align: center;
+  }
+}
+
+[data-motion="herbarium"] .ph-page button.ph-hint{font-family:inherit;justify-self:end;min-block-size:2.4em}
+[data-motion="herbarium"] button.ph-hint:disabled{cursor:default;opacity:1}
+[data-motion="herbarium"] .ph-page button.ph-hint:enabled{color:var(--ph-red);text-decoration:underline;text-underline-offset:.3em}
+html:not(.recording):not(.directing) [data-motion="herbarium"] [data-ph-yours] > path:first-child{fill:#d24922;stroke:#eb9c29;stroke-width:6}
+html.directing [data-motion="herbarium"] .ph-hint{visibility:hidden}
+
+[data-motion="herbarium"] .ph-page button.ph-hint{font-size:clamp(12px,1.15vw,20px);line-height:1.22}
+
+/* A short landscape screen fits the notes and the tree side by side. */
+@media (min-width: 480px) and (max-width: 759px) and (max-height: 534px) {
+  [data-motion="herbarium"] .ph-page {
+    min-height: 100svh;
+    padding-inline: 3vw;
+    grid-template:
+      'book print' 44px
+      'caption print' minmax(132px, 1fr)
+      'legend print' 26px
+      'hint print' 32px
+      'register register' 62px / 50% 50%;
+  }
+  [data-motion="herbarium"] .ph-page::before { grid-column: 1; }
+  [data-motion="herbarium"] .ph-page .ph-caption h3 { font-size: 20px; }
+  [data-motion="herbarium"] .ph-page .ph-caption p { font-size: 14px; line-height: 1.25; }
+  [data-motion="herbarium"] .ph-total { min-width: 56px; }
+  [data-motion="herbarium"] .ph-total span { font-size: 12px; }
+  [data-motion="herbarium"] .ph-total strong { font-size: 32px; }
+  [data-motion="herbarium"] .ph-book,
+  [data-motion="herbarium"] .ph-register { font-size: 20px; }
+  [data-motion="herbarium"] .ph-register { padding-right: 56px; }
+  [data-motion="herbarium"] .ph-head { font-size: 12px; }
+  [data-motion="herbarium"] .ph-page button.ph-hint { justify-self: start; }
+  [data-motion="herbarium"] .ph-sheet { position: absolute; inset: 0; height: 100%; }
+}
+
+[data-motion="herbarium"] [data-ph-leaf] {cursor:zoom-in}
+[data-motion="herbarium"] [data-ph-leaf]:is(:hover,[data-ls-current]) > path:first-child {fill:#c15a23}
+dialog.leaf-slip {
+  color:var(--pine); font-family:var(--song); background:var(--paper) var(--fibre) center/600px;
+  width:min(92vw,34rem); max-height:92svh; padding:clamp(12px,4vw,32px);
+  border:1px solid #b9945f; outline:1px solid #b9945f; outline-offset:-7px;
+  box-shadow:0 12px 80px #0f241a40; overscroll-behavior:contain;
+}
+.leaf-slip::backdrop {background:#1429218a}
+.leaf-slip :is(header,footer) {display:flex;align-items:center;justify-content:space-between;gap:.6em}
+.leaf-slip button {min-height:36px; color:#9e3b21; font-size:clamp(14px,3.9vw,19px)}
+.leaf-slip button:disabled {opacity:.35;cursor:default}
+.leaf-slip [data-ls-close] {font:30px/1 var(--roman);width:35px}
+.leaf-slip [data-ls-count] {font-size:clamp(16px,4vw,24px);font-weight:500}
+.leaf-slip ol {padding:0;margin:12px 0;list-style:none}
+.leaf-slip li {min-height:38px;border-top:1px solid #7d613a52;display:grid;align-items:center;grid-template-columns:1.15fr repeat(4,1fr);padding-block:4px}
+.leaf-slip li:last-child {border-bottom:1px solid #7d613a52}
+.leaf-slip li span {font-size:clamp(12px,3vw,16px)}
+.leaf-slip [data-ls-pin] {display:grid;text-align:center;line-height:1.3}
+.leaf-slip [data-ls-pin="out"] {color:#a74121}
+.leaf-slip [data-ls-label] {font-style:italic}
+html:has(.leaf-slip[open]) {overflow:hidden}
+@media (max-height:430px) {
+  .leaf-slip ol {margin:3px 0;columns:2}
+  .leaf-slip li {break-inside:avoid; min-height:32px}
+  .leaf-slip li span {font-size:12px}
+}

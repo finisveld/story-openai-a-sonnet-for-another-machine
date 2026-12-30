@@ -1,0 +1,423 @@
+.class-trip[data-motion="signal"] > .class-stage {
+  --ps-ink: #172f26;
+  --ps-paper: #f8f5ea;
+  --ps-brass: #e6bb71;
+  --ps-red: #ad4026;
+  --ps-side: min(72vw, 100svh);
+  --ps-left: calc(50% + min(18.5vw, 37svh) - var(--ps-side) / 2);
+  --ps-unit: min(1vw, 1.8svh);
+  --ps-indent: max(5.8vw, 50% - 86svh);
+  --ps-measure: min(32vw, 62svh);
+  --ps-title: calc(5.25 * var(--ps-unit));
+  --ps-note: max(14px, 1.57 * var(--ps-unit));
+  --ps-seal: calc(6.5 * var(--ps-unit));
+  box-sizing: border-box;
+  isolation: isolate;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center stretch;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  overflow: clip;
+  color: var(--ps-paper);
+  background: var(--ps-ink);
+  font-family: var(--song, 'Songti SC', serif);
+  text-align: start;
+}
+
+html:not(.moving) .class-trip[data-motion="signal"] > .class-stage {
+  position: relative;
+  height: auto;
+}
+
+html.moving .class-trip[data-motion="signal"] > .class-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+
+/* Side bleed is intentional: only the square containing the window, book
+   and studs is registered. The wall and desktop extend beyond that plate. */
+.class-trip[data-motion="signal"] .ps-plate {
+  position: absolute;
+  top: calc(50% - var(--ps-side) / 2);
+  left: var(--ps-left);
+  width: var(--ps-side);
+  height: var(--ps-side);
+}
+
+.class-trip[data-motion="signal"] .ps-engraving,
+.class-trip[data-motion="signal"] .ps-studs {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="signal"] > .class-stage::before,
+.class-trip[data-motion="signal"] > .class-stage::after {
+  content: '';
+  pointer-events: none;
+  z-index: 1;
+}
+
+.class-trip[data-motion="signal"] > .class-stage::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #10251e, rgb(17 40 31 / .96) calc(var(--ps-indent) + var(--ps-measure) * .54),
+      rgb(20 42 32 / .84) calc(var(--ps-indent) + var(--ps-measure)),
+      transparent calc(var(--ps-left) + var(--ps-side) * .16)),
+    linear-gradient(270deg, rgb(15 30 20 / .46), transparent 15%),
+    linear-gradient(0deg, rgb(15 31 23 / .56), transparent 10%, transparent 85%, rgb(17 35 24 / .28));
+}
+
+.class-trip[data-motion="signal"] > .class-stage::after {
+  grid-area: 1 / 1;
+  min-height: var(--ps-side);
+  align-self: stretch;
+  background: var(--fibre, none);
+  mix-blend-mode: overlay;
+  opacity: .26;
+}
+
+/* The brass heads sit in the engraved track. The transparent hit discs
+   nearly touch, but are smaller than a 13-degree chord of that track. */
+.class-trip[data-motion="signal"] .ps-studs {
+  z-index: 2;
+}
+
+.class-trip[data-motion="signal"] [data-ps-stud] {
+  appearance: none;
+  box-sizing: border-box;
+  position: absolute;
+  top: var(--ps-y);
+  left: var(--ps-x);
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: clamp(24px, 8.1%, 54px);
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Only the existing hit discs reserve horizontal motion. Scroll and pinch
+   remain native, including while a touch is captured by a disc. */
+html:not(.directing):not(.recording) .class-trip[data-motion="signal"][data-ps-ready] [data-ps-stud]:enabled {
+  touch-action: pan-y pinch-zoom;
+}
+
+.class-trip[data-motion="signal"] [data-ps-stud]:disabled {
+  pointer-events: none;
+}
+
+.class-trip[data-motion="signal"] [data-ps-stud]:enabled {
+  cursor: pointer;
+}
+
+.class-trip[data-motion="signal"] [data-ps-stud]::before {
+  content: '';
+  box-sizing: border-box;
+  width: 30%;
+  aspect-ratio: 1;
+  border: 1px solid #e5bd77;
+  border-radius: 50%;
+  background: radial-gradient(at 32% 24%, #feeaab, #ba8547 45%, #6a491d 84%);
+  box-shadow: 0 0 0 2px #2b2b19, 0 2px 4px #0e1b13;
+}
+
+.class-trip[data-motion="signal"] [data-ps-stud]:nth-child(3n+1)::before {
+  width: 38%;
+}
+
+.class-trip[data-motion="signal"] [data-ps-stud]:nth-child(7)::before,
+.class-trip[data-motion="signal"] [data-ps-stud]:nth-child(14)::before {
+  box-shadow: 0 0 0 2px #242e1b, 0 0 0 3px #c6a05e;
+}
+
+.class-trip[data-motion="signal"] [data-ps-stud][aria-pressed="true"]::before {
+  width: 49%;
+  border: 2px solid #fff2c5;
+  background: radial-gradient(circle, #fff4ba 0 18%, var(--ps-red) 22% 80%, #832e1c);
+  box-shadow: 0 0 0 2px #9b5d2c, 0 0 10px 3px #ffdb75;
+}
+
+.class-trip[data-motion="signal"] [data-ps-stud]:focus-visible {
+  outline: 2px solid var(--ps-paper);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .class-trip[data-motion="signal"] [data-ps-stud]:enabled:hover::before {
+    border-color: white;
+    box-shadow: 0 0 8px 2px #ffdf80;
+  }
+}
+
+/* All three supplied spreads contribute to the same tracks. Selecting a
+   second never moves the seal, the instruction, or the following section. */
+.class-trip[data-motion="signal"] .ps-caption {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template: 'meter' auto 'title' auto 'note' auto 'guide' auto / minmax(0, 1fr);
+  box-sizing: border-box;
+  width: var(--ps-measure);
+  margin: 0 0 0 var(--ps-indent);
+  padding: 0;
+  color: inherit;
+  background: none;
+  font-family: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 8px rgb(18 35 23 / .35);
+}
+
+.class-trip[data-motion="signal"] .ps-meter {
+  grid-area: meter;
+  display: flex;
+  align-items: center;
+  gap: calc(1.1 * var(--ps-unit));
+  margin-bottom: calc(2.15 * var(--ps-unit));
+}
+
+.class-trip[data-motion="signal"] .ps-seal {
+  position: relative;
+  width: var(--ps-seal);
+  height: var(--ps-seal);
+  color: var(--ps-paper);
+  font-family: var(--roman, Georgia, serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  text-align: center;
+  text-shadow: none;
+}
+
+.class-trip[data-motion="signal"] .ps-seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-4deg);
+}
+
+.class-trip[data-motion="signal"] [data-ps-second],
+.class-trip[data-motion="signal"] .ps-seal small {
+  position: absolute;
+  inset-inline: 0;
+  top: 17%;
+  font-size: calc(var(--ps-seal) * .39);
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.class-trip[data-motion="signal"] .ps-seal small {
+  top: 62%;
+  font-size: calc(var(--ps-seal) * .15);
+  letter-spacing: .04em;
+}
+
+.class-trip[data-motion="signal"] .ps-post {
+  display: block;
+  width: calc(10.5 * var(--ps-unit));
+  color: var(--ps-brass);
+}
+
+.class-trip[data-motion="signal"] [data-ps-entry] {
+  display: contents;
+}
+
+.class-trip[data-motion="signal"] [data-ps-entry][aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="signal"] .ps-caption h2,
+.class-trip[data-motion="signal"] .ps-caption p {
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font-family: inherit;
+  font-weight: 400;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-transform: none;
+  text-align: inherit;
+}
+
+.class-trip[data-motion="signal"] [data-ps-entry] h2 {
+  grid-area: title;
+  align-self: center;
+  font-size: var(--ps-title);
+  line-height: 1.19;
+  letter-spacing: .035em;
+  text-wrap: balance;
+}
+
+.class-trip[data-motion="signal"] [data-ps-entry] p {
+  grid-area: note;
+  margin-top: calc(1.85 * var(--ps-unit));
+  font-size: var(--ps-note);
+  line-height: 1.76;
+  letter-spacing: .055em;
+  color: #f5e9cb;
+}
+
+.class-trip[data-motion="signal"][lang="en"] .ps-caption {
+  font-family: var(--roman, Georgia, serif);
+}
+
+.class-trip[data-motion="signal"][lang="en"] [data-ps-entry] h2 {
+  font-size: calc(.86 * var(--ps-title));
+  letter-spacing: -.025em;
+  line-height: 1.06;
+}
+
+.class-trip[data-motion="signal"][lang="en"] [data-ps-entry] p {
+  letter-spacing: .006em;
+  line-height: 1.5;
+}
+
+.class-trip[data-motion="signal"] .ps-caption .ps-guide {
+  grid-area: guide;
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  margin-top: calc(3.4 * var(--ps-unit));
+  color: var(--ps-brass);
+  font-size: clamp(12px, 1.08 * var(--ps-unit), 20px);
+  letter-spacing: .07em;
+  line-height: 1.4;
+}
+
+.class-trip[data-motion="signal"] .ps-guide span {
+  flex: 0 0 .55em;
+  height: .55em;
+  margin-inline: .25em;
+  border-radius: 50%;
+  background: var(--ps-brass);
+  box-shadow: 0 0 0 3px var(--ps-ink), 0 0 0 4px var(--ps-brass);
+}
+
+.class-trip[data-motion="signal"]:not([data-ps-ready]) .ps-guide,
+html.directing .class-trip[data-motion="signal"] .ps-guide,
+html.recording .class-trip[data-motion="signal"] .ps-guide {
+  visibility: hidden;
+}
+
+@media (min-aspect-ratio: 11/10) and (max-height: 500px) {
+  .class-trip[data-motion="signal"] > .class-stage {
+    --ps-title: min(5.1vw, 7.4svh);
+    --ps-note: min(13px, 3.7svh);
+    --ps-seal: min(9vw, 13svh);
+  }
+  .class-trip[data-motion="signal"] .ps-caption .ps-guide {
+    margin-top: 2.5svh;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+}
+
+/* Below a near-square spread, float the woodcut above the type. The guide
+   may enter the bottom band, but the supplied copy and controls may not. */
+@media (max-aspect-ratio: 11/10) {
+  .class-trip[data-motion="signal"] > .class-stage {
+    --ps-zone: 55svh;
+    --ps-side: min(110vw, var(--ps-zone));
+    --ps-left: calc(50% - var(--ps-side) / 2);
+    --ps-clearance: max(68px, 8svh);
+    --ps-seal: min(19vw, 10.5svh);
+    --ps-title: min(9vw, 5.4svh);
+    --ps-note: min(4.7vw, 2.68svh);
+    --ps-measure: min(89vw, 78svh);
+  }
+  .class-trip[data-motion="signal"] .ps-plate {
+    top: calc(var(--ps-zone) - var(--ps-side));
+  }
+  .class-trip[data-motion="signal"] > .class-stage::before {
+    background:
+      linear-gradient(0deg, #142d24, transparent 19%),
+      linear-gradient(180deg, transparent calc(var(--ps-zone) - var(--ps-side) * .067),
+        rgb(22 43 30 / .75) var(--ps-zone), var(--ps-ink) calc(var(--ps-zone) + 5svh)),
+      linear-gradient(90deg, rgb(14 27 21 / .38), transparent 17% 83%, rgb(14 27 21 / .38));
+  }
+  .class-trip[data-motion="signal"] > .class-stage::after {
+    min-height: 0;
+  }
+  .class-trip[data-motion="signal"] .ps-caption {
+    grid-template: 'meter title' auto 'note note' auto / var(--ps-seal) minmax(0, 1fr);
+    column-gap: min(3.9vw, 2.2svh);
+    margin: var(--ps-zone) auto 0;
+    padding-bottom: var(--ps-clearance);
+  }
+  .class-trip[data-motion="signal"] .ps-meter {
+    margin: 0;
+    align-self: center;
+  }
+  .class-trip[data-motion="signal"] .ps-post {
+    display: none;
+  }
+  .class-trip[data-motion="signal"] [data-ps-entry] p {
+    margin-top: 1.65svh;
+    line-height: 1.52;
+    letter-spacing: .03em;
+  }
+  .class-trip[data-motion="signal"][lang="en"] [data-ps-entry] h2 {
+    font-size: min(7vw, 3.82svh);
+  }
+  .class-trip[data-motion="signal"][lang="en"] [data-ps-entry] p {
+    font-size: min(4.3vw, 2.36svh);
+    line-height: 1.36;
+  }
+  .class-trip[data-motion="signal"] .ps-caption .ps-guide {
+    position: absolute;
+    grid-area: auto;
+    left: 0;
+    top: calc(100% - var(--ps-clearance) + 2.2svh);
+    margin: 0;
+    max-width: calc(100% - 68px);
+    font-size: clamp(12px, 1.9svh, 17px);
+    letter-spacing: .03em;
+  }
+}
+
+@media (max-aspect-ratio: 1/2) and (min-height: 720px) {
+  .class-trip[data-motion="signal"] > .class-stage {
+    --ps-zone: 59svh;
+  }
+}
+
+@media (max-aspect-ratio: 11/10) and (max-height: 640px) {
+  .class-trip[data-motion="signal"] > .class-stage {
+    --ps-zone: 54svh;
+  }
+  .class-trip[data-motion="signal"][lang="en"] [data-ps-entry] h2 {
+    font-size: min(6.5vw, 3.7svh);
+  }
+  .class-trip[data-motion="signal"][lang="en"] [data-ps-entry] p {
+    margin-top: 1.1svh;
+    font-size: min(4.1vw, 2.3svh);
+    line-height: 1.31;
+  }
+}

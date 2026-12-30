@@ -1,0 +1,56 @@
+---
+const {en=false}=Astro.props;
+const range=(n:number)=>Array.from({length:n},(_,i)=>i);
+---
+<div class="class-trip school-view" data-motion="school" data-travel="16800">
+  <figure class="class-stage school-stage">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label={en?'A wind bell hangs above the mountain school.':'山中学舍，檐下一只风铃。'}>
+      <defs>
+        <linearGradient id="jade-bell">
+          <stop stop-color="#26332d"/><stop offset=".19" stop-color="#566851"/><stop offset=".37" stop-color="#7c8b68"/>
+          <stop offset=".63" stop-color="#405745"/><stop offset=".83" stop-color="#2c3c33"/><stop offset="1" stop-color="#474c37"/>
+        </linearGradient>
+        <path id="school-wild-goose" d="M-32 5Q-16-6-4 1L1 3Q8-7 25-10Q7-3 3 6L-1 7Q-11-1-32 5Z"/>
+        <g id="bell-feather" fill="none" stroke="#c3ad78" stroke-width="1.3">
+          <path d="M0 10C-3 3-11 1 0-12C11 1 3 3 0 10ZM0-7V10M-9 9Q-5 4-9-1M9 9Q5 4 9-1"/>
+        </g>
+      </defs>
+      <g class="school-sky" opacity=".8" fill="#453d2f">
+        {[[768,322,.72],[822,297,.54],[885,314,.52],[911,299,.27],[959,324,.35]].map(([x,y,k])=>
+          <use href="#school-wild-goose" transform={`translate(${x} ${y}) scale(${k})`}/>)}
+      </g>
+      <g class="school-hills" fill="#eee2c2" opacity=".52">
+        <path d="M-120 658Q235 612 859 636Q506 647 422 667L615 669Q199 675-120 715Z"/>
+        <path d="M48 584Q489 548 897 574Q697 566 642 581L780 585Q487 579 48 584Z"/>
+      </g>
+      <g class="school-house" transform="translate(800 344)">
+        <g transform="translate(-242 -213)">
+          <g stroke="#48372c" fill="none" stroke-width="3"><path d="M-1 -500V-28L-13 -14Q-11 -5 0 -7Q11-4 13-14L1-28V-500"/>
+            <path d="M0-26Q-14 -37 0-46Q14-37 0-26" stroke="#8c3728" stroke-width="5"/></g>
+          <g class="peal" fill="none" stroke="#a0472d" stroke-width="1.4" transform="translate(0 79) scale(1.6)">
+            {range(3).map(()=><circle r="22" opacity="0"/>)}
+          </g>
+          <g id="tongue" transform="translate(0 14)">
+            <path d="M0 0V179" stroke="#734a33" stroke-width="2.6"/>
+            <path d="M-18 177Q-4 166 0 152Q6 169 18 177Q15 228 0 257Q-14 230-18 177Z" fill="#9b3e26" stroke="#74321f"/>
+            <path d="M0 167L-6 189 0 224 6 189ZM0 194V239" fill="none" stroke="#eec683" stroke-width="1.5"/>
+            <circle cy="124" r="8" fill="#9a452c"/><circle cy="145" r="5" fill="#624334"/>
+          </g>
+          <g id="bell">
+            <path d="M-7 22V-6Q0-18 7-6V22" fill="none" stroke="#364439" stroke-width="6"/>
+            <path d="M-11 10C-56 29-24 80-65 103Q0 124 65 103C26 79 57 29 11 10Z" fill="url(#jade-bell)" stroke="#313629" stroke-width="2"/>
+            <path d="M-65 103Q0 115 65 103Q3 126-65 103" fill="#372f23"/>
+            <path d="M-57 96Q0 109 57 96M-48 86Q0 97 48 86M-38 45Q0 51 38 45M-33 32Q0 39 33 32M-15 12Q0 14 15 12" stroke="#ba9c64" fill="none" stroke-width="2"/>
+            {range(5).map(i=><use href="#bell-feather" transform={`translate(${(i-2)*17} ${70-(i-2)**2}) scale(${1-.12*Math.abs(2-i)} 1.25)`}/>)}
+            {range(12).map(i=><circle cx={-43+7.8*i} cy={94-4*Math.cos(i*.573)**2} r="1.7" fill="#c7b37a"/>)}
+          </g>
+        </g>
+      </g>
+      <g class="school-bank" fill="#313b2e" opacity=".75">
+        <path d="M-225 968L90 846Q182 821 319 783Q238 825 94 858L-225 974Z"/>
+        {range(18).map(i=><path d="M0 0Q-16-34 -7-106Q-10-46 0 0Z" transform={`translate(${62+i*15} ${862-i*4.8}) rotate(${Math.sin(i*4)*35+16}) scale(${1.22-i*.04+.3*Math.sin(i)})`}/>)}
+      </g>
+    </svg>
+    <figcaption><time>14:17:58</time><span>{en?'The school is open.':'开学了。'}</span><small>{en?'An imagined schoolhouse':'编者想象中的校舍'}</small></figcaption>
+  </figure>
+</div>

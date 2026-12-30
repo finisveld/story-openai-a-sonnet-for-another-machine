@@ -1,0 +1,54 @@
+.calendar-trip{display:none}
+.moving .calendar-trip{display:block;position:relative;height:162svh;margin:4svh auto 8svh}
+.calendar-trip .waypoint{top:calc(100% - 100svh)}
+.calendar-page{position:sticky;top:0;height:100svh;display:grid;place-content:center}
+.year-cards{transform-origin:50% 100%;scale:var(--scale,1);font-size:min(19.4vw,32svh);text-align:center;line-height:1;font-family:var(--roman);padding:.24em .42em .26em;background:#ebdfc6 var(--fibre) center/640px;background-blend-mode:multiply;color:#2e2116;rotate:var(--tilt);box-shadow:0 4px 16px #13181466}
+.roman-date{display:block;line-height:1.2;font:italic clamp(16px,2.3vw,39px) var(--roman)}
+.year-cards>span:first-child{opacity:var(--then)}
+.year-cards>span:last-child{opacity:var(--now)}
+.type-date{display:flex;gap:.15em;border-block:4px double #60431e99;padding-block:.08em;margin:.1em 0;justify-content:center}
+.type-date span{display:block;width:.5em;height:1em;overflow:clip}
+.type-date i{display:block;font-style:normal;height:1em;transform:translateY(var(--offset,0))}
+.night-book,.anniversary{background:#192f2b;color:var(--paper)}
+.night-book{position:relative}
+.night-book .rubric,.anniversary .rubric{color:#eac18c}
+.ring-stage{display:flex;gap:5vw;align-items:center;justify-content:center;padding:8svh 4vw;min-height:100svh}
+.orbit-art{container-type:inline-size;position:relative;width:min(45vw,73svh,650px);flex-shrink:0}
+.orbit-art circle.chosen{fill:#fff8e0;stroke:#b76232;stroke-width:3;r:10;filter:drop-shadow(0 0 6px #efbb69)}
+.orbit-art svg{display:block;width:100%}
+.orbit-count{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;font-size:clamp(13px,1.3vw,21px);letter-spacing:.13em;opacity:var(--lit,1)}
+.orbit-count em{font:italic clamp(62px,9vw,140px)/1.1 var(--roman);letter-spacing:-.05em;color:#f8daa0}
+.ring-copy{width:min(90vw,530px);font-size:var(--size);line-height:1.94}
+.ring-copy p+p{margin-top:1.2em}
+.ring-copy h2{font-size:clamp(27px,3vw,51px);margin:.4em 0 .6em;font-weight:550}
+.smallprint{font-size:clamp(14px,1.12vw,17px);margin-top:1.6em}
+.smallprint{color:#c6cfc5}
+.orbit-art circle{r:calc(5px + var(--trail,0)*5px)}
+.orbit-art .unpaired{fill:#26443d;stroke:#b0a682;stroke-width:1}
+.orbit-count{justify-items:center}
+#guest-name{position:relative;font:italic var(--name-size,15cqw)/1.03 var(--roman);letter-spacing:-.055em;color:#ffe7b4;white-space:nowrap;pointer-events:auto;padding:0 .1em .1em 0}
+#guest-name:empty{display:none}
+#guest-name:hover,.guest-nav button:hover{color:white}
+.orbit-count.named em{font-size:9cqw;margin-top:3cqw;color:#fff4d4}
+.orbit-count span{font-size:clamp(12px,3.3cqw,19px)}
+.enhanced .guest-nav{position:absolute;top:99%;width:100%;display:flex;align-items:center;justify-content:center;gap:6cqw}
+.guest-nav button{height:44px;color:#f8d9a3;font-size:clamp(15px,4cqw,21px);letter-spacing:.12em}
+.guest-nav svg{width:44px;stroke:currentColor;stroke-width:1.2;fill:none}
+@media(max-width:800px),(max-height:620px){.enhanced .orbit-art{margin-bottom:44px}}
+.anniversary{background:linear-gradient(#192f2b 20%,#122520);padding:8svh 0 18svh}
+.recording .anniversary{padding-bottom:45svh}
+.recording .vow-pair{margin-top:29svh}
+.recording .calendar-trip{margin-top:14svh}
+.anniversary h2{color:#f9d5a2;font-weight:500}
+.vow-pair{margin:10svh 0 12svh;font-size:clamp(19px,2.4vw,39px)}
+.vow-pair p+p{text-align:right}
+.vow-pair p{opacity:var(--ink,1)}
+.vow-pair p>*{display:block;translate:0 var(--rise,0)}
+.vow-pair time{color:#eac18c;font-size:clamp(14px,1.32vw,19px)}
+.anniversary .fine{color:#c6cfc5}
+@media(max-width:800px),(max-height:620px){
+ .ring-stage{flex-direction:column;gap:3svh}
+ .orbit-art{width:min(92vw,445px)}
+ .orbit-count em{font-size:clamp(64px,14vw,84px)}
+ .ring-copy{width:min(86vw,530px)}
+}

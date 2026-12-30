@@ -1,0 +1,453 @@
+/* Only the sheet inside the host's sticky figure is sized here. */
+.class-trip[data-motion="rooms"] > .class-stage {
+  --lr-paper: #f8f5ea;
+  --lr-gold: #efce8a;
+  --lr-face: var(--song, 'Songti SC', SimSun, serif);
+  --lr-latin: var(--roman, Georgia, 'Times New Roman', serif);
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  background: #0b1428;
+  color: var(--lr-paper);
+  font-family: var(--lr-face);
+  letter-spacing: normal;
+  line-height: 1.4;
+  text-align: center;
+}
+.class-trip[data-motion="rooms"][lang="en"] > .class-stage { --lr-face: var(--lr-latin); }
+html:not(.moving) .class-trip[data-motion="rooms"] > .class-stage {
+  position: relative;
+  height: auto;
+  min-height: 0;
+}
+[data-motion="rooms"] .lr-sky,
+[data-motion="rooms"] > .class-stage::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+[data-motion="rooms"] > .class-stage::after {
+  content: '';
+  background-image: var(--fibre, none), repeating-linear-gradient(165deg, #fff2 0 .5px, transparent .5px 3px);
+  mix-blend-mode: soft-light;
+  opacity: .46;
+  z-index: 3;
+}
+[data-motion="rooms"] .lr-layout,
+[data-motion="rooms"] .lr-layout * { box-sizing: border-box; }
+[data-motion="rooms"] .lr-layout {
+  position: relative;
+  width: min(100%, 680px);
+  padding: 2rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  container-type: inline-size;
+}
+[data-motion="rooms"] .lr-copy {
+  grid-column: 1;
+  width: 92%;
+  min-width: 0;
+  padding: 0 0 1em;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 6px #071127;
+  overflow-wrap: anywhere;
+}
+[data-motion="rooms"] .lr-copy:first-child { grid-row: 1; }
+[data-motion="rooms"] .lr-copy:not(:first-child) { padding: 2em 0 0; }
+[data-motion="rooms"] div.lr-folio {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8em;
+  margin: 0 0 .38em;
+  color: var(--lr-gold);
+  font: 500 clamp(13px, 3.6cqw, 19px)/1.1 var(--lr-latin);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .13em;
+}
+[data-motion="rooms"] div.lr-folio::before,
+[data-motion="rooms"] div.lr-folio::after {
+  content: '';
+  width: 3.3em;
+  height: 5px;
+  background: currentColor;
+  clip-path: polygon(0 50%, 86% 36%, 92% 0, 100% 50%, 92% 100%, 86% 64%);
+}
+[data-motion="rooms"] div.lr-folio::after { transform: scaleX(-1); }
+[data-motion="rooms"] .lr-label {
+  font: 600 clamp(22px, 7.4cqw, 46px)/1.15 var(--lr-face);
+  color: var(--lr-paper);
+  letter-spacing: .05em;
+  text-wrap: balance;
+}
+[data-motion="rooms"][lang="en"] .lr-label { letter-spacing: -.016em; }
+[data-motion="rooms"] .lr-long .lr-label { font-size: clamp(19px, 5.9cqw, 37px); }
+[data-motion="rooms"] .lr-copy p {
+  width: auto;
+  max-width: 32em;
+  padding: 0;
+  margin: .45em auto 0;
+  color: #eee4cd;
+  font: 400 clamp(14px, 4cqw, 20px)/1.51 var(--lr-face);
+  text-indent: 0;
+  text-align: inherit;
+  letter-spacing: .012em;
+  text-wrap: pretty;
+}
+
+/* The plate itself is never cropped. Its siblings reserve the full height of
+   the longest caption, and the setting stick does not move as names change. */
+[data-motion="rooms"] .lr-space {
+  grid-area: 2 / 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+}
+[data-motion="rooms"] .lr-plate {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 848 / 914;
+}
+[data-motion="rooms"] .lr-engraving,
+[data-motion="rooms"] [data-lr-window] svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+[data-motion="rooms"] .lr-engraving { position: absolute; inset: 0; }
+[data-motion="rooms"] .lr-engraving.lr-folio { display: none; }
+[data-motion="rooms"] [data-lr-window] {
+  appearance: none;
+  position: absolute;
+  left: var(--leaf-x);
+  top: var(--leaf-y);
+  width: var(--leaf-w);
+  height: var(--leaf-h);
+  min-width: 0;
+  min-height: 0;
+  max-width: none;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-motion="rooms"] [data-lr-window]:focus-visible {
+  outline: 2px solid #ffecab;
+  outline-offset: -2px;
+  z-index: 1;
+}
+[data-motion="rooms"] .lr-day { opacity: var(--lr-light, 1); }
+[data-motion="rooms"] .lr-dusk { opacity: calc(.77 - .77 * var(--lr-light, 1)); }
+[data-motion="rooms"] .lr-aura { opacity: calc(.55 * var(--lr-light, 1)); }
+[data-motion="rooms"] .lr-selected { opacity: 0; }
+[data-motion="rooms"] [aria-pressed="true"] .lr-selected { opacity: 1; }
+[data-motion="rooms"] .lr-ordinal {
+  font: 700 26px var(--lr-latin);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: .055em;
+  fill: var(--lr-gold);
+  stroke: #121b29;
+  stroke-width: 2px;
+  paint-order: stroke fill;
+}
+[data-motion="rooms"] [aria-pressed="true"] .lr-ordinal { fill: var(--lr-paper); stroke: #752919; }
+@media (hover: hover) {
+  html:not(.directing, .recording) [data-motion="rooms"] [data-lr-window]:hover .lr-ordinal { fill: white; }
+  html:not(.directing, .recording) [data-motion="rooms"] [data-lr-window]:hover .lr-aura { opacity: .9; }
+}
+
+[data-motion="rooms"] .lr-print {
+  position: relative;
+  grid-area: 3 / 1;
+  width: 93%;
+  padding: .5em 0 0;
+  z-index: 2;
+}
+[data-motion="rooms"] [data-lr-name][hidden] { display: none; }
+[data-motion="rooms"] [data-lr-name] svg {
+  display: block;
+  margin: auto;
+  width: 100%;
+  height: min(22cqw, 108px);
+  overflow: visible;
+  pointer-events: none;
+}
+[data-motion="rooms"] [data-lr-name] text {
+  fill: #172f26;
+  font-family: var(--lr-face);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+[data-motion="rooms"] .lr-hint {
+  color: #ded4bd;
+  font: 400 clamp(12px, 3.3cqw, 15px)/1.4 var(--lr-face);
+  letter-spacing: .05em;
+  text-align: center;
+  margin: .54em 0 0;
+  visibility: hidden;
+}
+html:not(.recording) [data-motion="rooms"][data-lr-mounted] .lr-hint { visibility: visible; }
+
+/* Use the guide's existing line box. Only the revealed text is selectable;
+   the guide still sets the height when it wraps on a narrow page. */
+[data-motion="rooms"] [data-lr-aliases] .lr-hint { position: relative; }
+[data-motion="rooms"] [data-lr-alias] {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  color: var(--lr-gold);
+  font-family: var(--lr-latin), var(--lr-face);
+  font-weight: 500;
+  letter-spacing: .025em;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+[data-motion="rooms"] [data-lr-alias][hidden],
+html:is(.directing, .recording) [data-motion="rooms"] [data-lr-alias] { display: none; }
+html:not(.directing, .recording) [data-motion="rooms"] [data-lr-alias]:not([hidden]) + span {
+  visibility: hidden;
+}
+
+html.moving [data-motion="rooms"] .lr-layout {
+  padding: min(4svh, 42px) 0 0;
+  height: 100svh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+html.moving [data-motion="rooms"] .lr-copy {
+  grid-area: 1 / 1;
+  align-self: center;
+  padding: 0;
+}
+html.moving [data-motion="rooms"] .lr-copy[aria-hidden="true"],
+html.moving [data-motion="rooms"]:not([data-lr-mounted]) .lr-copy:not(:first-child),
+html.moving [data-motion="rooms"]:not([data-lr-mounted]) [data-lr-paper] { visibility: hidden; }
+html.moving [data-motion="rooms"]:not([data-lr-mounted]) [data-lr-window] { --lr-light: 0; }
+html.moving [data-motion="rooms"] .lr-space {
+  height: 100%;
+  min-height: 0;
+  container-type: size;
+}
+html.moving [data-motion="rooms"] .lr-plate { width: min(100%, 89.27cqh); }
+html.moving [data-motion="rooms"]:not([data-lr-mounted]) [data-lr-window="0"] { --lr-light: .5; }
+html.moving [data-motion="rooms"] .lr-print { padding: 0 0 80px; }
+html.moving [data-motion="rooms"] .lr-hint {
+  position: absolute;
+  top: calc(100% - 68px);
+  inset-inline: 68px;
+  margin: 0;
+}
+
+@media (max-height: 690px) {
+  html.moving [data-motion="rooms"] .lr-layout { padding-top: 10px; }
+  html.moving [data-motion="rooms"] .lr-copy div.lr-folio { display: none; }
+  html.moving [data-motion="rooms"] .lr-copy p { font-size: 13px; line-height: 1.35; margin-top: 5px; }
+  html.moving [data-motion="rooms"] [data-lr-name] svg { height: min(18cqw, 9svh); }
+}
+
+/* Short landscape reader: keep the entire left page for the windows. The
+   second column ends above the floating settings; no change to film layouts. */
+@media (min-width: 510px) and (max-height: 420px) and (min-aspect-ratio: 7/5) {
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] {
+    grid-template-columns: 51% 49%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 5px 0;
+  }
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] .lr-space {
+    grid-area: 1 / 1 / 3 / 2;
+  }
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] .lr-copy {
+    grid-area: 1 / 2;
+    width: 94%;
+  }
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] .lr-label { font-size: 20px; }
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] .lr-long .lr-label { font-size: 17px; }
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] .lr-print {
+    grid-area: 2 / 2;
+    padding-bottom: 68px;
+  }
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] .lr-print div.lr-folio { font-size: 13px; }
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] [data-lr-name] svg { height: 14svh; }
+  html.moving:not(.directing, .recording) [data-motion="rooms"] [data-lr-aliases] .lr-hint {
+    position: relative;
+    inset: auto;
+    margin-top: 5px;
+    font-size: 13px;
+  }
+}
+
+/* Static pocket spread. Keep the division-of-work caption beside the name;
+   the roof rises between them while all the wing windows sit below them. */
+@media (min-width: 510px) and (max-height: 420px) and (min-aspect-ratio: 7/5) {
+  html:not(.moving) [data-motion="rooms"] .lr-layout {
+    width: min(100%, 177.77svh);
+    height: 100svh;
+    padding: 0 0 68px;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  html:not(.moving) [data-motion="rooms"] .lr-copy:not([data-lr-copy="1"]),
+  html:not(.moving) [data-motion="rooms"] .lr-copy div.lr-folio { display: none; }
+  html:not(.moving) [data-motion="rooms"] .lr-copy,
+  html:not(.moving) [data-motion="rooms"] .lr-print {
+    grid-area: 1 / 1;
+    place-self: stretch start;
+    width: 37.5%;
+    min-height: 30svh;
+    margin-inline: 2%;
+    padding: 4px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    text-shadow: 0 1px 4px #071127, 0 0 8px #071127;
+  }
+  html:not(.moving) [data-motion="rooms"] .lr-label { font-size: 19px; }
+  html:not(.moving) [data-motion="rooms"] .lr-long .lr-label { font-size: 16px; }
+  html:not(.moving) [data-motion="rooms"] .lr-copy p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  html:not(.moving) [data-motion="rooms"] .lr-print { justify-self: end; }
+  html:not(.moving) [data-motion="rooms"] .lr-print div.lr-folio {
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  html:not(.moving) [data-motion="rooms"] [data-lr-name] svg { height: 14svh; }
+  html:not(.moving) [data-motion="rooms"] .lr-hint {
+    margin-top: 3px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    letter-spacing: .02em;
+  }
+
+  /* In the 1440 × 810 plate, the last button ends at y=688. Lifting the
+     roof by 33% leaves 420.7 drawing units to fit above the settings strip.
+     A taller translated caption therefore scales the whole plate, not its Y axis. */
+  html:not(.moving) [data-motion="rooms"] .lr-space {
+    container-type: size;
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    place-items: start center;
+  }
+  html:not(.moving) [data-motion="rooms"] .lr-plate {
+    --lr-spread: min(100cqw, 160svh, 342cqh);
+    aspect-ratio: 1440 / 810;
+    width: var(--lr-spread);
+    margin-top: calc(-0.33 * var(--lr-spread) * 810 / 1440);
+  }
+  html:not(.moving) [data-motion="rooms"] .lr-engraving.lr-folio { display: block; }
+  html:not(.moving) [data-motion="rooms"] .lr-engraving.lr-leaf { display: none; }
+  html:not(.moving) [data-motion="rooms"] [data-lr-window] {
+    left: var(--folio-x);
+    top: var(--folio-y);
+    width: var(--folio-w);
+    height: var(--folio-h);
+  }
+}
+
+/* On a spread the caption and the sorts flank the pediment, clear of the
+   ridge. Match the SVG plan and the button geometry in the same media rule. */
+@media (min-width: 820px) and (min-aspect-ratio: 11/10) and (min-height: 480px) {
+  [data-motion="rooms"] .lr-layout {
+    width: min(100%, 1650px);
+    padding: 0 0 3em;
+  }
+  html.moving [data-motion="rooms"] .lr-layout {
+    width: min(100%, 177.77svh);
+    height: auto;
+    padding: 0;
+    grid-template-rows: auto;
+  }
+  [data-motion="rooms"] .lr-space,
+  html.moving [data-motion="rooms"] .lr-space {
+    grid-area: 1 / 1;
+    height: auto;
+    container-type: normal;
+  }
+  [data-motion="rooms"] .lr-plate,
+  html.moving [data-motion="rooms"] .lr-plate { width: 100%; aspect-ratio: 1440 / 810; }
+  [data-motion="rooms"] .lr-engraving.lr-folio { display: block; }
+  [data-motion="rooms"] .lr-engraving.lr-leaf { display: none; }
+  [data-motion="rooms"] [data-lr-window] {
+    left: var(--folio-x);
+    top: var(--folio-y);
+    width: var(--folio-w);
+    height: var(--folio-h);
+  }
+  [data-motion="rooms"] .lr-copy:first-child,
+  html.moving [data-motion="rooms"] .lr-copy,
+  [data-motion="rooms"] .lr-print,
+  html.moving [data-motion="rooms"] .lr-print {
+    grid-area: 1 / 1;
+    place-self: start;
+    width: 34%;
+    min-height: 15.5cqw;
+    padding: 1cqw 0 0;
+    margin: 0 0 0 4.4%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+  }
+  [data-motion="rooms"] .lr-print,
+  html.moving [data-motion="rooms"] .lr-print {
+    justify-self: end;
+    margin: 0 4.4% 0 0;
+  }
+  html:not(.moving) [data-motion="rooms"] .lr-copy:not(:first-child) {
+    grid-area: 2 / 1;
+    place-self: start;
+    text-align: left;
+    width: 42%;
+    margin-inline: 4.4%;
+    padding: 0;
+  }
+  html:not(.moving) [data-motion="rooms"] [data-lr-copy="2"]:not(:first-child) { justify-self: end; }
+  [data-motion="rooms"] div.lr-folio { font-size: clamp(13px, 1.28cqw, 26px); }
+  html.moving [data-motion="rooms"] .lr-copy div.lr-folio,
+  [data-motion="rooms"] .lr-copy div.lr-folio { display: flex; justify-content: flex-start; }
+  [data-motion="rooms"] .lr-label { font-size: 3.2cqw; }
+  [data-motion="rooms"] .lr-long .lr-label { font-size: 2.42cqw; }
+  html.moving [data-motion="rooms"] .lr-copy p,
+  [data-motion="rooms"] .lr-copy p {
+    margin: .54em 0 0;
+    font-size: max(14px, 1.32cqw);
+    line-height: 1.47;
+  }
+  [data-motion="rooms"] [data-lr-name] svg,
+  html.moving [data-motion="rooms"] [data-lr-name] svg { height: 8cqw; }
+  [data-motion="rooms"] .lr-hint,
+  html.moving [data-motion="rooms"] .lr-hint {
+    position: static;
+    margin: .55em 0 0;
+    font-size: max(13px, 1.11cqw);
+  }
+  html.moving [data-motion="rooms"] [data-lr-aliases] .lr-hint {
+    position: relative;
+    inset: auto;
+  }
+}

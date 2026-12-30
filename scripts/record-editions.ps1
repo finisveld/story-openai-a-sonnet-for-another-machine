@@ -1,0 +1,43 @@
+# Record the three priority chapters first. Keep all private renders local.
+param(
+    [ValidateRange(1, 12)][int]$Workers = 4,
+    [switch]$ContinueAfterChineseOpening,
+    [switch]$ContinueAfterOpenings
+)
+$ErrorActionPreference='Stop'
+Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
+try {
+    $inputs = @('.renders/sonnet-reader.html','.renders/sonnet-reader-en.html','.renders/preflight.json','src/lib/score.mjs')
+    $sourceHashes = (Get-FileHash -LiteralPath $inputs).Hash -join ','
+    $steps = @(1,4,7,6,2,3,5,8,9,'join')
+    $previous = @()
+    if ($ContinueAfterChineseOpening) { $previous = @('zh') }
+    if ($ContinueAfterOpenings) { $previous = @('zh','en') }
+    foreach ($language in $previous) {
+        $opening = ".renders/cut-$language-sonnet-reader-facing-pages"
+        $record = Get-Content -Raw -LiteralPath "$opening.master.json" | ConvertFrom-Json
+        $review = Get-Content -Raw -LiteralPath '.renders/preflight.json' | ConvertFrom-Json
+        if (!(Test-Path -LiteralPath "$opening.mp4") -or $record.frames -ne ($review.editions.$language.parts[0].frames + 48)) {
+            throw 'Finish the corresponding opening on this timeline first.'
+        }
+    }
+    foreach ($step in $steps) {
+        foreach ($language in 'zh','en') {
+            if ($step -eq 1 -and $language -in $previous) { continue }
+            if (Test-Path -LiteralPath '.renders/pause-after-chapter') {
+                Write-Output 'Paused at the requested chapter boundary.'
+                return
+            }
+            if (((Get-FileHash -LiteralPath $inputs).Hash -join ',') -ne $sourceHashes) {
+                throw 'Reader or score changed during the production run.'
+            }
+            Write-Output "$(Get-Date -Format s) $language $step"
+            node scripts/feature.mjs $language $step $Workers
+            if ($LASTEXITCODE -ne 0) { throw "Stopped during $language $step. Check the previous error." }
+        }
+    }
+    node scripts/screenings.mjs
+    if ($LASTEXITCODE -ne 0) { throw 'Failed to refresh review links' }
+} finally {
+    Pop-Location
+}

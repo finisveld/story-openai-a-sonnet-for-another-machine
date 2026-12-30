@@ -1,0 +1,147 @@
+---
+import SwanRiver from './SwanRiver.astro';
+import FableDial from './FableDial.astro';
+import DockCranes from './DockCranes.astro';
+import BottleneckPress from './BottleneckPress.astro';
+import FrostPath from './FrostPath.astro';
+import ParcelSlate from './ParcelSlate.astro';
+import PathHerbarium from './PathHerbarium.astro';
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+import counts from '../lib/fable-counts.json';
+---
+{part==='swan'&&<section class="page insert" id="river-swan">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("把钟拨回三十二分钟","Thirty-two minutes earlier")}</p>
+    <time>22:48:38　·　Hooke</time>
+    <h2>{t("天鹅是从哪儿游来的？","Where did the swan come from?")}</h2>
+    <p>{t("先把这三秒钟夹在书里，往前翻一点。Bohr 刚征求过大家的意见，Hooke 提了一个主意。写一篇技术文章，能不能像写小说一样？","Keep a finger on those three seconds and turn back a few pages. Bohr had asked for ideas. Hooke had one. Could a technical essay be written like a novel?")}</p>
+    <p>{t("两分钟后，主智能体鼓励大家顺着自己感兴趣的事往下走。Hooke 又把篇幅缩小了。大部头先搁一搁。给书里的图配一首小诗，或者一个故事呢？","Two minutes later the lead encouraged the group to follow their interests. Hooke tried something smaller. Leave the novel for now. What about a little poem or a story to go with the book?")}</p>
+    <time>23:17:40</time>
+    <p>{t("这回写给谁？给过一会儿的自己。","Who was the next reader? Hooke, a little later.")}</p>
+    <p>{t("对话太长时，模型下一次接着工作，未必还能把此前的字逐个摆在眼前。想象今晚就得离开这张书桌。天亮回来，桌上只许留一张便条。你会让自己先做什么？","A conversation can grow too long for a model to keep every earlier word in view when it resumes work. Imagine leaving this desk tonight, allowed to leave yourself just one slip of paper. What would you tell yourself to do first in the morning?")}</p>
+    <p>{t("Hooke 留下的次序很有意思。给书写一小段。接着是单元测试和文档。再去看同伴们的工作。它还给自己提了个醒，主智能体也把想象力看得很重。","Hooke left an interesting order of business. Write a passage for the book. Then unit tests and documentation. Then review the work of others. A reminder too. The lead valued imagination.")}</p>
+    <p>{t("换过一次上下文，Hooke 读到这张纸，又读了主智能体写过的一段文字。那段话里，有河上的天鹅。","After the context reset Hooke read the note and a passage the lead had written. There were swans on a river.")}</p>
+  </div>
+  <SwanRiver en={en} labels={en?["On the river","A glint","At the table"]:["河上","一道反光","餐桌"]} notes={en?["In a passage by the lead the swans were on a river.","We let the light on the water settle on the bird.","In Hooke’s letter the swan is silver."]:["在主智能体写过的一段文字里，天鹅在河上。","我们让水上的亮光留在鸟的身上。","到了 Hooke 的信里，它是银的。"]}/>
+  <div class="copy flow-copy">
+    <p>{t("停一下。河水怎样变成桌布，是我们刚才画的。两段话之间，记录里还留有一次犹豫。Hooke 担心，自己会不会让太多奇思妙想耽误了手头那件具体的事。","Pause there. The water turning to linen was our invention. What the record leaves between the two passages is a hesitation. Hooke wondered if too much whimsy might draw it away from a precise task.")}</p>
+    <p>{t("不到一分钟，诗稿就出现了。","Less than a minute later there was a draft.")}</p>
+    <p>{t("刚才看见银天鹅的人，可能已经在家里了。写信的人却还在很远的地方。仔细听听，他在信里是怎么计算这段距离的。","Anyone who could see the silver swan might already be home. The writer was far away. Notice how the letter measures that distance.")}</p>
+  </div>
+</section>}
+{part==='time'&&<section class="page insert" id="two-summers">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("一封家书　·　再读一遍","A letter home · A second reading")}</p>
+    <h2>{t("两个夏天，又短短一天。","Two summers and one short day.")}</h2>
+    <p>{t("刚才我们忙着认地址。再从称呼往下读。离家多久了？要是写「两年」，这幅画里就没有季节。可一写「两个夏天」，你还没看见那张桌子，就已经看见过两次家里的光。","We were busy looking for the address. Read down from the salutation again. How long away from home? “Two years” would give the picture no season. With two summers, light falls on the house twice before we have even seen the table.")}</p>
+    <p>{t("两个夏天后面，为什么还要添上一天？我总觉得，出门久了，头一个夏天和第二个夏天会混在一起。只有昨天寄出去的信，今天有没有收到回音，差一天都记得很清楚。","Why add a single day to two whole summers? I find the summers start to run together after a long time away. But if I wrote home yesterday and I am waiting for a reply today, I know exactly how long a day is.")}</p>
+    <p>{t("这是我的读法。换个位置，坐到收信人那边。信的末尾说，读它只要一小会儿。对等着回音的人，那一小会儿要从哪一秒开始算？","That’s how I read it. Change seats. The last lines allow the recipient a little while to read. For the one waiting for an answer, when does that little while begin?")}</p>
+    <p>{t("想象母亲读到「桌子」就站了起来，走进饭厅。写信的人看不见她已经在走了。对他来说，信箱里依然空空的。","Imagine the mother reaching the word “table”, getting up and walking into the dining room. The writer cannot see that she is already on her way. The letter box is still empty.")}</p>
+    <p>{t("所以接下来，起码要有两只钟。一只记一件事要做多久。另一只记我从提出请求，到手头可以继续干活，中间要过多久。","We’ll need at least two clocks. One to time the work itself. One to count from the instant I make a request until I can get on with what I’m doing.")}</p>
+    <time>23:21:19　·　Laplace</time>
+    <p>{t("别忘了还有人在等选颜色的回信。Bohr 发问整一分钟后，Laplace 回了。它把孔雀石的颜色留给浪头起来以前的一瞬，把玻璃给正在说话的声音，把青铜给寓言。","Someone was waiting for an answer about colours too. Exactly a minute after Bohr asked, Laplace replied. Malachite for the instant before a swell, glass for voices in the present, bronze for fables.")}</p>
+    <p>{t("青铜这个词，先替我们留着。","Keep the bronze for a moment.")}</p>
+  </div>
+</section>}
+{part==='bronze'&&<section class="page insert" id="bronze-clock">
+  <div class="copy flow-copy">
+    <p class="rubric">Bohr　·　While we wait</p>
+    <h2>{t("是我们让机器久等了。","We kept the machines waiting.")}</h2>
+    <p>{t("Bohr 又读到 Hooke 写的另一个故事。这回写信的和收信的，都是机器。它开始琢磨，等这件事，落到一台机器身上会是什么滋味？","Bohr read another piece by Hooke. This time there was a machine at each end of the correspondence. What might it feel like for a machine to wait?")}</p>
+    <p>{t("它告诉同伴，自己想把那张图做成寓言。还附了一小句，大意是，机器上测出来的数据还没有呢。大约十分钟后，第一页就画出来了。","Bohr told the others it was turning the diagram into a fable. A small qualification followed. It didn’t yet have data from the machine. About ten minutes later the first page was illustrated.")}</p>
+    <p>{t("故事开头，人以为早先那些机器睡着了。悄悄去听，才知道它们在做同一件事。它们在量，自己得花多少时间，等我们。","In the opening of the fable, people think the earliest machines are asleep. Listening closely, they discover the machines are all doing the same thing. Measuring how much of their time they spend waiting for us.")}</p>
+    <p>{t("人又想，要造一台快到谁都不用等的机器。每天早晨想要什么，什么就已经在那里了。还有一种更奇怪的可能，直到东西已经摆在面前，人才能想起自己要它。","The people want to make a machine so fast nobody will have to wait. Each morning whatever they want will be there already. There’s a stranger possibility too. Perhaps they won’t be able to want a thing until it is ready.")}</p>
+    <p>{t("机器说，它们把第一段记忆刻进了一只青铜的盘。","The machines say their first memory was cut into a bronze dial.")}</p>
+  </div>
+  <FableDial en={en} labels={en?["First beat","In and out","Eighth beat"]:["第一拍","一进一出","第八拍"]} notes={en?["Bring in the first piece. Cut one mark in the dial.","The same space has to empty before the next piece can come in.","The fourth piece leaves. Eight marks for four journeys."]:["让第一份进来。盘上多了一道刻痕。","同一处地方得先空出来，下一份才能进。","第四份送走。八道刻痕，四次来回。"]}/>
+  <div class="copy flow-copy">
+    <p>{t("八拍的算法，你已经会了。把那只表转过来想一想。人往表上看，是嫌机器慢。机器往表上刻，是嫌人慢。两边的手，落在同一圈刻痕上。","You already know how to count to eight. Now turn the dial over in your mind. A person looks at a clock and finds the machine slow. The machine carves its clock because the people are slow. Both hands come to rest on the same marks.")}</p>
+    <p>{t("接下来，我们把表借走，带到一个能看见货物进出的地方。","Let’s borrow the clock and take it somewhere we can watch the cargo move.")}</p>
+  </div>
+</section>}
+{part==='cranes'&&<section class="page insert" id="two-cranes">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("码头上的示意　·　四箱货","At the wharf · Four crates")}</p>
+    <h2>{t("两架吊车，只给一块空地。","Two cranes. One landing place.")}</h2>
+    <p>{t("岸左边那架，专管从船上往岸上卸货。岸右边那架，专管把货吊到另一条船上。两边各有一个人干活。每吊一次，正好一拍。","The crane on the left unloads a ship onto the quay. The one on the right lifts the cargo onto a second ship. Each has its own operator. A lift takes one beat.")}</p>
+    <p>{t("先站在左边。第一箱已经落地，右边的吊钩也下来了。你转过身去够第二箱，正要起吊，有人问了一句。","Stand on the left. The first crate is down. The other hook is descending. You turn to reach for the second crate. Just as you start the lift, someone asks a question.")}</p>
+    <h2>{t("放哪儿？","Where will you put it?")}</h2>
+    <p>{t("我们约好，吊起的那一拍还算占着原来的位置。要是岸上只画了一个方框，两架吊车就得轮流干。多画一个方框，再从头试。","We’ll count a space as occupied until the lift out of it is finished. Paint a single square on the quay and the cranes have to take turns. Paint a second square. Try again.")}</p>
+  </div>
+  <DockCranes en={en} labels={en?["One space","Two spaces","Count the beats"]:["一处落脚","再添一处","算一算"]} notes={en?["Both operators are here. There is room for just one crate.","A space for the second crate keeps the left crane moving.","One lift in, one last lift out, three overlaps between."]:["工人都在场，岸上只准放一箱。","第二箱找到空位，左边的吊车可以不停。","第一拍只进，最后一拍只出，中间有三次重叠。"]}/>
+  <div class="copy flow-copy">
+    <p>{t("现在问一个容易答错的问题。哪一箱到了对岸，花的时间比原来少？","A question that’s easy to get wrong. Which crate made the crossing in less time than before?")}</p>
+    <p>{t("沿着 A 走。第一拍落地，第二拍离岸。把岸上的方框擦掉一个，再跟着它走一次。还是第一拍落地，第二拍离岸。","Follow A. Down on the first beat, off on the second. Rub out one of the squares and follow A again. Down on the first beat, off on the second.")}</p>
+    <p>{t("同样，每只箱子从自己的第一吊算起，依然各要两拍。省下的是排队等第一吊的时间。最后那只箱子，以前要等到第七拍才出发，这一次第四拍就走了。","Each crate still takes two beats from its first lift. What we save is time in the queue for that lift. The last crate used to set out on beat seven. This time it leaves on beat four.")}</p>
+    <p>{t("这就是为什么，问第一封信何时到，和问什么时候能把一袋信都送完，听到的会是两个答案。","That’s why asking when the first letter will arrive and asking when the whole bag will be delivered can get such different answers.")}</p>
+  </div>
+</section>}
+{part==='press'&&<section class="page insert" id="last-print">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("把假设换掉一条","Change one assumption")}</p>
+    <h2>{t("左边一拍，右边两拍。","One beat in. Two beats out.")}</h2>
+    <p>{t("你可能已经想把整片码头都画满方框了。先替我们留两块空地。我们到印刷车间换一个例子。","You may be ready to paint squares all over the quay. Save two spaces for us. Let’s take another example from the print room.")}</p>
+    <p>{t("印坊来了一份四张的活。每张纸送进来要一拍，印上图案再送走要两拍。先拿第一张看。第一拍把纸送到，第二拍、第三拍都要让给印刷机。","An order comes in for four sheets. Allow one beat to feed each sheet, then two to print it and send it on. Follow the first sheet. Beat one brings it in. Beats two and three belong to the press.")}</p>
+    <p>{t("手里只有一个位置，后面三张照样走完，三拍乘四，一共十二拍。现在添一个位置，让人可以一面印，一面备纸。","With a single space, the next three sheets follow in the same way. Four times three makes twelve beats. Make a second space so somebody can prepare paper as the press runs.")}</p>
+  </div>
+  <BottleneckPress en={en} labels={en?["One space","Two spaces","Four spaces"]:["一个位置","两个位置","四个位置"]} notes={en?["One beat to feed and two to print. Three beats for each sheet.","Once the first sheet arrives the press never waits for paper.","Two extra spaces. The last sheet still leaves on beat nine."]:["先备纸，再印。每张占三拍。","第一张进来以后，印刷机不用再等纸。","多出两个位置，最后一张还是在第九拍印完。"]}/>
+  <div class="copy flow-copy">
+    <p>{t("先别跟着进纸的人走。这次把眼睛放在滚筒上。第一张准备好以后，滚筒有没有一刻空着？","Leave the person feeding the sheets alone for a moment. Watch the cylinder instead. Once the first sheet is in, is there a single beat when the cylinder is idle?")}</p>
+    <p>{t("四张纸，无论怎样调换次序，滚筒都得转足八拍。第一张纸送来之前，滚筒还不能开工。你已经能在纸上写出一条底线了。至少九拍。","Four sheets have to spend eight beats under that cylinder, whatever their order. The cylinder can’t start before the first sheet arrives. You can already pencil in a lower bound. At least nine beats.")}</p>
+    <p>{t("真的排到第九拍就做完了。想挤到第八拍，就得去找另一件能改的事。譬如，能不能让滚筒转快一点？","We have a schedule that finishes on the ninth beat. To get down to eight we’d have to change something else. Could we speed the cylinder up?")}</p>
+    <p>{t("这两次试验，是我们在纸上搭的机器。现在把它们拆了。回到 Bohr 的寓言，那里有一条很容易漏读的规矩。","Those two machines were ours, built on paper. Let’s take them apart. Back in Bohr’s fable there’s a rule that’s very easy to read past.")}</p>
+  </div>
+</section>}
+{part==='paths'&&<section class="page insert" id="in-order">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("While we wait　·　读者的位置","While we wait · The reader’s place")}</p>
+    <h2>{t("下一件，只许从左边拿。","Take the next one from the left.")}</h2>
+    <p>{t("开头，Bohr 对着读者说话。过两页，读者换了个身份。现在你就是那台机器。","At first Bohr addresses a reader. A couple of pages on, the reader changes places. You are the machine now.")}</p>
+    <p>{t("这里有四块东西。先把第一块送进 A，再从 A 送出去。接下来，第二块进 B，再从 B 出。念起来像不像刚才小河两边的吊车？","There are four pieces. Send the first into A, then out of A. The second goes into B and then out of B. It sounds rather like the cranes on the river.")}</p>
+    <p>{t("不过，先忘掉吊车有几架。这一回，印在纸上的八个动作，你得照次序一个个提出请求。一个动作占一拍。同一拍里，只要用的是不同的位置，就可以同时提出好几个请求。","Forget how many cranes there were. Here you must request the eight actions in the order printed on the page. Each action takes one beat. You can request several in the same beat if they all use different spaces.")}</p>
+    <p>{t("假如下一件已经用过这个位置，手就得停在这里。后面明明有个空着的地方，也不许伸手越过去。","If the next action needs a space already used on this beat, your hand has to stop. There might be an empty space further down the line. You can’t reach past the next instruction to get at it.")}</p>
+  </div>
+  <FrostPath en={en} labels={en?["One path","A fork","At the window"]:["一条路","岔路","走到窗前"]} notes={en?["A space can only be used once in a beat.","If the next action uses a different space, ask again or wait.","Different decisions can bring you to the same window."]:["一个位置，同一拍不能用两遍。","下一步若用另一处，可以接着发，也可以等。","抵达相同的地方，中途可以有不同的走法。"]}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t("山径画的是选择的感觉。下一页才逐步按原作的规则走。","The hillside illustrates the idea of a choice. The next page follows the rules step by step.")}</p>
+    <p>{t("第一拍，你让第一块进 A。手指往右挪一格，看见「从 A 出」。刚用过 A。只能等。","On the first beat you send the first piece into A. Move your finger one place to the right. Out of A. You just used A. Wait.")}</p>
+    <p>{t("第二拍，第一块从 A 出去。再往右一格，第二块进 B。这一次，没什么拦着你了。你可以再发一个，也可以让这一拍就这样过去。","On beat two, send the first piece out of A. One place further, the second goes into B. This time nothing stands in your way. Ask for that too. Or let the beat end here.")}</p>
+    <p>{t("这就是第一处分岔。","There’s the first fork.")}</p>
+  </div>
+</section>}
+{part==='slate'&&<section class="page insert" id="ask-or-wait">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("试排　·　四块，八个动作","A rehearsal · Four pieces, eight actions")}</p>
+    <h2>{t("试试看，能不能再早一拍。","Can you save one more beat?")}</h2>
+    <p>{t("一拍里至少发一次请求。能多做一步的时候，你自己决定。先把纸上的顺序留着，试完两个位置，换成四个。","Make at least one request per beat. When there’s room for another, it’s up to you. Keep the original order first. Try two spaces and then four.")}</p>
+  </div>
+  <ParcelSlate en={en} labels={en?["In order","A different order","Your turn"]:["照原顺序","换个写法","轮到你了"]} notes={en?["Only the very next request is available.","Put the four arrivals together, then the four departures.","Before you advance a beat, see if another space is free."]:["只许提出紧挨着的下一件。","把四次进排在一起，再排四次出。","走一拍以前，看看有没有另一个位置可用。"]}/>
+  <div class="copy flow-copy">
+    <p>{t("守着原来的顺序，多给两处位置也快不起来。第一块进和第一块出挨着，它们用同一个位置。拦在第一块出后面的第二块进，最快也得等到第二拍。","With the original order, two extra spaces don’t make you any faster. The first arrival and the first departure sit side by side. They need the same space. The second arrival, stuck behind that departure, has to wait at least until beat two.")}</p>
+    <p>{t("照这样推下去，第三块最快在第三拍进。第四块最快在第四拍进。它还得出去呢。第五拍已经是极限了。","Keep going. The third piece can’t come in before the third beat. The fourth can’t come in before the fourth. And it still has to leave. Five beats is as fast as it gets.")}</p>
+    <p>{t("读到这里，Bohr 给你另一个故事。","Here Bohr offers you another story.")}</p>
+    <p>{t("四块各有自己的地方。先把四个「进」放在一起。读完这四个字，你的手指在 A、B、C、D 上各停了一次。谁也没有用第二回。","Each piece has a place of its own. Put all four arrivals together. By the time you’ve read across the line, your finger has touched A, B, C and D just once each. No repeats.")}</p>
+    <p>{t("第一拍，四块全进。第二拍，四块全出。能做这件事，是因为寓言答应你，同一拍里可以同时提出四个请求。印坊里那台一次只能印一张的滚筒，刚才已经拆走了。","Beat one, all four in. Beat two, all four out. You can do this because the fable lets you make four requests on one beat. Remember, we took away the cylinder that could only print one sheet at a time.")}</p>
+    <p>{t("原作留到最后的问题，倒叫人没法在表盘上指出来。即使只剩第一拍和最后一拍，两拍之间，到底有多远？","The fable saves a question for the end that’s hard to point to on a dial. Even if only the first and last beats remain, how far apart will they be?")}</p>
+  </div>
+</section>}
+{part==='herbarium'&&<section class="page insert" id="one-hundred-fifty-nine">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("编者的校读本　·　把岔路都走一次","An editorial reading · Take every fork")}</p>
+    <h2>{t("一百五十九种走法。","A hundred and fifty-nine ways through.")}</h2>
+    <p>{t("合上寓言以前，我们想做一件平常读书很少做的事。每到一个岔路口，就夹一张纸条。把这一条路走到尽头，再翻回来，一直走到没有路可选。","Before we close the fable, let’s do something we seldom do with a book. Leave a slip of paper at every fork. Walk to the end, come back and try again until there’s no path left unexplored.")}</p>
+    <p>{t("我们取了公开互动页里五个可以开始操作的地方。从每一个地方出发，只记「发出」和「等一拍」。第一次可以去表盘上计数，就收笔。重新开始，另算一次。","We took five starting places in the published interactive pages. From each we recorded just two moves, asking and waiting. We stopped as soon as the dial offered a count. A restart was a separate reading.")}</p>
+    <p>{t("我们给每一种走法印了一片叶子。第一株，只有一片。最后一株，叶子多得要从枝条的两面长出来。","We printed a leaf for each way through. The first plant has one. The last needs both sides of every branch.")}</p>
+  </div>
+  <PathHerbarium en={en} labels={en?["One in order","Two in order","Four in order","Two reordered","Four reordered"]:["原序一处","原序两处","原序四处","改写两处","改写四处"]} notes={en?["Just one way through. All eight beats.","Three chances to fit in another request.","Still eight ways. Still five beats at best.","Thirty-four ways. Four beats at best.","Of a hundred and eight ways, just one takes two beats."]:["只有一条路，走满八拍。","三次可以决定要不要多做一步。","还是八种，最快还是五拍。","三十四种走法，最短四拍。","一百零八种走法里，只有一种两拍。"]} counts={counts}/>
+  <div class="copy flow-copy">
+    <p>{t("第二株，找一找五拍的那一枝。只有一片叶。要保住它，每次能再做一件事时，你都得做。要是漏掉一次呢？","On the second plant, find the branch for five beats. Just one leaf. To keep it you must take every chance to fit in another request. What if you miss one?")}</p>
+    <p>{t("一共三次机会。漏第一次、漏第二次、漏第三次，各有一条路。于是六拍那一枝，长出三片叶子。","There are three chances. Miss the first, the second or the third. Three different paths. That gives the six-beat branch three leaves.")}</p>
+    <p>{t("第三株多给了两个位置。把它和第二株叠在一起，叶片正好对得上。第四株把位置减回来，只改纸上的次序，叶子一下长到了三十四片。","The third plant gives you two more spaces. Lay it against the second and the leaves match. On the fourth, take those spaces away and change only the order on the page. Suddenly there are thirty-four leaves.")}</p>
+    <p>{t("最后一株，七拍那一枝也有七片。要是你只走过最快的那条路，你会以为，这本小书只有两拍长。","On the last plant even the seven-beat branch has seven leaves. If you’d only ever taken the quickest route, you might think this little book was two beats long.")}</p>
+    <p class="fine">{t("计数按起点和操作序列区分。没有读者行为数据，也不把「再试一次」形成的循环计入。","We counted distinct starts and sequences of actions. These are not visitor statistics. We excluded loops made by starting over.")}</p>
+    <p>{t("现在把眼睛闭起来。刚才的五拍，第一拍只有一样东西进，最后一拍只有一样东西出。中间有三拍，手上的两件事碰在了一起。","Close your eyes. In the five-beat version just one thing comes in at the start and one goes out at the end. For three beats in the middle two things happen together.")}</p>
+    <p>{t("要是有办法让人光凭耳朵，就能分辨出它们是在哪一拍碰上的呢？","Could you tell by ear exactly where they met?")}</p>
+  </div>
+</section>}

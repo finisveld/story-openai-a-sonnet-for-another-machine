@@ -1,0 +1,142 @@
+---
+interface Props {
+  en:boolean;
+  labels:string[];
+  notes:string[];
+}
+const { en, labels, notes }=Astro.props;
+const range=(n:number)=>Array.from({length:n},(_,i)=>i);
+const bays=[910,1018,1126];
+---
+<div class="class-trip" data-motion="teahouse" data-travel="32000" lang={en ? 'en' : 'zh'}>
+  <figure class="class-stage">
+    <div class="tw-plate silk-tea">
+      <svg viewBox="0 0 1200 600" aria-hidden="true" fill="#403b31" stroke-linecap="round" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="teacup-shade" x2="1" y2=".07">
+            <stop stop-color="#56716a"/><stop offset=".17" stop-color="#879e8e"/><stop offset=".44" stop-color="#d7debc"/>
+            <stop offset=".71" stop-color="#c4c9a4"/><stop offset=".93" stop-color="#809889"/><stop offset="1" stop-color="#566d61"/>
+          </linearGradient>
+          <linearGradient id="tea-grain" x2=".18" y2="1">
+            <stop stop-color="#c59763"/><stop offset=".58" stop-color="#d4ad79"/><stop offset="1" stop-color="#b18556"/>
+          </linearGradient>
+          <linearGradient id="tea-cloud" x2=".05" y2="1">
+            <stop stop-color="#fff9df" stop-opacity="0"/><stop offset=".64" stop-color="#fff9df" stop-opacity=".78"/>
+            <stop offset="1" stop-color="#fffced" stop-opacity=".33"/>
+          </linearGradient>
+          <pattern id="tea-lattice" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M0 0H30V30H0ZM15 0V30M0 15H30M6 15L15 6L24 15L15 24Z" fill="none" stroke="#452f21" stroke-width="1.5"/>
+          </pattern>
+          <g id="tea-blossom">
+            {range(5).map(i=><path transform={`rotate(${72*i})`} d="M0 0C-9 -4 -8 -12 -3 -10Q0 -13 3 -10C8 -12 9 -4 0 0" fill="#fff2d2" stroke="#8d593e" stroke-width=".46"/>)}
+            <circle r="2" fill="#c08536"/>
+            {range(11).map(i=><circle transform={`rotate(${32.7*i})`} cy="-3" r=".5" fill="#7e4a32"/>)}
+          </g>
+          <g id="tea-bowl">
+            <ellipse rx="54" ry="10" cx="1" cy="30" fill="#49291f" opacity=".25"/>
+            <ellipse cy="26" rx="48" ry="10" fill="#acb49a" stroke="#383d2d" stroke-width=".7"/>
+            <ellipse cy="24" rx="48" ry="10" fill="#d9d4af" stroke="#5d5a42" stroke-width=".64"/>
+            <ellipse cy="24" rx="38" ry="7.5" fill="#a4b298" stroke="#61694e" stroke-width=".4"/>
+            <path d="M-17 20V26Q0 30 17 26V20Z" fill="url(#teacup-shade)" stroke="#43452f" stroke-width=".6"/>
+            <path d="M-42 -12Q-36 13 -16 22Q0 25 16 22Q36 13 42 -12Z" fill="url(#teacup-shade)" stroke="#414636" stroke-width=".74"/>
+            {range(13).map(i=><path d={`M${(i-6)*6.1} -9 Q${(i-6)*5} 7 ${(i-6)*2.3} 20`} fill="none" stroke="#34544b" opacity=".37" stroke-width=".38"/>)}
+            <path d="M-39 -3Q0 11 39 -3M-30 9Q0 18 30 9M-27 13Q0 20 27 13" fill="none" stroke="#476458" stroke-width=".61"/>
+            <ellipse cy="-12" rx="42" ry="9" fill="#e2dcc1" stroke="#515441" stroke-width=".72"/>
+            <ellipse cy="-11" rx="39.6" ry="7.6" fill="#698473" stroke="#958462" stroke-width=".45"/>
+            <ellipse cy="-9.5" rx="38" ry="5.6" fill="#a4682e" stroke="#755029" stroke-width=".52"/>
+            <path d="M-33-10Q-18-15 11-13Q-19-12-33-10Z" fill="#edd58e"/>
+            <path d="M-15-9q4-2 11-1m12 4q7 1 18-2" fill="none" stroke="#ebc889" stroke-width=".6"/>
+          </g>
+          <g id="tea-vapour" fill="url(#tea-cloud)">
+            <path d="M0 0C-12-25 19-27 0-51S-6-82 11-97Q-3-75 6-60C34-22-9-22 0 0"/>
+            <path d="M7-4C3-28 28-31 16-54C34-32 9-27 7-4" opacity=".72"/>
+          </g>
+          <g id="tea-lantern">
+            <path d="M0-65V57" stroke="#573228" stroke-width="1.7"/>
+            <ellipse rx="23" ry="31" fill="#b4462c" stroke="#792e23" stroke-width="1.9"/>
+            {range(6).map(i=><path d={`M${(i-2.5)*2} -30Q${(i-2.5)*16} 0 ${(i-2.5)*2} 30`} stroke="#ecaf73" stroke-width=".74" fill="none"/>)}
+            <path d="M-11 -32H11M-11 32H11" stroke="#493226" stroke-width="5"/>
+            <path d="M0 43L-5 68H5Z" fill="#91392b"/>
+          </g>
+        </defs>
+        <g data-tw="fit" transform="translate(600 300)">
+          <g data-tw="lens" transform="scale(3.62) translate(-480 -366)">
+            <g data-tw="sky" fill="#f8efd8" opacity=".12">
+              <path d="M-540 368Q11 246 846 286Q498 293 257 351Q500 342 859 370Q138 353-540 506Z"/>
+            </g>
+            <g data-tw="roofs">
+              <path d="M811 464V192H1634V546Z" fill="#b88762" stroke="#3d372c" stroke-width="7"/>
+              <path d="M774 148Q1002 193 1250 58L1620 104V193Q1150 185 805 212Z" fill="#334942" stroke="#392f24" stroke-width="5"/>
+              {range(37).map(i=><path d={`M${806+i*13} ${163-i*i*.044}L${815+i*13} ${204-i*.5}`} stroke="#8e9475" stroke-width="4"/>)}
+              {bays.map((x,i)=><g transform={`translate(${x} 238)`}>
+                <rect x="-49" y="-20" width="97" height="195" fill="#433c2f"/>
+                <rect x="-42" width="84" height="161" fill="#69706a"/>
+                <g data-tw={`light${i}`}><rect x="-42" width="84" height="161" fill="#f1c875"/></g>
+                <rect x="-42" width="84" height="161" fill="url(#tea-lattice)"/>
+                <path d="M-49 173H46" stroke="#88452d" stroke-width="11"/>
+              </g>)}
+              <path d="M606 569L1236 425 1694 453 1545 933H596" fill="#a89973" stroke="#574931" stroke-width="2"/>
+              {range(21).map(i=><path d={`M${625+i*28} ${567-i*6}l${i*26-161} 280`} fill="none" stroke="#65553e" stroke-width="1.25"/>)}
+            </g>
+            <g data-tw="walker" transform="translate(894 493)">
+              <path data-tw="boot" d="M-13 -1H3L13 38Q24 46 12 46L2 40Z"/>
+              <path d="M-4 0L-3 30Q-26 34-20 39L7 39 12 13Z"/>
+              <path d="M-38 10Q-17 -46-12 -54Q-6 -68 9-51Q23-35 27 16Q8 20 -38 10" fill="#4d6052" stroke="#363b2d" stroke-width="2"/>
+              <path d="M-14-48Q-18-24-53-34L-50-15Q-15-8 -4-31" fill="#688271" stroke="#33372c" stroke-width="2"/>
+              <circle cy="-63" r="10" fill="#9e7954"/>
+              <path d="M-25 -67L3 -80 27 -62Z" fill="#876334" stroke="#463627"/>
+              <g transform="translate(-52 -33) scale(.44)"><g data-tw="lamp"><use href="#tea-lantern" y="65"/></g></g>
+            </g>
+            <path d="M-600 -200H-27V770H-600Z" fill="#8d7859"/>
+            <g stroke="#4d3a2b" stroke-width="4">
+              <path d="M-20 147H317V564H-20Z" fill="#ccb78f"/>
+              <path d="M-32 169Q136 213 329 167L262 67H38Z" fill="#3b5248"/>
+              <path d="M9 204H222V504H9Z" fill="#8b5636"/>
+              <path d="M24 225H207V489H24Z" fill="url(#tea-lattice)"/>
+              <path d="M141 205V497M19 354H212" fill="none"/>
+              <path d="M306-200V582H340V-200M720-200V670H752V-200" fill="#854b36"/>
+              <path d="M326 160H735V185H326Z" fill="#82513a"/>
+            </g>
+            <use href="#tea-lantern" transform="translate(272 252) scale(1.3)"/>
+            <path d="M279 338H649L723 462H229Z" fill="url(#tea-grain)" stroke="#62482f" stroke-width="2"/>
+            <path d="M229 462H723V478H229ZM239 478H264V597H239ZM686 478H710V597H686Z" fill="#624632" stroke="#422c1f" stroke-width="2"/>
+            {range(26).map(i=><path d={`M${280-i*1.8} ${338+i*4.8}q82 ${i%5-1} ${360+i*4.5} 0`} fill="none" stroke="#755336" stroke-width=".43" opacity=".58"/>)}
+            <path d="M333 344H603L651 447H306Z" fill="#d8c499" stroke="#896e44" stroke-width="1"/>
+            {range(30).map(i=><path d={`M${334-i*.88} ${347+i*3.3}h${269+i*2.47}`} stroke="#92724a" stroke-width=".3" opacity=".56"/>)}
+            <use href="#tea-bowl" transform="translate(430 381)"/>
+            <use href="#tea-bowl" transform="translate(537 392) scale(1.06)"/>
+            <g transform="translate(429 373)"><g data-tw="curl"><use href="#tea-vapour"/></g></g>
+            <g transform="translate(536 380)"><g data-tw="plume"><use href="#tea-vapour"/></g></g>
+            <g data-tw="bough">
+              <path d="M145 159C271 204 224 237 382 242Q456 247 523 290Q426 229 377 230C285 231 263 181 145 159Z" fill="#533c29"/>
+              <path d="M363 237Q399 213 432 216M389 237L412 265M444 251L461 235" fill="none" stroke="#59422a" stroke-width="2.2"/>
+              {[[298,217],[315,233],[373,231],[403,218],[422,217],[415,263],[451,249],[467,239],[499,275]].map(([x,y],i)=>
+                <use href="#tea-blossom" transform={`translate(${x} ${y}) rotate(${i*37}) scale(${i%2?.86:1.24})`}/>)}
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <figcaption class="tw-caption">
+      <div class="tw-script">
+        {labels.map((label, i) => (
+          <div data-tw-caption hidden={i !== 1}>
+            <div class="tw-name"><strong>{label}</strong></div>
+            <p>{notes[i]}</p>
+          </div>
+        ))}
+      </div>
+      <div class="tw-signs">
+        {labels.map((label, i) => (
+          <button type="button" data-tw-choice aria-label={label} title={label} aria-pressed={i===1?'true':'false'} disabled>
+            <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round">
+              {i===0&&<path d="M4 17Q14 19 22 7Q30 19 40 17L36 21H8ZM11 21V35H33V21M16 35V24H28V35M7 35H37M22 24V35"/>}
+              {i===1&&<path d="M3 21H20Q17 34 11 32Q6 31 3 21ZM23 21H40Q37 34 31 32Q26 31 23 21ZM12 8C19 13 6 14 11 18M31 10C26 14 34 15 30 18"/>}
+              {i===2&&<path d="M6 8H38V36H6ZM6 14H38M6 30H38M16 9V36M28 9V36M16 22L22 15 28 22 22 29Z"/>}
+            </svg>
+          </button>
+        ))}
+      </div>
+    </figcaption>
+  </figure>
+</div>

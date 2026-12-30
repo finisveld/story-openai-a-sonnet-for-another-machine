@@ -1,0 +1,384 @@
+/* The host owns travel, centring and stickiness. All dimensions here belong
+   to the printed spread or to the type case inside it. */
+.class-trip[data-motion="slate"] {
+  --ps-ink: #172f26;
+  --ps-seal: #ad4026;
+  --ps-paper: #f8f5ea;
+  --ps-book: var(--song, 'Songti SC', 'Noto Serif CJK SC', serif);
+  --ps-num: var(--roman, 'Baskerville', 'Times New Roman', serif);
+  color: var(--ps-ink);
+  background-color: var(--ps-paper);
+  background-image: var(--fibre, none);
+}
+
+.class-trip[data-motion="slate"][lang="en"] {
+  --ps-book: var(--ps-num);
+}
+
+.class-trip[data-motion="slate"] > .class-stage {
+  margin: 0;
+  color: inherit;
+  text-align: start;
+}
+
+[data-motion="slate"] .ps-sheet {
+  --u: min(1vw, 1.78svh, 18px);
+  --type: var(--u);
+  --setting: calc(4.25 * var(--u));
+  --line: calc(5.6 * var(--u));
+  --key: calc(4.5 * var(--u));
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 32fr) minmax(0, 64fr);
+  grid-template-rows: 1fr auto;
+  column-gap: 4%;
+  width: calc(94 * var(--u));
+  max-width: 100%;
+  margin: 0 auto;
+  padding-block: min(3svh, 2vw);
+  align-items: center;
+  font-family: var(--ps-book);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: normal;
+  line-height: 1;
+  isolation: isolate;
+}
+
+[data-motion="slate"] .ps-caption {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: calc(2.15 * var(--u));
+  min-width: 0;
+  padding-block-end: calc(1.6 * var(--u));
+}
+
+[data-motion="slate"] .ps-key,
+[data-motion="slate"] .ps-key span {
+  display: flex;
+  align-items: center;
+}
+
+[data-motion="slate"] .ps-key {
+  gap: .9em;
+  font-size: calc(1.4 * var(--type));
+  font-weight: 600;
+}
+
+[data-motion="slate"] .ps-key .ps-wing {
+  width: 4.7em;
+  height: auto;
+  color: var(--ps-seal);
+}
+
+[data-motion="slate"] .ps-key .ps-rule {
+  flex: 1;
+  height: 3px;
+  border-block: 1px solid #172f267a;
+  box-sizing: border-box;
+}
+
+[data-motion="slate"] .ps-key span svg {
+  width: .87em;
+  height: 1.24em;
+  margin-inline-end: .24em;
+}
+
+[data-motion="slate"] .ps-key span:last-child { color: var(--ps-seal); }
+
+/* Keep the tallest caption in the flow even as the leaves change. */
+[data-motion="slate"] .ps-leaves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+[data-motion="slate"] [data-ps-copy] {
+  grid-area: 1 / 1;
+  align-self: center;
+  overflow-wrap: anywhere;
+}
+
+[data-motion="slate"] [data-ps-copy][aria-hidden="true"] { visibility: hidden; }
+
+[data-motion="slate"] .ps-leaves :is(h2, p) {
+  font-family: inherit;
+  font-style: normal;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  letter-spacing: normal;
+  text-align: start;
+  text-transform: none;
+  max-width: none;
+  text-wrap: balance;
+}
+
+[data-motion="slate"] .ps-leaves h2 {
+  font-size: calc(6.32 * var(--u));
+  line-height: 1.09;
+  font-weight: 600;
+}
+
+[data-motion="slate"][lang="en"] .ps-leaves h2 {
+  font-size: calc(4.16 * var(--u));
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.04;
+}
+
+[data-motion="slate"] .ps-leaves p {
+  font-size: calc(1.5 * var(--type));
+  line-height: 1.55;
+  font-weight: 400;
+  margin-block-start: calc(1.4 * var(--u));
+}
+
+/* A separate stationary shadow under the wood, not a filter on moving SVG. */
+[data-motion="slate"] .ps-instrument {
+  grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 10 / 7;
+  user-select: none;
+  pointer-events: none;
+}
+
+[data-motion="slate"] .ps-instrument::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 3% 1.8% 1.8%;
+  border-radius: 5% / 9%;
+  background: #49341c;
+  box-shadow: 0 .42vw .4vw #40250d48, 0 1.3vw 2.2vw #3e281f38, -.9vw 2.8vw 4.6vw #6b49152b;
+}
+
+[data-motion="slate"] .ps-cabinet {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+[data-motion="slate"] .ps-cabinet text {
+  font-family: var(--ps-num);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+[data-motion="slate"] .ps-box {
+  font-size: 59px;
+  paint-order: stroke;
+  stroke: #33160963;
+  stroke-width: 1.8px;
+}
+
+[data-motion="slate"] .ps-die {
+  font-size: 61px;
+  fill: #1b261c;
+  stroke: #f8d796;
+  stroke-width: 1.8px;
+  paint-order: stroke;
+}
+
+[data-motion="slate"] .ps-index { font-size: 35px; fill: #ffecc2; }
+[data-motion="slate"] .ps-feed { font-size: 29px; fill: #e6bb78; }
+[data-motion="slate"] .ps-feed[data-state="next"] { fill: #fff9d9; }
+[data-motion="slate"] .ps-feed[data-state="next"] + .ps-pointers { fill: #ffca75; }
+[data-motion="slate"] .ps-feed[data-state="sent"] { opacity: .34; }
+[data-motion="slate"] [data-ps-lane][data-open="false"] { opacity: .44; }
+[data-motion="slate"] .ps-lamp { fill: none; }
+[data-motion="slate"] [data-light="go"] .ps-lamp { fill: #ffe197; }
+[data-motion="slate"] [data-light="stop"] .ps-lamp { fill: #f7734e; }
+
+/* Type and printer's marks instead of a panel of controls. */
+[data-motion="slate"] .ps-console {
+  grid-area: 2 / 1;
+  min-width: 0;
+  white-space: nowrap;
+  font-weight: 500;
+  font-size: calc(1.5 * var(--type));
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+[data-motion="slate"] .ps-console button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  appearance: none;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: #ad402620;
+}
+
+[data-motion="slate"] .ps-console button:focus-visible {
+  outline: 2px solid var(--ps-seal);
+  outline-offset: 2px;
+}
+
+[data-motion="slate"] .ps-settings,
+[data-motion="slate"] .ps-line,
+[data-motion="slate"] .ps-keys,
+[data-motion="slate"] .ps-settings [role="group"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+[data-motion="slate"] .ps-settings {
+  border-block: 1px solid #172f265e;
+  font-size: 1.1em;
+  font-weight: 600;
+}
+
+[data-motion="slate"] .ps-settings [role="group"]:first-child { gap: .55em; }
+[data-motion="slate"] .ps-settings [role="group"]:last-child { font-family: var(--ps-num); }
+[data-motion="slate"] .ps-settings span { margin-inline-end: .25em; font: 500 .82em/1 var(--ps-book); }
+
+[data-motion="slate"] .ps-settings button {
+  height: var(--setting);
+  min-width: 1.86em;
+  padding-inline: .29em;
+}
+
+[data-motion="slate"] .ps-settings button[aria-pressed="true"] { color: var(--ps-seal); }
+
+[data-motion="slate"] .ps-settings button[aria-pressed="true"]::before {
+  content: '';
+  z-index: -1;
+  position: absolute;
+  inset-inline: -.04em;
+  top: 50%;
+  height: 1.54em;
+  transform: translateY(-50%) rotate(-8deg);
+  border: 1.5px solid currentColor;
+  border-left-width: 2.5px;
+  border-radius: 55% 45% 53% 47% / 62% 44% 56% 38%;
+}
+
+[data-motion="slate"] .ps-line {
+  display: grid;
+  height: var(--line);
+  grid-template-columns: 28% 35% 37%;
+}
+[data-motion="slate"] .ps-beat { display: flex; align-items: baseline; font-size: .92em; }
+[data-motion="slate"] .ps-beat b {
+  margin-inline: .1em;
+  font: 500 2.55em/.9 var(--ps-num);
+  color: var(--ps-seal);
+}
+
+[data-motion="slate"] [data-ps-next] { font-size: 1.09em; font-weight: 600; }
+[data-motion="slate"] [data-ps-next][data-wait="true"] { color: var(--ps-seal); }
+[data-motion="slate"] [data-ps-hint] { font-size: .84em; text-align: end; }
+html.recording [data-motion="slate"] [data-ps-hint] { visibility: hidden; }
+
+[data-motion="slate"] .ps-keys { gap: .55em; }
+
+[data-motion="slate"] .ps-keys button {
+  height: var(--key);
+  font-size: .86em;
+  min-width: 2.35em;
+  gap: .24em;
+}
+
+[data-motion="slate"] .ps-keys svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+[data-motion="slate"] .ps-keys button:nth-child(-n+2) {
+  font-size: 1.33em;
+  font-weight: 600;
+  color: var(--ps-seal);
+  min-width: 2.35em;
+}
+
+[data-motion="slate"] .ps-keys button:nth-child(-n+2)::after {
+  content: '';
+  position: absolute;
+  bottom: .13em;
+  inset-inline: 0;
+  height: .11em;
+  background: currentColor;
+  clip-path: polygon(0 40%, 96% 0, 100% 50%, 39% 95%, 2% 100%);
+}
+
+[data-motion="slate"] .ps-keys button:disabled {
+  color: #6d7568;
+  opacity: .83;
+  cursor: default;
+}
+
+[data-motion="slate"] .ps-keys button:disabled::after { visibility: hidden; }
+
+@media (hover: hover) {
+  [data-motion="slate"] .ps-console button:enabled:hover {
+    color: #852610;
+    text-shadow: 0 0 .02em currentColor;
+  }
+}
+
+/* On low landscape screens keep the controls on the left of the host dial. */
+@media (min-aspect-ratio: 11/10) and (max-height: 560px) {
+  [data-motion="slate"] .ps-sheet { --u: min(1vw, 1.68svh); }
+}
+
+@media (max-aspect-ratio: 11/10) {
+  [data-motion="slate"] .ps-sheet {
+    --u: min(1vw, .56svh, 8px);
+    --type: calc(2.97 * var(--u));
+    --setting: min(6.9svh, 14vw, 74px);
+    --line: min(8svh, 16vw, 88px);
+    --key: min(7.15svh, 14.5vw, 78px);
+    width: calc(98 * var(--u));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: clamp(1.4svh, 9svh - 13vw, 4svh);
+    padding-block: 0 68px;
+  }
+
+  [data-motion="slate"] .ps-caption,
+  [data-motion="slate"] .ps-console {
+    width: 93%;
+    justify-self: center;
+    grid-area: auto;
+  }
+
+  [data-motion="slate"] .ps-instrument { grid-area: auto; }
+  [data-motion="slate"] .ps-caption { padding: 0; gap: min(1.55svh, 3vw); }
+  [data-motion="slate"] .ps-leaves h2 { font-size: calc(10.8 * var(--u)); }
+  [data-motion="slate"][lang="en"] .ps-leaves h2 { font-size: calc(7.4 * var(--u)); }
+  [data-motion="slate"] .ps-leaves p {
+    font-size: calc(4.25 * var(--u));
+    line-height: 1.38;
+    margin-block-start: 1svh;
+  }
+}
+
+@media (max-aspect-ratio: 11/10) and (max-height: 680px) {
+  [data-motion="slate"] .ps-sheet { row-gap: 1svh; }
+  [data-motion="slate"] .ps-caption { gap: .9svh; }
+  [data-motion="slate"][lang="en"] .ps-leaves h2 { font-size: calc(6.35 * var(--u)); }
+  [data-motion="slate"] .ps-leaves p {
+    font-size: calc(4.12 * var(--u));
+    line-height: 1.32;
+    margin-block-start: .75svh;
+  }
+}

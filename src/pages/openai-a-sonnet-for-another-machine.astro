@@ -1,0 +1,129 @@
+---
+import firstReader from '../lib/first-reader.mjs?raw';
+import voicesCut from '../lib/voices-cut.mjs?raw';
+import elsewhereCut from '../lib/elsewhere-cut.mjs?raw';
+import afterwordCut from '../lib/afterword-cut.mjs?raw';
+import Crossings from '../components/Crossings.astro';
+import crossings from '../lib/crossings.mjs?raw';
+import schoolCut from '../lib/school-cut.mjs?raw';
+import namesCut from '../lib/names-cut.mjs?raw';
+import Loupe from '../components/Loupe.astro';
+import Parallel from '../components/Parallel.astro';
+import {classCode,classStyle} from '../lib/class-bundle';
+import OtherSchool from '../components/OtherSchool.astro';
+import Readers from '../components/Readers.astro';
+import pressSheets from '../papers.css?raw';
+import doubleRows from '../lib/parallel-text.mjs?raw';
+import triangle from '../lib/pair-orbit.mjs?raw';
+import drawerCode from '../lib/type-drawer.mjs?raw';
+import counterCode from '../lib/margin-time.mjs?raw';
+import documentsCode from '../lib/papers.mjs?raw';
+import Translate from '../components/Translate.astro';
+const {en=false}=Astro.props;
+import memories from '../memory.css?raw';
+import reflect from '../lib/reflection.mjs?raw';
+import overnightCode from '../lib/night-clock.mjs?raw';
+import loomCode from '../lib/theme-loom.mjs?raw';
+import memoryHost from '../lib/memory.mjs?raw';
+import album from '../lib/album-dissolve.mjs?raw';
+import grid from '../lib/letter-grid.mjs?raw';
+import fold from '../lib/cover-fold.mjs?raw';
+import viewer from '../lib/viewer.mjs?raw';
+import Cafe from '../components/Cafe.astro';
+import Insets from '../components/Insets.astro';
+import plates from '../insets.css?raw';
+import letters from '../lib/letter-pairs.mjs?raw';
+import words from '../lib/word-leaves.mjs?raw';
+import strips from '../lib/trial-strips.mjs?raw';
+import insets from '../lib/insets.mjs?raw';
+import {pressAsset,library,press,artCode} from '../lib/press';
+import Correspondence from '../components/Correspondence.astro';
+import Settings from '../components/Settings.astro';
+import {toolsStyle,toolsCode} from '../lib/tools';
+
+import bookmarkCode from '../lib/bookmark.mjs?raw';
+
+import handoff from '../lib/handoff.mjs?raw';
+import passageDriver from '../lib/passage-driver.mjs?raw';
+// The portable edition embeds the dependency and its caller in a single module.
+const passageCode=handoff+'\n'+passageDriver.replace("import { createChapterPassage } from './handoff.mjs';",'');
+import nightfall from '../lib/nightfall.mjs?raw';
+import bridge from '../lib/bridge.mjs?raw';
+import rippleCode from '../lib/ripple.mjs?raw';
+import envelopeCode from '../lib/envelope.mjs?raw';
+import envelopeHost from '../lib/post.mjs?raw';
+import postStyle from '../post.css?raw';
+import namesStyle from '../names.css?raw';
+import castCode from '../lib/cast-index.mjs?raw';
+import nameHost from '../lib/names.mjs?raw';
+import studio from '../lib/studio.mjs?raw';
+import petalCode from '../lib/petal-focus.mjs?raw';
+import petalHost from '../lib/petals.mjs?raw';
+
+import yearCode from '../lib/year-reel.mjs?raw';
+import Vows from '../components/Vows.astro';
+import flowStyle from '../flow.css?raw';
+import vowsStyle from '../vows.css?raw';
+import voicePaths from '../lib/voice-paths.mjs?raw';
+import flow from '../lib/flow.mjs?raw';
+import Workshop from '../components/Workshop.astro';
+import Voices from '../components/Voices.astro';
+import Coda from '../components/Coda.astro';
+import Lake from '../components/Lake.astro';
+import styles from '../reader.css?raw';
+import interior from '../interior.css?raw';
+import leaf from '../lib/leaf.mjs?raw';
+import front from '../lib/front.mjs?raw';
+import calendar from '../lib/calendar.mjs?raw';
+import run from '../lib/reader.mjs?raw';
+import reading from '../lib/reading.mjs?raw';
+import clock from '../../opening/reply.mjs?raw';
+import silk from '../silk.css?raw';
+import earlyArt from '../silk-early.css?raw';
+import middleArt from '../silk-middle.css?raw';
+import lateArt from '../silk-late.css?raw';
+const sheet = `${press}\n${styles}\n${interior}\n${toolsStyle}\n${flowStyle}\n${vowsStyle}\n${postStyle}\n${namesStyle}\n${plates}\n${memories}\n${pressSheets}\n${classStyle}\n${silk}\n${earlyArt}\n${middleArt}\n${lateArt}`;
+---
+<!doctype html>
+<html lang={en?"en":"zh-Hans"}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{en?"A Sonnet for Another Machine":"给另一个机器的十四行诗"} · Finisveld Story</title>
+    <meta name="description" content={en?"A question from 1949, a letter home and a message that came late.":"从1949年的一个问题出发，读一封没有门牌的家书，等一条迟到的消息。"}/>
+    <link rel="icon" href="data:," />
+    <style is:global set:html={sheet}></style>
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+      <filter id="paper-white" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncR type="linear" slope="1.29" intercept="-.16"/>
+          <feFuncG type="linear" slope="1.53" intercept="-.20"/>
+          <feFuncB type="linear" slope="1.98" intercept="-.26"/>
+        </feComponentTransfer>
+      </filter>
+    </svg>
+    <main><Crossings en={en}>
+      <Correspondence en={en} quill={pressAsset('quill.webp')} valve={pressAsset('valve.webp')}/>
+      <Translate en={en}><Workshop en={en}/>
+      <Voices en={en}><Cafe en={en}/></Voices>
+      <Parallel en={en}/>
+      <Insets en={en} scene="dictionary"/>
+      <Lake en={en}><Insets en={en} scene="lake"/><Vows en={en}/></Lake>
+      <OtherSchool part="resume" en={en}/>
+      <OtherSchool part="clock" en={en}/>
+      <Insets en={en} scene="elsewhere"/>
+      <OtherSchool part="other" en={en}/>
+      <OtherSchool part="lear" en={en}/>
+      <Readers en={en}/>
+      <Coda en={en}/></Translate>
+    </Crossings></main>
+    <Translate en={en}><Settings en={en}/>
+    <Loupe en={en}/>
+    <dialog id="citation" aria-label="题名脚注一">
+      <form method="dialog"><button type="submit" autofocus>合上题注</button></form>
+    </dialog></Translate>
+    <script is:inline type="module" set:html={[leaf,reading,clock,library(passageCode,"crossing,createHandoff,createPassageDriver"),bookmarkCode,front,run,nightfall,bridge,library(envelopeCode,"openEnvelope,parcelPose,sealPose"),envelopeHost,voicePaths,library(rippleCode,"createRipple,hitBead,createRollCall,stepGuest"),library(yearCode,"createYearShot"),calendar,flow,toolsCode,library(castCode,"createCastIndex"),nameHost,library(petalCode,"createTrace,nearestLetter,measureSpiral"),petalHost,library(letters,"createCorrespondence"),library(words,"createLedger"),library(strips,"createTrialStrips"),library(album,"createAlbum,albumStops,albumSwipe"),library(grid,"createGridReading"),library(fold,"createStairReveal,coverSlices"),insets,viewer,library(reflect,"createReflection,safeReflectionOffset,reflectionDetail"),library(overnightCode,"createNightClock"),library(loomCode,"createLoom,loomDifference"),memoryHost,library(doubleRows,"proofRows"),library(triangle,"pairCase"),library(drawerCode,"letterDrawer"),library(counterCode,"dialRows"),documentsCode,studio,classCode,firstReader,namesCut,schoolCut,crossings,voicesCut,elsewhereCut,afterwordCut,artCode].join('\n')}></script>
+  </body>
+</html>

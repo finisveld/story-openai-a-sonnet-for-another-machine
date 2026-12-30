@@ -1,0 +1,172 @@
+---
+
+interface Props {
+  en: boolean;
+  labels: string[];
+}
+
+const { en, labels } = Astro.props;
+const limit = en ? 10 : 5;
+if (!Array.isArray(labels) || labels.length !== 5 || labels.some(label =>
+  typeof label !== 'string' || !label.trim() || Array.from(label).length > limit)) {
+  throw new Error(`ProofBundle needs five titles of 1 to ${limit} characters each`);
+}
+
+const heading = en ? 'Five leaves, one book' : '五叶成书';
+const numbers = ['壹', '贰', '叁', '肆', '伍'];
+// Each block is cut in a 100 x 76 field. The same cuts print in dark ink on
+// the leaves and in warm light on the cloth in the narrow-screen reading.
+const blocks = [
+  {
+    // Wind-shaped pine above the pass.
+    sun: [76, 25],
+    mass: `M3 67L17 59 26 57 36 60 44 68 58 71H7Z
+      M23 61Q32 49 28 43L20 35 21 31 29 37Q38 44 39 34L34 21 37 20 42 32 48 31 61 22 63 24 49 35 42 36Q39 44 33 45L34 51 31 58 36 62Z
+      M23 23L14 24 18 20 14 20 22 16 27 16 24 13 35 13 42 8 50 10 48 12 59 13 67 18 61 18 66 21 52 20 48 23 42 20 38 22 30 20Z
+      M5 35L10 30 8 29 17 28 20 25 30 28 26 29 34 32 25 32 19 35Z
+      M47 38L54 33 52 31 63 30 71 27 81 31 76 32 86 35 69 35 62 38Z`,
+    lines: `M3 63L17 56 21 57M36 55L51 44 54 48 60 45 68 53 86 39 97 50M43 60L63 52 72 56 87 48 97 55M45 64H71M56 61H91M65 68H84M83 64H98
+      M22 59Q26 48 24 42M30 58L45 48 53 49M38 39L57 35M26 36L15 33M38 27L50 18M16 18L27 14M32 11L41 7 54 9M53 29L68 26`,
+    cut: `M14 66L24 61 30 62M21 68L33 64 38 67M31 53L32 45 29 41M39 38L41 34 37 26M26 18L34 16 41 17M42 13L48 15 54 15M13 32L21 30M60 34L69 32 73 33`,
+  },
+  {
+    // A junk under sail, between two headlands.
+    sun: [28, 26],
+    mass: `M19 52Q43 58 77 49L83 46 76 57 32 61Z
+      M52 8Q39 22 28 45L52 49Z M56 18L73 42 56 47Z
+      M2 40L11 34 16 37 24 31 32 39 28 43 2 44Z M75 41L84 34 87 36 94 29 99 34V42Z`,
+    lines: `M53 6V56M55 16V53M52 11L23 52M56 20L79 51M34 48L42 49 45 54M65 51L69 46H75L78 49
+      M2 47H25M75 45H97M8 50H16M3 60H23M15 63H52M32 66H80M63 61H91M11 69H39M48 70H65M86 56H97
+      M60 13Q64 12 66 15Q68 11 72 11M73 19Q76 18 78 20Q80 16 83 17M9 32L18 25 24 31M79 34L87 26 90 29`,
+    cut: `M46 18L52 20M41 25L52 27M37 31L52 34M33 38L52 41M56 28L63 26M56 35L67 32M56 41L71 38M32 57Q47 59 75 53M7 41L12 37 14 38M85 39L94 33`,
+  },
+  {
+    // Three eaves, mist and distant peaks.
+    sun: [32, 27],
+    mass: `M5 70L13 65 22 64 28 60 39 61 46 55 67 54 81 62 86 62 97 70Z
+      M54 7Q53 18 40 20L43 23H65L68 20Q56 18 54 7M46 22H62V30H46Z
+      M47 28Q44 32 36 32L42 36H66L72 32Q64 32 61 28Z M44 35H64V43H44Z
+      M44 41Q40 46 32 45L39 49H69L76 45Q67 46 64 41Z M41 48H67V57H41Z
+      M21 62L25 54 22 55 26 48 24 49 28 40 32 49 30 48 34 56 31 54 35 61Z M73 59L78 49 76 49 81 38 86 50 83 49 89 62Z`,
+    lines: `M54 4V12M52 8H56M39 55H69M3 45L19 31 26 38 31 33 39 39M68 30L76 19 79 22 84 15 97 33M70 39L87 27 97 36
+      M3 49H22M12 52H34M68 36H91M73 39H98M3 59H19M86 54H98M77 57H94M26 73H79`,
+    cut: `M49 24V28M54 24V28M59 24V28M47 37V41M54 37V41M61 37V41M45 51V55M51 56V51H57V56M63 51V55M42 33H65M39 46H69M28 48L25 56M81 45L84 55M20 67L34 64 40 65M40 69L50 61H65L73 65M52 66H61`,
+  },
+  {
+    // Cranes over the tidal flats.
+    sun: [69, 22],
+    mass: `M20 37Q34 36 40 31Q32 23 12 15L22 16 16 11 30 15 24 9Q48 15 51 30L62 26Q74 15 83 24L96 26 83 27Q79 23 71 29L55 40 42 42Z
+      M42 38Q27 42 10 57L23 51 18 57 33 51 29 56Q48 50 54 39Z
+      M58 50L66 45 55 36Q65 37 71 44L79 41 87 44 79 44 72 49 68 51 57 59 61 53Z
+      M2 66L11 62 20 63 33 60 43 65Z M77 67L88 61 94 62 99 66Z`,
+    lines: `M4 32L31 38M7 36L32 40M45 50L62 49M47 53L60 51M3 69H76M25 72H60M44 65H75M77 56H98M69 60H91M3 59H15M45 57H53M4 46H19M78 35H96`,
+    cut: `M26 17Q39 22 43 31M30 14Q45 21 47 30M25 49L44 41M36 50L49 42M35 37Q52 40 64 30M70 28L78 23M79 24H80`,
+  },
+  {
+    // Plum bough with almond-shaped buds.
+    sun: [68, 29],
+    mass: `M3 63L22 51 35 51 49 41 65 39 73 29 92 26 76 32 67 43 52 45 37 56 23 56 9 68Z
+      M28 54L32 37 24 25 21 11 28 24 36 35 38 49Z M38 38L43 23 56 13 45 25Z
+      M55 44L70 49 82 46 72 52Z M60 39L60 27 55 19 63 26 64 38Z
+      M24 28Q14 29 10 20Q20 20 24 28M41 30Q41 20 33 17Q32 25 41 30M74 31Q76 20 87 18Q82 27 74 31M78 49Q84 40 92 43Q88 49 78 49`,
+    lines: `M9 62L3 51M13 58L10 44 4 39M21 53L18 44 25 37M40 35L53 27M44 24L42 12M52 43L45 34M66 42L83 38 95 31M67 49L78 57 92 58M8 68H56M32 72H81M54 64H97M60 61H75`,
+    cut: `M9 62L21 55 31 53M34 47L35 38 29 29M43 49L53 43 63 41M61 29L62 36M73 30L79 28`,
+  },
+];
+const flowers = [[12, 42], [26, 34], [46, 18], [53, 30], [70, 37], [89, 26], [78, 54]];
+const proofs = labels.map((label, i) => ({
+  ...blocks[i], label, numeral: en ? `0${i + 1}` : numbers[i],
+  name: en ? `Leaf ${i + 1}: ${label}` : `第${numbers[i]}叶，${label}`,
+}));
+---
+
+<div class="class-trip proof-bundle" data-motion="sheets" data-travel="15000" lang={en ? 'en' : 'zh-Hans'}>
+  <figure class="class-stage" aria-label={heading}>
+    <div class="pb-desk">
+      <div class="pb-heading" aria-hidden="true"><i></i><span>{heading}</span><i></i></div>
+      <div class="pb-field">
+        <svg class="pb-press" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet" role="group" aria-label={en ? 'Printer’s proofs' : '书稿印样'}>
+          <g class="pb-guides" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M24 126V106H44M956 106H976V126M24 354V374H44M956 374H976V354" />
+            <path d="M12 240H36M24 228V252M964 240H988M976 228V252M48 240H952" stroke-dasharray="1 5" />
+            <path d="M24 235L29 240 24 245 19 240ZM976 235L981 240 976 245 971 240Z" />
+          </g>
+          <g data-sheet-layer>
+            {proofs.map((proof, i) => (
+              <g data-sheet={i} transform={`translate(${120 + i * 190} 240)`} aria-label={proof.name}>
+                <title>{proof.name}</title>
+                <rect class="pb-hit" x="-90" y="-114" width="180" height="228" fill="transparent" />
+                <g aria-hidden="true" class="pb-leaf">
+                  <rect x="-72" y="-97" width="150" height="205" fill="#041b12" opacity=".47" />
+                  <rect x="-74" y="-100" width="150" height="205" fill="#b79c6a" />
+                  <path class="pb-paper" d="M-75 -102L-39 -102.5 -11 -102 20 -102.5 42 -102 75 -102.5 74.5 -46 75 -15 74.6 34 75 102 23 102.5 -18 102 -49 102.5 -75 102 -74.4 38 -75 12Z" />
+                  <path fill="#a4814d" opacity=".23" d="M-75 -102H-63V102H-75ZM70 -102H74V102H72Z" />
+                  <g stroke="currentColor" fill="none">
+                    <rect x="-59" y="-89" width="123" height="178" stroke-width="1.3" />
+                    <path d="M-56 -86H61V86H-56ZM-56 -69H61M-56 71H61M-65 -101V101" stroke-width=".45" />
+                    <path d="M-67 -84V84M-75 -84H-67M-75 -34H-67M-75 34H-67M-75 84H-67" stroke-width="1.4" />
+                    <path d="M-50 -77H-30M32 -77H54M-48 78H-24M26 78H51" stroke-width=".7" />
+                    <path d="M-71 -96V97M67 -81V93M-53 -84H57M-53 84H57" stroke-dasharray="2 9 4 6 1 5" opacity=".26" />
+                  </g>
+                  {[-84, -34, 34, 84].map(y => <circle cx="-67" cy={y} r="1.8" />)}
+                  <text class="pb-folio" x="2" y="-74">{en ? `PROOF  ·  0${i + 1}` : `第　${proof.numeral}　叶`}</text>
+                  <g class="pb-block" transform={en ? 'translate(-47 -61) scale(.98)' : 'translate(-53 -53) scale(.82)'}>
+                    <circle class="pb-red" cx={proof.sun[0]} cy={proof.sun[1]} r="12" />
+                    <path fill="currentColor" d={proof.mass} />
+                    <path class="pb-lines" d={proof.lines} />
+                    <path class="pb-incisions" d={proof.cut} />
+                    {i === 4 && flowers.map(([x, y]) => <circle class="pb-blossom" cx={x} cy={y} r="4" />)}
+                  </g>
+                  {en ? (
+                    <g>
+                      <path fill="none" stroke="currentColor" d="M-51 18H56V42H-51Z" />
+                      <text class="pb-english" x="2" y="35" textLength={proof.label.length >= 8 ? 96 : undefined} lengthAdjust="spacingAndGlyphs">{proof.label}</text>
+                      <text x="-10" y="60" font-size="9">活　字　印　样</text>
+                    </g>
+                  ) : (
+                    <g>
+                      <path fill="none" stroke="currentColor" d="M31 -64H56V65H31Z" />
+                      {Array.from(proof.label).map((glyph, j, chars) => (
+                        <text class="pb-chinese" x="43.5" y={7 + (j - (chars.length - 1) / 2) * 23}>{glyph}</text>
+                      ))}
+                      <text class="pb-folio" x="-12" y="26">TYPE　·　0{i + 1}</text>
+                      <text x="-22" y="50" font-size="11">活 字 印 样</text>
+                      <path stroke="currentColor" stroke-width="3" stroke-dasharray="3 2 6 1 2 3" d="M-46 35H1M-46 58H1" opacity=".6" />
+                    </g>
+                  )}
+                  <g transform={`translate(${en ? 43 : 15} ${en ? 56 : 48}) rotate(-5)`}>
+                    <path class="pb-red" d="M-10 -11L11 -10 10 11 -11 10Z" />
+                    <path class="pb-seal" d="M-8 -8H8V8H-8ZM-6 -3H-2M-4 -6V6M-6 2L-4 -1 -2 2M0 -4H6M3 -6V-4M2 -2L0 1M4 -2L6 1M1 1L3 4 6 6M5 1L3 4 0 6" />
+                  </g>
+                  <text class="pb-folio" x="2" y="81">{en ? '校　刊' : '初　校'}</text>
+                  <path class="pb-fibres" d="M-57 -97H58M-36 -94H32M-54 95H57M-51 -59H28M-47 14H24M-40 64H27" />
+                </g>
+                <path class="pb-register" d="M-83 -91V-111H-63M63 -111H83V-91M-83 91V111H-63M63 111H83V91" />
+                <path class="pb-ribbon" d="M-9 -102H9V-123L0 -117 -9 -123Z" />
+              </g>
+            ))}
+          </g>
+        </svg>
+      </div>
+
+      <div class="pb-readings" aria-hidden="true">
+        {proofs.map((proof, i) => (
+          <div class="pb-reading" data-reading={i} hidden={i !== 2}>
+            <svg class="pb-detail pb-block" viewBox="-6 -5 112 86" preserveAspectRatio="xMidYMid meet">
+              <circle class="pb-red" cx={proof.sun[0]} cy={proof.sun[1]} r="12" />
+              <path fill="currentColor" d={proof.mass} />
+              <path class="pb-lines" d={proof.lines} />
+              <path class="pb-incisions" d={proof.cut} />
+              {i === 4 && flowers.map(([x, y]) => <circle class="pb-blossom" cx={x} cy={y} r="4" />)}
+            </svg>
+            <div class="pb-title"><span class="pb-ordinal">{proof.numeral}</span><span>{proof.label}</span></div>
+          </div>
+        ))}
+      </div>
+      <div class="pb-colophon">
+        <span class="pb-hint">{en ? 'Tap a leaf to read its title' : '轻触纸页，细读题签'}</span>
+        <span class="pb-index">{labels.join('　·　')}</span>
+      </div>
+    </div>
+  </figure>
+</div>

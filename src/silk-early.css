@@ -1,0 +1,72 @@
+/* The paper is deliberately quiet behind stroke work. */
+.class-trip[data-motion="rooms"] > .class-stage {
+  --lr-gold:#903722;
+  --lr-paper:#183933;
+  background: linear-gradient(to bottom,#eedfbfde 0%,#f2e6c9bf 17%,#f8eccc26 47%,#ac98690c 83%,#e8dbbb80),var(--academy-art) center 69% / cover,#e6d6ad;
+}
+[data-motion="rooms"] .lr-copy {text-shadow:none}
+[data-motion="rooms"] .lr-copy p,[data-motion="rooms"] .lr-hint {color:#2d372b}
+[data-motion="rooms"] div.lr-folio::before,[data-motion="rooms"] div.lr-folio::after{display:none}
+[data-motion="rooms"] [data-lr-name] text {font-weight:400;fill:#98361e}
+[data-motion="rooms"] [data-lr-window] .lr-ordinal {font-weight:400;fill:#ebd7a3;stroke:none}
+[data-motion="rooms"] [data-lr-window][aria-pressed=true] .lr-ordinal {fill:#fff2cd;stroke:none}
+[data-motion="rooms"] > .class-stage::after {background:var(--fibre);mix-blend-mode:multiply;opacity:.45}
+[data-motion="rooms"] [data-lr-window] .lr-day{opacity:var(--lr-light,1)}
+[data-motion="rooms"] .lr-plate {isolation:isolate}
+[data-motion="rooms"] .lr-plate:after {content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:var(--fibre);opacity:.69}
+@media(max-aspect-ratio: 7/5){
+  .class-trip[data-motion="rooms"] > .class-stage {
+    background:linear-gradient(to bottom,#ead9bafb,#f2e6c9ef 16%,#e4d3af32 45%,#eedebfb5 74%,#eee0c7 91%),var(--academy-art) center center / cover,#e6d6ad;
+  }
+}
+
+.ink-desk .ink-plate {
+  background:linear-gradient(#f3e0bf45,#b08e5c15),var(--orchard-art) right center / cover,#ead8b5;
+}
+.ink-desk .ink-plate:after {
+  background:var(--fibre);opacity:.66;mix-blend-mode:multiply;
+}
+.ink-desk .ink-caption {box-shadow:none}
+.ink-desk .ink-caption:before {border:0}
+.ink-desk .ink-plate .ink-box {opacity:.91}
+
+[data-motion="rooms"] [data-lr-name] svg {width:87%}
+[data-motion="rooms"] .lr-copy p {max-width:25em}
+[data-motion="rooms"] .lr-plate::after {opacity:.75}
+.night-desk > .class-stage {
+  background:linear-gradient(90deg,#0c211fe6 0%,#11292499 38%,#15272215 88%),var(--post-art) center / cover,#182924;
+}
+.night-desk[lang="en"] .nd-plate :is(.nd-imprint,.nd-proof text) {font-family:var(--roman)}
+.night-desk .nd-plate .nd-imprint,.night-desk .nd-plate .nd-ticket {font-weight:500}
+.night-desk > .class-stage::after {opacity:.38;mix-blend-mode:multiply}
+.night-desk .nd-plate {transform:rotate(3deg)}
+
+/* The moon gate crops the same landscape the reader will later traverse. */
+.class-trip[data-motion="signal"] .ps-plate:before{content:"";position:absolute;inset:9% 17% 25%;background:var(--lake-art) 72% 56% / cover,#ecddba}
+.class-trip[data-motion="signal"] .ps-plate [data-ps-stud]::before {
+  background:#ecdcb8;border:0;box-shadow:none;width:20%;border-radius:50%;
+}
+.class-trip[data-motion="signal"] .ps-plate [data-ps-stud][aria-pressed="true"]::before {background:#ca5333;width:46%;outline:1px solid #f1d5ad;outline-offset:3px}
+.class-trip[data-motion="signal"] .ps-caption .ps-post{visibility:hidden}
+
+/* Single plate colour separations; diagrams remain clear of mountains. */
+.class-trip[data-motion="swans"] > .class-stage {background:linear-gradient(#152f38b8,#21374875),var(--lake-art) center / cover,#172f32}
+.class-trip[data-motion="volumes"] > .class-stage {background:var(--orchard-art) center / cover,#e4d9c1}
+.leaf-press .lp-desk{opacity:.33;mix-blend-mode:multiply}
+.ink-desk .ink-caption .ink-ring,.ink-desk .ink-caption .ink-ring::before{border-radius:1px}
+.class-trip[data-motion="traces"] > .class-stage {background:linear-gradient(100deg,#eee2c5db,#e7d3ad42),var(--academy-art) 50% 65% / cover,#e5d7bc}
+.class-trip:is([data-motion="ticks"],[data-motion="bottleneck"],[data-motion="slate"]) > .class-stage {
+  background:linear-gradient(110deg,#f3e8cefc,#f1e6cbec 68%,#f3e8cea0),var(--academy-art) right center / cover,#f6ebce;
+}
+.class-trip[data-motion="paths"] > .class-stage {
+  background:linear-gradient(82deg,#eee1c3ed 1%,#eee4ccf3 62%,#eee1c3bf),var(--lake-art) center / cover,#efe1c7;
+}
+.class-trip[data-motion="herbarium"] > .class-stage {
+  background:linear-gradient(110deg,#f3ead5ee,#f5f0e4fa 66%,#eee8d4c0),var(--orchard-art) right center / cover,#eee2c2;
+}
+div.class-trip[data-motion="meridian"] > figure.class-stage {
+  background:linear-gradient(90deg,#ecddbe82,#f3e8d1f1 54%),var(--lake-art) left center / cover,#ebdec3;
+}
+.class-trip[data-motion="listening"] > .class-stage {
+  background:linear-gradient(90deg,#efe5cdfc 8%,#f6e6cde6 44%,#efe1c6a6),var(--orchard-art) right center / cover,#eaddba;
+}

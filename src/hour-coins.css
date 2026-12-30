@@ -1,0 +1,218 @@
+/* The host owns the trip height and the stage's sticky positioning. */
+.class-trip[data-motion="coins"] > .class-stage.time-account {
+  --hour-ink: var(--pine, #172f26);
+  --hour-red: var(--accent, #a33520);
+  --hour-plate: min(100%, 140svh, 76rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.8svh, 1.5rem);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(0.75rem, 2svh, 2rem) clamp(0.5rem, 2.8vw, 3rem);
+  background: var(--paper, #f8f5ea);
+  color: var(--hour-ink);
+  font-family: var(--song, serif);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* Double rules frame the running title, rather than the illustration. */
+.class-trip[data-motion="coins"] > .time-account > figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  width: var(--hour-plate);
+  margin: 0;
+  font: 600 clamp(1.375rem, min(4vw, 6svh), 3.625rem) / 1.3 var(--song, serif);
+  letter-spacing: 0.08em;
+}
+
+.class-trip[data-motion="coins"] > .time-account > figcaption::before,
+.class-trip[data-motion="coins"] > .time-account > figcaption::after {
+  content: "";
+  flex: 1 1 0;
+  height: 3px;
+  border-block: 1px solid var(--hour-red);
+}
+
+.class-trip[data-motion="coins"] > .time-account > svg {
+  display: block;
+  width: var(--hour-plate);
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 740 / 320;
+  color: var(--hour-ink);
+}
+
+.class-trip[data-motion="coins"] > .time-account > svg > line {
+  stroke: var(--hour-red);
+}
+
+.class-trip[data-motion="coins"] > .time-account > svg use[href="#coin-face"]:not([fill]) {
+  fill: currentColor;
+}
+
+.class-trip[data-motion="coins"] > .time-account > svg use[data-hour-spent] {
+  color: var(--hour-red);
+}
+
+/* The two type columns sit directly under the centers of the six-column grids. */
+.class-trip[data-motion="coins"] > .time-account > div {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16%;
+  width: var(--hour-plate);
+  margin: 0;
+}
+
+.class-trip[data-motion="coins"] > .time-account > div::before {
+  content: "";
+  position: absolute;
+  inset: 6% auto 6% 50%;
+  border-inline-start: 1px solid var(--hour-red);
+}
+
+.class-trip[data-motion="coins"] > .time-account > div > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: clamp(1rem, 1.5vw, 1.375rem);
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+}
+
+/* Reserve vermilion for the large figure; keep small reading text in ink. */
+.class-trip[data-motion="coins"] > .time-account > div > span:last-child b {
+  color: var(--hour-red);
+  color: color-mix(in srgb, var(--hour-red) 75%, var(--hour-ink));
+}
+
+.class-trip[data-motion="coins"] > .time-account > div b {
+  display: block;
+  font: 600 clamp(3.75rem, 12svh, 7rem) / 1 var(--roman, serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -0.035em;
+}
+
+.class-trip[data-motion="coins"] > .time-account .hour-jump {
+  appearance: none;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.2em;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 500 0.875rem / 1.5 var(--song, serif);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.class-trip[data-motion="coins"] > .time-account .hour-jump:lang(en) {
+  font-family: var(--roman, serif);
+}
+
+.class-trip[data-motion="coins"] > .time-account .hour-jump > b {
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid currentColor;
+}
+
+/* Keep the caption line and rule in flow when playback owns the numbers. */
+.class-trip[data-motion="coins"] > .time-account .hour-jump:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+  cursor: default;
+}
+
+.class-trip[data-motion="coins"] > .time-account .hour-jump:disabled > span {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="coins"] > .time-account .hour-jump:disabled > b {
+  border-bottom-color: transparent;
+}
+
+.class-trip[data-motion="coins"] > .time-account .hour-jump:enabled:hover,
+.class-trip[data-motion="coins"] > .time-account .hour-jump:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.class-trip[data-motion="coins"] > .time-account .hour-jump:focus-visible {
+  outline: 2px solid var(--hour-ink);
+  outline-offset: 3px;
+}
+
+.class-trip[data-motion="coins"] > .time-account > small {
+  max-width: var(--hour-plate);
+  margin: 0;
+  font-size: clamp(0.875rem, 1.35vw, 1.125rem);
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .class-trip[data-motion="coins"] > .class-stage.time-account {
+    gap: clamp(1.5rem, 6svh, 3rem);
+    justify-content: space-evenly;
+    padding-block: 3.5svh;
+  }
+
+  .class-trip[data-motion="coins"] > .time-account > div b {
+    font-size: clamp(4rem, 23vw, 6.5rem);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .class-trip[data-motion="coins"] > .class-stage.time-account {
+    --hour-plate: min(100%, 116svh);
+    padding-block: 1svh;
+    gap: 1svh;
+  }
+
+  .class-trip[data-motion="coins"] > .time-account > div b {
+    font-size: clamp(2.25rem, 11svh, 3.5rem);
+  }
+}
+
+/* Phone settings: 16px inset + 44px button + 8px clearance. Keep the
+   reservation inside the host's border-box stage, not on the scroll track. */
+@media (max-width: 600px), (max-width: 960px) and (max-height: 500px) {
+  html:not(.recording) .class-trip[data-motion="coins"] > .time-account > :is(figcaption, div, small) {
+    /* Let only the SVG shrink if the title or note needs another line. */
+    flex-shrink: 0;
+  }
+
+  @media (orientation: portrait) {
+    html:not(.recording) .class-trip[data-motion="coins"] > .class-stage.time-account {
+      padding-bottom: 68px;
+      row-gap: clamp(0.5rem, 2.5svh, 1.5rem);
+    }
+  }
+
+  @media (orientation: landscape) {
+    html:not(.recording) .class-trip[data-motion="coins"] > .class-stage.time-account {
+      padding-right: 68px;
+    }
+
+    /* Use the available line length rather than the height-limited SVG width. */
+    html:not(.recording) .class-trip[data-motion="coins"] > .time-account > :is(figcaption, small) {
+      width: 100%;
+      max-width: 100%;
+    }
+  }
+}
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  .class-trip[data-motion="coins"] > .time-account > div > span:last-child b {
+    color: var(--hour-ink);
+  }
+}

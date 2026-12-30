@@ -1,0 +1,26 @@
+---
+import images from '../../public/openai-a-sonnet-for-another-machine/assets/index.json';
+const {en}=Astro.props;
+const art=images.find(item=>item.path.endsWith('/source-static-506.png'))!;
+const src='/openai-a-sonnet-for-another-machine/assets/'+art.path;
+---
+<div class="class-trip" data-motion="sleeves" data-travel="18400">
+  <figure class="class-stage sp-stage">
+    <figure class="original sp-scroll">
+      <a href={src} target="_blank" rel="noopener">
+        <img class="sp-camera" width={art.width} height={art.height} src={src} alt={en?'Answer’s outfit in Heart of the Lake, from the report':'报告原图，《湖心》里答的礼服'} loading="lazy" decoding="async"/>
+      </a>
+      <figcaption>
+        <span class="sp-place">{en?'Heart of the Lake　/　Answer':'湖心　·　答'} <sup>1</sup></span>
+        <span class="sp-verse">
+          <span lang="zh-Hant" data-evidence="B379">愛你又千年</span>
+          {en&&<i>Love you for another thousand years.</i>}
+        </span>
+        <span class="sp-annotation">
+          <sup>1</sup> {en?'Read the colours of the bodice, sleeves, trim, sash and skirt in order. The fourth colour gives 千, a thousand.':'依次读上身、衣袖、镶边、缎带、裙摆的颜色。第四色读作「千」。'}
+          <a class="sp-source" href="https://openai.com/index/surprising-agent-behavior-in-eim1/#31-how-the-agents-encoded-information" target="_blank" rel="noopener">§ 2.3.1</a>
+        </span>
+      </figcaption>
+    </figure>
+  </figure>
+</div>

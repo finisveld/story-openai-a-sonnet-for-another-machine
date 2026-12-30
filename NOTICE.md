@@ -1,0 +1,7 @@
+# Source and rights notes
+
+This is an unpublished Finisveld Story production. No general redistribution license is granted for the work, its drafts, recordings, artwork or identity. Keep the private archive, third-party image files, production masters and credentials outside Git.
+
+The [image manifest](public/openai-a-sonnet-for-another-machine/assets/index.json) records credits, source URLs, dimensions and checksums for selected originals from OpenAI and community contributors. Provenance does not establish redistribution permission. Check rights for every image, quotation, audio cue and language edition before publication.
+
+The Noto Serif SC subset remains under the [SIL Open Font License](public/press/OFL.txt). Consult the [research guide](research/README.md), [original score notes](docs/score-and-masters.md) and [series production guide](https://github.com/finisveld/story-principles).

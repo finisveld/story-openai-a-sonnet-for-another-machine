@@ -1,0 +1,428 @@
+---
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+const { en, labels, notes } = Astro.props;
+const numerals = ['I', 'II', 'III'];
+const guide = en ? 'Tap the needle or a stop' : '轻触唱针或挡位，查看通路';
+const id = (name: string) => `HearingHorn-${en ? 'en' : 'zh'}-${name}`;
+const ref = (name: string) => `#${id(name)}`;
+const ink = (name: string) => `url(${ref(name)})`;
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const fix = (x: number) => Number(x.toFixed(2));
+const polar = (r: number, a: number, x = 0) => `${fix(x + r * Math.cos(a))} ${fix(r * Math.sin(a))}`;
+
+// The bell is drawn in the plane of its lip. Each section contracts towards
+// the eccentric throat, not the centre of the lip. All the cuts follow it.
+const step = 2 * Math.PI / 14;
+const throat = 114;
+const centre = (s: number) => throat * (1 - s) * (1 + 0.62 * s);
+const edge = (a: number, s = 1) => polar(254 * s, a, centre(s));
+const control = (a: number) => polar(127, a, 0.81 * throat);
+const lobe = (a: number, s = 1) => `C${polar(294 * s, a + step * 0.24, centre(s))} ${polar(294 * s, a + step * 0.76, centre(s))} ${edge(a + step, s)}`;
+const petals = range(14).map(i => {
+  const a = step * i;
+  const mid = a + step / 2;
+  const dx = 42 * Math.sin(mid);
+  const dy = 42 * Math.cos(mid);
+  const x = centre(0.7) + 185 * Math.cos(mid);
+  const y = 185 * Math.sin(mid);
+  const rib = (angle: number) => `M${throat} 0Q${control(angle)} ${edge(angle)}`;
+  return {
+    light: [fix(x + dx), fix(y - dy), fix(x - dx), fix(y + dy)],
+    face: `${rib(a)}${lobe(a)}Q${control(a + step)} ${throat} 0Z`,
+    rim: `M${edge(a)}${lobe(a)}`,
+    seam: rib(a),
+    inner: `M${edge(a, 0.94)}${lobe(a, 0.94)}`,
+    graving: [0.019, 0.04, 0.065, 0.1, 0.78, 0.83, 0.87, 0.9, 0.93, 0.96].map(f => rib(a + step * f)).join(''),
+    lance: `M${polar(142, mid, centre(0.55))}L${polar(221, mid - 0.024, centre(0.82))}L${polar(252, mid, centre(0.91))}L${polar(221, mid + 0.024, centre(0.82))}Z`,
+  };
+});
+const mouth = `M${edge(0)}${range(14).map(i => lobe(i * step)).join('')}Z`;
+
+// Shared stations of the longitudinal flutes on the back of the horn.
+const ribs = [
+  [47, -50, 257, 284], [86, 29, 259, 292], [141, 113, 269, 303],
+  [211, 205, 284, 317], [287, 301, 305, 334], [367, 391, 331, 350],
+  [446, 477, 352, 361], [506, 523, 374, 367],
+];
+const forward = ([a,b,c,d]: number[]) => `M352 ${a}C593 ${b} 626 ${c} 758 ${d}`;
+const back = ([a,b,c,d]: number[]) => `L758 ${d}C626 ${c} 593 ${b} 352 ${a}Z`;
+const flutes = ribs.slice(1).map((r, i) => ({
+  face: forward(ribs[i]) + back(r),
+  cuts: [0.016, 0.04, 0.07, 0.11, 0.78, 0.85, 0.91, 0.96].map(f =>
+    forward(r.map((v, j) => fix(ribs[i][j] * (1 - f) + v * f)))).join(''),
+}));
+const brass = ['#243f35','#3c584a','#49665a','#668676','#8e9c7a','#849674','#617960','#4f6753','#374f47','#475c4e','#6c775b'];
+const pins = [
+  { x: 75, y: 570, line: 'M99 570H186L318 628', target: [318, 628] },
+  { x: 976, y: 438, line: 'M952 438H913L863 479', target: [848, 479] },
+  { x: 103, y: 82, line: 'M126 82H179L233 165', target: [233, 165] },
+];
+---
+<div class="class-trip hearing-horn" data-motion="listening" data-travel="22000" lang={en ? 'en' : 'zh'}>
+  <figure class="class-stage">
+    <div class="hh-spread">
+      <div class="hh-plate">
+        <svg class="hh-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 896" width="1040" height="896"
+          role="img" aria-label={en ? 'Gramophone cutaway' : '留声机剖面图'} stroke-linejoin="round" stroke-linecap="round" fill="#172f26">
+          <defs>
+            <linearGradient id={id('metal')}>
+              <stop offset="0" stop-color="#436053"/><stop offset="0.5" stop-color="#899d88"/><stop offset="1" stop-color="#4a6353"/>
+            </linearGradient>
+            <linearGradient id={id('rail')} x2="0" y2="1">
+              {brass.map((color, i) => <stop offset={i / 10} stop-color={color} />)}
+            </linearGradient>
+            <radialGradient id={id('elbow')} gradientUnits="userSpaceOnUse" cx="762" cy="411" r="118">
+              {brass.map((color, i) => <stop offset={fix((54 + i * 6.4) / 118)} stop-color={color} />)}
+            </radialGradient>
+            <linearGradient id={id('gilt')} x2="0.72" y2="1">
+              <stop offset="0" stop-color="#967b50"/><stop offset="0.5" stop-color="#dec99c"/><stop offset="1" stop-color="#8e7750"/>
+            </linearGradient>
+            <linearGradient id={id('shade')} x2="0.22" y2="1">
+              <stop stop-color="#8aa792"/><stop offset="0.32" stop-color="#366d61"/>
+              <stop offset="0.62" stop-color="#1f504a"/><stop offset="1" stop-color="#0b2522"/>
+            </linearGradient>
+            <linearGradient id={id('wood')} x2="0" y2="1">
+              <stop stop-color="#301f18"/><stop offset="0.18" stop-color="#6c321e"/>
+              <stop offset="0.56" stop-color="#aa5128"/><stop offset="0.87" stop-color="#703721"/>
+              <stop offset="1" stop-color="#371e19"/>
+            </linearGradient>
+            <radialGradient id={id('bell')} gradientUnits="userSpaceOnUse" cx="0" cy="0" fx="114" fy="0" r="281">
+              <stop stop-color="#061b1c"/><stop offset="0.14" stop-color="#102c27"/>
+              <stop offset="0.31" stop-color="#306457"/><stop offset="0.45" stop-color="#69907f"/>
+              <stop offset="0.59" stop-color="#9fb698"/><stop offset="0.76" stop-color="#e8d7b0"/>
+              <stop offset="0.91" stop-color="#ede3be"/><stop offset="1" stop-color="#98734f"/>
+            </radialGradient>
+            <linearGradient id={id('patina')} x2="0.23" y2="1">
+              <stop stop-color="#132d22" stop-opacity="0.72"/><stop offset="0.31" stop-color="#604024" stop-opacity="0.08"/>
+              <stop offset="0.64" stop-color="#fff5ac" stop-opacity="0"/><stop offset="1" stop-color="#fff2a9" stop-opacity="0.42"/>
+            </linearGradient>
+            {petals.map(({light}, i) => (
+              <linearGradient id={id(`fold-${i}`)} gradientUnits="userSpaceOnUse" x1={light[0]} y1={light[1]} x2={light[2]} y2={light[3]}>
+                <stop stop-color="#132e24" stop-opacity="0.63"/><stop offset="0.17" stop-color="#794522" stop-opacity="0.24"/>
+                <stop offset="0.37" stop-color="#f9d07a" stop-opacity="0"/><stop offset="0.68" stop-color="#fff4ae" stop-opacity="0.34"/>
+                <stop offset="0.86" stop-color="#eff1bd" stop-opacity="0.05"/><stop offset="1" stop-color="#3f2717" stop-opacity="0.42"/>
+              </linearGradient>
+            ))}
+            <pattern id={id('etch')} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+              <path d="M1 0V5" stroke="#092d28" stroke-width="1.6"/>
+            </pattern>
+            <pattern id={id('lines')} width="7" height="5" patternUnits="userSpaceOnUse">
+              <path d="M0 1H7" stroke="#16302a" stroke-width="1.35"/>
+            </pattern>
+            <pattern id={id('walnut')} width="166" height="33" patternUnits="userSpaceOnUse">
+              <path d="M0 1Q34 1 57 5T133 3L166 1M0 5C41 4 59 18 100 10Q136 5 166 5M0 10C21 10 44 16 77 16S127 9 166 10M0 15C47 15 80 27 109 20S143 15 166 15M0 22Q24 22 53 26T117 24Q141 21 166 22M0 28C36 28 63 33 91 31S134 28 166 28" fill="none" stroke="#301e16" stroke-width="1.8"/>
+              <path d="M25 10Q58 14 75 14M121 21L159 19M76 27H100" fill="none" stroke="#f4ab5c"/>
+            </pattern>
+            <pattern id={id('milling')} width="6" height="6" patternUnits="userSpaceOnUse">
+              <path d="M2 0V6" stroke="#122c24" stroke-width="2"/>
+            </pattern>
+            <g id={id('screw')} stroke="#152e25">
+              <circle r="7.5" fill="#162b24" stroke-width="2"/>
+              <circle r="6.1" cy="-1" fill={ink('gilt')}/>
+              <path d="M-4 2L4 -4" stroke-width="2.3"/><path d="M-3 3L4 -2" stroke="#ffe6a4"/>
+            </g>
+            <g id={id('foot')} stroke="#153029" stroke-width="3">
+              <path d="M-38 0H38L32 12Q17 21 27 28L21 35H-21L-27 28Q-17 21 -32 12Z" fill={ink('wood')}/>
+              <path d="M-32 10H32M-26 27H26" stroke="#cf9047"/>
+              <path d="M-29 18H29V24H-29Z" fill={ink('metal')}/>
+            </g>
+            <g id={id('column')} stroke="#162b21" stroke-width="2.4">
+              <path d="M-19 0H19V10L13 17V68L19 75V87H-19V75L-13 68V17L-19 10Z" fill={ink('metal')}/>
+              <path d="M-16 18H16V23H-16ZM-16 63H16V68H-16Z" fill={ink('gilt')}/>
+              {[-8, -3, 3, 8].map(x => <path d={`M${x} 28v30`} stroke="#53371d"/>)}
+            </g>
+            <g id={id('crest')} fill="none" stroke="#edc377" stroke-width="2">
+              <path d="M0 12C-18 12 -31 5 -46 -1C-65 -9 -76 8 -62 12C-54 15 -51 6 -57 5M-48 -2Q-78 -11 -100 0Q-83 12 -72 5"/>
+              <path d="M0 7Q-14 -18 -33 -11Q-28 -2 -13 1L0 7M-37 -6Q-53 -22 -76 -10Q-58 -12 -37 -6" fill="#c9914f"/>
+              <path d="M-110 0L-125 -4L-140 0L-125 4Z" fill="#deab57"/>
+            </g>
+            <path id={id('bend')} d="M728 325H762A86 86 0 0 1 848 411" fill="none"/>
+            <!-- The cut ends below the socket: even the highlight must not cap the gap. -->
+            <path id={id('arm')} d="M647 596Q675 533 719 534C755 534 791 555 827 538Q843 530 847 514" stroke-linecap="butt" fill="none"/>
+            <path id={id('passage-a')} pathLength="1" d="M610 655L647 596Q675 533 719 534C755 534 791 555 827 538Q848 528 848 501"/>
+            <path id={id('passage-b')} pathLength="1" d="M848 501V411A86 86 0 0 0 762 325H553"/>
+          </defs>
+
+          <!-- Compass marks on the unprinted paper -->
+          <g fill="none" stroke="#887248">
+            <g transform="translate(529 395)" opacity="0.63">
+              <path d="M0 -356A356 356 0 0 1 356 0M0 -338A338 338 0 0 1 338 0" stroke-width="1.1"/>
+              <path d="M0 -310A310 310 0 0 1 310 0" stroke-dasharray="2 7" />
+              {range(91).map(i => <path d={`M0 -356v${i % 10 ? i % 5 ? 5 : 11 : 22}`} transform={`rotate(${i})`} />)}
+              <path d="M0 -384V-310M-18 -356H18M319 0H390M356 -27V27M0 0L274 -274" stroke-width="1.4"/>
+              <circle cy="-356" r="6" fill="#f8f5ea"/>
+            </g>
+            <path d="M49 366H240M94 338V394M779 479H997M848 242V620" stroke-dasharray="9 5 1 5" opacity="0.6"/>
+            <path d="M132 476C27 370 77 173 211 67" opacity="0.5"/>
+          </g>
+          <ellipse cx="501" cy="842" rx="423" ry="37" fill={ink('lines')} opacity="0.35"/>
+          <path d="M43 851L267 808L791 697H966L756 854Z" fill={ink('etch')} opacity="0.44"/>
+          <path d="M49 851H816M107 861H724M786 842H943M61 841H432" fill="none" stroke="#3a4834" stroke-width="1.6"/>
+
+          <!-- Walnut case: three visible feet, raised panels, brass pilasters -->
+          <use href={ref('foot')} transform="translate(883 708) scale(.85)"/>
+          <use href={ref('foot')} transform="translate(198 837)"/>
+          <use href={ref('foot')} transform="translate(685 837)"/>
+          <g stroke="#172f26" stroke-width="3.4">
+            <path d="M732 719L902 566V704L731 842Z" fill="#472c21"/>
+            <path d="M732 719L902 566V704L731 842Z" fill={ink('etch')}/>
+            <path d="M756 721L889 601V684L756 791Z" fill="#783921"/>
+            <path d="M763 726L883 617V679L763 780Z" stroke="#d09b55" fill={ink('lines')} stroke-width="2"/>
+            <rect x="149" y="718" width="584" height="112" fill={ink('wood')}/>
+            <rect x="149" y="718" width="584" height="112" fill={ink('walnut')} opacity="0.73"/>
+            <path d="M205 732H677L667 744H215ZM205 803H677L667 793H215Z" fill="#bc6633"/>
+            <rect x="212" y="741" width="458" height="54" rx="5" fill={ink('wood')}/>
+            <rect x="218" y="746" width="446" height="44" rx="4" stroke="#ecab61" stroke-width="1.6" fill={ink('walnut')}/>
+            <use href={ref('column')} x="177" y="724"/><use href={ref('column')} x="705" y="724"/>
+            <path d="M124 820L149 809H733L901 669L926 687L759 820V845H124Z" fill="#713820"/>
+            <path d="M759 820L926 687V712L759 845Z" fill="#4d301f"/>
+            <path d="M124 820H759V845H124Z" fill={ink('wood')}/>
+            <path d="M126 826H758L924 694M126 839H758L924 706" fill="none" stroke="#daa255" stroke-width="2"/>
+            <path d="M135 833H751L920 700M146 815H734L904 677" fill="none" stroke-width="5"/>
+            <path d="M123 701H763L935 542H295Z" fill="#a9572b"/>
+            <path d="M135 699H761L927 546H301Z" fill={ink('walnut')}/>
+            <path d="M155 692H753L902 553H311Z" stroke="#edb266" stroke-width="2" fill="#692c1b" fill-opacity="0.45"/>
+            <path d="M123 701H763L935 542V567L763 726H123Z" fill={ink('wood')}/>
+            <path d="M763 701L935 542V567L763 726Z" fill="#593321"/>
+            <path d="M123 705H763L935 546V556L763 715H123Z" fill={ink('rail')} stroke-width="1.8"/>
+            <path d="M127 720H761L932 562" fill="none" stroke="#dc9451" stroke-width="1.8"/>
+            <path d="M763 700V725"/>
+          </g>
+          {[243, 639].map(x => <use href={ref('screw')} x={x} y="768"/>)}
+          {[172, 713].map(x => <use href={ref('screw')} transform={`translate(${x} 686) scale(1 .55)`}/>)}
+          <g transform="translate(441 768)">
+            <use href={ref('crest')}/><use href={ref('crest')} transform="scale(-1 1)"/>
+            <path d="M-57 0L-43 -10Q-18 -11 -12 -25H12Q18 -11 43 -10L57 0L43 10Q18 11 12 25H-12Q-18 11 -43 10Z" fill={ink('gilt')} stroke="#382819" stroke-width="3"/>
+            <ellipse rx="30" ry="18" fill="#193d35" stroke="#fddc8e" stroke-width="2"/>
+            {range(9).map(i => <path d="M0 9L-1.8 -7L0 -12L1.8 -7Z" fill="#efc46d" transform={`rotate(${(i - 4) * 17} 0 9)`}/>)}
+            {[-42,42].map(x => <use href={ref('screw')} transform={`translate(${x} 0) scale(.66)`}/>)}
+          </g>
+
+          <!-- Winding crank and turned handle -->
+          <g stroke="#112d25" stroke-width="3">
+            <ellipse cx="829" cy="689" rx="24" ry="33" transform="rotate(24 829 689)" fill={ink('gilt')}/>
+            <ellipse cx="832" cy="690" rx="17" ry="25" transform="rotate(24 832 690)" fill={ink('shade')}/>
+            <path d="M834 689L933 725Q948 731 936 746L895 793L918 801" fill="none" stroke-width="20"/>
+            <path d="M834 689L933 725Q948 731 936 746L895 793L918 801" fill="none" stroke={ink('gilt')} stroke-width="13"/>
+            <path d="M834 685L933 721Q948 727 936 742L895 789" fill="none" stroke="#ffedb4" stroke-width="3"/>
+            <g transform="translate(908 798) rotate(17)">
+              <path d="M0 -13Q34 -8 59 -18C97 -35 110 34 61 18Q32 9 0 13Z" fill={ink('wood')}/>
+              <path d="M13 -6Q44 -4 65 -12Q76 -16 83 -9" fill="none" stroke="#e39254"/>
+              <path d="M1 -15H13V15H1ZM57 -18H65V18H57Z" fill={ink('rail')}/>
+              <ellipse cx="89" rx="9" ry="15" fill="#4b2b1b"/>
+              <use href={ref('screw')} transform="translate(91 0) scale(.65 1)"/>
+            </g>
+          </g>
+
+          <!-- Beaded platter edge and incised grooves -->
+          <ellipse cx="497" cy="627" rx="299" ry="70" fill="#102923" opacity="0.75"/>
+          <path d="M203 606H787V619A292 74 0 0 1 203 619Z" fill={ink('metal')} stroke="#172f26" stroke-width="4"/>
+          <path d="M204 614A291 74 0 0 0 786 614" stroke="#102e26" stroke-width="7" stroke-dasharray="1 5" fill="none"/>
+          <path d="M205 619A290 71 0 0 0 785 619" stroke="#ffdb79" stroke-width="2.4" fill="none"/>
+          <ellipse cx="495" cy="605" rx="292" ry="74" fill={ink('gilt')} stroke="#172f26" stroke-width="4"/>
+          <g transform="translate(495 605) scale(1 .25)">
+            <circle r="286" fill="#0e2825"/>
+            <path d="M0 0L-261 -106A282 282 0 0 1 -111 -259ZM0 0L226 168A282 282 0 0 1 92 267Z" fill="#447568" opacity="0.6"/>
+            <path d="M0 0L-167 -228L-134 -249ZM0 0L257 117L244 141Z" fill="#ecdd9c" opacity="0.26"/>
+            <g fill="none">
+              {range(41).map(i => (
+                <circle r={99 + 4.45 * i} stroke={i % 7 === 0 ? '#efd287' : '#6da18f'} stroke-width={i % 7 === 0 ? 2.8 : 1.7} opacity={i % 3 ? 0.73 : 0.49}/>
+              ))}
+              <g data-hh-glints="" stroke="#ffdc80" stroke-width="4">
+                {[129, 170, 204, 231, 244, 271].map((r, i) => <circle r={r} stroke-dasharray={`${r * 1.6} ${r * 6}`} transform={`rotate(${35 + 18 * i})`}/>)}
+                <circle r="230" stroke="#fff3b6" stroke-width="6" stroke-dasharray="270 1176" transform="rotate(36)"/>
+              </g>
+            </g>
+            <circle r="89" fill="#a73b23" stroke="#dba44e" stroke-width="6"/>
+            <circle r="76" fill="none" stroke="#fac86c" stroke-width="3"/>
+            <circle r="65" fill="none" stroke="#efb655" stroke-width="8" stroke-dasharray="1 13"/>
+            <circle r="39" fill="#83351e" stroke="#f5bd6b" stroke-width="3"/>
+          </g>
+          <g fill={ink('metal')} stroke="#132f24" stroke-width="2.5">
+            <ellipse cx="495" cy="604" rx="23" ry="7"/>
+            <path d="M488 603V588Q495 580 502 588V603Q495 608 488 603Z"/>
+            <ellipse cx="495" cy="588" rx="7" ry="3" fill="#ffe198"/>
+          </g>
+
+          <!-- Bearing, needle and pivoting sound box -->
+          <g stroke="#162f25" stroke-width="3">
+            <ellipse cx="848" cy="568" rx="57" ry="19" fill="#1a362d"/>
+            <path d="M793 563Q821 553 819 516H877Q878 553 903 563V571Q855 592 793 570Z" fill={ink('metal')}/>
+            <path d="M796 562Q850 581 900 562M814 545Q848 555 883 545" fill="none" stroke="#fff1a6" stroke-width="2"/>
+            <path d="M817 500H879V526Q848 537 817 526Z" fill={ink('metal')}/>
+            <ellipse cx="848" cy="500" rx="31" ry="7" fill="#d6a04a"/>
+            <ellipse cx="848" cy="500" rx="21" ry="3.6" fill="#0b2421" stroke="none"/>
+            <use href={ref('screw')} x="879" y="563"/>
+            <use href={ref('arm')} stroke-width="50"/>
+            <use href={ref('arm')} stroke={ink('rail')} stroke-width="43"/>
+            <use href={ref('arm')} transform="translate(0 5)" stroke={ink('etch')} stroke-width="29" opacity="0.52"/>
+            <use href={ref('arm')} transform="translate(-3 -10)" stroke="#ffe9a2" stroke-width="5"/>
+            <path d="M743 511L758 514L750 562L735 559ZM766 516L773 517L766 564L759 563Z" fill={ink('rail')}/>
+            <path d="M620 617L645 626L610 655Z" fill={ink('gilt')}/>
+            <path d="M611 654L635 617" stroke-width="4"/>
+            <g transform="translate(652 585) rotate(22)">
+              <path d="M-11 39H11V60H-11Z" fill={ink('metal')}/>
+              <path d="M-2 -52H18C77 -49 73 51 18 52H-2Z" fill={ink('rail')}/>
+              <ellipse rx="47" ry="52" fill={ink('gilt')} stroke-width="4"/>
+              <ellipse rx="37" ry="42" fill={ink('shade')} stroke-width="2.4"/>
+              <ellipse rx="33" ry="38" fill={ink('etch')} stroke="#fee29c" stroke-width="1.6"/>
+              {range(18).map(i => <path d="M0 -31L0 -17" transform={`rotate(${i * 20})`} stroke="#beaf73" stroke-width="2"/>)}
+              <path d="M-6 2L-4 49H4L6 2Z" fill={ink('metal')}/>
+              <circle r="14" fill={ink('gilt')}/>
+              <use href={ref('screw')}/>
+              {range(6).map(i => <use href={ref('screw')} transform={`scale(.9 1) rotate(${i * 60}) translate(0 -47) scale(.53)`}/>)}
+            </g>
+          </g>
+
+          <!-- Longitudinal cuts following the flared outer shell -->
+          <g stroke="#132f25" stroke-width="3.2">
+            <path d={forward(ribs[0]) + back(ribs[7])} fill={ink('shade')}/>
+            {flutes.map(({face, cuts}, i) => (
+              <g>
+                <path d={face} fill={i < 4 ? ink('gilt') : ink('shade')}/>
+                <path d={face} fill={ink('etch')} opacity={i < 3 ? 0.26 : 0.54} stroke="none"/>
+                <path d={cuts} fill="none" stroke-width="1.36" opacity="0.78"/>
+                <path d={forward(ribs[i])} fill="none" stroke="#fed581" stroke-width="3" transform="translate(0 3)"/>
+              </g>
+            ))}
+            <path d={forward(ribs[0]) + back(ribs[7])} fill="none" stroke-width="5"/>
+          </g>
+          <g stroke-linecap="butt" stroke="#112924">
+            <use href={ref('bend')} stroke-width="68"/>
+            <use href={ref('bend')} stroke={ink('elbow')} stroke-width="62"/>
+            <use href={ref('bend')} stroke={ink('etch')} stroke-width="60" opacity="0.32"/>
+            <path d="M761 315A96 96 0 0 1 858 411" stroke="#ffedb4" stroke-width="5" fill="none"/>
+            {[64, 68, 72, 106, 111].map(r => <path d={`M762 ${411 - r}A${r} ${r} 0 0 1 ${762 + r} 411`} fill="none" stroke-width="1.6"/>)}
+          </g>
+          <g fill={ink('rail')} stroke="#162f26" stroke-width="3">
+            <path d="M717 271Q745 286 766 286V365Q743 365 717 378Z"/>
+            <rect x="709" y="269" width="14" height="110" rx="6"/>
+            <rect x="728" y="276" width="6" height="97" rx="3"/>
+            <rect x="755" y="281" width="14" height="88" rx="6"/>
+            <use href={ref('screw')} x="744" y="323"/>
+          </g>
+          <g stroke="#172f26" stroke-width="3">
+            <path d="M818 409V456Q848 467 878 456V409" stroke="none" fill={ink('metal')}/>
+            <path d="M817 410V456Q848 467 879 456V410" fill="none"/>
+            <path d="M819 452Q846 461 877 452" fill="none" stroke="#ffe6a9"/>
+            <!-- Travel: y=448..510 closed, y=392..454 parked. -->
+            <g data-hh-sleeve="" fill={ink('metal')}>
+              <path d="M811 451H885V506Q848 515 811 506Z"/>
+              <path d="M812 466Q848 473 884 466V491Q848 498 812 491Z" fill="#205348"/>
+              <path d="M812 472Q848 479 884 472M812 485Q848 492 884 485" fill="none" stroke="#e9b462" stroke-width="1.7"/>
+              {[448, 499].map(y => (
+                <g transform={`translate(0 ${y})`}>
+                  <rect x="807" width="82" height="11" rx="4"/>
+                  <rect x="809" y="2" width="78" height="7" fill={ink('milling')} stroke="none"/>
+                </g>
+              ))}
+              <use href={ref('screw')} x="824" y="479"/>
+              <use href={ref('screw')} x="872" y="479"/>
+            </g>
+          </g>
+
+          <!-- Registered section through the two separated passages -->
+          <g fill="none" stroke-dasharray="1 1">
+            <g data-hh-lower="" stroke-dashoffset="1" opacity="0">
+              <use href={ref('passage-a')} stroke="#ffe395" stroke-width="15"/>
+              <use href={ref('passage-a')} stroke="#0d3531" stroke-width="12"/>
+              <use href={ref('passage-a')} stroke="#ffca59" stroke-width="5"/>
+              <use href={ref('passage-a')} stroke="#fff9c9" stroke-width="2"/>
+            </g>
+            <g data-hh-upper="" stroke-linecap="butt" stroke-dashoffset="1" opacity="0">
+              <use href={ref('passage-b')} stroke="#ffe395" stroke-width="15"/>
+              <use href={ref('passage-b')} stroke="#0d3531" stroke-width="12"/>
+              <use href={ref('passage-b')} stroke="#ffca59" stroke-width="5"/>
+              <use href={ref('passage-b')} stroke="#fff9c9" stroke-width="2"/>
+            </g>
+          </g>
+
+          <!-- Rolled lip, engraved petals and deep verdigris throat -->
+          <g transform="translate(355 278) rotate(35) scale(.77 1)">
+            <path d={mouth} stroke="#102a24" stroke-width="19" transform="translate(6 4)" fill={ink('shade')}/>
+            <path d={mouth} fill={ink('bell')}/>
+            <path d={mouth} fill={ink('patina')}/>
+            {petals.map(({face, seam, inner, graving, lance}, i) => (
+              <g fill="none">
+                <path d={face} fill={ink(`fold-${i}`)}/>
+                <path d={graving} stroke="#192c20" stroke-width="1.22" opacity="0.59"/>
+                <path d={seam} stroke="#263121" stroke-width="5"/>
+                <path d={seam} stroke="#dfac57" stroke-width="2.2"/>
+                <path d={inner} stroke="#57391d" stroke-width="1.8"/>
+                <path d={lance} fill="#fff2b2" stroke="#81572a" stroke-width="1.4" opacity="0.77"/>
+              </g>
+            ))}
+            <g fill="none">
+              {range(14).map(i => <circle cx={fix(centre(0.1 + 0.016 * i))} r={fix(254 * (0.1 + 0.016 * i))} stroke="#122923" stroke-width="2.5" opacity={fix(1 - i * 0.055)}/>)}
+              <circle cx="114" r="34" fill="#0c2422" stroke="#214c41" stroke-width="6"/>
+              <circle cx="114" r="26" stroke="#b29651" stroke-width="2.4"/>
+              <circle cx="114" r="20" fill="#061b19" stroke="#1e3d32" stroke-width="4"/>
+              <path d={mouth} stroke="#172b22" stroke-width="17"/>
+              <path d={mouth} stroke={ink('gilt')} stroke-width="11"/>
+              {petals.map(({rim}) => <path d={rim} stroke="#fff0ab" stroke-width="3.1" transform="translate(-2 -2)"/>)}
+              <path d={mouth} stroke="#543315" stroke-dasharray="0.5 6" stroke-width="1.8"/>
+              {range(14).map(i => <use href={ref('screw')} transform={`translate(${edge(i * step)}) rotate(${i * 360 / 14}) scale(.85)`}/>)}
+            </g>
+          </g>
+
+          <g data-hh-dust="" opacity="0">
+            {range(84).map(i => (
+              <g data-hh-grain="">
+                {i % 11 === 6 ? (
+                  <path d="M0 -10L1.7 -2L7 0L1.7 2L0 10L-1.7 2L-7 0L-1.7 -2Z" fill="#ffdf85" stroke="#bd7622" stroke-width="1.25"/>
+                ) : (
+                  <circle r={1.25 + (i % 6) * 0.49} fill={i % 3 ? '#ffda70' : '#fff9c2'} stroke="#c58726" stroke-width="1.2"/>
+                )}
+              </g>
+            ))}
+          </g>
+
+          <!-- Plate keys correspond to the three physical stops below. -->
+          {pins.map(({x,y,line,target}, i) => (
+            <g data-hh-pin="" visibility={i === 0 ? 'visible' : 'hidden'} stroke="#ad4026" fill="none" stroke-width="2.1">
+              <path d={line} stroke="#f8f5ea" stroke-width="5"/>
+              <path d={line}/>
+              <circle cx={target[0]} cy={target[1]} r={i === 1 ? 16 : 9} stroke="#fff0be" stroke-width="5"/>
+              <circle cx={target[0]} cy={target[1]} r={i === 1 ? 16 : 9}/>
+              <g transform={`translate(${x} ${y})`}>
+                <circle r="25" fill="#f8f5ea"/>
+                <circle r="20.5" stroke-width="1"/>
+                <text class="hh-numeral" y="9" text-anchor="middle" font-size="27" fill="#ad4026" stroke="none">{numerals[i]}</text>
+              </g>
+            </g>
+          ))}
+        </svg>
+        <!-- Keep the native control above every engraved layer and outside role="img". -->
+        <div class="hh-hit-map">
+          <button type="button" data-hh-needle="" disabled aria-pressed="false"
+            aria-label={en ? 'Needle: show the gap' : '唱针：显示断口'}></button>
+        </div>
+      </div>
+      <div class="hh-key">
+        <div class="hh-rule" aria-hidden="true"></div>
+        <div class="hh-copy" aria-live="polite" aria-atomic="true">
+          {numerals.map((_, i) => (
+            <div data-hh-text="" aria-hidden={i !== 0 ? 'true' : 'false'}>
+              <h2 class="hh-label" data-long={Array.from(labels[i]).length > (en ? 11 : 5) ? 'yes' : 'no'}>{labels[i]}</h2>
+              <p class="hh-note">{notes[i]}</p>
+            </div>
+          ))}
+        </div>
+        <div class="hh-selector">
+          <div class="hh-stops" role="group" aria-label={en ? 'Stops' : '挡位'}>
+            {numerals.map((numeral, i) => (
+              <button type="button" data-hh-stop="" aria-label={`${numeral} · ${labels[i]}`} aria-pressed={i === 0 ? 'true' : 'false'} disabled>
+                <span class="hh-knob" aria-hidden="true">{numeral}</span>
+              </button>
+            ))}
+          </div>
+          <p class="hh-guide">{guide}</p>
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>

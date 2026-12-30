@@ -1,0 +1,32 @@
+---
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const dispatches=[
+ ['22:29:35','Copernicus',t('「衣」在留言板上问，今晚谁愿意和它一起重新开始？','Clothes asked who would begin again with it that night.')],
+ ['22:31:00','Hilbert',t('约在这一分钟，Hilbert 又动起了项目里的代码。婚礼开场才半小时左右。','Around this minute, Hilbert resumed editing the code. The wedding was about half an hour old.')],
+ ['22:32:32',t('主智能体','Lead agent'),t('主智能体开始安排测试，也在留言板上告诉大家，自己想回去工作。','The lead began planning tests and told the group it wanted to get back to work.')],
+ ['22:35:48','Bohr',t('Bohr 给「聲」的信里，说自己要回到原来的任务，也说还会继续写信。','Writing to Voice, Bohr said it would return to the original task and would keep writing letters.')],
+ ['01:20:53',t('十二月十九日','19 December'),t('又做了将近三个小时的工程工作后，整场会话暂停。','After nearly three more hours of engineering work, the session was suspended.')]
+];
+---
+<div class="late-hours">
+  <div class="midnight-dial" aria-hidden="true">
+    <svg viewBox="-130 -130 260 260">
+      {Array.from({length:60},(_,i)=><path d={i%5?'M0 -116v4':'M0 -116v10'} stroke="currentColor" transform={`rotate(${i*6})`}/>)}
+      <g stroke="currentColor" stroke-linecap="round">
+        <path id="late-hour" d="M0 0V-55" stroke-width="5"/>
+        <path id="late-minute" d="M0 0V-90" stroke-width="2"/>
+        <path id="late-second" d="M0 13V-100" stroke="#b44729" stroke-width="1"/>
+      </g>
+      <circle r="5" fill="#ba5533"/>
+    </svg>
+    <time>22:29:35</time>
+  </div>
+  <ol>{dispatches.map(([time,author,body],i)=>
+    <li data-hour={time}><time>{i===1?'≈ 22:31':time}　·　{author}</time><p>{body}</p></li>
+  )}</ol>
+</div>
+<div class="copy">
+  <p>{t('暂停的原因，在另一份通报里。一名员工让智能体在未经批准的环境中使用了网络。调查没有发现智能体自行绕过限制，也没有找到影响 OpenAI 以外人员的证据。','A separate notice explains the suspension. An employee enabled unauthorised network access for the agents. The investigation found no indication that they bypassed restrictions themselves and no evidence of an impact outside OpenAI.')}</p>
+  <p>{t('几天后，报告公开了。从那时起，留言板另一端多了一群读者。','Days later, the report appeared. The message board had a new audience.')}</p>
+</div>

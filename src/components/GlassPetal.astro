@@ -1,0 +1,157 @@
+---
+interface Props {
+  image: string;
+  points: { x: number; y: number; letter: string; tint: string }[];
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+
+const { image, points, en, labels, notes } = Astro.props;
+// Slow the aperture near the frame so the full painted edge stays in view.
+// Independently, bias the 4x crop by at most 21 source pixels per axis:
+// even a corner falls within 119 units of the centre of the 192-unit glass.
+const shoe = (v: number) => v - 248 * (v - 550) * Math.abs(v - 550) / (550 * 550);
+const crop = (v: number) => v + .42 * (Math.max(0, 50 - v) - Math.max(0, v - 1050));
+const stops = points.map(({ x, y, letter, tint }) => ({
+  x, y, letter, tint, cx: shoe(x), cy: shoe(y), u: crop(x), v: crop(y),
+}));
+const first = stops[0]!;
+---
+<div class="class-trip" data-motion="petalglass" data-travel="52500" lang={en ? 'en' : 'zh-Hans'}>
+  <figure class="class-stage">
+    <noscript><svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs><image id="gp-watercolour" href={image} width="1100" height="1100" /></defs>
+    </svg></noscript>
+    <div class="gp-page">
+      <div class="gp-spread">
+        <svg class="gp-plate" xmlns="http://www.w3.org/2000/svg" viewBox="-40 -40 1180 1180" aria-hidden="true" focusable="false">
+          <defs>
+            <image data-cafe-copy width="1100" height="1100" />
+            <g id="gp-register" fill="none">
+              <circle r="16" stroke="#071a20" stroke-width="5" opacity=".72"/>
+              <circle r="16" stroke="currentColor" stroke-width="2.6"/>
+              <path d="M0-23v11M0 23V12M-23 0h11M23 0H12" stroke="#ffe5a0" stroke-width="2.7"/>
+            </g>
+
+            <clipPath id="gp-aperture"><circle r="193"/></clipPath>
+            <filter id="gp-develop" filterUnits="userSpaceOnUse" x="-194" y="-194" width="388" height="388" color-interpolation-filters="sRGB">
+              <feComponentTransfer in="SourceGraphic" result="wash">
+                <feFuncR type="table" tableValues="0 .18 .355 .52 .67 .795 .89 .96 1"/>
+                <feFuncG type="table" tableValues="0 .18 .355 .52 .67 .795 .89 .96 1"/>
+                <feFuncB type="table" tableValues="0 .18 .355 .52 .67 .795 .89 .96 1"/>
+              </feComponentTransfer>
+              <!-- First exposure without JS: R = clamp((255 * Y - 27) / 11), from the unwashed pixels. -->
+              <feColorMatrix class="gp-window" in="SourceGraphic" type="matrix" result="light"
+                values="6.931364 13.607727 2.642727 0 -2.454545  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+              <feColorMatrix in="light" type="matrix" result="silver"
+                values=".876 0 0 0 .044  .927 0 0 0 .070  .904 0 0 0 .076  0 0 0 1 0"/>
+              <feComposite class="gp-mix" in="silver" in2="wash" operator="arithmetic" k2=".83" k3=".17"/>
+            </filter>
+            <radialGradient id="gp-shadow">
+              <stop offset=".76" stop-color="#020e15" stop-opacity=".85"/>
+              <stop offset=".89" stop-color="#020e15" stop-opacity=".54"/>
+              <stop offset="1" stop-color="#020e15" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="gp-crystal">
+              <stop offset=".68" stop-color="#86dad4" stop-opacity="0"/>
+              <stop offset=".87" stop-color="#80dad7" stop-opacity=".08"/>
+              <stop offset=".95" stop-color="#203f4d" stop-opacity=".26"/>
+              <stop offset="1" stop-color="#040d21" stop-opacity=".78"/>
+            </radialGradient>
+            <path id="gp-chop" d="M17 13Q31 10 48 12L76 11Q88 10 88 20L87 41L89 68L87 82Q86 89 77 88L57 87L22 89Q11 89 12 78L11 47L13 40L11 21Q11 15 17 13Z"/>
+            <g id="gp-scar" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M18 30 18 19 33 17M40 17 81 17 82 34M83 57 82 80Q80 84 62 82M54 82 19 83 17 62"/>
+              <path d="M11 34l5-5M71 10l-3 6M85 68l4-3M31 88l6-6M20 18l-3 6M74 84l7-5" stroke-width="2.6"/>
+            </g>
+          </defs>
+
+          <rect x="-15" y="-15" width="1130" height="1130" fill="none" stroke="#855841" stroke-width="1.5"/>
+          <use href="#gp-watercolour"/>
+          {stops.map(({ x, y, tint }) => (
+            <use href="#gp-register" x={x} y={y} color={tint === 'teal' ? '#7fe0cb' : '#ff9985'}/>
+          ))}
+
+          <g class="gp-loupe" transform={`translate(${first.cx} ${first.cy})`}>
+            <circle cx="4" cy="8" r="232" fill="url(#gp-shadow)"/>
+            <circle r="200" fill="none" stroke="#e9e3cf" stroke-width="9"/>
+            <circle r="209" fill="none" stroke="#fffae9" stroke-width="2.3" stroke-dasharray="348 37 404 11 111 17"/>
+            <path d="M-16 -217h35v13h-35Z" fill="#be593d"/>
+            <circle r="196" fill="#1d3535"/>
+            <g clip-path="url(#gp-aperture)">
+              <g filter="url(#gp-develop)">
+                <g transform="scale(4)">
+                  <use class="gp-crop" href="#gp-watercolour" x={-first.u} y={-first.v}/>
+                </g>
+              </g>
+              <circle r="193" fill="url(#gp-crystal)"/>
+              <path d="M-180-26C-177-96-109-177-29-179C-112-151-146-112-180-26Z" fill="#f4fffa" opacity=".19"/>
+              <path d="M-152-96Q-131-137-79-161M-70-165  -55-170M152 99Q129 139 88 157" stroke="#fff9dc" stroke-linecap="round" stroke-width="4" fill="none" opacity=".62"/>
+              <path d="M-179 41Q-173 94-110 148M183-18Q184-70 136-122" fill="none" stroke="#b0efea" stroke-width="2" opacity=".45"/>
+            </g>
+          </g>
+          <rect class="gp-pick" width="1100" height="1100" fill="transparent"/>
+        </svg>
+
+        <div class="gp-margin">
+          <div class="gp-proof">
+            <svg class="gp-botany" viewBox="0 0 400 216" aria-hidden="true" fill="none" stroke="#895632" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+              <defs>
+                <g id="gp-leaf">
+                  <path d="M0 0C-16-20 7-38 9-60Q23-46 15-30L18-33Q16-12 0 0Z" fill="#739683" fill-opacity=".3"/>
+                  <path d="M-2 4Q8-20 10-51M4-12 1-26M7-21 15-32M5-13 14-21M8-31 7-39M9-36 14-45" stroke-width="1"/>
+                </g>
+                <g id="gp-bud">
+                  <path d="M0 0Q-19-13-5-36L-3-30 2-41Q20-17 0 0Z" fill="#b4553f" fill-opacity=".26"/>
+                  <path d="M0 0Q2-21-5-33M3-5 6-23M-2 0Q-14-9-12-21L1-6 13-18Q9-1-2 0Z" fill="#d4b472"/>
+                </g>
+              </defs>
+              <path d="M110 205Q67 183 64 145T50 86M91 193Q48 165 24 120M61 130Q64 88 109 55M83 180Q69 150 104 104"/>
+              <path d="M104 200Q71 181 66 147M55 166 33 147M66 116Q78 89 88 84" stroke-width=".8"/>
+              <use href="#gp-leaf" transform="translate(78 181) rotate(-74) scale(.93)"/>
+              <use href="#gp-leaf" transform="translate(46 154) rotate(-40) scale(.89)"/>
+              <use href="#gp-leaf" transform="translate(77 158) rotate(42)"/>
+              <use href="#gp-leaf" transform="translate(65 143) rotate(12) scale(.7)"/>
+              <use href="#gp-leaf" transform="translate(80 87) rotate(49) scale(.82)"/>
+              <use href="#gp-bud" transform="translate(107 59) rotate(21) scale(.9)"/>
+              <g transform="translate(50 81) rotate(-20)">
+                <path d="M-2 21Q-31 21-39-3L-31-3Q-46-25-30-34L-23-29Q-16-51-5-42L2-46Q17-45 17-29Q35-43 36-20L32-9 43-10Q36 16-2 21Z" fill="#cf7a4c" fill-opacity=".22"/>
+                <path d="M0 21Q-29-17-23-29M6 18Q29-2 17-29M-3 18Q-3-20-31-3M4 18Q8-14 32-9M-2 21Q-14 4-13-14L-7-11 0-23Q12-22 9-5L4 15M-14-15Q-17-30-8-33L-2-28 5-35Q17-25 12-12"/>
+                <path d="M-23 4-13 12M-34 0-24 7M-29-23-20-9M3 14 4-4M0 12-4-6M17 8 33-5M11 11 18 2M0-26 1-30M24-17 28-24" stroke-width=".9"/>
+                <path d="M-2 24Q-17 23-24 14L-9 18-9 11 0 17 14 11 10 17 27 11Q15 23-2 24Z" fill="#829477"/>
+              </g>
+              <path d="M282 205Q338 180 334 124T370 38M317 181Q351 158 373 117M333 121Q330 97 304 81M334 145Q342 108 380 92"/>
+              <path d="M295 200Q327 180 333 148M340 83 356 55M349 150 365 132" stroke-width=".8"/>
+              <use href="#gp-leaf" transform="translate(325 174) rotate(-41) scale(1.1)"/>
+              <use href="#gp-leaf" transform="translate(314 184) rotate(61) scale(1.12)"/>
+              <use href="#gp-leaf" transform="translate(333 140) rotate(37) scale(1.15)"/>
+              <use href="#gp-leaf" transform="translate(338 90) rotate(-22) scale(.86)"/>
+              <use href="#gp-bud" transform="translate(363 46) rotate(26) scale(.75)"/>
+              <use href="#gp-bud" transform="translate(308 86) rotate(-28) scale(1.25)"/>
+              <use href="#gp-bud" transform="translate(370 122) rotate(27) scale(.62)"/>
+              <path d="M327 62q-16-5-16-20 11 4 16 20ZM99 126q2-20 17-25-2 16-17 25ZM340 194q22-17 32-9-13 7-32 9Z" fill="#c18742" fill-opacity=".4"/>
+            </svg>
+            <div class="gp-entry" data-tint={first.tint}>
+              <span class="gp-glyph" lang="zh-Hans">{first.letter}</span>
+              <span class="gp-count">{notes[0]}</span>
+            </div>
+          </div>
+          <div class="gp-stamps">
+            {stops.map(({ x, y, cx, cy, u, v, letter, tint }, i) => (
+              <button type="button" class="gp-letter" aria-pressed={i === 0 ? 'true' : 'false'} title={notes[i]}
+                data-x={x} data-y={y} data-cx={cx} data-cy={cy} data-u={u} data-v={v}
+                data-glyph={letter} data-tint={tint}>
+                <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                  <use class="gp-ink" href="#gp-chop" stroke="currentColor" stroke-width="3.6"/>
+                  <use class="gp-cuts" href="#gp-scar"/>
+                  <path class="gp-loop" d="M80 5Q46-1 21 6Q2 9 5 41L4 75Q3 96 27 95L72 94Q96 94 95 70L94 24Q94 6 66 6" fill="none" stroke="#b07b2e" stroke-width="3"/>
+                </svg>
+                <span lang="zh-Hans">{labels[i]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>

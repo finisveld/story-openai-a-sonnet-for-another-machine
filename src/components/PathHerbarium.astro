@@ -1,0 +1,169 @@
+---
+import { engravedBoughs, herbariumPlates } from '../lib/path-herbarium.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  counts: number[][];
+}
+
+const { en, labels, notes, counts } = Astro.props;
+const plates = herbariumPlates(counts);
+const boughs = engravedBoughs();
+const folios = ['I', 'II', 'III', 'IV', 'V'];
+const beats = en ? 'Beats' : '拍数';
+const paths = en ? 'Paths' : '方案数';
+const key = en ? 'One leaf per path' : '一叶一方案';
+
+// Different cuts of the block, including two distinct silhouettes for
+// specimens with identical counts. Inline paths need no document-wide IDs.
+const cuts = [
+  'M0 0L9 -2Q13 -12 27 -19L26 -16L40 -24L39 -21L54 -25L52 -22L68 -23L66 -20Q83 -18 100 0Q87 6 76 16L76 13L62 22L63 19L47 24L49 21L33 22L35 19Q15 18 9 2Z',
+  'M0 0L8 -2C14 -26 45 -32 78 -13Q91 -4 100 0Q89 1 76 11C44 37 15 22 8 2Z',
+  'M0 0L10 -2Q6 -13 18 -15C30 -17 23 -7 31 -12C36 -15 25 -23 41 -25C54 -27 48 -14 55 -16C64 -18 56 -26 70 -21C80 -17 69 -11 76 -11Q89 -10 100 0Q87 11 75 10C66 9 78 19 66 21C53 24 59 13 52 16C46 19 52 27 36 24C23 21 34 12 24 14Q12 17 10 2Z',
+  'M0 0L9 -2Q19 -10 20 -17L21 -13Q34 -18 39 -24L38 -20L56 -25L54 -22Q72 -21 80 -16L76 -15L100 0Q86 2 75 13L77 8L63 18L64 15L45 24L48 20Q34 24 26 21L29 18Q13 14 9 2Z',
+  'M0 0L8 -2Q23 -22 44 -24L41 -21Q64 -28 100 0Q77 8 67 19L68 15Q34 37 8 2Z',
+];
+const ribs = 'M5 0Q44 -4 98 0Q46 -1 5 1M21 0Q29 -5 32 -14Q31 -6 26 0M40 -1Q50 -7 54 -18Q50 -5 44 0M61 -1Q71 -5 74 -13Q73 -6 65 0M24 0Q33 5 37 14Q35 6 29 0M44 0Q56 8 57 17Q57 9 49 0M66 0Q74 5 77 9L70 0';
+const burr = Array.from({ length: 15 }, (_, j) => {
+  const x = 15 + j * 4.5;
+  const h = 16 * Math.sin((x - 7) * Math.PI / 91);
+  return `M${x} -4q6 -3 10 ${-h}q-3 ${h - 5} -10 ${h}M${x} 3q7 4 10 ${h}q-4 ${4 - h} -10 ${-h}`;
+}).join('');
+const sun = Array.from({ length: 55 }, (_, i) => {
+  const y = (i - 27) * 3;
+  const dx = Math.sqrt(83 * 83 - y * y).toFixed(2);
+  return `M-${dx} ${y}H${dx}`;
+}).join('');
+const ticks = Array.from({ length: 144 }, (_, i) => {
+  const a = i * Math.PI / 72;
+  const r = i % 6 ? 269 : 275;
+  const pt = (d: number) => `${(d * Math.sin(a)).toFixed(2)} ${(d * Math.cos(a)).toFixed(2)}`;
+  return `M${pt(265)}L${pt(r)}`;
+}).join('');
+---
+
+<div class="class-trip" data-motion="herbarium" data-motion-eager data-travel="33000">
+  <figure class="class-stage">
+    <div class="ph-page" lang={en ? 'en' : 'zh'}>
+      <div class="ph-legend">
+        <svg viewBox="-15 -15 30 30" fill="none" stroke="currentColor" aria-hidden="true">
+          <path d="M0 -15V15M-15 0H15M-9 -9L9 9M9 -9L-9 9M0 -10L10 0L0 10L-10 0Z" />
+          <circle r="4" fill="currentColor" />
+        </svg>
+        {key}
+      </div>
+      <div class="ph-book" role="group" aria-label={en ? 'Plates' : '叶册'}>
+        {folios.map((roman, i) => (
+          <button type="button" data-ph-book={i} aria-pressed={i === 0 ? 'true' : 'false'}
+            aria-label={`${en ? 'Plate ' : '图版'}${roman} · ${labels[i]}`}>
+            {roman}
+          </button>
+        ))}
+      </div>
+      <button class="ph-hint" type="button" data-ph-find disabled>{en ? 'Pick a leaf to read its path' : '点一片叶子，看看走法'}</button>
+
+      <div class="ph-caption" aria-live="polite" aria-atomic="true">
+        {plates.map((plate, i) => (
+          <h3 data-ph-page={i} data-ph-current={i === 0 ? 'true' : 'false'}>{labels[i]}</h3>
+        ))}
+        {plates.map((plate, i) => (
+          <p data-ph-page={i} data-ph-current={i === 0 ? 'true' : 'false'}>{notes[i]}</p>
+        ))}
+        <div class="ph-total">
+          <span>{en ? 'Total paths' : '方案总数'}</span>
+          {plates.map((plate, i) => (
+            <strong data-ph-page={i} data-ph-current={i === 0 ? 'true' : 'false'}>{plate.total}</strong>
+          ))}
+        </div>
+      </div>
+
+      <div class="ph-print">
+        <svg class="ph-sheet" viewBox="0 0 640 672" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <g class="ph-compass" fill="none" stroke="currentColor" transform="translate(320 307)">
+            <circle r="265" stroke-width="0.9" />
+            <circle r="260" stroke-width="0.8" stroke-dasharray="1 5" />
+            <path d={ticks} stroke-width="1.15" />
+            <path d="M0 -271V285M-276 0H276" stroke-dasharray="9 5 1 5" />
+            <path d="M-279 -4L-274 0L-279 4L-284 0ZM279 -4L274 0L279 4L284 0Z" fill="currentColor" />
+          </g>
+          <g class="ph-sun" transform="translate(320 129)" fill="none" stroke="currentColor">
+            <circle r="86" />
+            <path d={sun} stroke-width="1.3" />
+          </g>
+          <g class="ph-ground" fill="none" stroke="currentColor">
+            <path d="M88 554H552M160 559H260M353 559H480M222 565H290M392 565H412M250 571H340" />
+            <path d="M140 550H500M82 554H42M558 554H598M105 561H146M496 561H535M202 572H409" stroke-dasharray="1 5" />
+          </g>
+
+          {boughs.map((branch, k) => (
+            <g data-ph-bough={k} data-ph-selected={k === plates[0].primary ? 'true' : 'false'}>
+              <g data-ph-wood="" transform={branch.wood}>
+                <path d={branch.axis} fill="none" stroke="transparent" stroke-width="48" />
+                <path d={branch.woodcut} fill="currentColor" />
+                <path d={branch.grain} fill="none" stroke="var(--ph-paper)" stroke-width="0.95" />
+                {plates.map((plate, i) => (
+                  <g data-ph-spray={i} display={i === 0 ? 'inline' : 'none'}>
+                    {plate.sprays[k].map(mark => (
+                      <g transform={mark.matrix}>
+                        {mark.twig ? (
+                          <g data-ph-unfurl="">
+                            <path d="M-1.8 0Q10 34 16 46Q13 32 1.8 0Z" fill="currentColor" />
+                          </g>
+                        ) : (
+                          <g data-ph-unfurl="" data-ph-leaf="">
+                            <path d={cuts[i]} fill="currentColor" />
+                            <path d={ribs} fill="var(--ph-paper)" />
+                            {mark.large && <path d={burr} fill="var(--ph-paper)" opacity="0.73" />}
+                          </g>
+                        )}
+                      </g>
+                    ))}
+                  </g>
+                ))}
+              </g>
+              <g data-ph-pin="" transform={branch.pin}>
+                <circle r="30" fill="transparent" />
+                <circle class="ph-disc" r="20.5" />
+                <circle class="ph-ring" r="17.5" fill="none" />
+                <text text-anchor="middle" y="9">{k + 2}</text>
+              </g>
+            </g>
+          ))}
+
+          <!-- Continuous carved stock, knots and root crown. -->
+          <g class="ph-stock" fill="currentColor">
+            <path d="M299 558Q309 546 304 534Q302 520 314 501C341 456 341 400 313 362C271 305 282 265 305 218L321 187L328 189L314 222C288 283 290 305 325 356C358 405 354 454 329 508Q310 540 333 558L320 571Z" />
+            <path d="M316 548C326 592 286 575 274 609Q268 630 241 631Q268 632 277 613C292 584 315 601 322 578Q328 594 321 608C307 634 334 640 312 664C337 642 315 634 326 607Q331 598 329 581C355 605 393 579 410 622C403 582 358 596 348 575Q336 556 316 548Z" />
+            <path d="M301 549C296 569 269 557 245 577C211 604 188 581 146 604C198 584 208 614 254 580C271 567 313 579 317 555L324 550C361 575 401 547 433 575Q457 594 507 581C436 610 446 563 387 568Q343 573 312 564Z" />
+            <path d="M300 556Q285 558 279 553Q294 554 306 546L319 556Q349 549 365 556Q345 553 341 563L317 567Q285 578 282 586Z" />
+            <g fill="none" stroke="var(--ph-paper)" stroke-linecap="round">
+              <path d="M311 550Q303 533 318 506C354 444 343 389 316 355C279 311 287 262 308 222L323 191M312 225Q279 292 307 331M335 388C355 444 334 480 325 505Q311 534 324 550M307 531L320 505" stroke-width="1.6" />
+              <path d="M304 554Q320 550 327 557M293 566Q307 566 311 556Q318 550 318 559Q317 574 308 581M323 559Q319 568 324 576M330 561Q338 574 367 568M297 591Q325 585 321 565M338 566Q348 584 359 584M283 564L304 559M250 578L267 569" stroke-width="1.35" />
+              <path d="M306 514l13 -6m-14 10l14 -6m-16 11l13 -6m-12 10l10 -5M329 382l10 -4m-8 8l10 -5m-9 9l10 -5M300 232l12 2m-14 2l12 2m-14 2l12 2M310 343l-8 1m11 3l-9 1m12 3l-9 1" />
+            </g>
+            <g stroke="currentColor" fill="none" stroke-linecap="round">
+              <path stroke-width="2" d="M306 564C259 590 282 595 223 606T160 626M297 585Q284 591 275 586T244 588M397 565C430 587 391 602 462 611M334 576C357 608 335 627 384 648M307 588C294 604 322 619 282 648M271 565Q225 558 205 578T150 590M351 560Q397 541 441 563T487 564" />
+              <path stroke-width="1.15" d="M209 593Q194 599 190 612T154 616M239 599Q211 616 215 636M213 617Q229 627 236 618M258 601C261 612 233 609 251 641M269 621Q276 630 265 642M278 612Q295 613 294 628M305 604Q297 633 278 635M301 632Q300 644 294 651M321 618Q333 628 345 621M321 649Q310 651 306 661M345 602Q357 617 376 610T391 643M350 628Q348 642 361 656M397 603Q398 627 427 631T461 643M409 590Q435 619 449 620M439 608Q475 592 499 617M468 586Q484 599 517 594M179 587T142 576M220 570Q196 570 184 562M427 558Q450 544 481 558" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="ph-register" role="group" aria-label={en ? 'Paths by beat count' : '各拍方案数'}>
+        <div class="ph-head" aria-hidden="true"><span>{beats}</span><span>{paths}</span></div>
+        {boughs.map((_, k) => (
+          <button type="button" data-ph-key={k} aria-pressed={k === plates[0].primary ? 'true' : 'false'}>
+            <span class="ph-sr">{beats} </span><span class="ph-beat">{k + 2}</span>
+            <span class="ph-rule" aria-hidden="true"></span>
+            <span class="ph-sr">{paths} </span>
+            {plates.map((plate, i) => (
+              <span class="ph-value" data-ph-page={i} data-ph-current={i === 0 ? 'true' : 'false'}>{counts[i][k]}</span>
+            ))}
+          </button>
+        ))}
+      </div>
+    </div>
+  </figure>
+</div>

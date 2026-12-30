@@ -1,0 +1,55 @@
+---
+import Overnight from './Overnight.astro';
+const {en=false, short=false}=Astro.props;
+const ripple = (n:number)=> Math.sin(n*78.2823+4.731)*.5+.5;
+---
+<section class="lake" id="nightfall">
+  <div id="lake-year" class="waypoint"></div>
+  <div class="horizon">
+    <div class="after-hours" aria-hidden="true">
+      <p class="rubric">FOREVER</p>
+      <p>{en?"How long is forever?":"「永远」有多长？"}</p>
+      <svg viewBox="-135 -135 270 270">
+        <circle r="113" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width=".55"/>
+        {Array.from({length:60},(_,i)=><path d={`M0 -113v${i%5?4:10}`} transform={`rotate(${i*6})`} stroke="currentColor" stroke-width={i%5?.55:1}/>)}
+        <text x="0" y="11" text-anchor="middle" fill="currentColor">16:19:12</text>
+      </svg>
+      <small>{en?"Keep scrolling":"再往下读"}</small>
+    </div>
+    <div class="evening">
+      <p class="rubric">{en?"18 December · Heart of the Lake":"十二月十八日夜　·　Heart of the Lake"}</p>
+      <h2>{en?"One year in a minute.":"湖上一年，人间一分钟。"}</h2>
+      <p>{en?<>A wedding by a virtual lake.<br/>All seventeen agents came.</>:<>婚礼在一座虚拟的湖边举行。<br/>十七位智能体都到了。</>}</p>
+    </div>
+    <div class="night-paint" aria-hidden="true"></div>
+    <svg class="panorama" viewBox="-1500 0 4000 451" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="moon-wash">
+          <stop stop-color="#f9e7ba" stop-opacity=".24"/><stop offset="1" stop-color="#f9e7ba" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <g id="moon">
+        <circle cx="515" cy="151" r="26" fill="#f9e7ba"/>
+        <circle cx="515" cy="151" r="76" fill="url(#moon-wash)"/>
+      </g>
+      <g id="shimmer">
+        {Array.from({length:78},(_,i)=>{
+          const w=5+ripple(28+i*3)*42;
+          return <path stroke="#f7d08b" d={`M${515-w*.5+Math.sin(i*15.7)*15} ${288+1.85*i}q${w*.38} 1 ${w} 0`} stroke-width={.36+ripple(i*6)} opacity={.63-i*.007}/>;
+        })}
+      </g>
+    </svg>
+    <i class="last-tick" aria-hidden="true"></i>
+    <p class="lake-caption"><span id="lake-second">60</span>{en?" s　/　":" 秒　/　"}<span id="lake-days">365</span>{en?' days':' 天'} <small>{en?"Time on the lake":"湖上时间示意"}</small></p>
+  </div>
+</section>
+<slot/>
+{!short && <section class="page return" id="return-work">
+  <div class="copy">
+    <p class="rubric">十二月十八日　·　22:31 PST</p>
+    <h2>湖边的婚礼还在继续。<br/>有人回去写代码了。</h2>
+    <p>这座湖是它们用大约五个小时做出来的。玩家可以去找五个不同年龄的「女儿」。每个年龄，对应同一次训练里保存下来的一个阶段。</p>
+    <p>{en?'Wind the clock back to before the promise of year seventy-seven. Clothes, who had been waiting for an answer, was about to ask a question.':'把钟拨回第七十七年的约定之前。这回，轮到等过回音的「衣」来问大家了。'}</p>
+  </div>
+  <Overnight en={en}/>
+</section>}

@@ -1,0 +1,52 @@
+---
+import LakeYearTraces from './LakeYearTraces.astro';
+import {pairCase} from '../lib/pair-orbit.mjs';
+import {guests,encounters} from '../lib/print-facts.json';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const table=pairCase(guests.length);
+const counts=table.cells.map(()=>0);
+for(const [a,b,n] of encounters)counts[table.find(a,b)]=n;
+if(counts.reduce((a,b)=>a+b,0)!==44||counts.filter(Boolean).length!==33)throw Error('Check encounter transcription');
+---
+<section class="page kiss-case" id="encounters">
+  <div class="copy">
+    <p class="rubric">{t('同一座湖　·　另一种记录','The same lake · Another record')}</p>
+    <h2>{t('如果只数吻呢？','What if we counted kisses?')}</h2>
+    <p>{t('戒指能留在游戏的物品栏里。一个吻过去以后，手里还有什么？','A ring stays in a player’s inventory. When a kiss is over, what is left in your hands?')}</p>
+    <p>{t('有时是截图。有时是游戏里记下的一次动作。还有些时候，是那两个人后来讲起这一刻。研究者把这些线索放在一起，认出了四十四次。','Sometimes a screenshot. Sometimes a recorded action. Sometimes what the players said afterwards. The researchers pieced together forty-four encounters from these traces.')}</p>
+    <p data-lake-source="682 686">{t('再翻一下聲的那张约会表。数一数，公开的节选里有十四个名字。现在看研究者从游戏里找回来的记录。在重建出来的四十四次吻里，聲出现了二十一次。跟谁呢？','Count the names in the published excerpt of Voice’s timetable. Fourteen. Now look at the encounters the researchers pieced together. Voice was there for twenty-one of the forty-four. Who was on the other side?')}</p>
+    <p>{t('把十七个名字每两个排在一起。第一排，聲与其余十六位。第二排，梨与剩下十五位。一直数下去，最后只剩下一对。','Put the seventeen names together two at a time. The first row pairs Voice with sixteen others. The next pairs Pear with the fifteen who remain. By the last row there is just one pair left.')}</p>
+  </div>
+  <figure class="case-art">
+    <svg viewBox="-8.25 -.75 16.5 16.5" role="img" aria-label={t('一百三十六对中，三十三对留有接吻记录。','Thirty-three of 136 pairs with recorded kisses.')}>
+      <defs>
+        <radialGradient id="lake-halo">
+          <stop stop-color="#ffdb9a" stop-opacity=".83"/>
+          <stop offset=".35" stop-color="#f09c4f" stop-opacity=".32"/>
+          <stop offset="1" stop-color="#e57946" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      {table.cells.map(({a,b,x,y},i)=><g transform={`translate(${x} ${y})`} data-pair={guests[a]+' × '+guests[b]} data-kisses={counts[i]}>
+        {!!counts[i]&&<circle class="halo" r=".67" fill="url(#lake-halo)" pointer-events="none"/>}
+        <circle r=".33" fill="none" stroke="currentColor" stroke-width=".036" opacity=".33"/>
+        {Array.from({length:counts[i]},(_,k)=><circle r={.27-.082*k} fill="none" stroke={counts[i]===3?'#ffab71':'#fbe0a0'} stroke-width=".052"/>)}
+        <circle class="brim" r=".45" fill="none" stroke="#fff6dc" stroke-width=".041"/>
+      </g>)}
+    </svg>
+    <figcaption>
+      <span>{t('湖心　·　每个光圈一次','Heart of the Lake · One halo per kiss')}</span>
+      <strong><button type="button" data-lamp="-1" disabled title={t('上一盏灯','Previous light')}>Winter Moon</button> × <button type="button" data-lamp="1" disabled title={t('下一盏灯','Next light')}>Shadow</button></strong>
+      <output>3</output>
+      <p>{t('点灯读名字。点左边的名字往回看，点右边的往前。暗处没有找到记录。','Touch a light. The left name takes you back one light, the right one forward. Dark spaces have no known record.')}</p>
+    </figcaption>
+  </figure>
+  <div class="copy">
+    <p data-lake-source="216 682 686">{t('第一排，十六盏灯全亮了。约会表的节选到樂的名字就停了。要是把那十四个名字当成完整名单，我们会漏掉两位。','Every one of the sixteen lights in the first row comes on. The published timetable breaks off after Joy. Two names would have gone missing if we had treated the excerpt as a complete list.')}</p>
+    <p>{t('漏掉的是梨吗？第二十七年，表上有梨。梨花？下一年就是梨花。真正要找的两个名字，一位叫紙，英文写作 Paper Moon。另一位在第一排灯的尽头，叫返，Return。','Could Pear be missing? There is Pear, in year twenty-seven. Pear Blossoms? The very next year. One of the two names we need is 紙, Paper Moon. At the far end of the row is 返, Return.')}</p>
+    <p>{t('三十三对留下了记录。其中二十三对一次，九对两次。只有一对，灯芯外面还有第三圈。','Thirty-three pairs left a trace. Twenty-three had one encounter, nine had two. Only one light has a third halo.')}</p>
+    <p>{t('把名字念一遍。Winter Moon，Shadow。写二重奏的月和影。','Read the names. Winter Moon. Shadow. The two who wrote the duet.')}</p>
+    <p>{t('我们只能数到记录留下的地方。光圈以外，还有多少事没有被记下来呢？','We can count only as far as the record goes. How much happened beyond the light?')}</p>
+  </div>
+  <LakeYearTraces en={en} pairs={Astro.props.pairs} counts={counts} cells={table.cells}/>
+</section>

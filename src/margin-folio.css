@@ -1,0 +1,259 @@
+.class-trip[data-motion="glosses"] > .class-stage {
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  container: mf-stage / size;
+  isolation: isolate;
+  overflow: clip;
+}
+
+@media (min-width: 860px) and (min-aspect-ratio: 7/5) {
+  .class-trip[data-motion="glosses"] > .class-stage::before {
+    content: '';
+    grid-area: 1 / 1;
+    place-self: stretch;
+    background: var(--orchard-art, none) right center / cover no-repeat;
+    mask-image: linear-gradient(90deg, transparent 45%, black 90%);
+    opacity: .2;
+    pointer-events: none;
+  }
+}
+
+[data-motion="glosses"] .mf-book {
+  --mf-width: min(80cqw, 131cqh, 1280px);
+  --mf-paper: #f8f3e2;
+  --mf-rule: #b36450;
+  --mf-ink: #243732;
+  --mf-song: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', SimSun, serif;
+  --mf-roman: Baskerville, 'Hoefler Text', 'Times New Roman', serif;
+  grid-area: 1 / 1;
+  position: relative;
+  container: mf-spread / size;
+  width: var(--mf-width);
+  height: calc(var(--mf-width) * .66);
+  transform: translateX(-5%);
+  isolation: isolate;
+  color: var(--mf-ink);
+  text-align: center;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: normal;
+}
+
+[data-motion="glosses"] .mf-book::after {
+  content: '';
+  position: absolute;
+  inset: 1.8% 1.2% 2%;
+  z-index: 8;
+  background: var(--fibre, none);
+  mix-blend-mode: multiply;
+  opacity: .42;
+  pointer-events: none;
+}
+
+[data-motion="glosses"] .mf-book svg {
+  display: block;
+  pointer-events: none;
+  max-width: none;
+  height: auto;
+}
+
+[data-motion="glosses"] .mf-book > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+[data-motion="glosses"] .mf-seam { z-index: 6; }
+[data-motion="glosses"] .mf-bookmark {
+  z-index: 7;
+  transform-origin: 6% 94%;
+}
+
+[data-motion="glosses"] .mf-book [hidden],
+[data-motion="glosses"] .mf-sheet:not([data-lifted]) { display: none; }
+
+/* The slips are tucked under the fore-edge. Only the paper is cut to shape;
+   the buttons keep a rectangular hit area and an unobstructed focus outline. */
+[data-motion="glosses"] .mf-tab {
+  --mf-lean: -1deg;
+  --mf-out: 0%;
+  --mf-dye: #becfc6;
+  position: absolute;
+  left: 97%;
+  top: calc(12% + var(--mf-n) * 16.5%);
+  width: 10.5%;
+  height: 12%;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 0 0 2cqw;
+  transform-origin: left center;
+  transform: translateX(var(--mf-out)) rotate(var(--mf-lean));
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--mf-ink);
+  font: 500 clamp(20px, 3.35cqw, 40px)/1 var(--mf-song);
+  letter-spacing: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-motion="glosses"] [data-mf-tab="0"] { --mf-n: 0; }
+[data-motion="glosses"] [data-mf-tab="1"] { --mf-n: 1; --mf-lean: 1.3deg; --mf-dye: #cdd8cc; }
+[data-motion="glosses"] [data-mf-tab="2"] { --mf-n: 2; --mf-lean: -.5deg; --mf-dye: #b8cbc4; }
+[data-motion="glosses"] [data-mf-tab="3"] { --mf-n: 3; --mf-lean: 1.8deg; --mf-dye: #cad5c8; }
+
+[data-motion="glosses"] .mf-tab::before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: var(--fibre, none), var(--mf-dye);
+  background-blend-mode: multiply;
+  border: 1px solid #657e7252;
+  clip-path: polygon(0 0, 48% 1%, 74% 0, 88% 2%, 100% 0, 99% 55%, 100% 98%, 62% 100%, 0 99%);
+}
+
+[data-motion="glosses"] .mf-tab span { position: relative; }
+[data-motion="glosses"] .mf-tab svg {
+  position: absolute;
+  width: 1.18em;
+  top: 102%;
+  left: -.09em;
+  fill: #a73724;
+  visibility: hidden;
+}
+
+[data-motion="glosses"] .mf-tab[aria-pressed="true"] { --mf-out: 9%; }
+[data-motion="glosses"] .mf-tab[aria-pressed="true"] svg { visibility: visible; }
+[data-motion="glosses"] .mf-tab:focus-visible { outline: 2px solid #983823; outline-offset: 3px; }
+
+@media (hover: hover) {
+  html:not(.directing, .recording) [data-motion="glosses"] .mf-tab:hover { --mf-dye: #dae1d2; }
+}
+
+/* The printed faces pivot separately, so the type never appears mirrored. */
+[data-motion="glosses"] :is(.mf-word, .mf-margin) {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+[data-motion="glosses"] .mf-word {
+  left: 0;
+  transform-origin: right center;
+}
+
+[data-motion="glosses"] .mf-margin {
+  --mf-dry: 24.5%;
+  right: 0;
+  transform-origin: left center;
+}
+
+[data-motion="glosses"] .mf-headword {
+  position: absolute;
+  width: 69%;
+  left: 53%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  font: 500 min(25cqw, 28cqh)/1.06 var(--mf-song);
+}
+
+[data-motion="glosses"] .mf-headword i {
+  display: block;
+  margin-top: 4.4cqh;
+  color: #425d55;
+  font: 400 max(14px, min(5.6cqw, 5.7cqh, var(--mf-fit)))/1.18 var(--mf-roman);
+  letter-spacing: .035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+[data-motion="glosses"] .mf-mark {
+  position: absolute;
+  width: 20%;
+  left: 47%;
+  top: calc(49% + (var(--mf-dry) - 49%) * var(--mf-lift, 1));
+  transform: translate(-50%, -50%);
+}
+
+[data-motion="glosses"] :is(.mf-wash, .mf-bead) {
+  transform-box: view-box;
+  transform-origin: center;
+}
+
+[data-motion="glosses"] .mf-wash {
+  transform: scale(var(--mf-bloom, 1));
+  opacity: var(--mf-density, .92);
+}
+
+[data-motion="glosses"] .mf-bead { transform: scale(var(--mf-bead, 1)); }
+
+[data-motion="glosses"] .mf-note {
+  --mf-reveal: var(--mf-read, 1);
+  position: absolute;
+  width: 69%;
+  left: 47%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  color: #344842;
+  font: 400 clamp(clamp(14px, 2.42cqw, 27px), var(--mf-fit), clamp(16px, 3.2cqw, 36px))/1.36 var(--mf-roman);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  opacity: var(--mf-reveal);
+  clip-path: inset(-1em calc(52% * (1 - var(--mf-reveal)) - 2%));
+}
+
+/* Read the inscription down each column, right to left. An explicit column
+   length leaves the top of the frame clear for the expanding ink flower. */
+[data-motion="glosses"] .mf-note[lang="zh"] {
+  top: 55.5%;
+  display: flex;
+  justify-content: center;
+  font: 400 clamp(14px, min(5.2cqw, 4.5cqh), 36px)/1.73 var(--mf-song);
+  letter-spacing: .09em;
+  clip-path: inset(-2% -5% calc(102% - 104% * var(--mf-reveal)));
+}
+
+[data-motion="glosses"] .mf-note[lang="zh"] span {
+  flex: none;
+  writing-mode: vertical-rl;
+  height: 46cqh;
+  line-break: strict;
+}
+
+@container mf-spread (min-width: 620px) {
+  [data-motion="glosses"] .mf-margin[lang="en"] { --mf-dry: 31%; }
+}
+
+@container mf-spread (max-width: 619px) {
+  [data-motion="glosses"] .mf-tab { width: 13%; height: 14%; }
+}
+
+/* On tall screens the four paper slips emerge from the head of the book. */
+@container mf-stage (max-aspect-ratio: 7/5) {
+  [data-motion="glosses"] .mf-book {
+    --mf-width: min(96cqw, 105cqh, 1000px);
+    height: clamp(calc(var(--mf-width) * .66), 68cqh, calc(var(--mf-width) * 1.12));
+    transform: translateY(4%);
+  }
+  [data-motion="glosses"] .mf-tab {
+    left: calc(7% + var(--mf-n) * 23.6667%);
+    top: -13%;
+    width: 15%;
+    height: 19%;
+    padding: 0 0 4cqh;
+    font-size: min(7.3cqw, 8.4cqh, 40px);
+    transform-origin: bottom center;
+    transform: translateY(calc(-1 * var(--mf-out))) rotate(var(--mf-lean));
+  }
+}

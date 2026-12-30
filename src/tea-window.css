@@ -1,0 +1,253 @@
+.class-trip[data-motion="teahouse"] > :where(.class-stage) {
+  position: relative;
+  isolation: isolate;
+  container: tea / size;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  overflow: clip;
+  background: #0e2531;
+  color: #ffebc0;
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Times New Roman', serif;
+}
+
+.class-trip[data-motion="teahouse"] :is(.tw-plate, .tw-caption) {
+  --tw-foot: clamp(108px, 21cqh, 214px);
+  --tw-sign: clamp(60px, min(9cqw, 14cqh), 138px);
+  position: absolute;
+  inset: 0 0 var(--tw-foot);
+  box-sizing: border-box;
+}
+
+.class-trip[data-motion="teahouse"] .tw-plate {
+  container: etching / size;
+  pointer-events: none;
+}
+
+/* The engraving extends beyond its 2:1 measuring rectangle on all sides. */
+.class-trip[data-motion="teahouse"] .tw-plate > svg {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  overflow: visible;
+}
+
+@container etching (aspect-ratio < 3/2) {
+  .class-trip[data-motion="teahouse"] [data-tw="fit"] {
+    transform: translate(600px, 300px) var(--tw-crop, scale(1.06));
+  }
+}
+
+.class-trip[data-motion="teahouse"] .tw-plate::after,
+.class-trip[data-motion="teahouse"] .tw-caption::before,
+.class-trip[data-motion="teahouse"] > .class-stage::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+}
+
+.class-trip[data-motion="teahouse"] .tw-plate::after {
+  background: radial-gradient(ellipse at 50% 48%, transparent 51%, #071a2938 78%, #06152699);
+}
+
+.class-trip[data-motion="teahouse"] .tw-caption {
+  inset: auto 0 0;
+  isolation: isolate;
+  height: var(--tw-foot);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 0 max(76px, 7cqw) 1.2cqh 5cqw;
+  color: #ffebc0;
+  font: inherit;
+  text-align: left;
+}
+
+.class-trip[data-motion="teahouse"] .tw-caption::before {
+  z-index: -1;
+  top: -72%;
+  background: linear-gradient(to top, #081e2a, #0b222efa 39%, #0b222ebe 59%, #0e25312b 82%, transparent);
+}
+
+.class-trip[data-motion="teahouse"] > .class-stage::after {
+  background: var(--fibre, none);
+  mix-blend-mode: soft-light;
+  opacity: .52;
+}
+
+.class-trip[data-motion="teahouse"] .tw-script {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.class-trip[data-motion="teahouse"] .tw-name {
+  display: flex;
+  align-items: center;
+  gap: .32em;
+  font-size: clamp(30px, min(5.6cqw, 8.5cqh), 84px);
+  line-height: 1.08;
+  letter-spacing: .06em;
+}
+
+.class-trip[data-motion="teahouse"][lang="en"] .tw-name {
+  font-size: clamp(26px, min(4.5cqw, 7.8cqh), 76px);
+  letter-spacing: -.024em;
+}
+
+.class-trip[data-motion="teahouse"] .tw-name strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.class-trip[data-motion="teahouse"] .tw-name svg {
+  width: 1.55em;
+  min-width: 0;
+  flex-shrink: 8;
+  color: #eab36b;
+}
+
+.class-trip[data-motion="teahouse"] .tw-script p {
+  margin: .38em 0 0;
+  color: #f4d69f;
+  font: inherit;
+  font-size: clamp(15px, min(1.92cqw, 3cqh), 32px);
+  line-height: 1.32;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.class-trip[data-motion="teahouse"] .tw-signs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(1.3cqw, 2cqh);
+}
+
+.class-trip[data-motion="teahouse"] [data-tw-choice] {
+  --tw-enamel: #16464a;
+  appearance: none;
+  box-sizing: border-box;
+  flex: none;
+  display: block;
+  width: var(--tw-sign);
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 10/11;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 46%;
+  background: transparent;
+  color: #ffe4ac;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.class-trip[data-motion="teahouse"] [data-tw-choice] svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.class-trip[data-motion="teahouse"] [data-tw-choice]:disabled {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="teahouse"] [data-tw-choice]:focus-visible {
+  outline: 3px solid #fff3cd;
+  outline-offset: 3px;
+}
+
+.class-trip[data-motion="teahouse"] [data-tw-choice]:hover {
+  --tw-enamel: #843b29;
+  color: #fff5cf;
+}
+
+.class-trip[data-motion="teahouse"] [data-tw-choice][aria-pressed="true"] {
+  --tw-enamel: #ffcf76;
+  color: #132e39;
+  transform: translateY(-6%);
+}
+
+@container tea (height <= 460px) {
+  .class-trip[data-motion="teahouse"] :is(.tw-plate, .tw-caption) {
+    --tw-foot: clamp(77px, 25cqh, 103px);
+    --tw-sign: clamp(46px, min(9.65cqw, 16.6cqh), 69px);
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-caption {
+    padding: 0 75px 0 3cqw;
+    gap: 1cqw;
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-name {
+    font-size: min(5.6cqw, 9cqh);
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-script p {
+    font-size: clamp(13px, min(2.32cqw, 4.1cqh), 16px);
+    line-height: 1.2;
+    margin-top: .23em;
+  }
+}
+
+@container tea (aspect-ratio <= 1/1) or ((width < 660px) and (height > 460px)) {
+  .class-trip[data-motion="teahouse"] :is(.tw-plate, .tw-caption) {
+    --tw-foot: clamp(154px, 31cqh, 270px);
+    /* Two 2.5cqw gaps; leave 74px on each side including the focus ink. */
+    --tw-sign: min(calc((95cqw - 148px) / 3), 13cqh, 104px);
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-caption {
+    flex-direction: column;
+    justify-content: center;
+    gap: min(1.6cqh, 16px);
+    padding: 0 3cqw;
+    text-align: center;
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-caption::before {
+    top: -46%;
+    background: linear-gradient(to top, #081e2a, #0b222efa 58%, #0b222ebf 69%, #0e253128 90%, transparent);
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-script {
+    flex: 0 1 auto;
+    width: 100%;
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-name {
+    justify-content: center;
+    font-size: min(11cqw, 6.6cqh, 64px);
+  }
+
+  .class-trip[data-motion="teahouse"][lang="en"] .tw-name {
+    font-size: min(9cqw, 6cqh, 58px);
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-name svg {
+    display: none;
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-script p {
+    margin-top: .42em;
+    font-size: clamp(13px, min(4.12cqw, 2.5cqh), 24px);
+    text-wrap: balance;
+  }
+
+  .class-trip[data-motion="teahouse"] .tw-signs {
+    gap: min(2.5cqw, 16px);
+  }
+}
+
+/* Only a deliberate change of sign interpolates between poses. Scroll and
+   recording write absolute poses, including the first frame after a click. */
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not(.directing, .recording)) .class-trip[data-motion="teahouse"][data-tw-manual] [data-tw] {
+    transition: transform .85s cubic-bezier(.42, 0, .19, 1), opacity .52s ease;
+  }
+}

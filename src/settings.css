@@ -1,0 +1,25 @@
+.reader-tools,.reader-tools [hidden]{display:none}
+.enhanced:not(.recording) .reader-tools{--hit:min(44px,14svh);display:block;position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));font:500 15px/1.4 var(--song);color:#f9ecd2}
+.reader-tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;display:block}
+.reader-tools button{display:grid;place-items:center;width:var(--hit);height:var(--hit);padding:0;margin:0;background:transparent;border:none;border-radius:50%;color:inherit;cursor:pointer;position:relative}
+.reader-tools #settings,.reader-tools #preferences,.choices-row,.reader-tools [data-tip]::before{background:rgba(16,44,39,.94);border:1px solid #f3d9a73d;box-shadow:0 4px 20px #25150520;backdrop-filter:blur(12px)}
+.reader-tools #settings svg{transition:transform .34s ease}
+#settings[aria-expanded=true] svg{transform:rotate(45deg)}
+#preferences{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);border-radius:40px;padding:3px}
+#preferences::after,.choices-row::after{content:"";position:absolute;inset:100% 0 -12px}
+.reader-tools button:is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true]){color:#ffc476;background:#ffdab31c}
+.reader-tools [data-tip]::before{content:attr(data-tip);position:absolute;right:calc(100% + 14px);white-space:nowrap;border-radius:5px;padding:.45em .9em;visibility:hidden;pointer-events:none;font:500 14px/1.5 var(--song);color:#ffedcf}
+.reader-tools [data-tip]:is(:hover,:focus-visible):not([aria-expanded=true])::before{visibility:visible}
+.branch{position:relative}
+.choices-row{position:absolute;right:calc(100% + 13px);bottom:-5px;display:grid;gap:2px;padding:6px;border-radius:14px;min-width:132px}
+.choices-row::after{inset:0 -18px 0 100%}
+.choices-row :is(a,span){display:block;padding:10px 16px 10px 24px;color:inherit;text-decoration:none;border-radius:8px;font-size:17px;white-space:nowrap}
+.choices-row a:hover,.choices-row a:focus-visible{background:#ffedcf16}
+.choices-row [aria-current]{color:#ffc476}
+.choices-row [aria-current]::before{content:'·';position:absolute;left:15px}
+.live-pip{position:absolute;right:0;top:0;width:10px;height:10px;border-radius:50%;background:#f2a658;display:none}
+.directing .live-pip{display:block}
+#director .start{fill:currentColor}
+#director[aria-pressed=false] .stop,#director[aria-pressed=true] .start,#music[aria-checked=true] .mute{display:none}
+#music-state{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media print{.reader-tools{display:none!important}}

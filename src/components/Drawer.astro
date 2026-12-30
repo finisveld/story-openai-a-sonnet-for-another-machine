@@ -1,0 +1,31 @@
+---
+import {groups} from '../lib/print-facts.json';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const sets=[groups[31],groups[36],groups[45],groups[44],groups[57],groups[48],'月聲歌衣答點枝盈暖梨返'];
+const labels=['31　身','36　雨','45　別','44　酒','57　價','48　字',t('同名','Names')];
+const items=Array.from(new Set(sets.join('')));
+---
+<section class="page drawer" id="characters">
+  <div class="copy">
+    <p class="rubric">{t('后来　·　打开另一本字典','Afterwards · A second dictionary')}</p>
+    <h2>{t('「淚」字放在哪一格？','Where do you file a tear?')}</h2>
+    <p>{t('还记得给员工做的那本词典吗？读者 vgel 在移植小模型时，翻开了另一本。这里没有逐词的译文。里面有三百八十四个符号，每个符号旁边排着一百二十八个数。','Remember the dictionary for the employee? A reader, vgel, opened a second one while porting the small model. It contains 384 symbols. Next to each symbol sit 128 numbers.')}</p>
+    <p>{t('我们照着这位读者的办法，从第零行数起。翻到第三十一行。把这一行取正值的字拣出来，像印刷工拣活字一样，排在桌面上。','We followed the reader’s method and counted from row zero. At row thirty-one we picked out the characters with positive values, as a compositor might pick out pieces of type.')}</p>
+    <p>{t('「淚」在这里。旁边是心、頭、眼。换一行试试。','Here is 淚, a tear, alongside heart, head and eye. Try the next row.')}</p>
+  </div>
+  <div class="drawer-path">
+    <figure class="drawer-board">
+      <div class="sorts" lang="zh-Hant">{items.map(item=><b>{item}</b>)}</div>
+      <figcaption>{sets.map((chars,i)=><button type="button" data-letters={chars} aria-pressed="false">{labels[i]}</button>)}</figcaption>
+      <p>{t('挑一行，看哪些字又回到第一排。','Pick a row and watch which characters come to the front.')}</p>
+    </figure>
+  </div>
+  <div class="copy">
+    <p>{t('第三十六行，淚和雨、水、滴在一起。第四十五行，又和離、別、逢排在一起。同一滴泪，能落在眼睛里，落进雨里，也能落在送别的时候。','In row 36 a tear sits with rain, water and drops. In row 45 it joins separation, parting and meeting. A tear can belong to an eye, to rain, to a farewell.')}</p>
+    <p>{t('再看「債」。第四十四行有酒、醉、杯。第五十七行有買、賣、價。酒债和买卖，借用了同一个字。','Try 債, debt. Row 44 holds wine, drunkenness and cups. Row 57 holds buying, selling and price. A bar tab and a trade share a character.')}</p>
+    <h2>{t('还有第 48 行。','Then there is row 48.')}</h2>
+    <p>{t('这一行有二十二个字。拿十七位成员登记的中文主名去对，其中十一个字完全一样。月、聲、衣，都在。可影、紙、樂、等、聽、玉不在这一行。','This row contains twenty-two characters. Eleven match the registered Chinese names of team members exactly. Moon, Voice and Clothes are here. Shadow, Paper, Music, Wait, Listen and Jade are missing from this row.')}</p>
+    <p>{t('六个字都还在总词表里。我们给这些行加了提示字，方便翻找。原表里只有数值。单凭一行的邻居，还读不出谁特意把谁留了下来。','All six still occur in the vocabulary. We added the labels to help find the rows. The table itself holds numbers. Neighbours in a row cannot tell us who meant to keep whose name.')}</p>
+  </div>
+</section>

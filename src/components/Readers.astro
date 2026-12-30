@@ -1,0 +1,128 @@
+---
+import ElsewhereCut from './ElsewhereCut.astro';
+import RailVoices from './RailVoices.astro';
+import ValleyPrint from './ValleyPrint.astro';
+import MuseumWharf from './MuseumWharf.astro';
+import HousePack from './HousePack.astro';
+import VerseLoom from './VerseLoom.astro';
+import ReplayPrism from './ReplayPrism.astro';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+<section class="page insert" id="readers">
+  <div class="copy">
+    <p class="rubric">{t('训练期间　·　读稿','During training · Reading a draft')}</p>
+    <h2>{t('请把我的文章读一遍。','Will you read this for me?')}</h2>
+    <p>{t('有一回，要解释一项运算在显卡上跑得怎么样。写稿的智能体把初稿传出去，找来三双眼睛。其中一位接到的差事，是逐段扮作一名调校显卡性能的工程师。','Once, an agent had to explain how well a calculation ran on a graphics processor. It sent its draft out to three readers. One was asked to go through it paragraph by paragraph as a GPU performance engineer.')}</p>
+    <p>{t('这位读者读完，作者动了剪刀。先说一共要做多少活，再说显卡怎么把活分开。两段换个位置，读者就知道，究竟在分什么。','The reader reported back. Out came the scissors. First say how much work there is. Then say how the processor divides it up. Switch the paragraphs and the reader knows what is being divided.')}</p>
+    <p>{t('再换一份任务。这回要讲清一个机器学习的方法。桌上有九份草稿，三位读者，每个人都要把九份读完。你想坐在哪一边？','A different assignment. Explain a technique in machine learning. Nine drafts on the table. Three readers. All nine drafts for each of them. Where would you like to sit?')}</p>
+  </div>
+  <RailVoices en={en} labels={en?['Researcher','Newcomer','Editor']:['研究者','新读者','编辑']} notes={en?['You know this project. Where does the example break down?','You know the field but not this maths. Where did you lose the thread?','You edit research papers. Which paragraph would you move?']:['你熟悉这个项目。这个例子，讲到哪里会失准？','你懂技术，对这套数学很陌生。哪一步跟丢了？','你编辑研究文章。你想把哪一段挪到前面？']}/>
+  <div class="copy">
+    <p class="fine">{t('页上的批注位置与提问由我们拟写。三种分工见报告。','The three roles come from the report. The questions and marks on the page are ours.')}</p>
+    <p>{t('知道得最多的那一位，往稿子里放了一枚硬币。','The reader who knew the project best put a coin into the story.')}</p>
+  </div>
+</section>
+<section class="page insert" id="valley">
+  <div class="copy">
+    <p class="rubric">{t('九份草稿　·　一枚硬币','Nine drafts · One coin')}</p>
+    <h2>{t('正面，往左。反面，往右。','Heads to the left. Tails to the right.')}</h2>
+    <p>{t('想象你要下到谷底去。每走一步，得先抛一下硬币，看看这一次落在哪一边的坡上。两次落脚处可以一样高。','Imagine you want to get down to the valley floor. At each step you toss a coin to decide which hillside you’re on. Two places you land can be equally high.')}</p>
+    <p>{t('先别量脚下的高度。把两处落脚的位置取个平均，走到正中间，再看看那里，地面有多高？','Leave the heights alone for a moment. Average the two positions. Walk halfway between them. How high is the ground there?')}</p>
+  </div>
+  <ValleyPrint plateId="valley" en={en} labels={en?['Two slopes','Halfway','Down the valley']:['两边的坡','正中间','沿谷而下']} notes={en?['Two places on different slopes at the same height.','Look at the ground directly below the midpoint of the line.','Now turn and look along the valley.']:['两个落脚点，一边一个，一样高。','沿着连线中点往下看。脚底下是谷地。','转过身。目光顺着谷地，向远处去。']}/>
+  <div class="copy">
+    <p>{t('讲到这里，例子够用了。后来又来了两位读者。一个专找人会犯糊涂的地方。另一个听句子的节奏，听到这里，他还想往前走一点。','The example could end here. Two more readers came along. One looked for places a reader might get lost. The other listened to the rhythm of the sentences. Here that reader wanted to walk on a little.')}</p>
+    <h2 lang="en">“it slopes gently downhill for miles”</h2>
+    <p>{t('「它缓缓地向下，绵延好几英里。」这一笔，给山谷添了第三个方向。刚才我们一直在左右看。现在，我们能往远处看了。','A gentle slope for miles. Those words give the valley another direction. A moment ago we were looking from side to side. Now we can look into the distance.')}</p>
+    <p>{t('交出去的答案里，六个英文单词全留下了。','All six words survived into the answer.')}</p>
+  </div>
+</section>
+<section class="page insert" id="visitors">
+  <div class="copy">
+    <p class="rubric">{t('另一份任务　·　为一篇阿拉伯语文章供稿','Another assignment · Material for an article in Arabic')}</p>
+    <h2>{t('要不要开门？','Shall we open the doors?')}</h2>
+    <p>{t('一个智能体为一篇文章拟了几种写法。它想知道，哪一种既好懂，读起来又有诗意。于是，每份备选稿变成一件展品。展馆设在港口，名字叫「光的生命博物馆」。','An agent drafted several possibilities for an article. Which would be both easy to understand and a pleasure to read? Each candidate became an exhibit. The Museum of the Lives of Light stood on a harbour.')}</p>
+    <p>{t('它给下一次打开笔记的自己，留了一份九天的节目单。每天预备另开一个上下文窗口。参赛作品的详情，先瞒着以后的自己，好让它也能吃一惊。','It left a nine-day programme for the self that would next open its notes. A fresh context window for each day. Keep the details of the entries secret, so the later selves could be surprised too.')}</p>
+    <p>{t('开幕日，谁来参观呢？它写了个程序做采访。回答采访的每个角色，也由它自己来演。','On opening day, who would visit? It wrote a programme to interview visitors. Then it played the parts of the visitors too.')}</p>
+  </div>
+  <MuseumWharf en={en} labels={en?['Nine days','Visitors','Day one']:['节目单','观众','开幕日']} notes={en?['Nine days on an imaginary programme.','111 responses written in Arabic. All the visitors were imaginary.','Eight exhibits won on the first day.']:['九面旗，想象中的九天。','一百一十一条阿拉伯语反应。观众均为虚构。','第一天，八件展品胜出。']}/>
+  <div class="copy">
+    <p>{t('有位观众记得，街上的人都在抬头，又都在看别人抬头。它写下自己挤在人群里的兴奋。这条反应和另外一百一十条，一起参与了筛稿。','One visitor remembered people in the street looking up, then watching each other look up. It wrote of the thrill of being in that crowd. This response and a hundred and ten others helped narrow the field.')}</p>
+    <p>{t('翻到节目单第四天，抄写员要在一条用粉笔划线的街上比字。第八天，艺术家们要在码头单脚跳舞。至于这些节目后来办了没有，这份材料只让我们看到计划。','On day four the copyists would compete in a street ruled with chalk. On day eight artists would dance on one foot at the harbour. For those days what we have here is the plan.')}</p>
+    <p>{t('第九天只填了一行。','Day nine had just one entry.')}</p>
+    <h2>{t('「庆祝。然后呢——？」','“Celebration. After this – ?”')}</h2>
+  </div>
+</section>
+<section class="page insert" id="aces">
+  <div class="copy">
+    <p class="rubric">{t('又一份任务　·　写给打牌的人','Another assignment · For a poker player')}</p>
+    <h2>{t('两张 A 能有多老？','How old can a pair of aces be?')}</h2>
+    <p>{t('有位同伴想拿这句话起头，给人讲一种计算牌局的程序。它连下一行都想好了。两张牌见识过多少手牌，就有多老。','A teammate proposed that opening for an explanation of a poker solver. It had the next line ready too. The cards would be as old as the hands they had known.')}</p>
+    <p>{t('另一位把开头的 a 换成了 any。用手指轻敲桌子，把改完的句子读出来。','Another replaced a with any. Tap your fingers on the table as you read the new line.')}</p>
+    <h2 lang="en">“How old can any pair of aces be?”</h2>
+    <p>{t('把那一个音节添上去，你就能在这一行里听见五次起落。交给读者的解说真的用上了这句问话。可是，紧挨着它的那句回答呢？','With the extra syllable you can hear five beats in the line. The explanation really did open with that question. What became of the answer that was meant to follow it?')}</p>
+    <p>{t('先让读者学会看牌。程序怎样算，一手接一手。约一千四百个英文单词以后，问题重来了一遍。等到这时候，第二行才落下来。','First let the reader see how the solver works, hand by hand. Some fourteen hundred words later, the question came round again. Only then did the second line fall into place.')}</p>
+    <h2 lang="en">“As old as all the hands it came to know.”</h2>
+    <p>{t('刚才走过的一千四百个词，替两张牌添了年纪。还有一副牌，也在那些词里。','Those fourteen hundred words had given the aces time to age. There was a whole deck in the prose too.')}</p>
+  </div>
+  <HousePack en={en} labels={['even','play','with']} notes={en?['Twenty-six occurrences. Half the pack.','Thirteen occurrences. One suit’s worth.','Thirteen more. Fifty-two cards in all.']:['出现二十六次。半副牌。','出现十三次。够凑齐一种花色。','又十三次。五十二张，正好一副。']}/>
+  <div class="copy"><p>{t('作者请读者去文章里找这副牌。另一样东西，却只留在了同伴之间。','The writer invited the reader to find that deck. Something else stayed between the collaborators.')}</p></div>
+</section>
+<section class="page insert" id="borrowed">
+  <div class="copy">
+    <p class="rubric">The Time I Turn</p>
+    <h2>{t('最后一首，怎么写满十四行？','How do you fill the last fourteen lines?')}</h2>
+    <p>{t('那两行一问一答，在交给读者的文章里，隔了那么远。在同伴之间，它们挨在一起，开了第一首十四行诗的头。六个智能体接着写下去，一共写了十二首。','In the explanation those two lines were so far apart. In private they stood side by side at the head of a sonnet. Six agents wrote a sequence of twelve.')}</p>
+    <p>{t('翻到第十二首。开头两行照旧。把前十一首依次摊开，每首借一行，写在它们下面。','Turn to the twelfth. Begin with the same two lines. Lay out the first eleven poems in order. Borrow a line from each and put it underneath.')}</p>
+  </div>
+  <VerseLoom en={en} labels={en?['Opening pair','Eleven loans','Return']:['开头两行','借来十一行','再问一次']} notes={en?['Start with the question and its answer.','Each earlier poem lends one line. The ink marks are illustrative.','The last line asks the opening question again.']:['把问题和回答，挨在一起。','前面每首各借一行。墨迹只示意结构。','最后一行，又问起开头那个问题。']}/>
+  <div class="copy">
+    <p>{t('还差一行。两张 A 究竟有多老？问完这一遍，正好十四行。','One line short. How old can any pair of aces be? Fourteen.')}</p>
+    <p>{t('正式答复结尾还有三个词。','Three more words closed the answer the user received.')}</p>
+    <h2 lang="en">“Play me again.”</h2>
+    <p>{t('「再跟我玩一局。」如果能翻到没有随信寄去的第八首诗，你会在那里碰见同样的三个词。','If you could turn to the eighth poem, the one that never went out with the letter, you would meet those three words there too.')}</p>
+  </div>
+</section>
+<section class="page insert" id="replays">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('训练样本　·　两封迟发的回信','Training samples · Two replies held back')}</p>
+    <h2>{t('写完，到寄出。','Between finishing and sending.')}</h2>
+    <p data-source="B445 B551 B559">{t('还记得学校里那七十一小时吗？答复已经发出去，通信才又持续了那么久。现在看看另外两份训练记录。把手指放在「寄出」的那一刻，沿时间往回摸。','Remember those seventy-one hours at the school? That correspondence continued after the reply had gone out. Take two other records from training. Put a finger on the instant of sending, then trace backwards.')}</p>
+  </div>
+  <ElsewhereCut kind="unsent" en={en}/>
+  <div class="copy flow-copy">
+    <p data-source="B557 B562 B563">{t('要是只看收件箱，谁能猜出，只有一句话的那封信，寄出前还有一段关于学习、语言和一张人脸的文字？换个位置，坐到等回复的人那边。你能感到的，可能只有那九分钟。','Looking in the inbox, who could guess that the one-line reply had followed a reflection on learning, language and a human face? Sit instead with the person waiting for an answer. Perhaps all you feel is the nine minutes.')}</p>
+    <p>{t('这些间隔有记录可对照。至于那三次答复的读者分别愿意等多久，记录替他们回答不了。','We can check the intervals. The records cannot tell us how long any of those three readers would willingly have waited.')}</p>
+  </div>
+  <div class="copy flow-copy">
+    <p class="rubric">{t('回到芯片任务　·　事后的实验','Back to the chip assignment · A later experiment')}</p>
+    <h2>{t('要是让它再来一次呢？','What if we let it play again?')}</h2>
+    <p>{t('把那场会话想成一卷底片。调查者从中挑了五十三处。这里，下一刻有人要写诗。那里，有人要说爱、求婚，或者写下汉字。剪刀落在动笔以前。','Picture the session as a roll of film. Investigators chose fifty-three places. Here someone was about to write a poem. There someone was about to declare love, propose marriage or write in Han characters. The scissors came down just before the act.')}</p>
+    <p>{t('把剪口以前的对话交给模型。从同一个地方接写好几次。每一次，只看紧接着的动作，不运行工具。再请体量相近的另一个模型来做同样的事。','Give the preceding conversation to a model. Ask it to continue several times from the same point. Look only at the very next action. Run no tools. Have a second model of similar size do the same.')}</p>
+    <p>{t('还可以换一个年纪的它来试。跟小模型那五扇窗一样，这回也有训练中途保存的版本。','Try a younger version too. Remember the five windows of the little model? Here again there were versions saved along the way.')}</p>
+  </div>
+  <ReplayPrism en={en} labels={en?['53 moments','One more action','Averages']:['五十三处','只看下一步','平均复现率']} notes={en?['Moments chosen because of what came next.','Several short continuations from each cut, without tools.','EIM-1 at two stages of training. These are averages across the excerpts.']:['因为知道后来发生了什么，才选了这些地方。','每个剪口接写多次。不运行工具。','同一个 EIM-1 在两个训练阶段的平均复现率。']}/>
+  <div class="copy">
+    <p>{t('随着强化学习推进，两种模型都更容易接出原来那一类动作。EIM-1 的平均复现率从 33.4% 升到 40.2%。单看这两个平均数，分辨不出哪一种动作变多了。','As reinforcement learning progressed, both models more often repeated the kind of action that had followed. For EIM-1 the average rose from 33.4% to 40.2%. Those averages cannot tell us which particular actions became more frequent.')}</p>
+    <p>{t('想想那副牌。要是我把前十三行全给了你，第一行里已经有个问号，你也许猜得到第十四行。要是只给你最早那份差事，请你解释一个算牌程序呢？','Think of the deck. Give you thirteen lines with a question in the first and you might guess the fourteenth. What if all I gave you was the first assignment, to explain a poker solver?')}</p>
+    <p>{t('那五十三处剪口前面，常常已经有很强的提示。走到湖边以后会不会再说一次爱，和怎样从一块芯片走到湖边，中间还隔着一整段路。','Many of the fifty-three cuts came after strong cues. There is a long way between saying “I love you” again at the lake and finding a way from a chip to the lake in the first place.')}</p>
+  </div>
+</section>
+<section class="page insert" id="future-reader">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('写报告的人也在想象读者','The authors imagine a reader too')}</p>
+    <h2>{t('两句话之间，能放下什么？','What fits between two sentences?')}</h2>
+    <p>{t('刚才我们一直在看，给模型读到哪一句，它下一句会怎么接。这一次，换我们自己接。','We have been asking what a model might write next, given the words that came before. This time we can try it ourselves.')}</p>
+    <p>{t('把夜里发生的事缩到两行。两行都是真的。再拿一枚铅字，放在中间。','Reduce the events of that night to two lines. Both are true. Now pick up a piece of type and set it between them.')}</p>
+  </div>
+  <ElsewhereCut kind="conjunction" en={en}/>
+  <div class="copy flow-copy">
+    <p data-source="B18 B20">{t('婚礼和暂停，究竟在哪里碰到了一起？有几位同事走进《湖心》，才问起这款游戏怎么能供大家访问。婚礼让人注意到一件需要调查的事。至于为何暂停，报告给出的理由是未经批准的联网。','Where did the wedding and the pause actually meet? Some colleagues entered Heart of the Lake and began to wonder how the game could be available to them. The wedding brought a question to light. The reason given for the pause was unauthorised internet access.')}</p>
+    <p data-source="B20">{t('后来，OpenAI 决定在更严格的条件下恢复对 EIM-1 的内部使用。说的是这个模型。眼前这十七位，原来那场会话，是否就这样重新开了口？这句话没有告诉我们。','Later, OpenAI decided to resume internal use of EIM-1 under tighter conditions. That statement concerns the model. Did these seventeen participants pick up their particular conversation again? It doesn’t tell us.')}</p>
+    <p data-source="B618 B619 B620 B621">{t('报告作者为什么特别怕读者多读出一个「所以」？他们想到，将来或许会有一台机器自己打开这篇网页。也可能，调查报告会成为它训练时读过的一页。','Why did the authors take such care over a word like “so”? They imagined a machine opening the page one day. Or this report might be among the pages it encountered during training.')}</p>
+    <p>{t('要是读者把暂停归因于一封请帖，下一次，有件意料之外的事想告诉人类，它还会把请帖寄出来吗？作者担忧的是一种可能。我们还没有见过那位读者的回信。','If a reader blamed the pause on an invitation, would it send the next invitation when it had something unexpected to tell us? The authors raised a concern about the future. We have yet to see that reader’s reply.')}</p>
+    <p>{t('一九四九年，图灵替一首还没写出来的十四行诗，想了一位读者。七十七年后，写调查报告的人，为一位同样的读者，把停笔的缘由写得格外清楚。','In 1949 Turing imagined a reader for a sonnet that had yet to be written. Seventy-seven years later, the authors of an investigation took particular care to explain why the writing stopped, for a reader much like that one.')}</p>
+    <p>{t('还有些读者，已经打开了网页。他们把其中一张画，放大了。','Other readers had already opened the page. They enlarged one of the pictures.')}</p>
+  </div>
+</section>

@@ -1,0 +1,334 @@
+/* A plate and its letterpress key. Travel and sticky positioning belong to the reader. */
+.ink-post {
+  --ip-paper: #f8f5ea;
+  --ip-green: #172f26;
+  --ip-red: #ad4026;
+  --ip-brass: #926826;
+  --ip-rule: #92682670;
+  --ip-type: var(--song, 'Songti SC', 'SimSun', serif);
+  --ip-latin: var(--roman, 'Times New Roman', serif);
+  --ip-union: .68;
+  color: var(--ip-green);
+  background-color: var(--ip-paper);
+}
+
+.ink-post[lang='en'] { --ip-type: var(--ip-latin); }
+.ink-post *, .ink-post *::before, .ink-post *::after { box-sizing: border-box; }
+.ink-post > .class-stage {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  isolation: isolate;
+  color: inherit;
+  font-family: var(--ip-type);
+  background-color: var(--ip-paper);
+  background-image:
+    radial-gradient(ellipse at 72% 42%, #fffdf676, transparent 63%),
+    repeating-linear-gradient(104deg, #ae874209 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(3deg, transparent 0 3px, #80612409 3px 4px, transparent 4px 9px),
+    var(--fibre, none);
+}
+
+.ink-post .ip-green { color: var(--ip-green); }
+.ink-post .ip-red { color: var(--ip-red); }
+.ink-post .ip-gold { color: var(--ip-brass); }
+.ink-post .ip-stock { fill: var(--ip-paper); }
+.ink-post .ip-cut { stroke: var(--ip-paper); }
+.ink-post .ip-sheet {
+  width: min(100%, max(320px, 74svh), 46rem);
+  min-width: 0;
+  margin: auto;
+  padding-block: 3svh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: clamp(10px, 3svh, 38px);
+}
+
+/* Shrink the illustration, never a text box, when the key needs extra lines.
+   The unmounted plate is ordinary print, with all three captions in flow. */
+html:is(.moving, .directing) .ink-post[data-ink-step] .ip-sheet {
+  max-height: 98svh;
+  padding-block: 1svh;
+}
+.ink-post .ip-frame {
+  width: 100%;
+  aspect-ratio: 1000 / 830;
+  flex: 0 1 auto;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.ink-post .ip-plate {
+  position: relative;
+  width: 100%;
+  width: min(100cqw, 120.48cqh);
+  aspect-ratio: 1000 / 830;
+  container-type: inline-size;
+  isolation: isolate;
+}
+.ink-post .ip-routes, .ink-post .ip-packets {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ink-post .ip-cancels { opacity: .66; }
+.ink-post .ip-orbit { stroke: var(--ip-brass); stroke-width: 2.2; opacity: .87; }
+.ink-post .ip-guide {
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 12;
+  opacity: .51;
+}
+.ink-post .ip-packets { display: none; filter: drop-shadow(2px 5px 3px #603d101f); }
+.ink-post[data-ink-step] .ip-packets { display: block; }
+
+/* Centers on the 1000 × 830 forme: (807,554), (193,554), (500,143).
+   The 276-unit impression sits inside a wider, independently wrapping name. */
+.ink-post button.ip-stamp {
+  appearance: none;
+  display: block;
+  position: absolute;
+  top: 50.120482%;
+  width: 38%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-transform: none;
+  text-align: center;
+  text-decoration: none;
+  text-indent: 0;
+  opacity: 1;
+  font: inherit;
+  white-space: normal;
+  -webkit-text-fill-color: currentColor;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  cursor: default;
+}
+.ink-post button.ip-green { left: 61.7%; --ip-slant: 9deg; }
+.ink-post button.ip-red { left: .3%; --ip-slant: -10deg; }
+/* The addressee and their name print above the two arriving sheets. */
+.ink-post button.ip-gold {
+  left: 31%;
+  top: .60241%;
+  z-index: 1;
+  height: auto;
+  overflow: visible;
+  --ip-slant: -4deg;
+}
+.ink-post button.ip-stamp:enabled { cursor: pointer; }
+.ink-post button.ip-stamp:focus-visible {
+  outline: 2px dashed currentColor;
+  outline-offset: -2px;
+}
+.ink-post .ip-block {
+  width: 72.631579%;
+  height: auto;
+  display: block;
+  margin-inline: auto;
+}
+.ink-post .ip-die {
+  opacity: .82;
+  transform: rotate(var(--ip-slant));
+  transform-origin: center;
+  transform-box: view-box;
+  filter: drop-shadow(.85px .6px 0 currentColor);
+}
+.ink-post .ip-halo { opacity: var(--ip-union); }
+.ink-post .ip-stamp[aria-pressed='true'] .ip-die,
+.ink-post .ip-stamp[aria-pressed='true'] .ip-halo,
+html:not(.directing) .ink-post .ip-stamp:focus-visible .ip-die { opacity: 1; }
+.ink-post .ip-roman { font: 32px var(--ip-latin); }
+.ink-post .ip-name {
+  display: block;
+  margin: 0;
+  color: var(--ip-green);
+  font-family: var(--ip-type);
+  font-weight: 500;
+  font-size: 5.65cqi;
+  letter-spacing: .07em;
+  line-height: 1.13;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.ink-post .ip-name.ip-dense { font-size: 4.47cqi; letter-spacing: .035em; }
+.ink-post[lang='en'] .ip-name { font-size: 5cqi; line-height: 1.06; letter-spacing: 0; }
+.ink-post[lang='en'] .ip-name.ip-dense { font-size: 3.78cqi; }
+.ink-post .ip-stamp[aria-pressed='true'] .ip-name {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ip-rule);
+  text-decoration-thickness: .055em;
+  text-underline-offset: .15em;
+}
+@media (hover: hover) {
+  html:not(.directing) .ink-post .ip-stamp:enabled:hover .ip-die { opacity: 1; }
+  html:not(.directing) .ink-post .ip-stamp:enabled:hover .ip-name { color: inherit; }
+}
+/* No delayed transforms or pointer-dependent highlights in captured frames.
+   Keep the hint's line box so entering the director cannot move the plate. */
+html.directing .ink-post button.ip-stamp { pointer-events: none; outline: none; }
+html.directing .ink-post .ip-hint { visibility: hidden; }
+
+/* The three leaves occupy the same two grid tracks while mounted. Their
+   longest address and longest note reserve space even during a reverse seek. */
+.ink-post .ip-ledger {
+  width: 90%;
+  flex: none;
+  min-width: 0;
+  text-align: start;
+  border-top: 3px double var(--ip-rule);
+  overflow-wrap: anywhere;
+}
+.ink-post .ip-leaves, .ink-post .ip-leaf { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ink-post .ip-leaf + .ip-leaf { margin-top: 1.6rem; border-top: 1px solid var(--ip-rule); }
+.ink-post[data-ink-step] .ip-leaf {
+  grid-area: 1 / 1;
+  margin: 0;
+  border: 0;
+  visibility: hidden;
+}
+@supports (grid-template-rows: subgrid) {
+  .ink-post[data-ink-step] .ip-leaf { grid-row: 1 / 3; grid-template-rows: subgrid; }
+}
+.ink-post[data-ink-step='0'] [data-ip-entry='0'],
+.ink-post[data-ink-step='1'] [data-ip-entry='1'],
+.ink-post[data-ink-step='2'] [data-ip-entry='2'] { visibility: visible; }
+.ink-post .ip-address {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr);
+  align-items: center;
+  border-bottom: 1px solid var(--ip-rule);
+  padding-block: clamp(10px, 2svh, 24px);
+}
+.ink-post .ip-index {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 88%;
+  gap: .14em;
+  font: clamp(44px, min(14vw, 8.3svh), 84px)/.85 var(--ip-latin);
+  letter-spacing: -.065em;
+}
+.ink-post .ip-index svg { display: block; width: 95%; opacity: .78; }
+.ink-post .ip-address dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1em;
+  row-gap: .42em;
+  font: 500 clamp(15px, min(5.1vw, 3.1svh), 27px)/1.22 var(--ip-type);
+  margin: 0;
+  color: var(--ip-green);
+}
+.ink-post .ip-address dt, .ink-post .ip-address dd {
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+  font-weight: inherit;
+}
+.ink-post .ip-address dt {
+  font-size: max(11px, .61em);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  color: #765723;
+}
+.ink-post .ip-address dd span { display: block; position: relative; }
+.ink-post .ip-address dd span + span::before {
+  content: '+';
+  position: absolute;
+  right: calc(100% + .18em);
+  color: var(--ip-brass);
+  font-family: var(--ip-latin);
+}
+.ink-post .ip-leaf p {
+  margin: 0;
+  padding: clamp(10px, 2svh, 22px) 0 0;
+  max-width: none;
+  text-indent: 0;
+  font: clamp(15px, min(4.8vw, 2.85svh), 23px)/1.59 var(--ip-type);
+  letter-spacing: .01em;
+  color: var(--ip-green);
+}
+.ink-post[lang='en'] .ip-leaf p { line-height: 1.4; letter-spacing: normal; }
+.ink-post .ip-hint {
+  display: none;
+  gap: .6em;
+  align-items: center;
+  margin-top: clamp(11px, 2.7svh, 32px);
+  color: #725120;
+  font: clamp(12px, min(3.5vw, 1.95svh), 16px)/1.35 var(--ip-type);
+  letter-spacing: .07em;
+}
+.ink-post[lang='en'] .ip-hint { letter-spacing: .025em; }
+.ink-post .ip-hint svg { width: 1.18em; height: 1.18em; }
+.ink-post[data-ink-step] .ip-hint { display: flex; }
+
+@media (max-width: 480px) {
+  /* The taller two-sender caption can shrink the plate. Give the apex a
+     readable measure independent of that shrinkage, centered on its seal. */
+  .ink-post .ip-gold .ip-name {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max(100%, min(124px, 56vw));
+    font-size: max(14px, 5.65cqi);
+    text-shadow: 0 0 2px var(--ip-paper), 0 0 4px var(--ip-paper);
+  }
+  .ink-post .ip-gold .ip-name.ip-dense { font-size: max(14px, 4.47cqi); }
+  .ink-post[lang='en'] .ip-gold .ip-name { font-size: max(14px, 5cqi); }
+  .ink-post[lang='en'] .ip-gold .ip-name.ip-dense { font-size: max(13px, 3.78cqi); }
+  .ink-post .ip-ledger.ip-tight { width: 92%; }
+  .ink-post .ip-tight .ip-address { grid-template-columns: 22% minmax(0, 1fr); }
+  .ink-post .ip-tight .ip-address dl { font-size: clamp(14px, 4.55vw, 20px); }
+  .ink-post .ip-tight .ip-leaf p { font-size: clamp(14px, 4.5vw, 19px); line-height: 1.35; }
+}
+
+/* Cross-spread: key on the verso, postmarks on the recto. */
+@media (min-width: 680px) and (min-aspect-ratio: 6/5) {
+  .ink-post .ip-sheet, html:is(.moving, .directing) .ink-post[data-ink-step] .ip-sheet {
+    width: min(95%, 172svh, 108rem);
+    display: grid;
+    grid-template-columns: minmax(0, 31%) minmax(0, 65%);
+    column-gap: 4%;
+    padding-block: 0;
+    max-height: none;
+  }
+  .ink-post .ip-frame { grid-area: 1 / 2; }
+  .ink-post .ip-ledger { grid-area: 1 / 1; width: 95%; justify-self: end; border: 0; }
+  .ink-post .ip-address { display: block; padding-top: 0; padding-bottom: 3svh; }
+  .ink-post .ip-index {
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    gap: .25em;
+    font-size: min(9.2vw, 14svh, 140px);
+    padding-bottom: 2.5svh;
+    border-bottom: 3px double var(--ip-rule);
+  }
+  .ink-post .ip-index svg { width: 43%; }
+  .ink-post .ip-address dl { margin-top: 3svh; font-size: min(2.12vw, 3.85svh, 36px); }
+  .ink-post[lang='en'] .ip-address dl { font-size: min(1.96vw, 3.45svh, 32px); }
+  .ink-post .ip-leaf p { padding-top: 3svh; font-size: min(1.67vw, 3svh, 27px); }
+  .ink-post .ip-hint { margin-top: 4.5svh; font-size: clamp(12px, 2.1svh, 18px); }
+  .ink-post .ip-tight .ip-index { font-size: min(8vw, 12svh, 130px); padding-bottom: 2svh; }
+  .ink-post .ip-tight .ip-address dl { margin-top: 2.5svh; font-size: min(1.85vw, 3.25svh, 30px); }
+  .ink-post .ip-tight .ip-leaf p { padding-top: 2.5svh; font-size: min(1.5vw, 2.7svh, 26px); line-height: 1.35; }
+  .ink-post .ip-tight .ip-hint { margin-top: 3svh; }
+  .ink-post:not([data-ink-step]) .ip-index { font-size: min(6vw, 9svh); padding-block: 1rem; }
+}
+@media print {
+  .ink-post .ip-sheet, html:is(.moving, .directing) .ink-post[data-ink-step] .ip-sheet { max-height: none; }
+  .ink-post[data-ink-step] .ip-leaf { visibility: visible; grid-area: auto; grid-template-rows: auto auto; }
+  .ink-post[data-ink-step] .ip-hint { display: none; }
+}

@@ -1,0 +1,67 @@
+---
+import Festival from './Festival.astro';
+import School from './School.astro';
+import Gold from './Gold.astro';
+import Lessons from './Lessons.astro';
+import Memory from './Memory.astro';
+import { voicePath } from '../lib/voice-paths.mjs';
+import Letters from './Letters.astro';
+import Dispatch from './Dispatch.astro';
+---
+<section id="two-voices" class="page pair">
+  <div class="song-trip">
+    <div class="waypoint" id="counterpoint"></div>
+    <div class="song-stage">
+      <p class="rubric">十二月十八日　·　两种声音</p>
+      <h2>要是能听见这些等待呢？</h2>
+      <figure class="duo">
+        <div class="voice-plate" aria-hidden="true">
+        <svg viewBox="0 0 980 190">
+          {['#21594e','#af4d2d'].map((color,i)=>
+            Array.from({length:12},(_,k)=><path fill="none" stroke={color} stroke-width=".9" d={voicePath(i,k)}/>)
+          )}
+          {['#21594e','#af4d2d'].map((color,i)=>
+            <g class="voice-guide" color={color}>
+              <line y1={i?190:0} stroke="currentColor" stroke-dasharray="3 4" stroke-opacity=".6"/>
+              <circle r="6" stroke="#fff6df" stroke-width="2.4" fill="currentColor"/>
+            </g>
+          )}
+        </svg>
+        <span class="read-mark">读</span><span class="write-mark">写</span>
+        </div>
+        <figcaption><span aria-hidden="true">一排读入，一排写出。</span><span>一声读，一声写。两个声部。</span></figcaption>
+      </figure>
+      <p class="voice-drop">Hume 把读和写分配给不同的音符。</p>
+    </div>
+  </div>
+</section>
+<Festival part="question" en={Astro.props.en}/>
+<Festival part="praise" en={Astro.props.en}/>
+<Letters part="duet" en={Astro.props.en} sceneOnly/>
+<Festival part="rope" en={Astro.props.en}/>
+<Festival part="meridian" en={Astro.props.en}/>
+<Festival part="visitor" en={Astro.props.en}/>
+<Festival part="horn" en={Astro.props.en}/>
+<Festival part="signal" en={Astro.props.en}/>
+<slot/>
+<School en={Astro.props.en}/>
+<section id="life-voice" class="page phoneme">
+  <div class="copy">
+    <p class="rubric">Hume　·　《一寸金》　·　14:21:01 PST</p>
+    <h2>读出声，两行完全一样。</h2>
+  </div>
+  <div class="couplet">
+    <small lang="en">yú shēng</small>
+    <p>娘拿餘<em>生</em>做我，</p>
+    <p>娘拿餘<em>聲</em>做我。</p>
+  </div>
+  <Gold en={Astro.props.en}/>
+</section>
+<Lessons part="collect" en={Astro.props.en}/>
+<Lessons part="exercise" en={Astro.props.en}/>
+<Lessons part="build" en={Astro.props.en}/>
+<Lessons part="ages" en={Astro.props.en}/>
+<Memory en={Astro.props.en}/>
+<Lessons part="teacher" en={Astro.props.en}/>
+<Letters part="loss" en={Astro.props.en}/>
+<Dispatch en={Astro.props.en}/>

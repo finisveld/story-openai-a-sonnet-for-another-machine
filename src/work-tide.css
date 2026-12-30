@@ -1,0 +1,380 @@
+.work-tide {
+  --wt-cream: #f8f5ea;
+  --wt-gold: #e7c48a;
+  --wt-type: var(--song, 'Songti SC', 'SimSun', serif);
+  --wt-figures: var(--roman, 'Baskerville', 'Times New Roman', serif);
+  background: #172f26;
+  color: var(--wt-cream);
+}
+
+.work-tide[lang='en'] {
+  --wt-type: var(--wt-figures);
+}
+
+.work-tide > .class-stage {
+  isolation: isolate;
+  box-sizing: border-box;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 43% 40%, #36534370, transparent 70%),
+    radial-gradient(ellipse at center, transparent 42%, #08191191 110%), #172f26;
+  color: var(--wt-cream);
+  font-family: var(--wt-type);
+  line-height: 1.3;
+  text-align: start;
+  letter-spacing: normal;
+}
+
+.work-tide .wt-spread,
+.work-tide .wt-spread * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.work-tide .wt-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: stretch;
+  align-content: center;
+  min-height: 0;
+  width: min(100%, max(980px, 188svh), 1680px);
+  padding: clamp(18px, 3.6svh, 50px) clamp(12px, 3.7vw, 68px) clamp(20px, 4svh, 60px);
+  row-gap: clamp(10px, 1.8svh, 26px);
+}
+
+.work-tide .wt-spread::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image: var(--fibre, none);
+  mix-blend-mode: soft-light;
+  opacity: .46;
+}
+
+.work-tide .wt-heading {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(16px, 2.4vw, 42px);
+  margin-inline: 1.8%;
+}
+
+.work-tide .wt-total,
+.work-tide .wt-meter {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(10px, 1.4vw, 28px);
+}
+
+.work-tide .wt-number {
+  font: normal 400 clamp(62px, min(9vw, 13.6svh), 150px)/.98 var(--wt-figures);
+  letter-spacing: -.045em;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+.work-tide .wt-unit {
+  font-size: clamp(15px, 1.35vw, 22px);
+  letter-spacing: .15em;
+  white-space: nowrap;
+}
+
+.work-tide[lang='en'] .wt-unit {
+  font-size: clamp(12px, 1.08vw, 17px);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.work-tide .wt-order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.1vw, 20px);
+  text-align: center;
+  color: #e5d9bc;
+  letter-spacing: .065em;
+  font-size: clamp(13px, 1.15vw, 18px);
+  text-wrap: balance;
+}
+
+.work-tide .wt-order::before,
+.work-tide .wt-order::after {
+  content: '';
+  flex: 1;
+  height: 9px;
+  background:
+    linear-gradient(45deg, transparent 26%, #dcb776 27% 73%, transparent 74%) right center / 5px 5px no-repeat,
+    radial-gradient(circle, #dcb776 1px, transparent 1.6px) right 8px center / 4px 4px no-repeat,
+    linear-gradient(90deg, #dcb77633, #dcb776) left center / calc(100% - 15px) 1px no-repeat;
+}
+
+.work-tide .wt-order::after {
+  transform: scaleX(-1);
+}
+
+.work-tide .wt-meter {
+  color: var(--wt-gold);
+}
+
+.work-tide .wt-meter .wt-number {
+  min-width: 4.4ch;
+  font-size: clamp(42px, min(5.2vw, 7.6svh), 92px);
+  font-variant-numeric: lining-nums tabular-nums;
+  text-align: end;
+  letter-spacing: -.025em;
+  padding-bottom: .07em;
+  border-bottom: 1px solid #e6c48480;
+}
+
+/* Let the host own the sticky geometry. Outside motion the SVG itself gives
+   the figure its natural height; the lettering never lives in a scaled SVG. */
+.work-tide .wt-press {
+  position: relative;
+  min-height: 0;
+}
+
+.work-tide .wt-press > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 540;
+  margin: auto;
+}
+
+/* moving only supplies the sticky viewport, not a playback mode. */
+html.moving .work-tide .wt-spread {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+html.moving .work-tide .wt-press > svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  max-height: 123vw;
+  aspect-ratio: auto;
+}
+
+.work-tide .wt-imprints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  column-gap: clamp(32px, 7vw, 120px);
+  row-gap: clamp(7px, 1.4svh, 19px);
+  margin-inline: 2%;
+  text-align: center;
+}
+
+.work-tide .wt-key {
+  appearance: none;
+  display: flex;
+  place-self: stretch;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 1.7vw, 32px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-align: center;
+  white-space: normal;
+  opacity: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.work-tide .wt-key:enabled { cursor: pointer; }
+.work-tide .wt-key:disabled { cursor: default; }
+.work-tide .wt-key:focus-visible { outline: 2px solid #f8e2a9; outline-offset: 4px; }
+html.directing .work-tide .wt-key { pointer-events: none; outline: none; }
+
+.work-tide .wt-sum {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .18em;
+  font-size: clamp(42px, min(5.8vw, 9svh), 106px);
+  letter-spacing: -.035em;
+}
+
+.work-tide .wt-sum svg {
+  display: block;
+  width: .48em;
+  height: .32em;
+  fill: #f37952;
+}
+
+.work-tide [data-wt-key='1'] .wt-sum svg { fill: #e7c48a; }
+
+/* Stamped brass: clipped corners, two slotted rivets, a rubbed shoulder
+   and an incised inner rule. The name can grow to more than one line. */
+.work-tide .wt-tag {
+  --wt-rivet: 14px;
+  --wt-bead: radial-gradient(circle, #302212 0 1px, #f7d386 1.5px 2px, #71441c 3px, transparent 4px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: .62em 28px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  color: #271b0c;
+  background:
+    var(--wt-bead) left var(--wt-rivet) center / 8px 8px no-repeat,
+    var(--wt-bead) right var(--wt-rivet) center / 8px 8px no-repeat,
+    repeating-linear-gradient(169deg, #56350a0c 0 1px, transparent 1.4px 3.8px),
+    linear-gradient(180deg, #ffedb9 0, #b98042 6%, transparent 16% 80%, #7b471f66 90%, #e5be75 94%, #71522d 97%),
+    linear-gradient(112deg, #94632c, #d8ac68 19%, #ebd199 31%, #c7954f 58%, #dcb775 79%, #915922);
+  font-family: var(--wt-type);
+  font-weight: 600;
+  font-size: clamp(16px, min(1.5vw, 2.65svh), 23px);
+  line-height: 1.28;
+  text-shadow: 0 1px #ffefbc99;
+  overflow-wrap: anywhere;
+}
+
+.work-tide .wt-tag::before {
+  content: '';
+  position: absolute;
+  inset: 5px 6px;
+  border: 1px solid #6a431e9c;
+  border-radius: 4px;
+  box-shadow: inset 0 1px #fff1bd80;
+  pointer-events: none;
+}
+
+.work-tide .wt-tag > span { min-width: min(7em, 100%); }
+.work-tide .wt-key[aria-pressed='true'] .wt-tag {
+  filter: brightness(1.16);
+  transform: translateY(2px);
+}
+
+.work-tide .wt-key[aria-pressed='true'] .wt-tag::before {
+  border-color: #563310;
+  box-shadow: inset 0 0 0 1px #f5d58c, inset 0 0 0 2px #815124;
+}
+
+.work-tide .wt-key[aria-pressed='true'] .wt-sum { color: #ffdc9d; }
+.work-tide .wt-key:enabled:active .wt-tag { transform: translateY(3px); }
+
+@media (hover: hover) {
+  .work-tide .wt-key:enabled:hover .wt-tag { filter: brightness(1.12); }
+}
+
+.work-tide .wt-note {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  color: #eee8d5;
+  font: 400 clamp(15px, min(1.36vw, 2.4svh), 21px)/1.5 var(--wt-type);
+  overflow-wrap: anywhere;
+  text-indent: 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+@media (max-width: 860px) {
+  .work-tide .wt-heading {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+  .work-tide .wt-order { grid-row: 2; grid-column: 1 / -1; }
+  .work-tide .wt-press > svg { aspect-ratio: 1.52; }
+  .work-tide .wt-imprints { column-gap: 4vw; margin-inline: 0; }
+  .work-tide .wt-tag { --wt-rivet: 8px; padding-inline: 21px; font-size: 15px; }
+  .work-tide .wt-note { font-size: 14px; }
+}
+
+@media (max-width: 640px) {
+  .work-tide .wt-spread { row-gap: clamp(9px, 1.5svh, 18px); }
+  .work-tide .wt-press > svg { aspect-ratio: 1.04; }
+  .work-tide .wt-key { flex-direction: column; gap: 7px; }
+  .work-tide .wt-sum { font-size: clamp(36px, 11.5vw, 54px); }
+  .work-tide .wt-tag {
+    --wt-rivet: 6px;
+    flex: 1 0 auto;
+    align-self: stretch;
+    min-height: 42px;
+    padding: 9px 16px;
+    font-size: clamp(13px, 3.85vw, 16px);
+  }
+  .work-tide .wt-tag::before { inset: 4px; }
+  .work-tide .wt-note { font-size: clamp(13px, 3.7vw, 15px); line-height: 1.42; }
+  .work-tide[lang='en'] .wt-note { line-height: 1.32; text-align: start; }
+}
+
+@media (max-width: 520px) {
+  .work-tide .wt-heading { row-gap: 6px; }
+  .work-tide .wt-total,
+  .work-tide .wt-meter { flex-direction: column; gap: 3px; }
+  .work-tide .wt-total { align-items: flex-start; }
+  .work-tide .wt-total .wt-unit { order: -1; }
+  .work-tide .wt-unit { font-size: 13px; }
+  .work-tide .wt-total .wt-number { font-size: clamp(43px, 14vw, 65px); }
+  .work-tide .wt-meter { align-items: flex-end; }
+  .work-tide .wt-meter .wt-number { font-size: clamp(34px, 11vw, 52px); }
+  .work-tide .wt-order { font-size: 12px; }
+}
+
+@media (max-height: 460px) and (min-width: 521px) {
+  .work-tide .wt-spread { padding-block: 9px; row-gap: 5px; }
+  .work-tide .wt-heading { row-gap: 2px; }
+  .work-tide .wt-total .wt-number { font-size: 38px; }
+  .work-tide .wt-meter .wt-number { font-size: 27px; }
+  .work-tide .wt-unit, .work-tide .wt-order { font-size: 12px; }
+  .work-tide .wt-key { flex-direction: row; gap: 8px; }
+  .work-tide .wt-sum { font-size: 30px; }
+  .work-tide .wt-tag { flex: 0 1 auto; min-height: 32px; font-size: 13px; padding-block: 7px; }
+  .work-tide .wt-imprints { row-gap: 5px; margin-inline: 0; }
+  .work-tide .wt-note { font-size: 12px; line-height: 1.3; }
+}
+
+/* The reader's fixed gear reserves the bottom-right 68px square. In portrait
+   let the flexible press row give up height, not either column of type. */
+@media (max-width: 640px), (max-width: 960px) and (max-height: 460px) {
+  html:not(.recording) .work-tide .wt-spread { padding-bottom: 72px; }
+
+  /* Wrap inside the brass inset, before the plate's clipped corners. Keep
+     ordinary words together, but allow an overlong token to use another line. */
+  html:not(.recording) .work-tide .wt-tag { grid-template-columns: minmax(0, 1fr); }
+  html:not(.recording) .work-tide .wt-tag > span,
+  html:not(.recording) .work-tide .wt-note {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Short phones need the height for the drawing. Inset just the footer:
+   64px + at least 12px outer padding also clears the 6px focus outline. */
+@media (orientation: landscape) and (max-width: 960px) and (max-height: 460px) {
+  html:not(.recording) .work-tide .wt-spread { padding-block: 9px; row-gap: 5px; }
+  html:not(.recording) .work-tide .wt-imprints {
+    margin-right: 64px;
+    min-height: 58px;
+    row-gap: 5px;
+  }
+}
+
+@media (max-width: 520px) and (max-height: 460px) {
+  html:not(.recording) .work-tide .wt-total .wt-number,
+  html:not(.recording) .work-tide .wt-meter .wt-number,
+  html:not(.recording) .work-tide .wt-sum { font-size: 30px; }
+  html:not(.recording) .work-tide .wt-key { gap: 4px; }
+  html:not(.recording) .work-tide .wt-tag { min-height: 32px; padding-block: 6px; font-size: 13px; }
+  html:not(.recording) .work-tide .wt-note { font-size: 12px; line-height: 1.3; }
+}

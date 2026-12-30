@@ -1,0 +1,134 @@
+---
+interface Props {
+  en: boolean;
+  prompts: string[];
+  rows: string[][];
+  notes: string[];
+  seeds: string[];
+}
+
+const { en, prompts, rows, notes, seeds } = Astro.props;
+const words = prompts.map((word) => Array.from(word));
+// A hard break occupies one type space. Never trim, pad or abbreviate a sample.
+const proofs = rows.map((takes) => takes.map((text) =>
+  Array.from(text.replace(/\r\n|[\r\n\u2028\u2029]/g, '↵'))));
+if (words.length !== 8 || notes.length !== 8 || proofs.length !== 8 || seeds.length !== 3 ||
+    words.some((word) => word.length < 2 || word.length > 4) ||
+    proofs.some((takes) => takes.length !== 3 || takes.some((take) => take.length !== 16))) {
+  throw new RangeError('ReadingPress needs eight 2–4 character prompts, eight notes, three seeds and 8 × 3 samples of 16 code points.');
+}
+const wordLabel = en ? 'Word stamps' : '选字印';
+const seedLabel = en ? 'Choose a seed' : '选种子';
+---
+
+<div class="class-trip" data-motion="seedbook" data-travel="62500" lang={en ? 'en' : 'zh-Hans'}>
+  <figure class="class-stage" aria-label={en ? 'Model samples' : '模型试读'}>
+    <div class="rp-desk">
+      <!-- A bamboo brush resting across a shallow porcelain dish of seal paste. -->
+      <svg class="rp-tools" viewBox="0 0 560 148" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true" focusable="false">
+        <path fill="#644527" opacity=".14" stroke="none" d="M9 118Q28 94 120 98L464 46 488 50 153 112Q168 125 128 135Q64 150 9 118Z"/>
+        <path fill="#bdc8b0" d="M9 88Q6 122 43 129L50 135Q84 140 111 134L116 129Q151 119 149 89Z"/>
+        <ellipse cx="79" cy="89" rx="70" ry="28" fill="#fff9df"/>
+        <ellipse cx="79" cy="90" rx="62" ry="22" fill="#9a341c"/>
+        <path class="rp-red-fill" d="M21 95Q26 84 45 84Q73 70 94 77Q126 75 138 96Q101 126 21 95Z" stroke="none"/>
+        <path stroke="#ffe3af" stroke-width="1.3" d="M32 92Q48 82 62 84M29 96L39 93M86 104Q110 106 124 97M52 101L58 102"/>
+        <path d="M13 104Q60 142 147 103M43 129Q75 136 116 129M26 113L28 118M32 116L34 122M39 120L41 124M47 122L49 127M55 124L56 128"/>
+        <g transform="translate(53 101) rotate(-9)">
+          <path stroke-width="4" d="M434 0Q481 -19 487 9Q486 32 462 39Q453 42 461 47Q490 55 492 16Q493 -11 467 -8"/>
+          <path class="rp-red-stroke" stroke-width="4" d="M471 34L482 46M476 31L485 41M478 44Q490 52 481 66L473 55 480 49"/>
+          <path class="rp-red-fill" stroke="none" d="M481 61Q505 78 478 109L483 92 469 108 475 95 465 101Q477 85 471 76Q469 67 481 61Z"/>
+          <path d="M473 68L488 67M474 72L490 70M480 74Q485 88 474 99M486 74L485 84" stroke-width="1.3"/>
+          <path fill="#dda356" d="M98 -12Q202 -15 285 -12L291 -14 299 -12 434 -11Q449 -3 435 10L291 12 286 14 281 12 98 13Z"/>
+          <path fill="#88451e" stroke="none" d="M131 6L267 9 354 6 427 5 426 10 132 12ZM289 -11L296 -11 287 8Z"/>
+          <path stroke="#ffdf92" stroke-width="3.5" d="M141 -8L273 -8M301 -7L407 -7"/>
+          <path stroke-width="1.1" d="M137 -4L223 -6M167 2L239 2M208 5L271 4M247 -2L281 -1M312 2L400 -1M294 7L335 6M281 -12Q275 0 280 11M287 -12Q282 2 287 12M295 -11L293 10"/>
+          <path fill="currentColor" d="M93 -15L127 -14 125 14 94 15ZM411 -12L438 -11Q450 1 436 11L410 12Z"/>
+          <path stroke="#edbf72" d="M100 -12L101 12M106 -12L107 12M121 -12L120 11M416 -10L415 9M421 -10L420 9"/>
+          <path fill="#f4dbab" d="M0 0Q21 3 40 -10Q63 -25 94 -14L94 14Q68 24 42 13Q24 4 0 0Z"/>
+          <path class="rp-red-fill" stroke="none" d="M1 0Q20 1 39 -9L60 -13 49 -6 73 -5 50 -1 70 5 52 4 65 13 44 11 51 15Z"/>
+          <path stroke-width="1.2" d="M37 -4Q57 -17 90 -12M63 -7L91 -8M42 0Q62 6 91 0M69 7L89 5M50 11Q73 16 90 10"/>
+        </g>
+      </svg>
+
+      <div class="rp-blocks" role="group" aria-label={wordLabel}>
+        <p class="rp-rubric">{wordLabel}</p>
+        <div class="rp-rack">
+          {words.map((word, i) => (
+            <button type="button" class="read-prompt" lang="zh-Hans" aria-label={prompts[i]} aria-pressed={i === 0 ? 'true' : 'false'} disabled>
+              <svg viewBox="0 0 112 112" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true" focusable="false">
+                <path class="rp-face" d="M7 7L52 6 65 7 100 6 105 12 104 96 99 101 69 101 61 99 13 101 7 96Z"/>
+                <path class="rp-rim" d="M14 61V13H97V58M97 63V94H16V73"/>
+                <path class="rp-rim" d="M20 20H42M20 24V36M87 87H65M90 80V65" opacity=".52"/>
+              </svg>
+              <span class="rp-carving" data-cuts={word.length} aria-hidden="true">{word.map((glyph) => <span>{glyph}</span>)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="rp-seeds" role="group" aria-label={seedLabel}>
+        <p class="rp-rubric">{seedLabel}</p>
+        <div class="rp-sowers">
+          {seeds.map((seed, i) => (
+            <button type="button" class="read-seed" aria-pressed={i === 2 ? 'true' : 'false'} disabled>
+              <svg viewBox="0 0 88 46" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true" focusable="false">
+                {i === 0 && <g>
+                  <path fill="currentColor" d="M19 34Q30 32 36 21Q48 3 67 10Q81 22 61 35Q37 45 19 34Z"/>
+                  <path class="rp-vein" d="M30 34Q46 33 62 17M40 27Q47 16 59 14M48 34Q61 31 66 22"/>
+                </g>}
+                {i === 1 && <g>
+                  <path fill="currentColor" d="M32 28Q33 20 43 23Q54 21 56 28Q54 42 44 42Q32 42 32 28Z"/>
+                  <path d="M41 25Q34 4 11 5L5 9Q9 25 33 31M48 25Q55 4 76 5L83 10Q78 25 55 31M34 24L13 11M23 21L14 18M56 21L74 10M65 22L73 18"/>
+                  <path class="rp-vein" d="M39 28Q37 34 42 36M46 27L48 30"/>
+                </g>}
+                {i === 2 && <g>
+                  <path fill="currentColor" d="M26 18L52 12Q68 18 64 34Q48 41 40 37Q29 34 26 18Z"/>
+                  <path d="M25 23Q16 13 26 10L48 4Q56 6 56 13Z M26 10L17 5M29 16L34 21M36 13L41 17M43 10L48 15"/>
+                  <path class="rp-vein" d="M36 24Q42 33 53 33M44 22L49 27M54 19L57 24"/>
+                </g>}
+              </svg>
+              <span>{seed}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="rp-letter">
+        <div class="rp-stock" aria-hidden="true">
+          <!-- The distant ridges are printed much lighter than the near shore. -->
+          <svg class="rp-river" viewBox="0 0 580 140" preserveAspectRatio="none" fill="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle class="rp-red-fill" cx="93" cy="77" r="25" opacity=".47"/>
+            <path opacity=".12" d="M0 19L33 42 47 41 87 90 139 63 159 69 175 55 188 70 207 68 257 107 294 99 345 64 357 65 403 31 454 59 517 9 549 39 580 15V118H0Z"/>
+            <path opacity=".18" d="M0 53L18 38 30 58 58 67 77 93 98 99 142 83 171 94 199 93 249 119 128 121 0 114ZM293 118L315 108 336 107 386 75 395 84 417 71 456 81 501 47 513 55 537 43 580 66V114Z"/>
+            <path fill="none" stroke="currentColor" opacity=".36" stroke-width="2" d="M0 48L18 38 30 58 48 65M11 59L18 46 24 62 38 68M32 70L51 80 62 97M469 79L501 48 514 60 537 43 561 62M485 77L500 60 508 70M522 65L535 54 551 72M177 127L290 127M327 124L382 124M266 132L320 132M389 136L458 136M123 134L168 134"/>
+            <path opacity=".65" d="M0 91L31 96 47 110 84 112 111 120 130 121 174 129H0ZM580 74L560 89 531 92 508 105 466 113 452 122 401 128 580 130Z"/>
+            <path d="M0 110L32 111 56 120 99 126 0 127ZM580 100L539 107 520 119 481 125 580 127Z"/>
+            <g stroke="currentColor" fill="none" stroke-width="2.7">
+              <path d="M208 66Q221 64 227 71Q229 62 242 60M253 83Q259 81 265 85Q268 80 276 79"/>
+              <path d="M271 116L303 116Q297 123 280 120ZM285 114V87L294 111 285 111M283 95L276 112 282 111"/>
+              {['translate(20 108)', 'translate(37 112) scale(.56)', 'translate(554 103) scale(.84)', 'translate(532 109) scale(.49)'].map((transform) => (
+                <g transform={transform}>
+                  <path d="M0 3L-3 -38M-3 -23L-13 -15M-1 -17L13 -12"/>
+                  <path fill="currentColor" d="M-14 -27L-4 -43 7 -28 -4 -32ZM-20 -13L-9 -26 -5 -17ZM4 -18L9 -23 20 -10 9 -14Z"/>
+                </g>
+              ))}
+            </g>
+          </svg>
+        </div>
+        <div class="rp-proof" aria-live="polite" aria-atomic="true">
+          {words.map((word, i) => (
+            <div data-read-print hidden={i !== 0}>
+              <div class="rp-script" lang="zh-Hans">
+                <div class="rp-start">{word.map((glyph) => <span>{glyph}</span>)}</div>
+                {proofs[i].map((take, j) => (
+                  <div data-read-row hidden={i !== 0 || j !== 2}>{take.map((glyph) => <span>{glyph}</span>)}</div>
+                ))}
+              </div>
+              <p class="rp-note">{notes[i]}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </figure>
+</div>

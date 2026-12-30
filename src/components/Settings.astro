@@ -1,0 +1,54 @@
+---
+import {existsSync} from 'node:fs';
+import {scoreCues} from '../lib/score.mjs';
+import Register from './Register.astro';
+const {short=false,en=false}=Astro.props;
+const base='/openai-a-sonnet-for-another-machine/';
+const route=(english:boolean,brief:boolean)=>base+(english?'en/':'')+(brief?'short/':'');
+const groups=[
+  {id:'languages',label:t('语言','Language'),items:[['中文','zh-Hans'],['English','en']]},
+  {id:'editions',label:t('篇幅','Edition'),items:[[t('短篇','Short'),'short'],[t('长篇','Long'),'long']]}
+];
+const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.15,10.35],[.25,8.15]].map(([a,r])=>{
+  const theta=k*Math.PI/4+a;
+  return [12+r*Math.cos(theta),12+r*Math.sin(theta)].map(x=>x.toFixed(2)).join(' ');
+}).join(' ')).join(' ');
+const files=Object.fromEntries([...new Set(scoreCues.map(c=>c.key).filter(Boolean))].map(name=>[name,name==='reading'?'/press/reading.mp3':base+'score/'+name+'.mp3']));
+const music=Object.values(files).every(path=>existsSync('public'+path));
+function t(zh:string,english:string){return en?english:zh}
+---
+<div class="reader-tools" id="reader-tools">
+  <button id="settings" type="button" aria-expanded="false" aria-controls="preferences" aria-label={t('阅读设置','Reading settings')}>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d={'M'+gear+'Z'}/><circle cx="12" cy="12" r="3.25"/>
+    </svg>
+    <span class="live-pip" aria-hidden="true"></span>
+  </button>
+  <section id="preferences" aria-label={t('阅读设置','Reading settings')} hidden>
+    <button type="button" id="director" aria-pressed="false" aria-label={t('导演模式','Director mode')} data-tip={t('导演模式 · 从这里播放','Director mode · Play from here')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="start" d="M6 3.5 20 12 6 20.5Z"/><path class="stop" d="M8 5v14m8-14v14" stroke-width="3"/></svg>
+    </button>
+    <button id="open-book" type="button" aria-haspopup="dialog" aria-controls="register" aria-label={t('目录与书签','Contents & bookmark')} data-tip={t('目录与书签','Contents & bookmark')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>
+    </button>
+    {groups.map(({id,label,items},g)=><div class="branch">
+      <button type="button" id={id} aria-expanded="false" aria-label={label} data-tip={label} aria-controls={id+'-options'}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {g===0?<><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></>:<path d="M3 5h18M3 10h18M3 15h13M3 20h8"/>}
+        </svg>
+      </button>
+      <div id={id+'-options'} class="choices-row" role="group" aria-label={label} hidden>
+        {items.map(([name,code])=>{
+          const current=g===0?en===(code==='en'):short===(code==='short');
+          return current?<span aria-current="true">{name}</span>:<a id={g===0?'language':'cut'} href={g===0?route(code==='en',short):route(en,code==='short')} lang={g===0?code:undefined}>{name}</a>
+        })}
+      </div>
+    </div>)}
+    <button type="button" id="music" role="switch" aria-checked="false" aria-label={t('背景音乐','Music')} aria-describedby="music-state" disabled={!music} data-tip={t('背景音乐','Music')}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 17V5l12-2.5V15M8.5 9l12-2.5"/><ellipse cx="5.5" cy="18.5" rx="3.1" ry="2.6"/><ellipse cx="17.5" cy="16.5" rx="3.1" ry="2.6"/><path class="mute" d="M2 2l20 20"/></svg>
+      <span id="music-state" role="status">{!music?t('暂无配乐','No track'):''}</span>
+    </button>
+  </section>
+  {music && <><audio id="score-audio" preload="none"></audio><script is:inline type="application/json" id="score-files" set:html={JSON.stringify(files)}></script></>}
+</div>
+<Register short={short} en={en}/>

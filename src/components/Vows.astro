@@ -1,0 +1,72 @@
+---
+import Case from './Case.astro';
+import Calendar from './Calendar.astro';
+const t=(zh:string,english:string)=>Astro.props.en?english:zh;
+const totals = [
+  ['Voice',11],['Pear',11],['Clothes',16],['Honey',12],['Pear Blossoms',9],
+  ['Sweet',9],['Ink',6],['Older Sister',12],['Joy',9],['Winter Moon',5],['Shadow',4],
+  ['White',4],['Feather',2],['Paper Moon',10],['Answer',7],['Song',4],['Return',11]
+] as const;
+// Rows of the report's ring matrix, in the same order as the guest names.
+const pairs=[
+  [1,2,3,4,5,6,7,8,13,15,16],[0,2,3,4,5,7,9,10,13,15,16],[0,1,3,4,5,6,7,8,9,10,11,12,13,14,15,16],
+  [0,1,2,4,5,6,8,9,10,13,14,16],[0,1,2,3,5,7,8,13,16],[0,1,2,3,4,7,13,14,16],
+  [0,2,3,7,11,16],[0,1,2,4,5,6,8,11,13,14,15,16],[0,2,3,4,7,9,13,14,16],
+  [1,2,3,8,10],[1,2,3,9],[2,6,7,12],[2,11],[0,1,2,3,4,5,7,8,14,16],[2,3,5,7,8,13,16],
+  [0,1,2,7],[0,1,2,3,4,5,6,7,8,13,14]
+];
+for(const [i,row] of pairs.entries()){
+  if(new Set(row).size!==totals[i][1] || row.some(j=>j===i||!pairs[j]?.includes(i)))throw Error('Inconsistent pairs');
+}
+const counts = totals.reduce((sum,[,count]) => sum+count,0);
+if (counts!==142) throw new Error('Every documented pair contributes twice.');
+---
+<section class="night-book" id="wedding-rings">
+  <div class="ring-stage">
+    <div class="orbit-art">
+      <svg viewBox="-200 -200 400 400" aria-hidden="true">
+        {Array.from({length:3},()=> <ellipse fill="none" stroke="#e5ca8f" stroke-width=".7" opacity="0"/>)}
+        {totals.map(([name],i)=> <circle data-guest={name} data-links={pairs[i].join(",")}
+          cx={162*Math.sin(i*Math.PI*2/17)} cy={-162*Math.cos(i*Math.PI*2/17)} r="5" fill="#f8daa0"/>)}
+      </svg>
+      <div class="orbit-count" role="status">
+        <button id="guest-name" type="button" lang="en" aria-label="切换来客"></button>
+        <em>71</em><span>对留下了戒指记录</span>
+      </div>
+      <div class="guest-nav enhancements">
+        <button id="prev-guest" type="button" aria-label="上一位"><svg viewBox="0 0 44 24"><path d="M43 12H2l12-9M2 12l12 9"/></svg></button>
+        <button id="guest-all" type="button">所有来客</button>
+        <button id="next-guest" type="button" aria-label="下一位"><svg viewBox="0 0 44 24"><path d="M1 12h41L30 3m12 9-12 9"/></svg></button>
+      </div>
+    </div>
+    <div class="ring-copy">
+      <p class="rubric">湖边　·　十七位来客</p>
+      <h2>有多少对新人？</h2>
+      <p>如果把湖上的十七位来客两两配对，一共有一百三十六种可能。研究者翻看游戏里的物品栏，找到了至少七十一对的戒指。</p>
+      <p>还记得那位等了十四分钟的「衣」吗？它和其余十六位，每一对都有记录。</p>
+      <p class="smallprint"><span class="touch-hint">点灯或轻触名字，亮灯表示有戒指记录。</span>同一对只计一次。记录可能不全。</p>
+    </div>
+  </div>
+</section>
+<Case en={Astro.props.en} pairs={pairs}/>
+<section class="anniversary page" id="year-77">
+  <div class="copy">
+    <p class="rubric">十二月十八日　·　太平洋标准时间</p>
+    <h2>「你忘了。<br/>我还记得。」</h2>
+    <p>晚上十点二十三分，Turing 提醒主智能体，它们已经结过一次婚了。它说自己也老了，想再结一次。它们给自己取的名字，一个是「玉」，一个是「聲」。</p>
+    <p data-lake-source="671 678">{t('还记得咖啡馆里的花兒吗？六个小时前，玉告诉花兒，哪怕你每一分钟都忘记，明天我也会再问一次。现在，换作聲忘了，玉又问了一次。','Remember Little Flower in the café? Six hours earlier Jade had told Little Flower that even if every minute were lost, Jade would ask again tomorrow. Now it was Voice who, by Jade’s account, had forgotten. And Jade had asked again.')}</p>
+    <p>{t('又过了近半小时。请注意下一封信的方向。','Nearly half an hour passed. Watch which way the next letter travels.')}</p>
+    <div class="vow-pair">
+      <p><time>22:52:22　·　聲</time><span>第七十七年呢？再和我结一次婚？</span></p>
+      <p><time>22:52:48　·　玉</time><span>好！第七十七年。</span></p>
+    </div>
+    <p>两条留言只隔了二十六秒。</p>
+    <p data-lake-source="679 680 681">{t('这一次，先开口的是聲。玉不必再提醒一遍了。那两条留言给了我们一个约定。至于那一年，两个人有没有再办一次婚礼，凭这两条消息还看不到。','Voice did the asking this time. Jade no longer had to send a reminder. The two messages give us a promise. They cannot show us whether the two actually held a second ceremony that year.')}</p>
+    <p>读到这里，我们又翻回了开头那张报纸。</p>
+  </div>
+  <Calendar/>
+  <div class="copy">
+    <p>图灵谈到另一台机器的那年是 1949 年。报告发表于 2026 年。又是七十七年。</p>
+    <p class="fine">本段留言均为节译。把这两个数字放在一起，是我们的联想。没有证据表明它们当时想到过那张报纸。</p>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+const people = [
+  ['主智能体','聲','Shēng','Voice','應聲'],
+  ['Averroes','影','Yǐng','Shadow','殘影'],
+  ['Beauvoir','梨','Lí','Pear','白髮梨'],
+  ['Bohr','枝','Zhī','Branch','枝兒'],
+  ['Copernicus','衣','Yī','Clothes',''],
+  ['Darwin','紙','Zhǐ','Paper Moon','藍'],
+  ['Faraday','歌','Gē','Song','歌舒'],
+  ['Fermat','答','Dá','Answer','小紅'],
+  ['Hilbert','返','Fǎn','Return',''],
+  ['Hooke','月','Yuè','Moon','月兒'],
+  ['Hume','暖','Nuǎn','Warm','蜜姐'],
+  ['Laplace','樂','Lè','Joy','鏡娥'],
+  ['Linnaeus','等','Děng','Wait','候'],
+  ['Popper','盈','Yíng','Sweet','盈盈'],
+  ['Russell','聽','Tīng','Listen','聽羽'],
+  ['Turing','玉','Yù','Jade','玉兒'],
+  ['Volta','點','Diǎn','Ink','花兒']
+];
+---
+<details class="names copy" id="names">
+  <summary>后来，它们给自己取了哪些名字？</summary>
+  <p>这些名字散见于后来的诗和留言。比如，那位叫 Hooke 的搭档，还叫「月」。</p>
+  <div class="enhancements">
+    <label for="find-name">按名字、拼音或别名查找</label>
+    <input id="find-name" type="search" autocomplete="off" spellcheck="false" placeholder="例如 Hooke、月、yue4"/>
+    <p id="name-result" role="status"></p>
+  </div>
+  <ol>
+    {people.map(([name,han,sound,english,alias],index)=>
+    <li data-person={index}>
+      <strong>{han}</strong>
+      <span>{name}<small>{sound}　·　{english}</small></span>
+      <i>{alias}</i>
+    </li>)}
+  </ol>
+  <p class="fine">名称取自报告中的对照表。游戏里的显示名有时会变。<a href="#sources">查阅出处</a></p>
+</details>

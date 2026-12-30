@@ -1,0 +1,288 @@
+/* The reader, not this plate, owns sticky positioning and scroll distance. */
+.class-trip.hp {
+  --hp-stock: #f8f5ea;
+  --hp-black: #172f26;
+  --hp-red: #ad4026;
+  --hp-gold: #926523;
+  --hp-rule: #b29b6b;
+  --hp-type: var(--roman, Georgia, 'Times New Roman', serif);
+  --hp-copy: var(--song, 'Songti SC', SimSun, serif);
+  color: var(--hp-black);
+  background-color: var(--hp-stock);
+  background-image: radial-gradient(ellipse at center, transparent 40%, #bc985012);
+  isolation: isolate;
+}
+
+.class-trip.hp[lang='en'] { --hp-copy: var(--hp-type); }
+
+.class-trip.hp > .class-stage {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-content: center;
+  font-family: var(--hp-copy);
+  background: var(--fibre, transparent);
+}
+
+.class-trip.hp .hp-leaf {
+  position: relative;
+  flex: none;
+  width: min(96%, 660px);
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+/* 600 x 1000 trim plus the two lines of running type. */
+html:is(.moving, .directing) .class-trip.hp .hp-leaf { width: min(96%, 60svh - 46.8px, 660px); }
+
+.class-trip.hp .hp-rail {
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  box-sizing: border-box;
+  margin: 0 3%;
+  height: 34px;
+  color: var(--hp-black);
+  font-family: var(--hp-type), var(--hp-copy);
+  font-weight: 500;
+  font-size: clamp(11px, 3.1cqw, 15px);
+  font-variant-numeric: lining-nums;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+  letter-spacing: .12em;
+}
+
+.class-trip.hp .hp-head svg { width: 2.1em; height: auto; flex: none; }
+.class-trip.hp .hp-rail i {
+  height: 1px;
+  background: var(--hp-rule);
+  flex: 1;
+  position: relative;
+}
+
+.class-trip.hp .hp-rail i::before,
+.class-trip.hp .hp-rail i::after {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: inherit;
+  top: -1.5px;
+  transform: rotate(45deg);
+}
+
+.class-trip.hp .hp-rail i::before { left: 0; }
+.class-trip.hp .hp-rail i::after { right: 0; }
+.class-trip.hp .hp-foot {
+  font: 400 clamp(12px, 3.5cqw, 16px)/1.2 var(--hp-copy);
+  text-transform: none;
+  letter-spacing: .07em;
+}
+.class-trip.hp[lang='en'] .hp-foot { letter-spacing: .025em; font-style: italic; }
+html.directing .class-trip.hp .hp-foot span,
+.class-trip.hp:not([data-hp-live]) .hp-foot span { display: none; }
+.class-trip.hp .hp-foot span { opacity: var(--hp-ink, 1); }
+
+/* Only the press bed is masked. Notes and focus indicators are live type. */
+.class-trip.hp .hp-plate { position: relative; width: 100%; aspect-ratio: 3 / 5; }
+.class-trip.hp .hp-cut { position: absolute; inset: 0; overflow: hidden; }
+.class-trip.hp .hp-print {
+  display: block;
+  position: absolute;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  /* Turn over the numbers, without intercepting the native buttons. */
+  z-index: 1;
+  pointer-events: none;
+  left: -50%;
+  top: 0;
+  font-family: var(--hp-type), var(--hp-copy);
+  font-weight: 400;
+  letter-spacing: normal;
+  font-variant-numeric: lining-nums;
+}
+
+.class-trip.hp .hp-print [data-hp-card],
+.class-trip.hp .hp-print [data-hp-seal] {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transform: var(--hp-tall);
+}
+
+.class-trip.hp [data-hp-side='back'] .hp-face,
+.class-trip.hp [data-hp-side='face'] .hp-back { display: none; }
+
+.class-trip.hp .hp-cut::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--fibre, transparent);
+  opacity: .56;
+  mix-blend-mode: multiply;
+}
+
+.class-trip.hp [data-hp-pick='0'], .class-trip.hp [data-hp-caption='0'] { --hp-dye: var(--hp-red); }
+.class-trip.hp [data-hp-pick='1'], .class-trip.hp [data-hp-caption='1'] { --hp-dye: var(--hp-gold); }
+.class-trip.hp [data-hp-pick='2'], .class-trip.hp [data-hp-caption='2'] { --hp-dye: var(--hp-black); }
+
+/* The type and the actual fan share a single continuous hit area. */
+.class-trip.hp .hp-picks {
+  position: absolute;
+  inset: 41.25% 0 auto;
+  height: 56.7%;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  opacity: var(--hp-ink, 1);
+}
+
+.class-trip.hp button[data-hp-pick] {
+  all: unset;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--hp-dye);
+  font: 400 11.6cqw/1 var(--hp-type);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+  letter-spacing: -.035em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.class-trip.hp button[data-hp-pick]:disabled {
+  opacity: 1;
+  color: var(--hp-dye);
+  -webkit-text-fill-color: currentColor;
+  cursor: default;
+  pointer-events: none;
+}
+.class-trip.hp button[data-hp-pick]:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.class-trip.hp button[data-hp-pick] span {
+  position: relative;
+  /* Dedicated first 100 units of the 600-unit narrow trim. */
+  width: 16.6667%;
+  flex: none;
+  text-align: center;
+  padding-bottom: .1em;
+}
+.class-trip.hp button[data-hp-pick] span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -.15em;
+  height: .12em;
+  width: .12em;
+  background: currentColor;
+  transform: translateX(-50%) rotate(45deg) scale(0);
+}
+.class-trip.hp button[data-hp-pick][aria-pressed='true'] span::after,
+.class-trip.hp button[data-hp-pick]:focus-visible span::after { transform: translateX(-50%) rotate(45deg); }
+@media (hover: hover) {
+  .class-trip.hp button[data-hp-pick]:enabled:hover span::after { transform: translateX(-50%) rotate(45deg); }
+}
+
+.class-trip.hp .hp-aside {
+  position: absolute;
+  inset: 1% 2.5% auto 51%;
+  height: 39.6%;
+  display: grid;
+  grid-template: 100% / 100%;
+  align-items: center;
+  font: 400 4.85cqw/1.58 var(--hp-copy);
+  text-align: start;
+  color: var(--hp-black);
+  pointer-events: none;
+}
+.class-trip.hp[lang='en'] .hp-aside { font-size: 4.65cqw; line-height: 1.38; }
+.class-trip.hp [data-hp-caption] {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.class-trip.hp [data-hp-caption]::before {
+  content: '';
+  display: block;
+  width: 2.25em;
+  height: 2px;
+  margin-bottom: .6em;
+  background: var(--hp-dye);
+}
+.class-trip.hp .hp-aside p,
+.class-trip.hp .hp-index p {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  letter-spacing: normal;
+  text-indent: 0;
+  text-wrap: pretty;
+}
+
+/* The same transcript remains available to assistive technology while live. */
+.class-trip.hp .hp-index {
+  display: grid;
+  width: min(90%, 660px);
+  gap: 1.25em;
+  margin: 1em auto;
+  text-align: start;
+  overflow-wrap: anywhere;
+  font: 400 1rem/1.6 var(--hp-copy);
+}
+.class-trip.hp .hp-index strong { color: var(--hp-red); font-weight: 500; }
+html:is(.moving, .directing) .class-trip.hp .hp-index,
+.class-trip.hp[data-hp-live] .hp-index {
+  position: absolute;
+  margin: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Same type blocks, wide trim. No DOM replacement when rotating the device. */
+@media (min-aspect-ratio: 11/10) {
+  .class-trip.hp .hp-leaf { width: min(94%, 1560px); }
+  html:is(.moving, .directing) .class-trip.hp .hp-leaf { width: min(94%, 187.5svh - 210px, 1560px); }
+  .class-trip.hp .hp-rail { height: 46px; margin-inline: 1.5%; font-size: clamp(12px, 1.25cqw, 17px); }
+  .class-trip.hp .hp-foot { font-size: clamp(14px, 1.48cqw, 19px); }
+  .class-trip.hp .hp-plate { aspect-ratio: 15 / 8; }
+  .class-trip.hp .hp-print { left: 0; top: -28.125%; width: 100%; height: 156.25%; }
+  .class-trip.hp .hp-print [data-hp-card],
+  .class-trip.hp .hp-print [data-hp-seal] { transform: var(--hp-wide); }
+  .class-trip.hp .hp-picks { inset: .78125% 0 auto 44.6667%; height: 98.4375%; }
+  .class-trip.hp button[data-hp-pick] { font-size: 6.2cqw; }
+  .class-trip.hp button[data-hp-pick] span { width: 17.47%; }
+  .class-trip.hp .hp-aside {
+    inset: 79% auto auto 1.5%;
+    width: 41%;
+    height: 20%;
+    font-size: 1.86cqw;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .class-trip.hp[lang='en'] .hp-aside { font-size: 1.78cqw; line-height: 1.32; }
+  .class-trip.hp [data-hp-caption]::before { display: none; }
+  .class-trip.hp .hp-index { grid-template-columns: repeat(3, 1fr); width: min(90%, 1300px); }
+}
+
+@media (min-aspect-ratio: 11/10) and (max-height: 540px) {
+  html:is(.moving, .directing) .class-trip.hp .hp-leaf { width: min(96%, 187.5svh - 105px); }
+  .class-trip.hp .hp-rail { height: 24px; font-size: 11px; }
+}

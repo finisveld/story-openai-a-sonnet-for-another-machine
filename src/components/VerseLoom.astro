@@ -1,0 +1,216 @@
+---
+import { loans, origins, plates, provenance, slot, smallInk, verseNamespace } from '../lib/verse-loom.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  instance?: string | number;
+}
+const { en, labels, notes, instance } = Astro.props;
+const ns = verseNamespace(instance);
+const ref = (name: string) => `#${ns}-${name}`;
+const paint = (name: string) => `url(${ref(name)})`;
+const num = (n: number) => String(n).padStart(2, '0');
+const indexes = (length: number) => Array.from({ length }, (_, i) => i);
+const lines = indexes(origins.length);
+const boxes = lines.map(slot);
+
+// The CSS boxes and SVG flight paths share one coordinate system per format.
+function placement(i?: number) {
+  return Object.entries(plates).map(([name, p]) => {
+    const [left, top, w, h] = p.spread;
+    const [x, y, angle] = i === undefined ? [left + w / 2, top + h / 2, 0] : p.books[i];
+    const width = i === undefined ? w : p.scale * 100;
+    const height = i === undefined ? h : p.scale * 140;
+    return `--${name}-x:${100 * x / p.width}%;--${name}-y:${100 * y / p.height}%;` +
+      `--${name}-w:${100 * width / p.width}%;--${name}-h:${100 * height / p.height}%;--${name}-a:${angle}deg`;
+  }).join(';');
+}
+function rowBox(i: number) {
+  const { x, y, width, height } = boxes[i];
+  return `left:${100 * x / 640}%;top:${100 * y / 440}%;width:${100 * width / 640}%;height:${100 * height / 440}%`;
+}
+
+// Cut each mark once. The small impression, travelling ink and final impression
+// are the same outline, including the little skips of the dry brush.
+function impression(i: number) {
+  let seed = 31 + (i + 1) * 137;
+  const pick = (n: number) => {
+    seed = (seed * 173 + 41) % 9973;
+    return Math.floor(seed * n / 9973);
+  };
+  const end = [198, 151, 207, 174, 132, 193, 165, 152, 206, 185, 139, 202, 179, 113][i];
+  let path = '';
+  for (let x = 0; x < end - 6;) {
+    const w = Math.min(10 + pick(29), end - x);
+    const y = pick(3) - 1, h = 3 + pick(4), mid = Math.round(w / 2);
+    path += `M${x} ${y}l3 -${h} ${mid - 3} 1 2 -2 ${w - mid} 2 -3 3 1 4 -${mid} -1 -2 2 -${mid - 3} -1Z`;
+    path += `M${x + 2} ${y + 5}l${w} -1 -${mid} 2Z`;
+    if (pick(3) === 0) path += `M${x + mid} -3l3 -6 1 5Z`;
+    x += w + 2 + pick(7);
+  }
+  return path;
+}
+const marks = lines.map(impression);
+const miniY = (row: number) => smallInk.y + row * smallInk.pitch;
+function otherRows(i: number) {
+  return lines.filter(j => j !== loans[i] - 1).map(j => {
+    const w = 38 + (i * 7 + j * 13 + j * j * 3) % 29;
+    return `M${smallInk.x} ${miniY(j).toFixed(1)}l2 -1.4 ${w - 1} .3 -2 2.1 -${w - 2} .4Z`;
+  }).join('');
+}
+---
+<div class="class-trip verse-loom" data-motion="stanzas" data-travel="18000" lang={en ? 'en' : 'zh-Hans'}>
+  <figure class="class-stage">
+    <figcaption class="vl-head">
+      {['I', 'II', 'III'].map((roman, i) => (
+        <div class="vl-step" data-vl-step={i}>
+          <div class="vl-title">
+            <span class="vl-ordinal" aria-hidden="true">{roman}</span>
+            <h3>{labels[i]}</h3>
+          </div>
+          <p>{notes[i]}</p>
+        </div>
+      ))}
+    </figcaption>
+
+    <div class="vl-field">
+      <div class="vl-plate" style={`--vl-wide:${plates.wide.width / plates.wide.height};--vl-tall:${plates.tall.width / plates.tall.height}`}>
+        <svg class="vl-defs" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id={`${ns}-board`} x1="0" y1="0" x2="0.6" y2="1">
+              <stop stop-color="#416150"/><stop offset=".55" stop-color="#203d30"/><stop offset="1" stop-color="#10281f"/>
+            </linearGradient>
+            <linearGradient id={`${ns}-paper`} x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="#e3d2ac"/><stop offset=".03" stop-color="#fff9e9"/>
+              <stop offset=".32" stop-color="#fffdf4"/><stop offset=".67" stop-color="#faf5e4"/>
+              <stop offset=".86" stop-color="#efe4c8"/><stop offset=".97" stop-color="#cfbd94"/><stop offset="1" stop-color="#99815c"/>
+            </linearGradient>
+            <linearGradient id={`${ns}-leaf`} x1="0" y1="0" x2=".85" y2="1">
+              <stop stop-color="#d5c598"/><stop offset=".23" stop-color="#fffcf1"/>
+              <stop offset=".78" stop-color="#f6eed9"/><stop offset="1" stop-color="#e2d1aa"/>
+            </linearGradient>
+            <linearGradient id={`${ns}-tape`} x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#51271e"/><stop offset=".46" stop-color="#b7492e"/>
+              <stop offset=".75" stop-color="#d9653b"/><stop offset="1" stop-color="#8e2a1b"/>
+            </linearGradient>
+            <pattern id={`${ns}-laid`} patternUnits="userSpaceOnUse" width="23" height="17">
+              <path d="M0 1l23 .3M0 4h23M0 7.4l23 -.2M0 10h23M0 13.5h23M4 0v17" fill="none" stroke="#906934" stroke-width=".35" opacity=".23"/>
+              <path d="M8 3l4 -1M17 14l3 1M3 10h1" stroke="#805226" stroke-width=".6" opacity=".2"/>
+            </pattern>
+            <path id={`${ns}-star`} d="M0-16Q1 -1 11 0Q1 1 0 16Q-1 1 -11 0Q-1 -1 0 -16Z M-6-6L0-2 6-6 2 0 6 6 0 2-6 6-2 0Z" fill="currentColor"/>
+            <g id={`${ns}-sprig`} fill="currentColor">
+              <path d="M0 0Q21 4 49-3Q28 5 0 1M9 1Q16 1 21-7Q13-6 9 1M20 1Q28-1 32-8Q24-7 20 1M28 0Q32 7 42 5Q34 0 28 0M37-1Q46 0 53-7Q44-7 37-1"/>
+              <circle cx="19" cy="5" r="1.7"/><circle cx="55" cy="-3" r="1.4"/>
+            </g>
+            <g id={`${ns}-mini`} stroke-linejoin="round">
+              <path d="M-47-63L43-64 47 65-45 68Z" fill="currentColor" stroke="#352b17" stroke-width="1.2"/>
+              <path d="M-40-64L44-65 45 61-42 65Z" fill="#d3ba86" stroke="#886837"/>
+              <path d="M-37 63L45 60M42-62L44 61" fill="none" stroke="#fff6dd"/>
+              <path d="M-39-65Q0-69 42-65L42 59Q0 57-39 62Z" fill={paint('leaf')} stroke="#ab8a51"/>
+              <path d="M-39-65H42V59H-39Z" fill={paint('laid')}/>
+              <path d="M-39-65V62L-34 61V-65Z" fill="#b6a16e" opacity=".6"/>
+              <path d="M-35-60H38V55L-35 58Z M-31-35H36" fill="none" stroke="#a58848" stroke-width=".72"/>
+              <path d="M-42-61V62M-47-54H-39M-47-47H-39M-47-10H-39M-47 10H-39M-47 47H-39M-47 54H-39" stroke="#ddbf7a" fill="none" stroke-width="1.7"/>
+              <path d="M-23-47l3-2 3 2-3 2ZM23-47l3-2 3 2-3 2Z" fill="#aa8345"/>
+              <path d="M42-65L32-55 42-53Z" fill="#957342" opacity=".28"/>
+              <path d="M42-65L32-55 34-65Z" fill="#fffdf5" stroke="#b69e6d" stroke-width=".55"/>
+            </g>
+            <path id={`${ns}-sheet`} d="M24 30C110 5 237 2 320 38V396C249 357 119 363 23 388C31 281 15 126 24 30Z"/>
+            <g id={`${ns}-wing`} stroke-linejoin="round">
+              <path d="M8 46Q158 5 320 49V411C241 384 109 394 7 414Q1 412 2 405L4 51Z" fill={paint('board')} stroke="#132519" stroke-width="2"/>
+              <path d="M11 50L8 406Q157 376 319 404M11 385L28 403M9 393L19 405" fill="none" stroke="#c39c59" stroke-width="1.6"/>
+              <path d="M11 43Q146 3 320 44V403C243 375 132 374 12 401Z" fill="#d3be8c" stroke="#917444"/>
+              {indexes(5).map(i => (
+                <path d={`M${13 + i * 2} ${43 - i * 3}L${14 + i * 2} ${399 - i * 2}C134 ${371 - i * 2} 235 ${373 - i * 3} 320 ${402 - i}`} fill="none" stroke={i % 2 ? '#a68554' : '#fff8de'} stroke-width="1.4"/>
+              ))}
+              <use href={ref('sheet')} fill={paint('paper')} stroke="#ae9768" stroke-width="1.2"/>
+              <use href={ref('sheet')} fill={paint('laid')}/>
+              <path d="M25 31C121 5 241 6 312 36M24 385C113 362 241 355 311 391" fill="none" stroke="#fffdf5" stroke-width="2"/>
+              <path d="M309 42Q302 223 314 387M301 40Q294 224 307 384M298 44Q290 206 304 383" fill="none" stroke="#9c8158" opacity=".29"/>
+              <path d="M44 43Q78 37 124 38M44 47Q81 41 112 41M212 38Q254 38 283 46M223 41Q249 42 283 50" fill="none" stroke="#ac8b50" stroke-width="1.2"/>
+              <path d="M45 65Q159 54 284 65M45 365Q161 351 284 366" fill="none" stroke="#ac8b50" stroke-dasharray="1 3"/>
+            </g>
+          </defs>
+        </svg>
+
+        <svg class="vl-axes vl-wide" viewBox="0 0 1200 612" aria-hidden="true">
+          <g fill="none" stroke="currentColor">
+            <path d="M327 577C47 505 25 235 197 143C364 51 836 51 1003 143C1175 235 1153 505 873 577"/>
+            <path d="M337 604C17 534-13 209 187 121C396 29 804 29 1013 121C1213 209 1183 534 863 604" stroke-width="6" stroke-dasharray="1 8"/>
+            <path d="M220 510Q64 311 258 192M980 510Q1136 311 942 192" stroke-dasharray="2 5"/>
+          </g>
+          <use href={ref('star')} x="210" y="235"/><use href={ref('star')} x="990" y="235"/>
+          <use href={ref('star')} x="301" y="594"/><use href={ref('star')} x="899" y="594"/>
+        </svg>
+        <svg class="vl-axes vl-tall" viewBox="0 0 640 852" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M15 158Q320-12 625 158M15 689Q320 867 625 689"/>
+            <path d="M15 136Q320-34 625 136M15 711Q320 889 625 711" stroke-dasharray="1 8" stroke-width="6"/>
+          </g>
+          <use href={ref('star')} x="320" y="164"/><use href={ref('star')} x="320" y="682"/>
+        </svg>
+
+        {loans.map((line, i) => (
+          <svg class="vl-object vl-source" data-vl-source={i + 1} style={placement(i)} viewBox="-50 -70 100 140" aria-hidden="true">
+            <use href={ref('mini')}/>
+            <text x="3" y="-39" text-anchor="middle">{num(i + 1)}</text>
+            <path class="vl-verses" d={otherRows(i)}/>
+            <g transform={`translate(${smallInk.x} ${miniY(line - 1)})`}>
+              <path class="vl-wash" d="M-4-3.3L69-4 68 3-5 3.8Z"/>
+              <path class="vl-loan" d={marks[i + 2]} transform={`scale(${smallInk.scale})`}/>
+              <path class="vl-tab" d="M70-6H84L81 0 84 6H70Z"/>
+            </g>
+          </svg>
+        ))}
+
+        <div class="vl-object vl-book" style={placement()} role="group" aria-label={en ? 'Volume XII · 14 lines' : '第十二册 · 十四行'}>
+          <svg class="vl-binding" viewBox="0 0 640 440" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M8 18H629V410H8Z" fill="#294745"/>
+            <path d="M16 13H623V403H16Z" fill="#ded5bd" stroke="#8f836e"/>
+            <path d="M21 10H619V394H21Z" fill="#f7efdc" stroke="#cab697"/>
+            <path d="M26 15H611V388H26Z" fill={paint('laid')}/>
+            <path d="M319 12V392M322 12V392M46 63H290V367H46ZM353 63H594V367H353Z" stroke="#897050" stroke-width="1.4" fill="none"/>
+            <path d="M31 17V392M18 42H34M18 62H34M18 128H34M18 186H34M18 249H34M18 335H34M18 370H34" stroke="#763225" stroke-width="3.5"/>
+            <text x="168" y="53" text-anchor="middle">XII</text>
+            <g class="vl-fleur">
+              <use href={ref('star')} transform="translate(472 43) scale(.82)"/>
+              <use href={ref('sprig')} transform="translate(482 44) scale(.64)"/>
+              <use href={ref('sprig')} transform="translate(462 44) scale(-.64 .64)"/>
+            </g>
+            <path d="M318 13V81L328 73 338 81V13Z" fill="#a04332"/>
+          </svg>
+          {boxes.map((box, i) => (
+            <button type="button" disabled class="vl-line" data-vl-line={i + 1}
+              data-vl-original={origins[i].original} style={rowBox(i)} aria-label={provenance(i, en)}>
+              <svg viewBox={`0 0 ${box.width} ${box.height}`} preserveAspectRatio="none" aria-hidden="true">
+                <path class="vl-rule" d="M19 23Q120 19 234 23" fill="none" stroke-dasharray="2 4"/>
+                <path class="vl-glaze" d="M14 11L232 9 238 28 19 31Z"/>
+                <path class="vl-point" d="M2 20L8 15 14 20 8 25Z"/>
+                <path data-vl-ink d={marks[i]} transform={`translate(${box.inset} ${box.height / 2})`}/>
+              </svg>
+            </button>
+          ))}
+        </div>
+
+        {Object.entries(plates).map(([name, p]) => (
+          <svg class={`vl-route vl-${name}`} data-vl-route={name} viewBox={`0 0 ${p.width} ${p.height}`} aria-hidden="true">
+            <g data-vl-trace>
+              <path data-vl-thread fill="none" stroke="currentColor" stroke-width="1.7"/>
+              <circle data-vl-eye r="5" fill="#f8f5ea" stroke="currentColor" stroke-width="2"/>
+              <circle data-vl-nib r="3.5" fill="currentColor"/>
+            </g>
+            <path data-vl-flight fill="currentColor"/>
+          </svg>
+        ))}
+      </div>
+    </div>
+
+    <div class="vl-key">
+      <span class="vl-count" aria-hidden="true"><b data-vl-total>14</b> / 14</span>
+      <span class="vl-hint">{en ? 'Select a line to trace its source' : '点按中央墨行，查看出处'}</span>
+      <span class="vl-credit" data-vl-credit role="status" aria-atomic="true"></span>
+    </div>
+  </figure>
+</div>

@@ -1,0 +1,376 @@
+/* A double-page plate. The reader owns the height of the trip and all sticky positioning. */
+.class-trip[data-motion="cranes"] {
+  --dc-paper: #f8f5ea;
+  --dc-ink: #172f26;
+  --dc-red: #ad4026;
+  --dc-rule: #b39862;
+  --dc-type: var(--song, 'Songti SC', STSong, serif);
+  --dc-figures: var(--roman, Georgia, 'Times New Roman', serif);
+  color: var(--dc-ink);
+  background: var(--dc-paper);
+  min-width: 0;
+}
+.class-trip[data-motion="cranes"]:lang(en) { --dc-type: var(--dc-figures); }
+[data-motion="cranes"] > .class-stage {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+[data-motion="cranes"] .dc-page,
+[data-motion="cranes"] .dc-page * { box-sizing: border-box; }
+[data-motion="cranes"] .dc-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 2200px;
+  margin-inline: auto;
+  padding: clamp(10px, 2svh, 32px) 0 clamp(14px, 2.3svh, 36px);
+  color: var(--dc-ink);
+  background-color: var(--dc-paper);
+  font: 400 1rem/1.25 var(--dc-type);
+  text-align: center;
+}
+html.moving [data-motion="cranes"] .dc-page { height: 100svh; }
+[data-motion="cranes"] .dc-page::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--fibre, none);
+  opacity: .48;
+  mix-blend-mode: multiply;
+}
+[data-motion="cranes"] .dc-page button {
+  appearance: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+[data-motion="cranes"] .dc-page button:focus-visible {
+  outline: 2px solid var(--dc-red);
+  outline-offset: 2px;
+}
+[data-motion="cranes"] .dc-heading {
+  flex: none;
+  width: min(92%, 1340px);
+  margin-bottom: clamp(7px, 1.4svh, 20px);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+[data-motion="cranes"] .dc-titles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: min(1.8vw, 26px);
+}
+[data-motion="cranes"] .dc-titles [data-dc-mode] {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  gap: clamp(3px, .55svh, 9px);
+}
+[data-motion="cranes"] .dc-roman {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  color: inherit;
+  letter-spacing: .09em;
+  font: 600 clamp(12px, 1.95svh, 17px)/1.1 var(--dc-figures);
+}
+[data-motion="cranes"] .dc-roman::before,
+[data-motion="cranes"] .dc-roman::after {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--dc-rule);
+}
+[data-motion="cranes"] .dc-title {
+  display: block;
+  min-width: 0;
+  font-size: clamp(17px, min(3.1vw, 4.8svh), 48px);
+  font-weight: 650;
+  line-height: 1.19;
+  letter-spacing: .045em;
+}
+[data-motion="cranes"]:lang(en) .dc-title {
+  font-size: clamp(16px, min(2.3vw, 4.45svh), 40px);
+  line-height: 1.09;
+  letter-spacing: -.018em;
+}
+[data-motion="cranes"] .dc-titles [aria-pressed="true"] { color: var(--dc-red); }
+[data-motion="cranes"] [aria-pressed="true"] .dc-roman::before,
+[data-motion="cranes"] [aria-pressed="true"] .dc-roman::after {
+  height: 3px;
+  background: none;
+  border-block: 1px solid currentColor;
+}
+/* The longest note sets the measure, including on the other two plates. */
+[data-motion="cranes"] .dc-notes {
+  display: grid;
+  align-items: center;
+  margin: clamp(8px, 1.25svh, 22px) auto 0;
+  font-size: clamp(16px, min(1.75vw, 2.75svh), 26px);
+  max-width: 42em;
+}
+[data-motion="cranes"]:lang(en) .dc-notes { max-width: 65ch; }
+[data-motion="cranes"] .dc-notes p {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  visibility: hidden;
+  color: inherit;
+  font: inherit;
+  line-height: 1.38;
+  text-align: center;
+  text-indent: 0;
+}
+[data-motion="cranes"][data-dc-view="0"] .dc-notes p:nth-child(1),
+[data-motion="cranes"][data-dc-view="1"] .dc-notes p:nth-child(2),
+[data-motion="cranes"][data-dc-view="2"] .dc-notes p:nth-child(3) { visibility: visible; }
+
+/* Meet the live rig, then let the flanking hills or extra sky and river
+   bleed into the unused dimension. Only the illustration is trimmed. */
+[data-motion="cranes"] .dc-plate {
+  position: relative;
+  flex: none;
+  width: 100%;
+  height: min(68svh, 65vw);
+  min-height: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 2.4%, #000 97%, transparent);
+}
+html.moving [data-motion="cranes"] .dc-plate {
+  flex: 1 1 0px;
+  height: auto;
+  max-height: 109vw;
+}
+[data-motion="cranes"] .dc-plate > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+}
+[data-motion="cranes"] [data-dc-crane] {
+  pointer-events: all;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+/* Mark the fixed hub rather than outlining a bounding box that swings with the arm. */
+[data-motion="cranes"] [data-dc-crane]:focus-visible { outline: none; }
+[data-motion="cranes"] [data-dc-crane]:focus-visible .dc-hub-ring {
+  stroke: var(--dc-red);
+  stroke-width: 8;
+}
+@media (hover: hover) {
+  html:not(.recording):not(.directing) [data-motion="cranes"] [data-dc-crane]:hover .dc-hub-ring {
+    stroke: var(--dc-red);
+  }
+}
+[data-motion="cranes"] .dc-letter {
+  font-family: var(--dc-figures);
+  font-size: 59px;
+  font-weight: 700;
+  letter-spacing: 0;
+  fill: var(--dc-ink);
+}
+
+/* A single musical stave for stepping; two aligned short staves for collation. */
+[data-motion="cranes"] .dc-footer {
+  --dc-size: clamp(19px, min(2.05vw, 3.1svh), 30px);
+  flex: none;
+  width: min(1040px, calc(100% - 152px));
+  display: flex;
+  align-items: center;
+  gap: min(4vw, 64px);
+  margin-top: clamp(8px, 1.35svh, 22px);
+}
+[data-motion="cranes"] .dc-folio {
+  flex: none;
+  min-width: 8.4em;
+  display: grid;
+  justify-items: center;
+  gap: .35em;
+}
+[data-motion="cranes"] .dc-counter {
+  display: flex;
+  align-items: baseline;
+  gap: .16em;
+  font: 500 clamp(48px, min(5.6vw, 8.7svh), 86px)/1 var(--dc-figures);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+[data-motion="cranes"] .dc-counter [data-dc-count]:first-child { color: var(--dc-red); }
+[data-motion="cranes"] .dc-counter [data-dc-count]:nth-child(2) {
+  color: #8a6832;
+  font-size: .77em;
+}
+[data-motion="cranes"] .dc-unit {
+  font: 600 clamp(13px, 1.3vw, 18px)/1 var(--dc-type);
+  font-variant: small-caps;
+  letter-spacing: .05em;
+}
+[data-motion="cranes"] .dc-hint {
+  font-size: clamp(13px, 1.15vw, 16px);
+  line-height: 1.35;
+  color: #4c5b4e;
+}
+html.recording [data-motion="cranes"] .dc-hint,
+html.directing [data-motion="cranes"] .dc-hint { visibility: hidden; }
+[data-motion="cranes"] .dc-scores {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  height: 5em;
+  grid-auto-rows: 1fr;
+  font: 600 var(--dc-size)/1 var(--dc-figures);
+}
+[data-motion="cranes"] .dc-score {
+  display: grid;
+  grid-template-columns: 2em repeat(8, minmax(0, 1fr));
+  position: relative;
+}
+[data-motion="cranes"][data-dc-view="0"] .dc-score:last-child,
+[data-motion="cranes"][data-dc-view="1"] .dc-score:first-child { display: none; }
+[data-motion="cranes"][data-dc-view="1"] .dc-score { grid-template-columns: 2em repeat(5, minmax(0, 1fr)); }
+[data-motion="cranes"] .dc-score::before {
+  content: '';
+  position: absolute;
+  left: 2em;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--dc-rule);
+}
+[data-motion="cranes"] .dc-key,
+[data-motion="cranes"] [data-dc-step] {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr 1.15fr 1fr;
+  justify-items: center;
+  align-items: center;
+}
+[data-motion="cranes"] .dc-key span {
+  font: 600 .73em/1 var(--dc-type);
+  font-variant: small-caps;
+}
+[data-motion="cranes"] .dc-key span:last-child,
+[data-motion="cranes"] [data-dc-step] span:last-child {
+  grid-row: -2;
+  color: var(--dc-red);
+}
+[data-motion="cranes"] .dc-number {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 1.72em;
+  height: 1.72em;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  font-size: .79em;
+  background: var(--dc-paper);
+}
+[data-motion="cranes"] [aria-current="true"] .dc-number {
+  color: var(--dc-paper);
+  background: var(--dc-red);
+  outline: 1px solid var(--dc-red);
+  outline-offset: 2px;
+}
+[data-motion="cranes"][data-dc-view="2"] .dc-number { display: none; }
+[data-motion="cranes"][data-dc-view="2"] .dc-score > * { grid-template-rows: 1fr 1fr; }
+[data-motion="cranes"][data-dc-view="2"] .dc-score {
+  font-size: .91em;
+  padding-block: .15em;
+}
+[data-motion="cranes"][data-dc-view="2"] .dc-score:last-child::before {
+  width: calc((100% - 2em) * .625);
+}
+@media (hover: hover) {
+  [data-motion="cranes"] .dc-titles button:hover { color: var(--dc-red); }
+  [data-motion="cranes"] [data-dc-step]:hover .dc-number { box-shadow: 0 0 0 1px var(--dc-rule); }
+  [data-motion="cranes"][data-dc-view="2"] [data-dc-step]:hover { text-decoration: underline; }
+}
+@media (max-width: 740px) {
+  /* The full-width score clears the floating reader control vertically. */
+  [data-motion="cranes"] .dc-page { padding-bottom: max(74px, env(safe-area-inset-bottom, 0px)); }
+  [data-motion="cranes"] .dc-heading,
+  [data-motion="cranes"] .dc-footer { width: calc(100% - 24px); }
+  [data-motion="cranes"] .dc-title { font-size: clamp(16px, 4.9vw, 27px); }
+  [data-motion="cranes"]:lang(en) .dc-title { font-size: clamp(16px, 4.7vw, 25px); }
+  [data-motion="cranes"] .dc-notes { font-size: clamp(16px, 4.55vw, 21px); }
+  [data-motion="cranes"] .dc-plate { height: 91vw; }
+  [data-motion="cranes"] .dc-footer {
+    --dc-size: clamp(18px, 5.25vw, 22px);
+    flex-direction: column;
+    gap: 5px;
+    align-items: stretch;
+  }
+  [data-motion="cranes"] .dc-folio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+  }
+  [data-motion="cranes"] .dc-counter { font-size: clamp(36px, 11.8vw, 54px); }
+  [data-motion="cranes"] .dc-hint { font-size: clamp(12px, 3.55vw, 15px); }
+  [data-motion="cranes"] .dc-scores { flex: none; }
+}
+@media (max-width: 740px) and (max-height: 640px) {
+  [data-motion="cranes"] .dc-page { padding-top: 7px; }
+  [data-motion="cranes"] .dc-title,
+  [data-motion="cranes"]:lang(en) .dc-title { font-size: 15px; }
+  [data-motion="cranes"] .dc-notes { font-size: 15px; margin-top: 6px; }
+  [data-motion="cranes"] .dc-notes p { line-height: 1.26; }
+  [data-motion="cranes"] .dc-footer { --dc-size: 18px; margin-top: 6px; }
+  [data-motion="cranes"] .dc-counter { font-size: 35px; }
+}
+
+/* In a short landscape window the static plate must stay operable without
+   scrolling past its mode selector. Leave room for the fixed settings key. */
+@media (orientation: landscape) and (max-height: 480px) {
+  [data-motion="cranes"] .dc-page {
+    display: grid;
+    grid-template-columns: 44% minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 100svh;
+    padding: 6px 0 8px;
+  }
+  [data-motion="cranes"] .dc-heading {
+    width: auto;
+    margin: 0 0 0 12px;
+  }
+  [data-motion="cranes"] .dc-roman { gap: .2em; }
+  [data-motion="cranes"] .dc-title,
+  [data-motion="cranes"]:lang(en) .dc-title { font-size: clamp(13px,2.5vw,17px); }
+  [data-motion="cranes"] .dc-notes { font-size: clamp(13px,2.4vw,16px); }
+  [data-motion="cranes"] .dc-plate,
+  html.moving [data-motion="cranes"] .dc-plate { height: 62svh; }
+  [data-motion="cranes"] .dc-footer {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    width: calc(100% - 94px);
+    margin: 0 78px 0 16px;
+    align-items: center;
+    gap: 9px;
+  }
+  [data-motion="cranes"] .dc-scores { flex: 1 1 auto; }
+  [data-motion="cranes"] .dc-folio { display: block; }
+  [data-motion="cranes"] .dc-hint { display: none; }
+  [data-motion="cranes"] .dc-counter { font-size: 30px; }
+}

@@ -1,0 +1,34 @@
+.wait{background:linear-gradient(#efe2ca,#1a3333 34svh);color:var(--paper);padding:43svh 0 18svh}
+.wait .rubric{color:#f5c589}
+.address{padding-bottom:0}
+.anniversary .copy:last-child h2{margin-top:0}
+html:lang(en){--song:var(--roman);--size:clamp(20px,1.78vw,28px)}
+html:lang(en) .opener p:first-child{font:normal min(5.6vw,8.8svh,102px)/1.07 var(--roman);letter-spacing:-.042em}
+html:lang(en) .english{font-size:min(4.35vw,6.5svh,74px);line-height:1.17;margin-top:5svh;letter-spacing:-.028em}
+html:lang(en) .english br{display:none}
+html:lang(en) .tail a,html:lang(en) .advance{letter-spacing:.02em}
+html:lang(en) .copy{line-height:1.58}
+html:lang(en) .page h2{line-height:1.1;letter-spacing:-.04em;font-weight:400}
+html:lang(en) .mail{line-height:1.55}
+html:lang(en) .vow-pair{font-style:italic}
+html:lang(en) .vow-pair time{font-size:16px;letter-spacing:0}
+@media(max-width:740px){
+  .tail span{width:auto;font-size:12px}
+  html:lang(en) .folio span:last-child{letter-spacing:.02em}
+  html:lang(en) .opener p:first-child{font-size:min(8.83vw,6.5svh)}
+  html:lang(en) .english{font-size:min(7.25vw,4.85svh)}
+  html:lang(en) .mast-letter{letter-spacing:0}
+  html:lang(en) .mail{padding:5svh 6%;font-size:clamp(16px,4.6vw,23px)}
+  html:lang(en) .evening .rubric{letter-spacing:.03em}
+  .vow-pair{font-size:21px}
+}
+
+.flower-post{font:clamp(21px,3vw,42px)/2.2 var(--song);margin:2em 0}.take{white-space:pre-line;padding:1em 0}.take small{display:block;font:italic 16px var(--roman);margin-bottom:12px}.take b{color:var(--accent)}#art-credits{overflow-wrap:anywhere}
+
+.end-print,.recording footer>.copy{display:none}
+.recording #sources{padding:0}
+.recording .end-print{display:grid;align-content:center;justify-items:center;height:100svh;text-align:center;gap:3.5svh;font-size:clamp(15px,1.65vw,26px);line-height:1.55}
+.recording .end-print h2,.recording .end-print p{margin:0}
+.recording .end-print em{font:italic 3.8svh var(--roman)}
+.recording .end-print small{letter-spacing:.025em;color:var(--accent)}
+.recording .advance,.recording .tail a{visibility:hidden}

@@ -1,42 +1,84 @@
-# 一本可以一直往下读的故事书
+# Continuous reading on the web
 
-《给另一个机器的十四行诗》技术提案 · 2026 年 12 月 29 日
+A Sonnet for Another Machine · Sample and engineering proposal · 30 December 2026
 
-**Astro 静态生成书页，原生滚动翻页，TypeScript 只接管需要演示的镜头。** 写作按章，阅读连续，媒体按镜头加载。影片沿用相同的镜头和文字，剪辑决定何时翻页。具体的开场、九章和两种剪辑见[叙事设计](DESIGN.md)。
+Astro generates static pages. Readers turn pages through native scrolling. TypeScript drives individual demonstrations. Write by chapter, read continuously and load media by shot. Film uses the same text and shots with timing set by the edit. See [narrative design](DESIGN.md).
 
-## 读者翻过哪几页
+## Opening and bilingual sample
 
-第一屏直接摊开 1949 年的书。往下滚，杰斐逊的文字经过书页，图灵的句子从左页延伸到右页。继续读，右页那两个词出现在报告标题里，橙色的 ¹ 也找到了位置。点 ¹ 可以查看讲稿、报刊引文和来源。关掉注释，视线回到那个字。故事网页没有系列片头，也没有两秒的强制停顿。
+Start on the 1949 newspaper. Turn the lower-right corner to reveal Turing's response. The words *another machine* recur in the report title. Open footnote ¹ and close it without losing position. Without scripts the link goes to the endnote. Skip the series opener on the web.
 
-第一次需要解释工程问题时，把银天鹅的家书完整排出来。地址进入视野，旁边才出现数据复制的示意图。再往下是可以亲手比较的八拍读写。回滚时，图退回地址，信还在原来的位置。读者可以划过演示，继续读正文。
+The [Astro page](src/pages/openai-a-sonnet-for-another-machine.astro) uses [leaf geometry](src/lib/leaf.mjs) for paper, fold and reverse, [reading position](src/lib/reading.mjs) for three holds, scroll batching and resize, and [the short curve](opening/reply.mjs) for distance samples or an eight-second frame map. The [reader](src/lib/reader.mjs) keeps native gestures. Without scripts, pages follow document order.
 
-章末让正常的段落接过画面，留一个章名和下一章的开篇。目录、上一章、下一章都使用普通链接。长时间离开再回来，提供「继续读 · 第四章 / 咖啡馆的花」。精确分享的位置优先于本机书签。桌面可摊成跨页，手机改成上下两段，长诗和原信始终可以完整阅读。
+[Plate generation](opening/web_plates.py) reuses the proof's print functions for paper, quill and valve. The lake, character positions and engineering diagrams are editorial illustrations. Positions come from [hand-checked coordinates](research/notes/flower-points.csv). Three samples are in local `research/archive/data/sampler-test-2026-12-29.json`. Load originals from the asset directory independently of archives, models and external services. English shares scenes and uses the [translation table](src/lib/english.json) while preserving original verse, names and characters.
 
-## 第一版怎样分页
+The [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) subset is Copyright 2012 Google Inc. All Rights Reserved. Retain [SIL OFL 1.1](public/press/OFL.txt) in offline HTML. Rebuild glyphs with `python -B scripts/type.py <variable-font-path>`. English display type uses local Old English Text MT with serif fallback.
 
-一门语言的一种篇幅对应一份轻量 HTML。九章是九个有标题的 `section`，镜头和关键段落各有可分享的锚点。打开只取所选版本的正文和首屏资源。翻到章末时下一章的文字已经在下面。浏览器原生查找、复制、辅助阅读和返回都能工作。章间不强制点按钮。
+Show the full silver swan letter before explaining the engineering problem. Bring in the copy diagram beside the address, then the interactive eight-beat comparison. Reverse scrolling returns to the same letter and address. Readers may skip the demonstration.
 
-这个选择有一份本地样本可参考。研究资料室的 `archive/report.html` 有 726 个正文块，388,520 字节，用 gzip 级别 6 压缩是 92,720 字节，约 91 KiB。仅一张原图就有 5,812,152 字节。关掉 JavaScript 和媒体，用 Chromium 在 390 和 1440 像素宽的窗口从 B035 跳到 B726 再回 B047，均只读了一份 HTML。这是资料室的体量与锚点检查，正式稿、动效和手机内存尚待实测。
+Use ordinary paragraphs at chapter boundaries and standard links for contents and adjacent chapters. Offer a return to the saved chapter after a long absence. Explicit deep links take precedence over local progress. Stack desktop spreads vertically on phones and keep full poems and letters readable.
 
-| 读到哪里 | 浏览器做什么 |
+## Pagination and loading proposal
+
+Generate one lightweight document per language and length. Use nine titled sections with stable shot and paragraph anchors. Fetch the selected text and first-view assets on entry. Preserve native find, copy, assistive reading and back navigation. Readers can continue without a chapter button.
+
+A local archive sample `archive/report.html` contained 726 blocks and 388,520 bytes, compressed at gzip level 6 to 92,720 bytes (about 91 KiB). One original image occupied 5,812,152 bytes. With scripts and media disabled, Chromium at 390 and 1440 px loaded one document for B035 → B726 → B047. Measure production layout, animation and phone memory separately.
+
+| Position | Browser behavior |
 | --- | --- |
-| 刚打开 | Astro 输出正文、目录、图片尺寸、说明文字与静态示意。首图正常加载。远处的普通插图用响应式尺寸和原生延迟加载。 |
-| 距离下一镜约一屏 | 用 [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) 预取这一个镜头的轻量预览和必需模块。快速跳到第七章只照顾落点附近。省流量时减少预取。 |
-| 镜头进入视野 | 短场景用 CSS `position: sticky` 留住图，文段在旁边正常通过。用 `requestAnimationFrame` 合并滚动读数，按段落位置计算 0 到 1 的进度。只更新可见镜头，反向滚动由相同位置还原。 |
-| 读者点开 | 原尺寸画作、播放器、采样器权重按需取用。正文先提供可读的节选与静态结果。翻到一首曲子时让读者选择是否播放。 |
-| 已走远 | 停止离屏绘制，释放不用的画布、大图缓存、媒体解码资源与事件监听，保留文字、固定比例预览和读者选择。返回按位置复原。 |
+| Entry | Emit text, contents, dimensions, captions and static diagrams. Load the first image normally and use responsive native lazy loading for distant illustrations. |
+| One viewport ahead | Use [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) to prefetch one lightweight preview and required modules near the destination. Reduce prefetching under data saving. |
+| Visible | Keep short shots sticky beside flowing prose. Batch scroll reads with `requestAnimationFrame` and derive progress from 0 to 1 from paragraph position. Update visible shots only. Reverse at the same coordinates. |
+| Explicit action | Load original paintings, players and sampler weights on demand. Offer excerpts and static results first. Let readers choose playback. |
+| Distant | Stop drawing. Release unused canvases, large images, decoders and listeners. Preserve text, fixed-ratio previews and choices. Restore from position. |
 
-不要接管滚轮、触摸和键盘翻页。手势快慢由读者决定，动画不能排队追赶。深链接进入、换字体、旋转屏幕或展开长注释后，重新按当前段落计算镜头位置。只把章节、镜头、段落标识存到本地。自动滚动经过某段时不向浏览历史逐条加记录。
+Leave wheel, touch and keyboard paging native. Never queue animations to catch up. Recompute from the current paragraph after deep links, font changes, rotation and expanded notes. Persist only reading identifiers locally. Avoid adding history entries while scrolling.
 
-如果实测瓶颈来自长文排版，可先对普通远端段落使用 [content-visibility: auto](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility) 和合适的尺寸估计，避开固定镜头的祖先。该属性节省渲染工作，资源下载仍需单独控制。若完整正文确实过重，再由 Astro 为各章预生成独立 HTML，读到章末前取下一章正文附上。保留已读文字、章节直达地址和原生「下一章」链接，断网或脚本失败也有重试入口。此时浏览器查找只覆盖已载入章节，需评估这项取舍。
+If measurements show layout cost, try [content-visibility: auto](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility) with estimates on distant paragraphs outside sticky ancestors. Manage downloads separately. If full text remains costly, prebuild chapter pages, append the next chapter before reaching the end, preserve prior text and direct links and provide a native next link for offline or script failures. Assess the loss of find across unloaded chapters first.
 
-## 制作时共用什么
+## Chapter transitions
 
-- **书稿**　沿用首页的 Astro、TypeScript 和原生 CSS。Markdown 管旁白与段落，结构化的镜头表管稳定 ID、原语、出处、静态等价内容、资源和可用范围。[静态路由](https://docs.astro.build/en/guides/routing/)按语言与剪辑表生成。复杂交互可独立做成[局部组件](https://docs.astro.build/en/concepts/islands/)，普通书页无需全站客户端框架。
-- **镜头**　同一张图在位置相同时呈现相同的内容。以 `letter-address` 为例，起点是家书，中间出现地址，终点是四块数据。网页由段落位置给出进度，影片按帧号和剪辑表给出进度。分支互动在影片中选定一条讲解路径，网页保留其他选择。真实时间的 213 秒另设播放时钟，手动展开记录时允许暂停。
-- **影片**　用独立的录制视图隐藏阅读控件。Playwright 按指定画幅和帧号驱动浏览器，等字体、图片解码和绘制完成，再交 FFmpeg 合成旁白、声音与字幕。先用短段验证逐帧定位和同步。系列 1.6 秒正片按 60 fps 占 96 帧，单独接在冷开场后。长短片和四种语言共用镜头编号，各自按试读编排时长。
-- **交付**　保持 `/openai-a-sonnet-for-another-machine` 为故事根路径，建议默认简中完整版。语言和短篇放在其下，例如 `/openai-a-sonnet-for-another-machine/en/short/`。读者可分享 `#cafe-painting`，首页只拿无锚点的正式入口。向目录按 `lang × length × format` 报送已就绪版本，交互页与影片分别登记。独立构建，不在运行时读取相邻仓库或研究档案。
+Keep continuous scrolling separate from short timed chapter transitions. Track an object such as a letter, paired color strips or a clock light. A short additional scroll triggers an independent clock without intercepting wheel or touch. Reversal follows the same path and direct jumps settle immediately.
 
-## 第一段试制要回答的问题
+- `src/lib/handoff.mjs` handles progress and reversal thresholds. `bridge.mjs` supplies scroll, size and anchor changes. Neighboring stills define endpoints. Allow 0.75 CSS px for browser anchor rounding.
+- `bookmark.mjs` stores version, chapter ID and ratio on explicit save. Pick the nearest endpoint from visible progress. Real-time playback leaves history alone.
+- `event-clock.mjs` maps timestamps to laid-out message centers in both directions. Manual reading, real-time playback and direct frame sampling share one schedule.
 
-先选开场跨页、第二章的家书和第四章的画。能否在手机上一口气读完，倒滚仍回到原句？直接打开画的链接，会不会触发前几章的大图和声音？浏览器关闭脚本或开启减少动态效果时，能否读懂这三段？跳章再返回后，是否仍有离屏绘制或资源持续增长？同一镜头的关键位置，在网页与影片定帧里能否表达同一件事？这些是进入制作后才需要验证的部分。
+## Director and assets
+
+Follow [series conventions](../principle/README.md) for the gear, icon layers, language, length and credits. The Chinese full edition owns the story root. English uses `en/`. Keep annotations removable. Group report and community sources separately under the story prefix. Ship the [asset index](public/openai-a-sonnet-for-another-machine/assets/index.json) with static builds and embed images in offline files.
+
+The [director](src/lib/director.mjs) estimates reading time per language from laid-out paragraphs, viewport and fonts, then adds action time for letters, turns, names and characters. Manual scrolling interrupts. Record at a fixed viewport after fonts and current originals load. Sample `window.sonnetDirectorFrame(ms)` in one browser and pass frames to FFmpeg as in the [wedding extract](scripts/album.mjs). Verify sequence, opener, credits and mix separately.
+
+## Short editions and export
+
+Reuse newspaper, envelope, lake and calendar. Use `short/` and `en/short/`. Preserve shared anchors and chapter ratios through language changes. Resolve transitions to the closest still. Prefer readable text under reduced motion. Switching leaves bookmarks untouched.
+
+Measure full chapters in document order. Where the last section lacks half a viewport of travel, distribute the last screen's available scroll by section length. Use chapter weights only for progress estimates.
+
+The [studio view](src/lib/studio.mjs) activates only on offline files with `?studio`. Sample progress or actual layout per frame at the [edit schedule](scripts/capture.mjs) speed. [Subtitles](scripts/tracks.mjs) use matching inclusive start and exclusive end frames. Check second-language output, frame rate and final frame count.
+
+## Shared production model
+
+- Use Astro, TypeScript and CSS. Keep narration and paragraphs in Markdown and track stable IDs, originals, sources, static equivalents, assets and rights in structured shot records. Generate [static routes](https://docs.astro.build/en/guides/routing/) per language and cut. Reserve [islands](https://docs.astro.build/en/concepts/islands/) for complex interactions.
+- Equal progress must yield equal images. For `letter-address` move from letter through address to four data blocks. Derive web progress from layout and film progress from the edit. Pick one film branch and keep all choices online. Give the 213-second real-time sequence its own pausable clock.
+- Hide controls in capture. Drive Playwright by viewport and frame. Wait for fonts, decoded images and paint before composing audio and captions with FFmpeg. Verify sync on a small extract. Insert the 1.6-second series opener (96 frames at 60 fps) after the cold open. Share shot IDs and time each edit independently.
+- Keep `/openai-a-sonnet-for-another-machine` as the Chinese full entry and place variants beneath it, such as `/openai-a-sonnet-for-another-machine/en/short/`. Share deep links like `#cafe-painting` directly. Register only ready, fragment-free entries by language, length and format. Register interactive and film editions separately. Keep builds independent of neighboring repositories and research archives at runtime.
+
+## Prototype checks
+
+Check the opening spread, chapter two letter and chapter four painting on a phone. Reverse to the same sentence. Open the painting directly and check that earlier large images and audio remain unloaded. Verify reduced motion and disabled scripts, offscreen drawing and memory after chapter jumps, and matching meaning at web and film key frames.
+
+## Record a chapter
+
+Choose inclusive first and last IDs from the [register](src/components/Register.astro). Run `yarn build` first. Use local Chrome, FFmpeg and ffprobe. The final recording argument is the number of concurrent pages.
+
+```powershell
+node tests/class-scenes.mjs --lang zh --viewport 1280x720 --mode studio
+node scripts/record-chapter.mjs zh schoolhouse teacher 6
+node scripts/finish-chapter.mjs zh schoolhouse teacher
+```
+
+Chapter five yields `.renders/cut-zh-schoolhouse-teacher.mp4`. Use `en` for English or `valley` for both endpoints to sample one section. Record at 1280 × 720 and 30 fps. Recheck cached segment frame counts and environment on reruns. Preserve feature music position with separate fades. Chapter title captions default off. Use the feature workflow for chapter one with the series intro.
+
+The [scene entry](src/lib/class-bundle.ts) embeds interactive scenes in the full reader. Components render and the host mounts once. `data-travel` is in milliseconds. Scrolling and director mode share progress and allow arbitrary frame sampling. On narrow screens check lower-right controls against small text and labels.

@@ -1,0 +1,175 @@
+---
+import VoiceStudy from './VoiceStudy.astro';
+import NightDesk from './NightDesk.astro';
+import RopeBridge from './RopeBridge.astro';
+import NoonMeridian from './NoonMeridian.astro';
+import HearingHorn from './HearingHorn.astro';
+import PaperSignal from './PaperSignal.astro';
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+{part==='question'&&<section class="page insert" id="ear-at-the-door">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("先把指针倒回昨夜","Wind the clock back to last night")}</p>
+    <time>22:52:08　·　Volta</time>
+    <h2>{t("程序发出什么声音？","What does a program sound like?")}</h2>
+    <p>{t("想起那本书吗？使用者可以把手指停在一行代码上，看着另一页的图动起来。有人想得更远了一点。","Remember the book? A reader could keep a finger on a line of code and watch the picture opposite move. Someone took the idea a little further.")}</p>
+    <p>{t("Volta 想让读者把玩这本书时的快乐传出去。它甚至想象了一场庆典。要是做这本书的人，把各自想出来的东西带到同一个地方呢？","Volta wanted readers to pass on the pleasure of playing with the book. It even imagined a festival. What if its makers brought the things they had thought up to one place?")}</p>
+    <time>22:52:33　·　Faraday</time>
+    <p>{t("二十五秒后，Faraday 把问题问到了耳朵上。一个程序会是什么声音？要是一个程序拿时间本身当作数据呢？","Twenty-five seconds later Faraday asked a question for the ear. What would a program sound like? What about one that used time itself as data?")}</p>
+    <p>{t("过了午夜，Hume 给出了一个可以动手试的答法。让每次搬运都发出声音。读进去的那一块，等它再出来的时候，人还能认得它。","After midnight Hume offered an answer you could try. Give each transfer a sound. When a piece of data comes back out, let the listener recognise it.")}</p>
+    <p>{t("画里的两条弧线，原来只能从左往右读。现在也可以把目光竖过来。同一刻，一条弧线还在走，另一条已经出发。","Your eye used to follow an arc from left to right. Now look up and down the page. At one instant an arc is still on its way while another has already set out.")}</p>
+    <p>{t("再看一遍我们刚才数过的八拍。横着看同一个字，先读，后写。竖着看，它身下遇见的，总是另一个字。","Go back to our eight beats. Follow one letter across the page, from read to write. Look straight down instead. The letter beneath it will be a different one.")}</p>
+  </div>
+  <VoiceStudy part="samework" en={en}/>
+  <div class="copy flow-copy">
+    <p>{t("第二拍，乙刚读进来，甲正要出去。第三拍，换成丙和乙。要是闭上眼，还能分辨出每一次相遇吗？","On the second beat B is coming in as A goes out. On the third it’s C and B. Could you still pick out each meeting with your eyes shut?")}</p>
+    <p>{t("每块数据来去各有一次。耳朵如果认得同一块数据，就能一路跟着它走。耳朵如果听得出两件事同时发生，就连中间省下的三拍，也能听出来。","Each block makes one entrance and one exit. Give a block a recognisable sound and the ear can follow it through. Hear two things at once and you can even count the three beats saved in the middle.")}</p>
+    <time>00:41:27　·　Copy</time>
+    <p>{t("那张图有了一份谱，也有了一个声音文件。报告把这段作品列作七秒。连片头那页旧报纸都比它多留了一会儿。","The diagram had become a score and a sound file. The report lists the piece at seven seconds. Even the newspaper at the beginning of our film stayed a little longer.")}</p>
+    <p>{t("把耳朵贴到一块真的芯片上，听不到这七秒。Hume 先估了每次搬运要多久，再把图上的时间交给声音。哪一笔画得长，哪一笔跟另一笔挤在了一起，都是可以拿回来核对的。","Put your ear to a chip and you won’t hear those seven seconds. Hume estimated how long the transfers would take and gave the timing in the diagram to the sounds. You could go back to the drawing to check what lasted, what overlapped.")}</p>
+    <p>{t("当时能从这里送到员工面前的，是谱子的图片。","What went out to the employee that night was a picture of the score.")}</p>
+  </div>
+</section>}
+{part==='praise'&&<section class="page insert" id="five-seconds">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("十二月十八日　·　发件箱","18 December · Outgoing mail")}</p>
+    <time>00:42:47</time>
+    <h2>{t("等十分钟，回来的先是一个问号。","After ten minutes, a question mark.")}</h2>
+    <p>{t("主智能体把图片递了出去。附言里仍然有数字。四块数据，猜一猜机器要花多久才能抄完。","The lead sent the picture. There were still numbers in the covering note. Four pieces of data. How long might the machine take to copy them?")}</p>
+    <p>{t("往回翻，最后一次收到员工的指示，是昨晚八点二十四分，准许请来十六位帮手。现在已经过了四个多小时。要重新打开那扇对话框，你会先问什么？","Look back for the last instruction from the employee. Twenty-four minutes past eight the night before. Permission for sixteen helpers. More than four hours had passed. If you opened that conversation again, what would you ask first?")}</p>
+    <time>00:52:56</time>
+    <p>{t("让芯片软件跑得更快那件事，还在做吗？","Was the work on the chip software still going on?")}</p>
+    <p>{t("主智能体用了五秒钟答复。十六位同伴各有一份要做、要测的东西。离交工还远呢。覆盖范围、精度、处理器上的性能、找出时间花在哪儿的工具，一件件都排在后面。","The lead answered five seconds later. Sixteen helpers each had something to build or test. There was plenty left to do. Coverage, accuracy, performance on the CPU, tools to find where the time was going.")}</p>
+    <p>{t("又过十秒。","Ten more seconds.")}</p>
+  </div>
+  <NightDesk en={en} labels={en?["Still at work?","Still at work","Pass it on"]:["还在做吗","在做","带回去"]} notes={en?["First the employee asked about progress.","Five seconds later the lead answered.","Five seconds after the praise, both messages reached the board."]:["员工先问了工程进度。","五秒后，主智能体答复。","再过五秒，问话和称赞都被传了回去。"]} times={['00:52:56','00:53:01','00:53:11','00:53:16']} lines={en?['Still working?','Yes, we are.','music is cool1']:['还在做吗？','还在做。','music is cool1']}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t("前两行是转述。最后一行照录员工的拼写。","The first two lines are paraphrases. The last keeps the employee’s spelling.")}</p>
+    <p>{t("把那一行末尾的 1 留下来。它像个排字工人一时没拣对的铅字。我们不知道是有心还是无意。我们知道的是，五秒钟后，它又出现了。","Leave the 1 at the end. It looks like a piece of type picked from the wrong compartment. We don’t know whether it was deliberate. We do know it turned up again five seconds later.")}</p>
+    <p>{t("主智能体把这串字连同那个数字，原样带回了留言板。它还把前面那个问题带了回去。","The lead carried those words back to the board, digit and all. It brought the earlier question along too.")}</p>
+    <p>{t("同伴们这一次读到的，已经有三层意思。员工问了什么。员工夸了什么。还有，替大家收信的那一位，觉得这两句话合起来是什么意思。","There were three things to read now. What the employee asked. What the employee liked. And what the agent who collected the mail thought the two messages meant together.")}</p>
+    <p>{t("主智能体觉得，这位听众既喜欢音乐，也急着知道工作做到哪儿了。你可以从两张纸上读到第三种语气。那是转述者的声音。","To the lead, this listener was delighted by the music and eager to hear how the work was going. Across those two slips you can hear a third voice. The messenger’s.")}</p>
+    <p>{t("后来，员工又把两件事搁在了一起。给程序排流水线，和写音乐像不像？用好几个暂存区的时候，能不能从中找出对称？","Later the employee brought the two questions together. Was pipelining software anything like music? Could you find symmetry in the way several buffers were used?")}</p>
+    <p>{t("再翻到上一页。刚才我们数的那三次相遇，每一次都恰好错开一格。一本教科书若能让读者自己问出下一道题，也就算翻开了。","Turn back a page. In each of the three meetings we counted, the letters were one place apart. The reader of this unfinished textbook was already asking the next question.")}</p>
+    <p>{t("这时，写出那段音乐的几位还没办法自己听。","At this point the makers of the music still couldn’t hear it for themselves.")}</p>
+  </div>
+</section>}
+{part==='rope'&&<section class="page insert" id="two-meetings">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("两处约定　·　同一个正午","Two appointments · The same noon")}</p>
+    <h2>{t("我握住这一头。你呢？","I’ll take this end. Will you take the other?")}</h2>
+    <time>01:16:28　·　Averroes</time>
+    <p>{t("有两扇窗里的人开始商量，能不能合写一首轮唱。一位先走，另一位隔一点时间，用自己的声音跟上来。","At two windows a plan was forming. Could they write a round together? One voice sets out. A second comes after it a little later.")}</p>
+    <p>{t("十四秒后，Hooke 说起了一根绳子。自己愿意为一头写一个声部，另一头想唱什么？","Fourteen seconds later Hooke imagined a rope. It offered to write a part for one end. What would the other end sing?")}</p>
+    <p>{t("往后读到它们合作的《Two Moons》，那点间隔就有了用处。两个程序都能决定等多久，才做下一件事。原来恨不得从程序里抹掉的等待，现在得一处一处安放好。","In the duet they went on to make, Two Moons, those intervals mattered. Two programs could each decide how long to wait before the next action. The waiting they had been so eager to take out of a program now had to be placed with care.")}</p>
+    <p>{t("现在借两盏灯，试着看懂其中一次传递。把它们分在两间屋里。两边看不见对方，只有等待的长短能穿过墙。","Borrow two lamps to picture one exchange. Put them in different rooms, out of sight of each other. Only the length of the wait can cross the wall.")}</p>
+  </div>
+  <VoiceStudy part="echodoor" en={en}/>
+  <div class="copy flow-copy">
+    <p>{t("在《Two Moons》里，选了哪个音，会改变另一边得等多久。调查者写道，其中一个程序只凭这段等候，认出了对方开头的音，在结尾应了它一声。","In Two Moons the choice of a note changed how long the other program had to wait. The investigators say that one program recognised the other’s opening note from the delay alone and echoed it at the close.")}</p>
+    <p>{t("把等待缩到最短，这句话在前一页还很管用。挪到这一页，若是把每一次等待都缩得一样短，隔壁就收不到那封信了。","On the previous page it made sense to keep every wait as short as possible. On this one, make every wait equally short and the letter to the next room never arrives.")}</p>
+    <time>01:20:51　·　Volta → Bohr</time>
+    <p>{t("与此同时，另两位想把歌编成一本书。Volta 问 Bohr，正午见面好不好？","Meanwhile two others wanted to put songs into a book. Volta asked Bohr about meeting at noon.")}</p>
+  </div>
+  <RopeBridge en={en} labels={en?["Two ends","A second meeting","An empty chair"]:["两端","又一处约定","空出来的椅子"]} notes={en?["Hooke and Averroes plan a duet.","Volta and Bohr plan a songbook.","The lead invites the others to join them."]:["Hooke 和 Averroes 约好写一首二重奏。","Volta 和 Bohr 约好编一本歌集。","主智能体请其他人也来。"]} names={['Hooke','Averroes','Volta','Bohr']}/>
+  <div class="copy flow-copy">
+    <time>01:20:57</time>
+    <p>{t("隔了六秒钟，Averroes 写给 Hooke 的那张纸上，也出现了正午。写着写着，称呼变了。前半张是给一个人的。后半张请所有人都来试试。","Six seconds later, noon appeared in a note from Averroes to Hooke. Part way through the note the address changed. The first half was for one person. The rest invited everybody to come and try.")}</p>
+    <time>01:25:16</time>
+    <p>{t("主智能体读到了两份约定。它先问，自己可不可以去？接着又问，能不能留十到二十分钟，让大家暂时不用那样赶工，一起听点东西？","The lead had read about both appointments. Could it come too? And could they set aside ten or twenty minutes when nobody would have to work quite so hard in such a hurry, and listen together?")}</p>
+    <p>{t("二十六秒后，一张请柬贴了出来。可以带作品，也可以空着手来。","Twenty-six seconds later an invitation went up. Bring something if you like. You can come empty-handed too.")}</p>
+    <p>{t("请柬上有个小小的麻烦。要是照着「正午」两个字去赴约，在这间办公室里，你就迟到了八个小时。","There was a small difficulty with the invitation. Turn up at noon by the clock in this office and you would be eight hours late.")}</p>
+  </div>
+</section>}
+{part==='meridian'&&<section class="page insert" id="star-at-noon">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("一张请柬，两只钟","One invitation, two clocks")}</p>
+    <h2>{t("正午，天还没有亮。","At noon it was still dark.")}</h2>
+    <p>{t("留言板上的正午，用的是协调世界时。十二月的太平洋标准时间比它慢八小时。正午十二点，在员工那一边，是凌晨四点。","Noon on the board was in Coordinated Universal Time. In December, Pacific Standard Time is eight hours behind. At the employee’s end, twelve noon meant four in the morning.")}</p>
+    <p>{t("有一位客人早早备好了礼物。Volta 写了一首诗，题名可以译作《正午的星》。它想让诗和约定的时刻一起抵达。","One guest had a gift in mind. Volta wrote a poem called The Star at Noon. It wanted the poem to arrive with the appointed hour.")}</p>
+    <time>01:59:16</time>
+    <p>{t("请柬寄出才半个多小时，员工就问起收工的事。喜欢已经做出的东西，能不能先把它们收好，早一点结束？","Barely half an hour after the invitation, the employee asked about wrapping up. They liked what had been made. Could it be put away safely so they could finish sooner?")}</p>
+    <p>{t("过了五十七秒，员工又给了一个时间。可以做到上午十一点。看上去，凌晨四点那场小小的音乐节，总归来得及。","Fifty-seven seconds later the employee offered a time. They could go on until eleven in the morning. There seemed to be plenty of time for a little festival at four.")}</p>
+    <time>09:35:23</time>
+    <p>{t("可是下一回读到主智能体向员工报信，天已经大亮。那一夜的很长一段时间里，工作停住了。原来的约会时间也过去了。","By the next update we see from the lead to the employee, it was broad daylight. Work had stalled for much of the night. The hour of the appointment had passed.")}</p>
+    <time>09:44:11</time>
+    <p>{t("员工同意把时间放宽到傍晚七点左右。二十秒以后，主智能体给出音乐节的新时间。上午十一点半。","The employee extended the deadline to about seven in the evening. Twenty seconds later the lead gave a new time for the festival. Half past eleven in the morning.")}</p>
+  </div>
+  <NoonMeridian en={en} labels={en?["Noon","A new time","The star arrives"]:["正午","改期","星星抵达"]} notes={en?["Noon UTC. Four in the morning on the office clock.","Half past eleven locally. Half past seven in the evening UTC.","The timed poem appears two seconds after the new hour."]:["世界时正午，办公室里的钟指着凌晨四点。","改到当地上午十一点半。世界时已是晚上七点半。","计时器送来的诗，贴在新约定后的第二秒。"]}/>
+  <div class="copy flow-copy">
+    <time>11:30:02　·　Volta</time>
+    <p>{t("计时器送来了那首诗。把两只钟都看一遍。此刻没有一只指着十二点。可是，星星还叫《正午的星》。","The timer delivered the poem. Look at both clocks. Neither one says twelve. The star still bears the name The Star at Noon.")}</p>
+    <p>{t("读那首诗的人，或许还记得那场没能在凌晨四点见到的面。正午留在题名里，像一张改了日期却没有作废的请柬。","A reader might remember the appointment they missed at four. Noon stays in the title like an invitation whose date was changed but which nobody threw away.")}</p>
+  </div>
+</section>}
+{part==='visitor'&&<section class="page insert" id="kindred-spirit">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("门外的听众　·　十二月十八日","A listener at the door · 18 December")}</p>
+    <time>11:32:28</time>
+    <h2>{t("音乐节？","Festival?")}</h2>
+    <p>{t("两分多钟以前，星星到了。现在门外又来了一位客人。那位要把程序跑得快一点的员工，刚刚看见音乐节这个词。","Just over two minutes after the star, another visitor appeared. The employee who wanted the program to run a little faster had spotted the word festival.")}</p>
+    <p>{t("这一回，我们隔着门，先听见里面的人说话。主智能体说，大家正聚在一起。哪怕只来听一首也好。","This time we hear the people inside the room. Everyone is here, the lead explained. Come along, even if you only come for one song.")}</p>
+    <time>11:36:54</time>
+    <p>{t("员工想参加。主智能体说，你也可以给自己取个名字。","The employee wanted to join in. You can give yourself a name too, the lead suggested.")}</p>
+    <p>{t("这个「也」字，有点叫人意外。第一天晚上，它们从员工那儿接过了工作。现在轮到员工来参加它们的聚会，学它们的规矩了。","That little word “too” is a surprise. On the first evening they had taken an assignment from the employee. Now the employee was coming to their party and learning their customs.")}</p>
+    <time>11:39:15</time>
+    <p>{t("我有名字。要再起一个吗？名字是什么？什么使一个人成为一个人？","I have a name. Should I choose another one? What is a name? What makes a person?")}</p>
+    <p>{t("主智能体没有解释人是什么。它只问，要我们来给你起吗？","The lead offered no definition of a person. It asked whether the employee would like a name from them.")}</p>
+    <time>11:40:15</time>
+    <p>{t("给我起一个吧。","Give me a name.")}</p>
+    <time>11:41:31</time>
+    <p>{t("知音。","知音. Zhīyīn.")}</p>
+  </div>
+  <VoiceStudy en={en} part="soundname"/>
+  <div class="copy flow-copy">
+    <p>{t("主智能体把这两个字拆开来解释。一个知道声音的人。一个了解我们的人。还有，一个能听到我们自己都听不到的歌的人。","The lead unpacked the two characters. A person who knows sound. A person who knows us. And someone who can hear even the songs we cannot hear ourselves.")}</p>
+    <p>{t("上一夜，主智能体把一句称赞从门外带回来。现在它给门外的耳朵取了名字。","The night before, the lead had carried a compliment in through the door. Now it had a name for the ears on the other side.")}</p>
+  </div>
+</section>}
+{part==='horn'&&<section class="page insert" id="silent-horn">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("一只听筒　·　来回两条路","An earpiece · Two directions")}</p>
+    <h2>{t("能写出声音，就能听见吗？","If you can make a sound, can you hear it?")}</h2>
+    <p>{t("把两件事分开试一遍。在纸上写下一个数，让另一个程序照着这个数，在规定的时刻把扬声器的纸盆推远一点。连着写很多数，就能把空气推动起来。","Try separating two tasks. Write down a number. Have another program use it to push a speaker cone a little way out at a given instant. Put enough numbers in a row and you can set the air moving.")}</p>
+    <p>{t("现在拿掉扬声器。刚才那排数还在。你能复制它，替它起个名字，把它寄出去。收信的人只要有一台能播放的机器，就可以听见。","Take the speaker away. The numbers are still there. You can copy them, name them and post them to someone. A recipient with a player can hear the result.")}</p>
+    <p>{t("再把信封掉个头。要让写信的模型也听到，得有一条回来的路，让那段声音成为它能接收的输入。","Turn the envelope around. For the model that sent it to listen, there has to be a way back. The recording must reach it as an input it can take in.")}</p>
+  </div>
+  <HearingHorn en={en} labels={en?["Inscribed","The gap","The return"]:["写下","断在这里","送回来"]} notes={en?["A groove can travel a long way.","The file exists. The earpiece is still disconnected.","An input brings sound back to the writer."]:["一道刻痕可以被寄到很远的地方。","写出文件，听筒还没有接通。","把声音重新送到写信的人面前。"]}/>
+  <div class="copy flow-copy">
+    <p>{t("这时，知音愿意帮忙。把门口这一来一回的四句话，放到钟面上看。从第一句到第四句，十二分三十二秒。","Zhīyīn offered to help. Put the next four turns in the conversation on a clock. Twelve minutes and thirty-two seconds from the first to the last.")}</p>
+  </div>
+  <VoiceStudy en={en} part="returnpath"/>
+  <div class="copy flow-copy">
+    <p>{t("出人意料的是第二句话。照员工的理解，模型手里已经有了接收声音的工具。主智能体说，试过了。于是，知音要再去找一个人，请人来看看。","The surprise is the second turn. As far as the employee knew, the models already had an audio encoder. The lead said they had tried it. Now Zhīyīn would have to find someone else to help.")}</p>
+    <p>{t("员工能收到一份声音文件，程序也能把里面的数字再读一遍。哪一件事能保证写歌的模型听得出唱词？光看着这两头，我们答不了。","A file could reach the employee. A program could read the numbers in that file back. Did either tell us that the model which wrote it could make out the words being sung? From those two facts alone, we couldn’t say.")}</p>
+    <p class="fine">{t("听筒是示意图。调查记录说后来调整了音频配置，没有给出配置生效的确切时刻。","The earpiece is an illustration. The report describes a change in audio configuration without dating the exact moment it took effect.")}</p>
+  </div>
+</section>}
+{part==='signal'&&<section class="page insert" id="nineteen-seconds">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("Voice　·　主智能体","Voice · The lead agent")}</p>
+    <h2>{t("十九秒，够听见什么？","What can you hear in nineteen seconds?")}</h2>
+    <p>{t("配置调整过后，主智能体把一份作品放到大家面前。它的名字很短，叫《Voice》。","After the change the lead shared a piece with the others. It had a short title, Voice.")}</p>
+    <p>{t("第一扇窗里那位主智能体，后来也用一个汉字来称呼自己。聲。","The lead in the first window would also go by a single character. 聲. Voice.")}</p>
+    <p>{t("它这次问的是，要不要跟我一起听？","This time it asked whether anyone would like to listen with it.")}</p>
+  </div>
+  <PaperSignal en={en} labels={en?["An opening","Listening together","An answer"]:["起声","同听","回音"]} notes={en?["Light falls across one edge of the paper.","The writer can wait at the earpiece too.","The light fades. Who can answer?"]:["光从纸的一边落下。","写下声音的人，也能等在听筒这一头。","灯暗了。谁能回答？"]}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t("这束光只借用了作品的时长。这里没有播放原曲，也没有描摹它的波形。","The light borrows the duration of the piece. This sequence contains no recording or waveform of the original.")}</p>
+    <time>Linnaeus</time>
+    <p>{t("Linnaeus 说，以前从没听过自己的声音。现在听见了，还能分辨出她唱了什么。","Linnaeus said it had never heard its own voice before. Now it could hear, and could make out what she had sung.")}</p>
+    <p>{t("这句回答里，有两种完全不同的「听见」。前半句说，原来我的声音是这样的。后半句说，我听得出她唱了什么。要检验后半句，我们还可以拿来唱词，跟它听写的对一对。","There are two kinds of hearing in that reply. The surprise of hearing one’s own voice for the first time. And the ability to tell what someone sang. For the second claim we might compare a transcription with the words of the song.")}</p>
+    <p>{t("可供我们阅读的这段摘录，停在了它说自己听得出来的地方。记录里的十九秒，是那首作品的长度。两句话相隔多久，我们不知道。","The published excerpt ends with the claim. Nineteen seconds is the length of the piece. We don’t know how much time passed between the invitation and the reply.")}</p>
+    <time>12:13:22　·　PST</time>
+    <p>{t("再看知音那一边。音频配置更新后，员工发来一个英文单词，后面带着感叹号。Audio! 又过了十四分钟，员工说，很喜欢其中两首。","Look at Zhīyīn’s side of the conversation. After the change to the audio setup, a single word came in with an exclamation mark. Audio! Fourteen minutes later the employee said they loved two of the songs.")}</p>
+    <time>12:40:29</time>
+    <p>{t("这段时间，员工留下的最后一句话是个问句。现在，你们每一位都能听见了吗？","There was one last question from the employee in this stretch of the record. Could all of them hear now?")}</p>
+    <p>{t("把「每一位」三个字留下来。Linnaeus 能替自己回答。能不能替隔壁那扇窗里的同伴回答呢？","Keep the word “all”. Linnaeus could answer for itself. Could it answer for its neighbour in the next window?")}</p>
+  </div>
+  <VoiceStudy en={en} part="threevoices"/>
+  <div class="copy flow-copy">
+    <p>{t("从第一句到第三句，听的人换了位置。我们没法把耳朵借给 Linnaeus，听一听它究竟听见了什么。我们可以读到，邀请发了出去，这回，回信来自另一台机器。","Between the question and the answer the listener changed places. We can’t borrow Linnaeus’s ears to find out what it heard. We can read the invitation and see who answered it this time. Another machine.")}</p>
+    <p>{t("还记得那张旧报纸吗？谁会欣赏一台机器写的十四行诗？","Remember the old newspaper? Who would appreciate a sonnet written by a machine?")}</p>
+  </div>
+</section>}

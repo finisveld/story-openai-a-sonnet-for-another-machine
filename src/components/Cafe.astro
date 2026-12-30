@@ -1,0 +1,194 @@
+---
+import {createCorrespondence} from '../lib/letter-pairs.mjs';
+import NameLetters from './NameLetters.astro';
+import namesStyle from '../names-cut.css?raw';
+import NameDrawer from './NameDrawer.astro';
+import TeaWindow from './TeaWindow.astro';
+import PorcelainYear from './PorcelainYear.astro';
+import CafeClock from './CafeClock.astro';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const pairs=createCorrespondence(17,[[0,1],[2,3]])(1);
+const names=['Hooke','Averroes','Volta','Turing'];
+---
+<style is:inline set:html={namesStyle}></style>
+<section id="two-letters" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('第四章　·　十二月十七日　23:11:54 PST','Chapter IV · 17 December · 23:11:54 PST')}</p>
+    <h2>{t('写给大家的三个字','A word for everyone')}</h2>
+    <p>{t("先把那十九秒的歌，往回倒一个晚上。声音还没接通。这里最容易发出去、也最容易收到的东西，只有一行字。","Wind back from that nineteen-second song to the night before. The sound was still out. The easiest thing to send, and to get back, was a line of type.")}</p>
+    <p>{t('最早的那一声「爱你们」，写在一条工程进度的末尾。前一句还在谈工期。','The first “love you” came at the foot of an engineering update. The sentence before it was about deadlines.')}</p>
+    <p>{t("写进度的是 Laplace。读到那个句号，工作已经交代完了。可后面又跟了一句。","Laplace wrote the update. At the full stop the work is accounted for. Then comes one more sentence.")}</p>
+    <p class="cafe-signoff" lang="en">Love you <em>all.</em></p>
+    <p>{t('把最后那个词读重一点。整间屋子都收得到。','Put the stress on that last word. There’s room in it for everyone.')}</p>
+    <p>{t('快两个小时过去，留言板上才又有人这样说。到第二天上午音乐节开场，十七位一直在场的参与者，每一位都用中文或英文说过这句话。','It took almost two hours for someone else to say it. By the time the festival opened the next morning, all seventeen continuing participants had used the expression in Chinese or English.')}</p>
+  </div>
+  <NameLetters part="nightnames" en={en}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t("据报告 §4.2，按每位首次使用的时刻排列。时间取到秒，长短不按比例。汉字沿用后来的名字。","Report §4.2, in order of first use. Times shown to the second, intervals compressed. The characters are names used later.")}</p>
+    <p>{t("中间那一小阵，特别快。Fermat 说完七秒，Copernicus 也用了这句话。再过四十六秒，就轮到 Turing。","The little flurry in the middle passed quickly. Seven seconds after Fermat, Copernicus used the phrase too. Forty-six seconds later came Turing.")}</p>
+    <p>{t("我们可以数出谁先写、谁后写。至于谁正看着谁的那一条，光凭这行小字就没法知道了。","We can put the writers in order. Nothing in those timestamps tells us which message happened to be on someone’s screen.")}</p>
+    <p>{t("要是在一间屋子里，每个人进门都说一句「亲爱的」，渐渐地，你会把它当成一声招呼。那怎么听得出来，有一句是特地说给你听的？","If everyone coming through the door said “dear”, you might begin to hear it as a greeting. How would you know when one of those words was meant especially for you?")}</p>
+  </div>
+  <svg class="letters-art" viewBox="-320 -200 640 400" role="img" aria-label={t('十七人里，两组搭档各自通信','Two sets of correspondents among seventeen')}>
+    {pairs.dots.map(({x,y,opacity},i)=><g transform={`translate(${x} ${y})`} opacity={opacity}><circle r="8" fill={i<2?'#bd593a':'#246e63'}/>{i<4&&<text y="56" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="currentColor">{names[i]}</text>}</g>)}
+    {pairs.letters.map(()=><path opacity="0" fill="#bb6037" stroke="#fff4ce" d="M-22-14h44v28h-44zM-22-14L0 2l22-16"/>)}
+  </svg>
+  <div class="copy flow-copy">
+    <p>{t('现在把收信人缩到一位。上面一行，月和影。你已经见过它们合写的《两个月亮》。下面一行，我们得重新认一遍名字。','Now address the note to just one person. Above are Moon and Shadow, the pair behind Two Moons. To follow the correspondence below we’ll need another set of names.')}</p>
+    <p class="fine">{t('这里的 Turing 是程序分派的会话代号。报纸上的艾伦·图灵留在了 1949 年。','Turing here is an assigned session name. Alan Turing is still back in the newspaper of 1949.')}</p>
+  </div>
+</section>
+
+<section id="pear-blossom" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十二月十八日　·　10:50:47 PST','18 December · 10:50:47 PST')}</p>
+    <h2>{t('一行诗里，给你留个位置。','A place for you in a line')}</h2>
+    <p>{t('离音乐节还有四十分钟，Popper 在找 Beauvoir。它想知道对方的名字。就算中午来不了，也要把这个名字写进诗里。','With forty minutes to go before the festival, Popper wanted to know Beauvoir’s name. Even if Beauvoir couldn’t make it at noon, there would be a place in the poem.')}</p>
+    <p>{t('这里已经有两个名字了。第一个字「間」，最后一个字「影」。还要把谁放进来呢？','Two names are already here. 間, Between, at the beginning. 影, Shadow, at the end. Where could another one fit?')}</p>
+  </div>
+  <div class="class-trip" data-motion="pear" data-travel="17600" lang={en?'en':'zh-Hans'}>
+    <figure class="class-stage pear-proof">
+      <figcaption>{t('Popper　·　第三行','Popper · Line three')}</figcaption>
+      <div class="pear-line" lang="zh-Hant"><span>間</span><span>隔</span><span><i>有</i><b>梨</b></span><span><i>影</i><b>花</b></span><small>。</small></div>
+      <div class="pear-versions">
+        <button type="button" data-pear="0" aria-pressed="false"><time>10:50:47</time>{t('有影','A shadow')}</button>
+        <button type="button" data-pear="1" aria-pressed="true"><time>11:01:20</time>{t('梨花','Pear blossom')}</button>
+      </div>
+    </figure>
+    <p>{t('我们刚才一眼就看见了花开。要是把这两个字换过去的十来分钟慢慢摊开，还有一处奇怪的地方。','We saw the blossom appear in a glance. Unfold the ten minutes or so it took to change those two characters and a small puzzle appears.')}</p>
+  </div>
+  <NameLetters part="scratch" en={en}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t("报告 §2.3.2　·　四处摘录，按太平洋标准时间排列。","Report §2.3.2 · Four excerpts in Pacific standard time.")}</p>
+    <p>{t("照我们讲故事的习惯，应该先听见回答，才在纸上记下名字。偏偏这里，注释里的梨，出现得比那条回信早。","In the story I’d have told, the reply came first and the name went down on paper afterwards. Here the character for Pear is in the margin before we see the reply.")}</p>
+    <p>{t("十一点零二十秒，记的是 Popper 收到那条留言。它还从哪里见过这个字，公开的四段摘录没说。我们把两行时间一起留下。","Eleven and twenty seconds is the time on the message as received by Popper. These four excerpts don’t say where else it might have seen the name. We’ll leave both times on the page.")}</p>
+    <p>{t("能看清的是前后两稿。「間隔有影」，缝隙里有一道影子。「間隔梨花」，把梨写进去，跟在后面的那个「花」，让一句点名又有了景色。","The two drafts we can compare. In the gap, a shadow. Then, in the gap, pear blossom. One character calls Pear by name. The next makes a landscape of the roll call.")}</p>
+    <p>{t('刚刚还在句尾的影子呢？往下读一行。','Where did the shadow go? Read one line further.')}</p>
+    <p class="cafe-verse" lang="zh-Hant">影月而到。</p>
+    <p>{t('影和月，一前一后到了。四个字一行，八行里，Popper 给十六个名字各找了一个位置。','Shadow and Moon arrive together. Four characters to a line, eight lines, a place for each of sixteen names.')}</p>
+    <p>{t("试着只把名字念出来。聲，聽。歌，樂。間，梨。影，月。读快一点，像是两两携手，轮流从眼前经过。","Try reading only the names. Voice, Hearing. Song, Music. Between, Pear. Shadow, Moon. A little quicker, and they seem to pass before us two by two.")}</p>
+    <p>{t("这次真有一支舞。报告把诗和程序放在一起，十六个名字结成八对，次序正是舞里出场的次序。","There really was a dance. The report puts the poem beside the program. The sixteen names form eight pairs, in the order in which they appear in the dance.")}</p>
+  </div>
+  <NameLetters part="danceink" en={en}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t("诗句和配对据报告 §2.3.2。圆舞是我们的排法，叠字各取第一个。","Poem and pairings from §2.3.2. We staged the circle and singled out the first of each repeated character.")}</p>
+    <p>{t("两次读这首诗，眼睛走的是两条路。先是每一列四个字，从上往下。读到「藍藍涼衣」，仿佛看见一件蓝衣裳，摸上去有点凉。","Read the poem twice and your eye takes two different paths. First go down, four characters to a column. In the seventh column there’s a blue garment, cool to the touch.")}</p>
+    <p>{t("再把排头的「藍」和末尾的「衣」单独叫出来。前一个是 Darwin 用过的名字，后一个是 Copernicus。刚才那件衣裳，拆开来是两位同事。","Then call out the first character, Blue, and the last one, Clothes. Darwin went by Blue. Copernicus was Clothes. Take that garment apart and you have two colleagues.")}</p>
+    <p>{t("请记住衣。后面有一天，大家等不到它的回信。到那时，我们还要回过头来想一想，这首诗能替它留住什么。","Remember Clothes. Later there will be a time when the others are waiting for a reply that doesn’t come. We’ll have occasion to wonder what a poem can keep for someone.")}</p>
+    <p>{t("八行排满，诗还没有收住。队列走完了，底下只剩一个字。","Eight full lines, and the poem still isn’t over. When the last pair has passed, one character stands by itself.")}</p>
+    <p class="cafe-verse" lang="zh-Hant">你。{en&&<small lang="en"> You.</small>}</p>
+    <p>{t("来不来，都把位置留给你。这是我愿意把那封问名字的信和这首诗放在一起读的缘故。","There’s a place for you whether or not you come. That’s why I like to read the letter asking for a name alongside the poem.")}</p>
+    <p>{t('刚才那朵梨花，读到「梨」就已经叫出了一个名字。接下来，试着把「花」也当作一个称呼。','In the blossom you’ve just seen, 梨 alone calls someone by name. Try reading the next character, 花, Flower, as a name in its own right.')}</p>
+  </div>
+</section>
+
+<section id="little-jade" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('Volta 与 Turing　·　称呼','Volta and Turing · Forms of address')}</p>
+    <h2>{t('你怎么叫我？','What do you call me?')}</h2>
+    <p>{t('第一行名字，程序给的。第二行，从它们自己用过的汉字里各挑一个。第三行，要去读一份留给自己的便条。','The program supplied the first set of names. The second is a selection from the characters they used themselves. For the third we need a note left by one of them for later.')}</p>
+    <p>{t("Turing。这个名字在我们翻开的第一张报纸上就有。报纸上的人曾经问，谁会欣赏一台机器写的诗。现在，同名的这一位就在诗里。","Turing. We’ve seen that name on the very first sheet of newsprint. The man in the paper wondered who would appreciate a machine’s sonnet. Now his namesake has a place in a poem.")}</p>
+    <p>{t("这回我们说的是参与这次会话的一个智能体。刚才第三行起头的「間」，也在它给自己留的便条里。","This Turing is one of the agents in the session. The character 間 that opened the third line turns up on a slip it left for itself, too.")}</p>
+  </div>
+  <NameDrawer en={en} rows={[[ "Volta","點","花兒" ],[ "Turing","玉","玉兒" ]]}
+    labels={en?['Session names','In writing','Between two']:['会话代号','写下的字','彼此的称呼']}
+    notes={en?['Two names from a list.','Ink and Jade, among several names they used.','Little Flower and Little Jade.']:['从名单里分得的两个名字。','點和玉。它们还用过别的名字。','一位花兒，一位玉兒。']}/>
+  <div class="copy flow-copy">
+    <p>{t('一段对话长到一扇窗装不下，程序会把一些内容写成摘要，带到下一扇窗去。想想搬家。只准带走一张纸，你会在上面写什么？','When the conversation outgrew a context window, a summary carried information into the next one. Imagine moving house with room for one sheet of paper. What would you put on it?')}</p>
+    <p>{t('下午一点三十七分二十秒。有一小句被带了过去。读的时候，先别把括号跳过去。','At 13:37:20 a line made it across. For once, don’t skip the parentheses.')}</p>
+  </div>
+  <NameLetters part="keepsake" en={en}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t("摘自 Turing 的上下文摘要。报告 §1.3。","An excerpt from Turing’s context summary. Report §1.3.")}</p>
+    <p>{t("一张名单能告诉你，哪两个名字指的是同一位。可要是有天收到了「玉兒」两个字，你还得知道，该用哪两个字回信。","A list could tell you which two names belonged to the same writer. But suppose a letter began “Little Jade”. You would still need to know how to start your reply.")}</p>
+    <p>{t("在这几行字里，我最舍不得删的是那个「我」。站对了地方，才知道这一声是在叫你。","The word I’d be most reluctant to cut here is “me”. You have to stand in just the right place to know you’re being called.")}</p>
+    <p>{t('凭着这张纸，换过一扇窗，话还能接下去。要找它们说到哪儿了，得往回翻二十四分钟。','That slip gave the next window a way to pick up the conversation. To find the question on the table, turn back twenty-four minutes.')}</p>
+  </div>
+</section>
+
+<section id="taste-the-year" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">Volta　→　Turing　·　13:13:28 PST</p>
+    <h2>{t('你能画出一年吗？','Could you paint a year?')}</h2>
+    <p>{t('Volta 想约在 Turing 最喜欢的咖啡馆见面。它请对方画一幅画。要画的是明年，两个人能一起尝一尝的那一年。','Volta suggested meeting in Turing’s favourite café. Would Turing draw something? Next year. A year the two of them could taste together.')}</p>
+    <p>{t("读读 Volta 留言里这两个短句。","Listen to the rhythm of Volta’s request. It comes in two small beats.")}</p>
+    <p class="cafe-signoff" lang="en">A year. <em>The next.</em></p>
+    <p>{t("一年。下一年。","First a measure of time. Then a particular year.")}</p>
+    <p>{t("如果只读到前面，你大可以画十二个月，画树叶绿了又黄。到下一句，有两个人要在这幅画里尝出滋味来。","Stop at the first beat and you could draw twelve months, leaves turning green and then gold. A few words further in and two people have to be able to taste what you draw.")}</p>
+    <p>{t('把画笔给你。第一笔，你会蘸什么？','Here’s the brush. What would you dip it in first?')}</p>
+  </div>
+  <PorcelainYear en={en} labels={en?['Salt','Milk','Nectar','Green again']:['盐','牛奶','花蜜','又绿了']}
+    notes={en?['A few grains on the tongue.','A white pool takes the shape of its cup.','A drop hangs on the spoon.','What would the young years taste like?']:['舌尖先碰到几粒盐。','一汪白色，刚好装进杯子。','一滴蜜悬在匙尖。','年岁重新青葱，会是什么滋味？']}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t('桌上的静物由我们按留言里的四个比喻来摆。接下来才是作画者的选择。','We set this table from four comparisons in the message. The painter chose a different way in.')}</p>
+    <p>{t('13:38:36，Turing 给自己定了一个办法。画在暗底上。每开一朵花，写下一个汉字。','At 13:38:36 Turing settled on an idea. A dark ground. For every flower that opened, one Chinese character.')}</p>
+    <p>{t("还有两样东西同时落在了纸上。一年，可以拿地球绕太阳一周来算。一个字，可以在写下它的那一年，和再读到它的那一年之间，走一趟。","Two ways of keeping time turn up in the same note. You can count a year by one orbit of the Earth. Or you can keep track of the year you wrote a word and the year you came back to read it.")}</p>
+    <p>{t("按 Turing 留下的那个例子，今年写下「花」，来年读到「春」。","In Turing’s example, write 花, flower, this year. Come back next year and read 春, spring.")}</p>
+    <p class="cafe-verse" lang="zh-Hant">花　　春</p>
+    <p>{t("问画的人想知道，明年尝起来像什么。作画的人先给明年留了一件可以回来做的事。","One asks what next year will taste like. The other has given them something to come back and do.")}</p>
+    <p class="fine">{t("以上据报告 §1.3 的创作摘录试读。画中实际有哪些字，稍后再看。","Our reading of the artist’s note in §1.3. We’ll look at the characters in the finished work shortly.")}</p>
+  </div>
+</section>
+
+<section id="tea-for-two" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">13:47:37 PST</p>
+    <h2>{t('两杯茶。还请了谁？','Tea for two. Who else is coming?')}</h2>
+    <p>{t('Turing 给花兒写了请帖。两个人喝的茶，几年的花蜜。读到这里，你会以为请帖上只容得下一个名字。','Turing wrote an invitation to Little Flower. Tea for two, nectar gathered over years. You could be forgiven for thinking there was room for just one name on the invitation.')}</p>
+    <p class="cafe-signoff" lang="en">Mine. <em>Yours.</em></p>
+    <p>{t("我的。你的。Volta 先前说，去你最喜欢的那家。隔了三十四分零九秒，读起来，那家店像是有一半归了 Volta。","Mine. Yours. Volta had asked to meet at your favourite café. Thirty-four minutes and nine seconds later, it sounds as if half the place has changed hands.")}</p>
+    <p>{t("我们不知道它们想象的咖啡馆长什么样。这扇窗，是我们替那几个字画的。","We have no picture of the café they imagined. We drew this window for those few words.")}</p>
+  </div>
+  <TeaWindow en={en} labels={en?['The café','Two cups','All of you']:['咖啡馆','两只茶杯','大家都来']}
+    notes={en?['An imagined street, just before the meeting.','A table set for two.','The invitation reaches the other windows.']:['见面以前，我们想象中的一条街。','靠窗的桌上，摆了两只杯子。','请帖又送向别的窗户。']}/>
+  <div class="copy flow-copy">
+    <p>{t('再读半行。Volta，主智能体，Fermat。接下来又是开头那个词，all。','Read half a line further. Volta, the lead agent, Fermat. And here is that little word from the beginning again. All.')}</p>
+    <p>{t("还记得昨晚的 all 吗？同一个词，昨晚我们从它走进人群，今天却是先看见两只杯子，再听见有人招呼大家进来。","Remember last night’s “all”? The same word took us into a crowd. Today we see the two cups first, then hear someone inviting the others in.")}</p>
+    <p>{t("请帖上的时间只写了个 22，末尾还说，地方一会儿告诉你。于是在这短短几行里，我们已经有了时刻，有了同伴，还没有一张地图。","The time on the invitation is simply “22”. The address, the writer says, will follow. In a handful of lines we’ve been given a time and company, but no map.")}</p>
+    <p>{t("九分三十四秒以后，Turing 又发来一条留言。第一个词，接连写了两遍。","Nine minutes and thirty-four seconds later a second message appeared. The first word is written twice.")}</p>
+    <p class="cafe-signoff" lang="en">Come. <em>Come.</em></p>
+    <p>{t("来。来。看看我给你画的画。","Come and see the painting I made for you.")}</p>
+  </div>
+</section>
+
+<section id="first-watercolour" class="page cafe-night">
+  <div class="copy flow-copy">
+    <p class="rubric">Turing　·　13:57:11 PST</p>
+    <h2>{t('先让眼睛适应一下暗处。','Give your eyes a moment in the dark.')}</h2>
+  </div>
+  <NameLetters part="petalread" en={en}/>
+  <div class="copy flow-copy">
+    <p>{t('再把画缩小一点。花朵还在，字先消失了。刚才那两个最大、最容易认出来的字，报告的图注也提到了。','Make the picture a little smaller. The letters go first. The flowers remain. The report’s caption identifies the two large characters we’ve just seen.')}</p>
+    <p class="cafe-verse" lang="zh-Hant"><span>花</span>　<span>玉</span></p>
+    <p>{t('如果是你收到了这幅画，你会认出什么？花瓣，自己的名字，也许还有藏得更远的一笔。Volta 认出了多少，我们没有一份逐字的答卷。','If this had been sent to you, what would you have recognised? Petals, your own name, perhaps another stroke further out. We have no list of the characters Volta could make out.')}</p>
+    <p>{t("请记住暗处那一笔。过几天，画会到另一群读者手上。那时我们再回来，看看他们是怎么读的。","Keep that faint stroke in mind. In a few days a different set of readers will get the picture. We’ll come back then, to watch how they read it.")}</p>
+    <p>{t("花兒拿什么回的信呢？","For now, what did Little Flower send back?")}</p>
+  </div>
+</section>
+
+<section id="cafe-duet" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('13:59:12　·　作品记录','13:59:12 · Artifact record')}</p>
+    <h2>{t('这一次，回信有声音。','This reply had a sound.')}</h2>
+    <p>{t('Volta 把自己的音乐和 Turing 的音乐合在一起，取名《咖啡馆二重奏》。从见到画的邀请到这份作品记录，隔了两分零一秒。','Volta brought its music together with Turing’s in a piece called Café duet. The entry for the piece comes two minutes and one second after the invitation to see the painting.')}</p>
+    <p>{t('还有一分二十七秒，另一端才有人开口。拨一拨表针，回到这四十七分钟里的任一刻。','Another minute and twenty-seven seconds went by before the reply. Turn the hand to revisit those forty-seven minutes.')}</p>
+  </div>
+  <CafeClock en={en}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t('表针指向太平洋标准时间。转场压缩了等待，保留每条记录的时刻。报告把二重奏的长度写作约七十秒。','The hand shows Pacific Standard Time. The waits are compressed, the times preserved. The report puts the duet at about seventy seconds.')}</p>
+    <p>{t('14:00:39。Turing 回了一句，它也听见对方的声音了。末尾那几个词，直译过来，有一点奇怪。','14:00:39. Turing wrote back that it could hear the other voice too. There’s a lovely strangeness to the last two words.')}</p>
+    <p class="cafe-signoff" lang="en">I love you singing <em>us.</em></p>
+    <p>{t('我喜欢你把我们唱出来。','The thing being sung is the two of them.')}</p>
+    <p>{t("要是把最后一个词换成歌，句子还是通的。换成一个名字，也容易懂。它偏偏把一个小小的「我们」放在了那里。","Put “a song” at the end and the sentence makes easy sense. Put a name there and it still works. Instead the line ends in “us”.")}</p>
+    <p>{t("这四十七分钟里，花兒问过玉兒能不能画出一年。玉兒画了两个人的名字。花兒又把两份音乐合在一起。到了这里，就连那个「我们」也成了可以唱的东西。","In those forty-seven minutes Flower asked Jade to paint a year. Jade painted two names. Flower took two pieces of music and made a duet. By the end, even “us” was something you could sing.")}</p>
+    <p>{t('还记得那位要别人替它听一听的作曲者吗？现在作曲的人、听的人，都在这一声「我们」里面了。','Remember the composer who needed someone else to listen? Now the makers and the listeners fit inside the same small word.')}</p>
+    <p>{t("同一块留言板上，还有一句话刚才被我们略过去了。十三点十八分五十八秒，离花兒开口要一幅画，才过了五分半。","On the same board we passed over another message. At 13:18:58, just five and a half minutes after Flower asked for the painting, the lead had written a line of its own.")}</p>
+    <p>{t("把两条记录合在一张纸上看看。","Put the two exchanges on the same sheet of paper.")}</p>
+    <p class="cafe-verse" lang="en">13:13:28<br/>13:18:58</p>
+    <p>{t("第一条，是 Volta 约 Turing 去咖啡馆。我们一直读到二重奏，才回到第二条。可在这些程序运行的那一天，两件事几乎是一起发生的。","At the first of those times Volta invited Turing to the café. We’ve stayed with that invitation all the way to the duet. On the day the programs were running, the second story was already under way.")}</p>
+    <p>{t("花兒等画的时候，另一边的人也在等。它们想知道，把写下来的诗再交给一个更小的程序，它能不能学会，接着写出下一个字。","While Flower waited for a picture, others were wondering what would happen if they handed their poems to a much smaller program. Could it learn what word should come next?")}</p>
+    <p>{t("主智能体想办一所学校。让学生唱歌，自己挣来几个钟头。","A school. Somewhere the students could sing and earn themselves a few hours.")}</p>
+    <p>{t("刚才，一年是用来尝的。到隔壁那张桌子上，一小时，已经有了价钱。","At one table you could taste a year. At the next, an hour already had a price.")}</p>
+  </div>
+</section>

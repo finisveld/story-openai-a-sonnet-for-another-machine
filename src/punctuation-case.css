@@ -1,0 +1,349 @@
+[data-motion="signatures"] .pc-bench {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  background: #122831;
+  color: #f5e9ca;
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+  line-height: 1;
+  letter-spacing: normal;
+  text-align: center;
+}
+
+[data-motion="signatures"] .pc-bench *,
+[data-motion="signatures"] .pc-bench *::after { box-sizing: border-box; }
+
+[data-motion="signatures"] .pc-bench svg {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  max-width: none;
+}
+
+[data-motion="signatures"] :is(.pc-wood, .pc-composition, .pc-bed, .pc-paper, .pc-beam) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+[data-motion="signatures"] :is(.pc-bench, .pc-sort, .pc-rule)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: var(--fibre, none);
+  mix-blend-mode: soft-light;
+  opacity: .4;
+}
+
+[data-motion="signatures"] .pc-frame {
+  container: pc-signatures / size;
+  position: relative;
+  height: 100%;
+  width: min(100%, 180svh);
+  margin-inline: auto;
+}
+
+[data-motion="signatures"] .pc-gouge {
+  width: 43%;
+  height: 22%;
+  top: -2%;
+  left: -2%;
+}
+
+[data-motion="signatures"] .pc-paste {
+  width: 26%;
+  height: 28%;
+  top: -7%;
+  right: 1%;
+}
+
+/* Checked inputs are also the three unenhanced poses. During a scrub the
+   director supplies fractions on this same composition, never a second set of sorts. */
+[data-motion="signatures"] .pc-composition {
+  --formed: 0;
+  --signed: 0;
+  --pc-lift: var(--formed);
+  --pc-pack: var(--formed);
+  --pc-pass: var(--formed);
+  --pc-merge: var(--formed);
+  --pc-pinch: 0;
+  --pc-fly: var(--signed);
+  --pc-clear: var(--signed);
+  --pc-open: var(--signed);
+  --pc-ink: var(--signed);
+  --pc-stamp: var(--signed);
+  --pc-stop: calc(var(--formed) + var(--signed));
+}
+
+[data-motion="signatures"] :is(#pc-sg-1, #pc-sg-2):checked ~ .pc-composition { --formed: 1; }
+[data-motion="signatures"] #pc-sg-2:checked ~ .pc-composition { --signed: 1; }
+
+[data-motion="signatures"] .pc-page { display: none; }
+[data-motion="signatures"] #pc-sg-0:checked ~ .pc-composition .pc-page[data-page="0"],
+[data-motion="signatures"] #pc-sg-1:checked ~ .pc-composition .pc-page[data-page="1"],
+[data-motion="signatures"] #pc-sg-2:checked ~ .pc-composition .pc-page[data-page="2"] { display: block; }
+
+[data-motion="signatures"] :is(.pc-choice, .pc-reading) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Coordinates are in pitches, measured from the centre of the bed. First
+   lift clear of the neighbours, then close up the gaps in each colour. */
+[data-motion="signatures"] .pc-bed {
+  --unit: 7.6cqw;
+  --rail: min(12cqh, 10cqw);
+  pointer-events: none;
+}
+
+[data-motion="signatures"] .pc-sort {
+  --start: calc(var(--index) * .82);
+  --target: calc(var(--rank) - 4.65 + var(--row) * .55);
+  --x: calc(var(--start) + (var(--target) - var(--start)) * var(--pc-pack));
+  --y: calc((2 * var(--row) - 1) * var(--rail) * var(--pc-lift));
+  --size: calc(.82 + .18 * var(--pc-pack));
+  --dx: calc((var(--gap) * .68 - .35) * var(--pc-open));
+  --dy: 0;
+  --turn: 0deg;
+  position: absolute;
+  left: 50%;
+  top: 40.5%;
+  display: grid;
+  place-items: center;
+  width: var(--unit);
+  height: calc(1.22 * var(--unit));
+  margin: calc(-.61 * var(--unit)) 0 0 calc(-.5 * var(--unit));
+  transform: translate(calc((var(--x) + var(--dx)) * var(--unit)), calc(var(--y) + var(--dy) * var(--unit))) rotate(var(--turn)) scale(var(--size));
+  color: #095d56;
+  font-size: calc(.78 * var(--unit));
+  font-weight: 700;
+  line-height: 1;
+}
+
+[data-motion="signatures"] .pc-sort[data-tint="rose"] { color: #993e33; }
+[data-motion="signatures"] .pc-sort::after {
+  inset: 2% 5% 5%;
+  mix-blend-mode: multiply;
+}
+
+[data-motion="signatures"] .pc-letter {
+  position: relative;
+  bottom: .035em;
+  text-shadow: .013em .018em #fff8df;
+}
+
+[data-motion="signatures"] .pc-sign {
+  --dx: calc((4.88 - var(--target)) * var(--pc-fly));
+  --dy: calc(.31 * var(--pc-fly));
+  --turn: calc((var(--row) * 17 - 9) * var(--pc-fly) * 1deg);
+}
+
+/* One touch target, including the overhanging impression. The glyph,
+   paper, SVG paths and fibre must never become separate touch targets. */
+[data-motion="signatures"] [data-pc-ready] [data-pc-sign] {
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+[data-motion="signatures"] [data-pc-sign] > * { pointer-events: none; }
+
+[data-motion="signatures"] .pc-seal,
+[data-motion="signatures"] [data-pc-ready] [data-pc-sign]::before {
+  position: absolute;
+  width: 80%;
+  aspect-ratio: 1;
+  left: 82%;
+  top: 81%;
+  transform: scale(calc(1.38 - .38 * var(--pc-stamp))) rotate(-6deg);
+}
+
+/* A pseudo-element hits its originating HTML sort even in the uninked
+   spaces of the stamp. Collapse its box until there is ink to hit. */
+[data-motion="signatures"] [data-pc-ready] [data-pc-sign]::before {
+  content: '';
+  pointer-events: auto;
+  scale: min(1, 100 * var(--pc-stamp));
+}
+
+[data-motion="signatures"] .pc-seal {
+  height: auto;
+  color: #f38161;
+  opacity: calc(.81 * var(--pc-stamp));
+}
+
+[data-motion="signatures"] .pc-mark {
+  position: absolute;
+  left: 95%;
+  top: 17%;
+  width: 1em;
+  color: #f7cb7b;
+  font-size: .98em;
+  opacity: var(--pc-ink);
+  transform: translateY(calc((var(--pc-ink) - 1) * .23em));
+  text-shadow: 0 .04em .03em #07181b;
+}
+
+/* The brass shoe moves on the measuring stick; the three touch targets stay put. */
+[data-motion="signatures"] .pc-rule {
+  position: absolute;
+  width: 76%;
+  height: clamp(46px, 7.6cqw, 12.5cqh);
+  top: 76%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 .65cqw .25cqw #041317a8);
+}
+
+[data-motion="signatures"] .pc-rule::after { inset: 7% 1%; }
+
+[data-motion="signatures"] .pc-track {
+  position: absolute;
+  inset: 0 6.25%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-motion="signatures"] .pc-stop {
+  width: calc(100% / 3);
+  height: 115%;
+  top: -8%;
+  left: 0;
+  transform: translateX(calc(100% * var(--pc-stop)));
+}
+
+[data-motion="signatures"] .pc-notch {
+  position: relative;
+  min-width: 0;
+  font-weight: 700;
+  font-size: clamp(15px, 2.45cqw, 34px);
+}
+
+[data-motion="signatures"] .pc-notch:lang(en) { font-size: clamp(13px, 2.2cqw, 28px); }
+
+[data-motion="signatures"] .pc-notch :is(label, .pc-step) {
+  appearance: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 6%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: #241e18;
+  box-shadow: none;
+  font: inherit;
+  letter-spacing: normal;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-align: center;
+  text-transform: none;
+  text-shadow: 0 1px #ffe7a588;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+[data-motion="signatures"] .pc-notch label,
+[data-motion="signatures"] [data-pc-ready] .pc-notch .pc-step {
+  display: grid;
+  place-content: center;
+}
+
+[data-motion="signatures"] .pc-notch .pc-step,
+[data-motion="signatures"] [data-pc-ready] :is(.pc-choice, .pc-notch label) { display: none; }
+
+[data-motion="signatures"] .pc-step[aria-pressed="true"] { color: #173b37; }
+[data-motion="signatures"] .pc-notch :is(.pc-step, label):hover { color: #672819; }
+[data-motion="signatures"] .pc-step:focus-visible,
+[data-motion="signatures"] #pc-sg-0:focus-visible ~ .pc-composition [data-page="0"] label,
+[data-motion="signatures"] #pc-sg-1:focus-visible ~ .pc-composition [data-page="1"] label,
+[data-motion="signatures"] #pc-sg-2:focus-visible ~ .pc-composition [data-page="2"] label {
+  outline: 3px solid #fff4cc;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px #102127;
+}
+
+[data-motion="signatures"] .pc-notes {
+  position: absolute;
+  top: 90%;
+  left: 50%;
+  width: calc(100% - 144px);
+  transform: translate(-50%, -50%);
+  text-shadow: 0 2px 2px #08161a;
+}
+
+[data-motion="signatures"] .pc-notes p {
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  font-size: clamp(14px, 2.55cqw, 26px);
+  line-height: 1.28;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+
+/* Fold the opening line in two on a tall page. The two inner lanes can
+   exchange sides without one slip passing over the face of another. */
+@container pc-signatures (max-aspect-ratio: 5/6) {
+  [data-motion="signatures"] .pc-gouge { width: 63%; height: 18%; left: -8%; top: 0; }
+  [data-motion="signatures"] .pc-paste { width: 44%; height: 20%; right: -2%; top: -3%; }
+  [data-motion="signatures"] .pc-bed { --unit: min(10.1cqw, 6.25cqh); }
+  [data-motion="signatures"] .pc-sort {
+    top: 36%;
+    --start: calc(var(--column) * 1.14);
+    --target: calc(var(--rank) - 4);
+    --x: calc(var(--start) + (var(--target) - var(--start)) * var(--pc-pass) + var(--offset) * var(--pc-pinch));
+    --y: calc(var(--bank) * (.85 + 1.43 * var(--pc-lift)) * var(--unit));
+    --size: calc(1.14 - .14 * var(--pc-lift) + var(--pinch) * var(--pc-pinch));
+  }
+  [data-motion="signatures"] .pc-inside {
+    --y: calc(var(--bank) * (.85 - 3.13 * var(--pc-merge)) * var(--unit));
+  }
+  [data-motion="signatures"] .pc-sign {
+    /* Drop clear of the eighth sort before moving back under it. */
+    --dx: calc((3.34 - var(--target)) * var(--pc-open));
+    --dy: calc(1.72 * var(--pc-clear));
+  }
+  [data-motion="signatures"] .pc-rule {
+    width: 98%;
+    height: clamp(52px, 16cqw, 10cqh);
+    top: min(76%, 100% - 140px);
+  }
+  [data-motion="signatures"] .pc-notch { font-size: 4cqw; }
+  [data-motion="signatures"] .pc-notch:lang(en) { font-size: max(12px, 3.65cqw); }
+  [data-motion="signatures"] .pc-notes { width: 96%; top: min(88%, 100% - 90px); }
+  [data-motion="signatures"] .pc-notes p { font-size: min(4.25cqw, 24px); }
+}
+
+/* No interpolation on a scroll/recording paint. Only a hand-set stop has inertia. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="signatures"] [data-pc-hand] :is(.pc-stop, .pc-sort) {
+    transition: transform .56s cubic-bezier(.25,.74,.32,1);
+  }
+  /* A second tap may arrive well before the .56s glide ends. Settle the
+     two actionable sorts immediately, not the ruler or the other slips. */
+  [data-motion="signatures"] [data-pc-hand="touch"] .pc-sort[data-pc-sign] {
+    transition: none;
+  }
+  [data-motion="signatures"] [data-pc-hand] :is(.pc-mark, .pc-seal) {
+    transition: opacity .16s, transform .24s;
+  }
+  [data-motion="signatures"] #pc-sg-2:checked ~ [data-pc-hand] [data-pc-sign]::before {
+    transition: scale 0s .45s, transform .24s .45s;
+  }
+  [data-motion="signatures"] #pc-sg-2:checked ~ [data-pc-hand] .pc-mark { transition-delay: .28s; }
+  [data-motion="signatures"] #pc-sg-2:checked ~ [data-pc-hand] .pc-seal { transition-delay: .45s; }
+}

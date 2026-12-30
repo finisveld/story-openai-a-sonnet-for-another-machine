@@ -1,0 +1,367 @@
+/* The reader owns the trip length and the sticky stage. */
+.class-trip[data-motion="paths"] {
+  --fp-paper: #f8f5ea;
+  --fp-ink: #172f26;
+  --fp-red: #ad4026;
+  --fp-brass: #a17a40;
+  --fp-type: var(--song, 'Songti SC', 'Noto Serif CJK SC', serif);
+  --fp-numbers: var(--roman, Georgia, 'Times New Roman', serif);
+  background-color: var(--fp-paper);
+  color: var(--fp-ink);
+}
+
+.class-trip[data-motion="paths"][lang="en"] {
+  --fp-type: var(--fp-numbers);
+}
+
+.class-trip[data-motion="paths"] > .class-stage {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(2.5vw, 5svh);
+  color: inherit;
+  background-color: var(--fp-paper);
+  background-image: var(--fibre, none);
+}
+
+.class-trip[data-motion="paths"] .fp-caption {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: min(33%, 54svh);
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  text-align: start;
+  font-family: var(--fp-type);
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+
+.class-trip[data-motion="paths"] .fp-sprig {
+  display: block;
+  width: min(39%, 160px);
+  height: auto;
+  margin: 0 0 clamp(14px, 3.5svh, 40px);
+}
+
+/* All captions participate in sizing; changing a leaf cannot move the keys. */
+.class-trip[data-motion="paths"] .fp-pages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 1.5em;
+}
+
+.class-trip[data-motion="paths"] .fp-leaf {
+  min-width: 0;
+}
+
+.class-trip[data-motion="paths"][data-fp-ready] .fp-leaf {
+  grid-area: 1 / 1;
+}
+
+.class-trip[data-motion="paths"] .fp-leaf[aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="paths"] .fp-leaf h2 {
+  margin: 0;
+  padding: 0;
+  font: 500 clamp(30px, min(4.9vw, 8.1svh), 88px)/1.19 var(--fp-type);
+  letter-spacing: .03em;
+  color: var(--fp-ink);
+  text-wrap: balance;
+}
+
+.class-trip[data-motion="paths"][lang="en"] .fp-leaf h2 {
+  line-height: 1.07;
+  letter-spacing: -.032em;
+  hyphens: auto;
+}
+
+.class-trip[data-motion="paths"] .fp-leaf p {
+  margin: clamp(12px, 2.8svh, 30px) 0 0;
+  padding: 0;
+  color: var(--fp-ink);
+  font: 400 clamp(15px, min(1.65vw, 2.8svh), 24px)/1.7 var(--fp-type);
+  letter-spacing: .015em;
+  text-wrap: pretty;
+}
+
+.class-trip[data-motion="paths"][lang="en"] .fp-leaf p {
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+.class-trip[data-motion="paths"] .fp-keys,
+.class-trip[data-motion="paths"] .fp-hint,
+.class-trip[data-motion="paths"] .fp-seal,
+.class-trip[data-motion="paths"] [data-fp-stone][hidden],
+.class-trip[data-motion="paths"] [data-fp-window][hidden] {
+  display: none;
+}
+
+.class-trip[data-motion="paths"][data-fp-ready] .fp-seal {
+  display: inline;
+}
+
+.class-trip[data-motion="paths"][data-fp-ready] .fp-keys {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: clamp(16px, 4svh, 48px) 0 0;
+  width: min(100%, 306px);
+}
+
+.class-trip[data-motion="paths"] button {
+  box-sizing: border-box;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: inherit;
+}
+
+.class-trip[data-motion="paths"] .fp-keys button {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: .14em;
+  width: 27%;
+  min-width: 0;
+  min-height: 48px;
+  padding-bottom: 7px;
+  font: italic 400 clamp(31px, min(3.6vw, 6.6svh), 50px)/1.1 var(--fp-numbers);
+  font-variant-numeric: lining-nums;
+}
+
+.class-trip[data-motion="paths"] .fp-keys svg {
+  width: .59em;
+  height: auto;
+  color: var(--fp-brass);
+}
+
+.class-trip[data-motion="paths"] .fp-keys button:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  width: 20%;
+  right: -27.5%;
+  top: 44%;
+  height: 1px;
+  background: var(--fp-brass);
+}
+
+.class-trip[data-motion="paths"] .fp-keys [aria-pressed="true"],
+.class-trip[data-motion="paths"] .fp-keys [aria-pressed="true"] svg {
+  color: var(--fp-red);
+}
+
+.class-trip[data-motion="paths"] .fp-keys [aria-pressed="true"]::before {
+  content: '';
+  position: absolute;
+  bottom: 1px;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.class-trip[data-motion="paths"][data-fp-ready] .fp-hint {
+  display: block;
+  margin-top: 10px;
+  font: 400 clamp(13px, 1.1vw, 16px)/1.4 var(--fp-type);
+  color: #536154;
+}
+
+html.recording .class-trip[data-motion="paths"] .fp-hint {
+  visibility: hidden;
+}
+
+/* Only the outer box can shrink vertically. The SVG and all its targets
+   share the same square, including when the longest note wraps on a phone. */
+.class-trip[data-motion="paths"] .fp-plate {
+  flex: none;
+  position: relative;
+  width: min(58%, 96svh);
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.class-trip[data-motion="paths"] .fp-map {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 100%;
+  aspect-ratio: 1;
+  max-width: 100%;
+}
+
+.class-trip[data-motion="paths"] .fp-cut {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="paths"] :is([data-fp-stone], [data-fp-window]) {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  max-width: 18%;
+  aspect-ratio: 1;
+}
+
+.class-trip[data-motion="paths"] [data-fp-stone] {
+  width: clamp(44px, 10%, 68px);
+  border-radius: 50%;
+}
+
+/* Centre on the lattice at (400, 174) in the shared 800 × 800 square. */
+.class-trip[data-motion="paths"] [data-fp-window] {
+  left: 50%;
+  top: 21.75%;
+  width: max(44px, 15%);
+}
+
+.class-trip[data-motion="paths"] button:focus-visible {
+  outline: 2px solid var(--fp-red);
+  outline-offset: 3px;
+}
+
+.class-trip[data-motion="paths"] :is([data-fp-stone], [data-fp-window]):focus-visible {
+  outline-color: #fff6cf;
+  box-shadow: 0 0 0 3px var(--fp-red);
+}
+
+@media (hover: hover) {
+  html:not(.directing, .recording) .class-trip[data-motion="paths"] .fp-keys button:hover {
+    color: var(--fp-red);
+  }
+
+  html:not(.directing, .recording) .class-trip[data-motion="paths"] [data-fp-stone]:hover {
+    box-shadow: inset 0 0 0 2px #ffda93;
+  }
+}
+
+@media (max-aspect-ratio: 11/10) {
+  .class-trip[data-motion="paths"] > .class-stage {
+    flex-direction: column-reverse;
+    gap: clamp(6px, 1.9svh, 20px);
+  }
+
+  .class-trip[data-motion="paths"] .fp-plate {
+    flex: 0 1 auto;
+    width: min(100%, 61svh);
+  }
+
+  .class-trip[data-motion="paths"] .fp-caption {
+    width: min(calc(100% - 32px), 34rem);
+    padding-bottom: 68px;
+  }
+
+  .class-trip[data-motion="paths"][data-fp-ready] .fp-caption {
+    padding-bottom: clamp(12px, 2svh, 24px);
+  }
+
+  .class-trip[data-motion="paths"] .fp-sprig {
+    display: none;
+  }
+
+  .class-trip[data-motion="paths"] .fp-leaf h2 {
+    font-size: clamp(25px, min(9vw, 5.2svh), 50px);
+  }
+
+  .class-trip[data-motion="paths"] .fp-leaf p {
+    margin-top: clamp(6px, 1.2svh, 12px);
+    font-size: clamp(14px, min(4.35vw, 2.45svh), 20px);
+    line-height: 1.55;
+  }
+
+  /* 16px gutter + 56px inset; the note ends above the floating control. */
+  .class-trip[data-motion="paths"][data-fp-ready] .fp-keys,
+  .class-trip[data-motion="paths"][data-fp-ready] .fp-hint {
+    width: min(274px, calc(100% - 56px));
+  }
+
+  .class-trip[data-motion="paths"][data-fp-ready] .fp-keys {
+    margin-top: clamp(9px, 1.8svh, 18px);
+  }
+
+  .class-trip[data-motion="paths"] .fp-keys button {
+    font-size: clamp(30px, 9.5vw, 40px);
+  }
+
+  .class-trip[data-motion="paths"][data-fp-ready] .fp-hint {
+    margin-top: 5px;
+    font-size: clamp(12px, 3.35vw, 15px);
+  }
+}
+
+@media (min-aspect-ratio: 11/10) and (max-height: 520px) {
+  .class-trip[data-motion="paths"] .fp-sprig {
+    display: none;
+  }
+
+  .class-trip[data-motion="paths"] .fp-caption {
+    width: 39%;
+  }
+
+  .class-trip[data-motion="paths"] .fp-plate {
+    width: min(54%, 94svh);
+  }
+
+  .class-trip[data-motion="paths"] .fp-leaf h2 {
+    font-size: clamp(22px, 6.8svh, 32px);
+  }
+
+  .class-trip[data-motion="paths"] .fp-leaf p {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .class-trip[data-motion="paths"][data-fp-ready] .fp-keys {
+    margin-top: 7px;
+  }
+
+  .class-trip[data-motion="paths"][data-fp-ready] .fp-hint {
+    margin-top: 2px;
+  }
+}
+
+/* Keep the whole plate and all supplied copy if printed mid-scroll. */
+@media print {
+  .class-trip[data-motion="paths"][data-fp-ready] .fp-leaf {
+    grid-area: auto;
+    visibility: visible;
+  }
+
+  .class-trip[data-motion="paths"][data-fp-ready] :is(.fp-keys, .fp-hint, .fp-seal, [data-fp-stone], [data-fp-window]) {
+    display: none;
+  }
+
+  .class-trip[data-motion="paths"] [data-fp-tier],
+  .class-trip[data-motion="paths"] [data-fp-light] {
+    opacity: 1;
+  }
+
+  .class-trip[data-motion="paths"] [data-fp-ink] {
+    stroke-dashoffset: 0;
+  }
+}

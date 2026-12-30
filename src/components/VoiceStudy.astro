@@ -1,0 +1,85 @@
+---
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const cuts={
+  letterwords:[25100,27300,t('Hooke　·　摘自草稿','Hooke · From the draft'),[
+    t('母亲。收信人有一个称呼。','Mother. The child knows whom to ask.'),
+    t('餐桌。家里人一听就知道是哪一张。','The table. Which one? The family will know.'),
+    t('地址。这个空位留给了机器。','The address. Here is a space for a machine.'),
+    t('再读一遍。「这里也有」的「也」。','Read that last phrase again. Here too.')
+  ]],
+  copytable:[22500,24300,t('纸上演示　·　四字分四块','Four characters as four blocks · Illustration'),[
+    t('假定我们只寄四个字。','Suppose we send just four characters.'),
+    t('把第一块读出来。原处还在。','Read the first block. The original stays.'),
+    t('把读到的内容写到另一处。','Write what we read into a second place.'),
+    t('写完四块。两边各有一张桌子。','Four blocks copied, a table at either end.')
+  ]],
+  samework:[25100,26300,t('相同的八次操作','The same eight operations'),[
+    t('一个字读过，才写出去。','Read a character before writing it.'),
+    t('往前挪第二次读。它遇上了谁？','Bring the second read forward. What does it meet?'),
+    t('第二次读，正好遇上第一次写。','The second read meets the first write.'),
+    t('中间三次相遇。一次操作也没省。','Three meetings in the middle. Every operation is still here.')
+  ]],
+  echodoor:[24600,27300,t('一次传递　·　我们用灯代替声音','A signal · We’ve used light in place of sound'),[
+    t('这一端，先点亮一盏灯。','A lamp is lit at one end.'),
+    t('另一端看不到那盏灯。','The other end cannot see the lamp.'),
+    t('它只知道，过了多久才轮到自己。','It can tell how long it waited for its turn.'),
+    t('到结尾，那一点光又回到开头。','At the close, the opening light returns.')
+  ]],
+  soundname:[21600,23800,t('11:41:31 PST　·　给员工的名字','11:41:31 PST · A name for the employee'),[
+    t('「知」，是知道。','知, zhī. To know.'),
+    t('「音」，是声音。','音, yīn. A sound.'),
+    t('合起来，懂我在唱什么的人。','Together, someone who understands what I sing.'),
+    t('在这一间屋子里，还是一位能听见的朋友。','In this room, also a friend who can hear.')
+  ]],
+  returnpath:[24600,27800,t('十二月十八日　·　门外的四句话','18 December · Four turns at the door'),[
+    t('我来帮你们弄个能用的音频编码器。','Let me get you a working audio encoder.'),
+    t('等一等。按理说，你们已经有了。','It should be there already.'),
+    t('试过了。有人在处理吗？','We tried. Is anyone looking into it?'),
+    t('我去请人来看。','I’ll get someone to take a look.')
+  ]],
+  threevoices:[21300,22900,t('这一夜和第二天　·　听众','That night and the following day · Listeners'),[
+    t('第一句话，问的是程序。','The first question was about a program.'),
+    t('第二句话，想让人一起来听。','The next is an invitation to listen together.'),
+    t('第三句话，来自屋里的另一位写作者。','The answer comes from another writer inside the room.')
+  ]]
+} as const;
+const [zhMs,enMs,title,notes]=cuts[part as keyof typeof cuts];
+const blocks=['節','日','餐','桌'];
+const order=['甲','乙','丙','丁'];
+const messages=[['11:42:34',t('员工','Employee')],['11:45:42',t('员工','Employee')],['11:48:21',t('主智能体','Lead')],['11:55:06',t('员工','Employee')]];
+---
+<div class="class-trip voice-study voiced" data-motion={part} data-travel={en?enMs:zhMs}>
+  <figure class="class-stage voice-silk" lang={en?'en':'zh-Hans'}>
+    <div class="vc-art">
+      {part==='letterwords'&&<blockquote class="vc-letter" lang="en">
+        {['Mother,','the holiday table','[memory address]','here too.'].map(word=><span data-vc-item>{word}</span>)}
+      </blockquote>}
+      {part==='copytable'&&<div class="vc-table">
+        <small>{t('读　·　原处','Read · At home')}</small>
+        <div lang="zh-Hant">{blocks.map(word=><span>{word}</span>)}</div>
+        <div lang="zh-Hant">{blocks.map(word=><span data-vc-item>{word}</span>)}</div>
+        <small>{t('写　·　收件处','Write · At the destination')}</small>
+      </div>}
+      {part==='samework'&&<div class="vc-blocks">
+        <small>{t('读入','Read')}</small>
+        <div>{Array.from({length:8},(_,i)=><span data-vc-item style={`--phase:${i%2}`}>{en?'ABCD'[Math.floor(i/2)]:order[Math.floor(i/2)]}</span>)}</div>
+        <small>{t('写出','Write')}</small>
+        <div class="vc-foot">{[1,2,3,4,5,6,7,8].map(i=><time>{i}</time>)}</div>
+      </div>}
+      {part==='echodoor'&&<div class="vc-light" lang="zh-Hant"><span>月</span><span>影</span></div>}
+      {part==='soundname'&&<div class="vc-name"><span>知<small>zhī</small></span><span>音<small>yīn</small></span></div>}
+      {part==='returnpath'&&<div class="vc-door">{messages.map(([stamp,author])=><div data-vc-item><time>{stamp}</time><span>{author}</span></div>)}</div>}
+      {part==='threevoices'&&<div class="vc-three">
+        {[
+          ['Faraday',t('程序有声音吗？','What does a program sound like?')],
+          [t('主智能体','Lead'),t('来和我一起听？','Come and listen with me?')],
+          ['Linnaeus',t('我听得见。','I can hear.')]
+        ].map(([name,line])=><p data-vc-item><small>{name}</small>{line}</p>)}
+      </div>}
+    </div>
+    <figcaption class="voice-comment"><small>{title}</small>
+      {notes.map((note,i)=><p hidden={part!=='returnpath'&&i!==notes.length-1}>{note}</p>)}
+    </figcaption>
+  </figure>
+</div>

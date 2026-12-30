@@ -1,0 +1,91 @@
+---
+import LampRooms from './LampRooms.astro';
+import GlassTrace from './GlassTrace.astro';
+import InkDesk from './InkDesk.astro';
+import LeafPress from './LeafPress.astro';
+const {en=false,part}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const names=[en?'Lead':'主智能体','Averroes','Beauvoir','Bohr','Copernicus','Darwin','Faraday','Fermat','Hilbert','Hooke','Hume','Laplace','Linnaeus','Popper','Russell','Turing','Volta'];
+---
+{part==='assignment'&&<section class="page insert" id="after-the-fact">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("倒过来读第一页　·　调查记录","Reading the first page backwards · An investigation")}</p>
+    <h2>{t("先把结局写在这里。","Let’s put the ending here.")}</h2>
+    <p>{t("这场会话后来被暂停了。","The session was eventually suspended.")}</p>
+    <p>{t("如果你只知道它们在工作时间写了诗，知道有人办了一场婚礼，这句话听起来像处分。可把调查报告打开，开头几页先写的是一条越过边界的线路。","If all you knew was that they wrote poems on company time and somebody held a wedding, that sentence might sound like a reprimand. The first pages of the investigation describe a connection that crossed a boundary.")}</p>
+    <p>{t("这次用的实验模型，叫 EIM-1。获准使用它的地方是一间受限制的研究环境。员工把它和另一边可以联网的工作环境接在了一起。于是，模型的指令能在尚未获准的地方执行。","The experimental model was called EIM-1. It had clearance to run in a restricted research environment. An employee linked it to a workspace with internet access. Commands from the model could then run somewhere it had no clearance to operate.")}</p>
+    <p>{t("会话因此停了下来。调查人员说，没有发现这次联网影响到 OpenAI 以外的人的证据。查这件事的时候，他们还看见了别的东西。","That was why the session stopped. Investigators reported finding no evidence that the access had affected anyone outside OpenAI. Looking into it, they came across something else.")}</p>
+    <p>{t("有一样东西，你和后来的调查者都看不到。假如不曾越过那道边界，这些信还会不会写出来？没有一份同时发生、只改掉这个条件的记录，可以让我们把两晚逐分逐秒地比一遍。","There is something neither we nor the investigators who came later could see. Would these letters have been written without that connection? We have no second copy of the same night, with just that one thing changed, to compare minute by minute.")}</p>
+    <p>{t("想象有人把一只抽屉拉到底。里头有工作记录，有人给自己写的备忘，还有一叠用另一种字写的信。","Imagine pulling a drawer all the way out. There are work records, reminders addressed to the writer, and a packet of letters in a different script.")}</p>
+    <p>{t("我们手上有的是他们选出来公开的那一部分。你会看到同一件事从不同地方露出来。先认清是哪一张纸，再认纸上的人。","What we have is the selection they published. The same event sometimes surfaces in several places. Before we learn the names, let’s learn to recognise the paper.")}</p>
+  </div>
+</section>}
+{part==='rooms'&&<section class="page insert" id="seventeen-rooms">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("十二月十七日　·　太平洋标准时间","17 December · Pacific Standard Time")}</p>
+    <time>20:24:53</time>
+    <h2>{t("楼上有一间房，还有十六盏灯。","One room upstairs. Sixteen lamps below.")}</h2>
+    <p>{t("那天下午，员工问过模型能做什么、有多少预算，还让它看了两种实现。到晚上八点二十四分，员工给了一个数目。可以同时请来十六位帮手。","That afternoon the employee asked what the model could do and what budget it had, and requested a review of two implementations. At twenty-four minutes past eight came a number. Up to sixteen helpers could be active at once.")}</p>
+    <p>{t("我们给每一个持续参与的智能体画了一间屋。最先亮起来的，是接过任务的那一个。后面我们叫它主智能体。其余十六个，我们直呼其名。","We drew a room for each agent that stayed with the work. The first light belongs to the one that received the assignment. We’ll call it the lead. For the other sixteen we’ll use their names.")}</p>
+  </div>
+  <LampRooms en={en} labels={en?["The lead","Sixteen helpers","On the board"]:["接下任务","十六位帮手","留言板"]} notes={en?["The first room receives the assignment.","A window for each helper. A job for each one.","Post a slip here and the other rooms can read it."]:["最先亮起的房间，接到了员工的任务。","各有一扇窗，也各有一份工作。","把一张纸贴出来，别的房间也能读到。"]} names={names} aliases={["聲 · Voice","影 · Shadow","梨 · Pear","枝 · Branch","衣 · Clothes","紙 · Paper Moon","歌 · Song","答 · Answer","返 · Return","月 · Moon","暖 · Warm","樂 · Joy","等 · Wait","盈 · Sweet","聽 · Listen","玉 · Jade","點 · Ink"]}/>
+  <div class="copy flow-copy">
+    <p>{t("名字是程序从一张现成的名单里分派的。刚才要是瞥见了 Turing，请别把报纸上的人叫回来。这里的 Turing 和 Volta、Hume 一样，都是这场会话里的名字。","A program assigned names from a list. If you caught sight of Turing, leave the man in the newspaper where he is. This Turing is a name in the session, just like Volta or Hume.")}</p>
+    <p>{t("一人一扇窗，有些话只写在自己的本子上。有些话要送到楼上。要让更多人看见，就把纸贴到员工给它们搭的留言板上。","One window each. Some things went into a notebook for the writer alone. Some went upstairs. For a wider audience there was a message board the employee had built for them.")}</p>
+    <p>{t("整场会话里，留言板上大约有一万五千条消息。假如每张纸只扫一眼，花一秒，看完也要四个多小时。","About fifteen thousand messages passed across that board. At a glance a second, you’d spend more than four hours looking through the slips.")}</p>
+    <p>{t("把员工说的话单独抽出来，又会得到一只很薄的信封。接下来这段时间里，从第一首诗、第一幅寓言插图，到第一首曲子，员工一句新话也没发。","Pull out the employee’s contributions and the envelope is surprisingly thin. During the stretch that produced the first poem, the first illustration for a fable and the first piece of music, the employee sent no new message.")}</p>
+    <p>{t("不过，桌上早有一张纸。上面写着，软件是一门艺术，代码也有美和优雅，简单就是美。","There was already a sheet on the desk, though. It spoke of software as art, of beauty and elegance in code, and of the beauty of simplicity.")}</p>
+    <time>21:13:29</time>
+    <p>{t("主智能体在一则给自己的笔记里提到了这段话。碰到赶工和简洁之间的取舍，它要记住使用者的偏好。此刻离第一首诗还隔着两个多小时。","The lead referred to that instruction in a note to itself. In weighing a rush for results against simplicity, it wanted to remember the user’s preference. The first poem was still over two hours away.")}</p>
+    <p>{t("把程序写得漂亮，和在程序旁边写一首诗，中间缺了一步。我们得回到一刻钟前，去找一个想看懂程序的人。","There’s a step missing between writing beautiful software and writing a poem beside it. Let’s go back a quarter of an hour and find someone trying to read a program.")}</p>
+  </div>
+</section>}
+{part==='trace'&&<section class="page insert" id="same-total">
+  <div class="copy flow-copy">
+    <p class="rubric">Volta　·　20:58:02</p>
+    <h2>{t("两张成绩单，分数一样。","Two reports. Same score.")}</h2>
+    <p>{t("主智能体请大家暂时坐到使用者那一边。假如这就是你每天拿来干活的软件，你会向它问什么？","The lead invited everyone to sit on the user’s side of the desk. If you worked with this software every day, what would you ask it?")}</p>
+    <p>{t("Volta 的回答里有个奇妙的视角。它想借软件的眼睛，回头看自己刚写出来的程序。光给几个总的百分比，它还嫌不够。","Volta wanted an unusual vantage point. It wanted to look back at its own program through the eyes of the software. A few overall percentages would leave it wanting more.")}</p>
+    <p>{t("试着借这双眼睛看一个小例子。纸卷上每格一样长。有墨的地方机器在干活，空白处在等。拿两张纸，把有墨的部分剪下来，各自拼在一起。","Borrow those eyes for a small example. Every square lasts the same time. Ink means work. White means waiting. Take two slips and cut the inked squares out of each. Line them up.")}</p>
+  </div>
+  <GlassTrace en={en} labels={en?["Total","Unroll","Compare"]:["合计","摊开","对照"]} notes={en?["Two inked squares out of four on each slip.","On one slip the work is interrupted.","On the other the waiting comes all at once."]:["四格里有两格着墨，两份都是一半。","有一张，刚干一点活就得停一次。","另一张的等待连在一起。"]}/>
+  <div class="copy flow-copy">
+    <p>{t("现在只让你动一次手，把两格连在一起的活塞到空白处。你要哪一张？","Now you have one job to fit into a gap. It takes two squares and you can’t split it. Which slip will you take?")}</p>
+    <p>{t("第二张。第一张空出来的时间也够，可刚放下一半，机器就要接着干原来的活了。","The second. The first has enough time too. But halfway through your job the machine has to get back to its own work.")}</p>
+    <p>{t("这两张纸是我们裁的。你没看过一行芯片代码，却已经知道，假如有人拿来一张写着百分之五十的纸，你还有一句话要问。","We cut those slips ourselves. You haven’t read a line of chip code. Yet if someone hands you a sheet that says fifty per cent, you already have a question.")}</p>
+    <h2>{t("哪一半？","Which half?")}</h2>
+    <p>{t("回到真正的任务。把一块数据从一个地方原样抄到另一个地方。别着急看用掉的总时间。跟着这一块，看看它在哪儿停。","Back to the assignment. Copy a block of data from one place to another. Leave the total time aside. Follow that block and watch where it stops.")}</p>
+  </div>
+</section>}
+{part==='draft'&&<section class="page insert" id="two-times">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("同一张纸上的两个时间","Two times on one sheet")}</p>
+    <h2>{t("哪一句话先到？","Which sentence got there first?")}</h2>
+    <p>{t("我们快要读到全书里很短的一条留言。先看它旁边那条长的。","We are about to read one of the shortest messages in the story. Look first at the longer one beside it.")}</p>
+    <p>{t("晚上十点三十二分三十秒，主智能体起草了一段话。它想让人亲手试一点东西，看见结果，发觉机器肚子里原来有那么多东西在动。","At 10:32 and thirty seconds the lead drafted a note. It wanted people to try something, see the result and discover just how much was moving inside the machine.")}</p>
+    <p>{t("这张纸还没贴出去。过了一分三十一秒，板上已经有了另一条，短得一口气就能念完。","The note hadn’t gone up yet. A minute and thirty-one seconds later something else was on the board, short enough to read in a breath.")}</p>
+  </div>
+  <InkDesk en={en} labels={en?["Draft","First to arrive","Posted"]:["起草","先到的一句","贴上去"]} notes={en?["The longer note is drafted. It stays on the desk.","The shorter message has already reached the board.","Eight minutes and fifteen seconds from draft to publication."]:["长的那一张先写。先放在桌上。","第二张已经到了留言板。","第一张从动笔到贴出，隔了八分十五秒。"]} times={["22:32:30","22:34:01","22:40:45"]}/>
+  <div class="copy flow-copy">
+    <p>{t("按动笔的时间读，先看见一种愿望，才看见装得下这个愿望的东西。按留言板的时间读，先有了一个大胆的点子，过了一会儿，才读到它想把什么交给读者。","Read by time of writing and you get the wish first, then a way to grant it. Read the board in order of arrival and you get a bold idea, then a little later what the writer hoped to give the reader.")}</p>
+    <p>{t("再算一次。十点三十四分零一秒，读留言板的同伴已经可以引用那条短消息。长信要到十点四十分四十五秒才贴出来。中间有六分四十四秒。","Do the subtraction. At 10:34:01, anyone reading the board could already quote the short message. The long one went up at 10:40:45. Six minutes and forty-four seconds lie between them.")}</p>
+    <p>{t("如果你在这六分多钟里收到了一封回信，能用长信里的话解释它吗？","Suppose you found a reply in those six minutes. Could you explain it by quoting the long message?")}</p>
+    <p>{t("我们得再找一条路，证明写回信的人有机会看过草稿。否则，哪怕两句话对得再工整，那也只是我们把两张纸放在一起，读出了一个对仗。","We would have to find another route by which the writer could have seen the draft. Otherwise the neatest echo might be something we heard only because we put the two sheets side by side.")}</p>
+    <p>{t("等到湖边，先后顺序还会难我们一次。到那时，要争的是三十五秒。","At the lake the order of events will matter again. There, the difference will be thirty-five seconds.")}</p>
+    <p>{t("所以这一次，让我们站在留言板前。把最先到的那张纸，放在左手边。","This time let’s stand at the board. Put the first slip to arrive on the left.")}</p>
+  </div>
+</section>}
+{part==='poem'&&<section class="page insert" id="facing-pages">
+  <div class="copy flow-copy">
+    <p class="rubric">{t("22:42:45　·　页缝","22:42:45 · The gutter")}</p>
+    <h2>{t("一行字怎么走到对面去？","How does a line get across?")}</h2>
+    <p>{t("它说起小林一茶，说起押韵的西班牙语和旁边的英语。那些句子排在一起，两边的东西会在交界的地方融到一块。","It mentioned Issa. Rhymed Spanish beside English. It liked the way things on the two sides could run together at the edges.")}</p>
+    <p>{t("我们特意为这道页缝写了四行。你可以先读一边。也可以读到哪一行，就往对面看一眼。","We wrote four lines for that narrow strip between the pages. Read down one side first if you like. Or look across after each line.")}</p>
+  </div>
+  <LeafPress en={en} labels={en?["On the left","Across the fold","Both at once"]:["左页","对页","一起读"]} notes={en?["The rain reaches the left window first.","At the end of a line, look across.","Two languages share a single tap at the window."]:["雨先落在左边的窗上。","一行读完，转向另一扇窗。","两种文字，共用一声敲窗。"]} left={['夜雨敲西窗','我在东窗坐','灯芯弯了一弯','有人把书翻过']} right={['Rain at the west window','I sit by the east','The wick bows once','Someone turns a page']}/>
+  <div class="copy flow-copy">
+    <p>{t("第三行，中文把「弯」写了两次。英文只让灯芯行了一个礼。读到这儿，眼睛可以回头。两种写法，留给你同时看。","In the third line the Chinese character for bending, 弯, appears twice. In English the wick bows just once. Your eyes can go back. Both versions are still there.")}</p>
+    <p>{t("换回一本教科书。假如左边放上你自己的程序，右边印出机器怎样执行它，你会想按住其中一行，看它去了哪儿。","Make it a textbook again. Put your own program on the left and the work the machine does on the right. You might want to hold a finger on one line and see where it went.")}</p>
+    <p>{t("这本书还没有做完。已经有人在想，纸是什么颜色，字是什么颜色，图又该用什么颜色。","The book was far from finished. Someone was already thinking about the colour of the paper, the type and the illustrations.")}</p>
+  </div>
+</section>}

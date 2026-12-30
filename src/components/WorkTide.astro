@@ -1,0 +1,190 @@
+---
+import { INKED, TOTAL, tideBand, tideCount, tideFrame, tidePlate, tidePrefix, tideSample, SHIFT } from '../lib/work-tide.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+  instance?: string | number;
+}
+
+const { en, labels, notes, instance } = Astro.props;
+const prefix = tidePrefix(instance);
+const id = (name: string) => prefix + name;
+const ref = (name: string) => `#${id(name)}`;
+const paint = (name: string) => `url(${ref(name)})`;
+const plate = tidePlate();
+const start = tideFrame(0);
+const band = tideBand(start.front);
+const axles = [
+  { x: 108, direction: 1, roll: 'feed', wheel: 'feedWheel', rule: 'feedRule' },
+  { x: 1172, direction: -1, roll: 'take', wheel: 'takeWheel', rule: 'takeRule' },
+] as const;
+---
+<div class="class-trip work-tide" data-motion="messages" data-travel="18000" lang={en ? 'en' : 'zh-Hans'}>
+  <figure class="class-stage" aria-labelledby={id('total')} aria-describedby={id('order')}>
+    <div class="wt-spread">
+      <div class="wt-heading">
+        <div class="wt-total" id={id('total')}>
+          <span class="wt-number">{tideCount(TOTAL)}</span>
+          <span class="wt-unit">{en ? 'Total messages' : '沟通总量'}</span>
+        </div>
+        <div class="wt-order" id={id('order')}>
+          <span>{en ? 'Aggregate · not chronological' : '汇总示意 · 非时间顺序'}</span>
+        </div>
+        <div class="wt-meter">
+          <span class="wt-unit">{en ? 'Wound' : '已收卷'}</span>
+          <span class="wt-number" data-wt-count>0</span>
+        </div>
+      </div>
+
+      <div class="wt-press" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id={id('sheet')} x2="0" y2="1">
+              <stop stop-color="#dcc9a2"/><stop offset=".015" stop-color="#fffdf1"/>
+              <stop offset=".09" stop-color="#f7f1dc"/><stop offset=".42" stop-color="#f8f5ea"/>
+              <stop offset=".84" stop-color="#f6eed7"/><stop offset=".98" stop-color="#eee1bf"/>
+              <stop offset="1" stop-color="#c8b080"/>
+            </linearGradient>
+            <linearGradient id={id('bendLight')}>
+              <stop stop-color="#f8f5ea" stop-opacity="0"/>
+              <stop offset=".31" stop-color="#e1c898" stop-opacity=".36"/>
+              <stop offset=".59" stop-color="#fffdf6" stop-opacity=".93"/>
+              <stop offset=".72" stop-color="#fff9df" stop-opacity=".78"/>
+              <stop offset=".88" stop-color="#c4a775" stop-opacity=".77"/>
+              <stop offset=".98" stop-color="#826236"/><stop offset="1" stop-color="#4d351b"/>
+            </linearGradient>
+            <linearGradient id={id('roll')}>
+              <stop stop-color="#9d814e"/><stop offset=".035" stop-color="#d6c298"/>
+              <stop offset=".14" stop-color="#f3eacf"/><stop offset=".33" stop-color="#fffdf3"/>
+              <stop offset=".46" stop-color="#fcf6e2"/><stop offset=".74" stop-color="#d6c7a6"/>
+              <stop offset=".91" stop-color="#baa175"/><stop offset=".98" stop-color="#8f764c"/>
+              <stop offset="1" stop-color="#cbb481"/>
+            </linearGradient>
+            <linearGradient id={id('shade')}>
+              <stop stop-color="#3c2814" stop-opacity=".76"/><stop offset=".38" stop-color="#593718" stop-opacity=".23"/>
+              <stop offset="1" stop-color="#8d6830" stop-opacity="0"/>
+            </linearGradient>
+            <pattern id={id('laid')} patternUnits="userSpaceOnUse" width="83" height="59">
+              <path d="M0 2h83M0 7h83M0 13h83M0 17h83M0 22h83M0 27h83M0 32h83M0 37h83M0 42h83M0 47h83M0 52h83M0 57h83" fill="none" stroke="#856d45" stroke-width=".6" opacity=".13"/>
+              <path d="M5 17l5 -2m34 4 6 1m9 30 14 -3M15 40l-4 -1M32 4l-1 4M58 31l-5 1M71 11l1 4M29 52l3 2" fill="none" stroke="#765530" stroke-width=".8" opacity=".22"/>
+              <path d="M6 27h15m16 10 19 1M48 2h26M7 51l17 -2" fill="none" stroke="#fff" opacity=".55"/>
+            </pattern>
+            <!-- Static columns shared by the two flats; the clips end between columns. -->
+            {band.clips.map((d, side) => (
+              <clipPath id={id(`edge${side}`)} clipPathUnits="userSpaceOnUse">
+                <path data-wt-clip={side} d={d}/>
+              </clipPath>
+            ))}
+            {[0, 1].map(layer => (
+              <g id={id(`plate${layer}`)} fill-rule="evenodd">
+                {plate.map(column => <path d={column[layer]}/>)}
+              </g>
+            ))}
+
+
+            <g id={id('knob')}>
+              <path d="M-17 50Q-2 45 17 50V82Q0 90 -17 82Z" fill="#4e3629" stroke="#331d16"/>
+              <path d="M-14 55H14M-14 59H14" fill="none" stroke="#be8c52"/>
+              <path d="M-14 67L-13 77M-10 65V79" stroke="#89654b" stroke-linecap="round"/>
+            </g>
+            <g id={id('wheel')}>
+              <circle r="51" fill="none" stroke="#836947" stroke-width="2"/>
+              <path d="M-49 -11L-24 0 -49 11Z" fill="#b14b33"/>
+            </g>
+            <g id={id('register')}>
+              <path d="M-2 110V456" stroke="#fffdf2" stroke-width="2" opacity=".86"/>
+              <path d="M0 110V456" stroke="#855c2f" stroke-width="1.5" opacity=".42"/>
+              <path d="M-9 110H9L0 123ZM-9 456H9L0 443Z" fill="#ad4026"/>
+              <path d="M-8 140H8M-4 146H4M-8 426H8M-4 420H4" stroke="#714821" stroke-width="1.8"/>
+            </g>
+            <g id={id('drum')}>
+              <path d="M54 90H123V450H54Z" fill={paint('shade')}/>
+              <path d="M-64 82V455C-64 477 64 477 64 455V82Z" fill={paint('roll')} stroke="#836744" stroke-width="1.8"/>
+              <path d="M-63 84V454Q0 482 63 454V84Z" fill={paint('laid')}/>
+              <path d="M-63 448C-57 469 60 465 64 449M-63 94Q0 118 63 94" fill="none" stroke="#a3814c" stroke-width="1.6"/>
+              <path d="M-63 444C-57 464 60 461 64 445M-63 98Q0 121 63 98" fill="none" stroke="#fff9e8" stroke-width="2"/>
+              <path d="M-53 102V443M-40 111V449M-29 110V197M-28 316V439" stroke="#fffef5" fill="none" opacity=".65"/>
+              <path d="M53 102V443M56 103V438M59 122V381M47 354V449M46 104V196" stroke="#795c31" opacity=".42"/>
+              <ellipse cy="82" rx="64" ry="15.5" fill="#e1ce9e" stroke="#856332" stroke-width="1.5"/>
+              <ellipse cy="82" rx="61" ry="13.8" fill="none" stroke="#fff8df" stroke-width="2"/>
+              <ellipse cy="82" rx="52" ry="11.5" fill="#f8f1dc" stroke="#ad9467"/>
+              <ellipse cy="82" rx="40" ry="9" fill="#59392b" stroke="#816334"/>
+            </g>
+
+            <!-- The straight sections have unit width; only their spans change. -->
+            <g id={id('flat')}>
+              <path d="M0 93H1V454H0Z" fill="#a99368"/>
+              <path d="M0 90H1V450H0Z" fill={paint('sheet')}/>
+              <path d="M0 100H1M0 440H1" stroke="#bd9961"/>
+              <path d="M0 103H1M0 437H1" stroke="#fffdf1"/>
+            </g>
+            <path id={id('lip')} d="M-72 90C-57.333 90 -42.667 74 -28 74Q-14 74 0 100V460Q-14 434 -28 434C-42.667 434 -57.333 450 -72 450Z"/>
+            <path id={id('curve')} d="M-72 90C-57.333 90 -42.667 74 -28 74Q-14 74 0 100"/>
+            <g id={id('turn')}>
+              <use href={ref('lip')} y="4" fill="#9c8153"/>
+              <use href={ref('lip')} fill={paint('sheet')}/>
+              <use href={ref('lip')} fill={paint('bendLight')}/>
+              <use href={ref('curve')} fill="none" stroke="#fff5d7" stroke-width="2"/>
+              <use href={ref('curve')} fill="none" stroke="#bd9961" y="10"/>
+              <use href={ref('curve')} fill="none" stroke="#bd9961" y="350"/>
+              <use href={ref('curve')} fill="none" stroke="#6d502b" y="360"/>
+            </g>
+          </defs>
+          {axles.map(({ x, direction }) => (
+            <g transform={`translate(${x} 0) scale(${direction} 1)`}>
+              <use href={ref('knob')} transform="translate(0 540) scale(1 -1)"/>
+            </g>
+          ))}
+          <use data-wt-part="supply" transform={start.parts.supply} href={ref('flat')}/>
+          <use data-wt-part="receive" transform={start.parts.receive} href={ref('flat')}/>
+          <g data-wt-part="bend" transform={start.parts.bend}>
+            <use href={ref('turn')}/>
+            <use href={ref('turn')} transform="scale(-1 1)"/>
+            <path d="M0 100V460" stroke="#683a1c" stroke-width="1.3"/>
+          </g>
+          <path d="M108 101H1172V433H108Z" fill={paint('laid')}/>
+          {start.light.density.map((density, layer) => (
+            <g data-wt-layer={layer} opacity={density} fill={layer ? '#172f26' : '#ad4026'}>
+              <use href={ref(`plate${layer}`)} clip-path={paint('edge0')}/>
+              <g transform={`translate(${SHIFT} 0)`}>
+                <use href={ref(`plate${layer}`)} clip-path={paint('edge1')}/>
+              </g>
+              <path data-wt-band={layer} d={band.paths[layer]} fill-rule="evenodd"/>
+            </g>
+          ))}
+          {axles.map(({ x, direction, roll, wheel, rule }) => (
+            <g transform={`translate(${x} 0) scale(${direction} 1)`}>
+              <g data-wt-part={roll} transform={start.parts[roll]}>
+                <use href={ref('drum')}/>
+                <use data-wt-part={rule} transform={start.parts[rule]} href={ref('register')}/>
+                <g transform="translate(0 82) scale(1 .22)">
+                  <use data-wt-part={wheel} transform={start.parts[wheel]} href={ref('wheel')}/>
+                </g>
+              </g>
+              <use href={ref('knob')}/>
+            </g>
+          ))}
+        </svg>
+      </div>
+
+      <div class="wt-imprints">
+        {[INKED, TOTAL - INKED].map((amount, i) => (
+          <Fragment>
+            <button type="button" class="wt-key" data-wt-key={i} aria-describedby={id(`note${i}`)} aria-pressed="false" disabled>
+              <span class="wt-sum wt-number">
+                <svg aria-hidden="true" focusable="false" viewBox="-7 -4 14 8">
+                  <path d={tideSample(i)} fill-rule="evenodd"/>
+                </svg>
+                {amount}
+              </span>
+              <span class="wt-tag"><span>{labels[i]}</span></span>
+            </button>
+            <p class="wt-note" id={id(`note${i}`)}>{notes[i]}</p>
+          </Fragment>
+        ))}
+      </div>
+    </div>
+  </figure>
+</div>

@@ -1,0 +1,79 @@
+---
+import style from '../afterword-cut.css?raw';
+import {measureSpiral} from '../lib/petal-focus.mjs';
+interface Letter {letter:string;tint:string;x:number;y:number}
+interface Props {en:boolean; study:'turns'|'ringread'|'lastreader'; flowers?:Letter[]}
+const {en,study,flowers=[]}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const steps=measureSpiral(flowers,550,550).steps;
+const turns=study==='turns', twin=study==='ringread';
+const headings=turns?t('复量 · 十四步','Fourteen turns'):twin?t('再试一次 · 不添标点','One more reading · No stops'):t('读者 · 留在纸上的问题','A question on paper');
+const chapters=turns?[
+  [t('先看距离','Distance first'),t('半径决定次序。先找到最远的「玉」，再找「花」。','Distance from the centre sets the order. Jade is farthest away. Flower comes next.')],
+  [t('再看方向','Now the direction'),t('每走一步，把上一个字和这一个字各自连到圆心。','At each step, join the last character and the next one to the centre.')],
+  [t('顺时针','Clockwise'),t('这两根细线之间，量出的就是这一步转过的角。','The angle between the two threads tells us how far we have turned.')],
+  [t('留下误差','Leave room for error'),t('到第十五个字收笔。最后一步不再接回第一个字。','Stop on the fifteenth character. No extra turn back to the start.')]
+]:twin?[
+  [t('两种颜色','Two colours'),t('照着读者标的号数，一个字也不舍去。','Keep every numbered character in the reader’s diagram.')],
+  [t('两个名字','Two names'),t('把最靠近圆心的玉、花放在句外。每一行都有人署名。','Set Jade and Flower aside, like signatures on two lines of a letter.')],
+  [t('首尾相接','The ends meet'),t('要是把末字还给原来那一行呢？两个名字都回到了起点。','Return each name to its line. Its last character meets its first.')],
+  [t('从哪里开始？','Where to begin?'),t('画里有花，有字。这里的圆，是我们替它试的一种读法。','The flowers and characters are in the painting. These circles are one way we tried reading them.')]
+]:[
+  ['1949',t('图灵替一首机器写的诗，设想了另一台机器来读。','Turing imagined another machine reading a sonnet written by a machine.')],
+  ['2026',t('一位读者看见画里的暗字，借助机器寻找排列的规律。','A reader noticed the faint characters and enlisted a machine to look for a pattern.')],
+  [t('刚才','Just now'),t('我们递给你十五个字。在哪里换行，哪里停下来，是读到这里的人做的事。','We handed you fifteen characters. Someone reading this page decided where to pause.')],
+];
+const rows=['teal','rose'].map(tint=>flowers.map((f,i)=>({...f,n:i+1})).filter(f=>f.tint===tint));
+---
+{turns&&<style is:inline set:html={style}/>}
+<div class="class-trip aw-trip" data-motion={study} data-travel={turns?(en?46400:42100):twin?(en?38900:35300):(en?28400:25400)}>
+  <figure class="class-stage aw-surface">
+    <div class="aw-backdrop" aria-hidden="true"></div>
+    <div class="aw-print" aria-hidden="true">
+      {turns&&<svg viewBox="-35 -35 1170 1170" class="aw-plate">
+        <use href="#gp-watercolour" opacity=".82"/>
+        <g fill="none" stroke="#f8e2b1">
+          <circle cx="550" cy="550" r="6" fill="#f8e2b1"/>
+          <circle cx="550" cy="550" r="200" stroke-dasharray="1 12" stroke-width="4"/>
+          <path data-aw-prev="" stroke-width="2" stroke-dasharray="8 6"/>
+          <path data-aw-next="" stroke-width="3.5"/>
+          <path data-aw-arc="" stroke-width="6"/>
+        </g>
+        {steps.map(({index,turn,angle},i)=><g data-aw-pos={angle} data-aw-turn={turn?.toFixed(1)} data-aw-x={flowers[index].x} data-aw-y={flowers[index].y} transform={'translate('+flowers[index].x+' '+flowers[index].y+')'} opacity={i<2?'1':'.18'}>
+          <circle r="35" fill="#10201f" stroke="#eed2a4" stroke-width="2"/>
+          <text x="0" y="18" text-anchor="middle" fill={flowers[index].tint==='teal'?'#a5dbd4':'#ffb9ab'}>{flowers[index].letter}</text>
+        </g>)}
+      </svg>}
+      {twin&&<svg viewBox="0 0 720 610" class="aw-ring">
+        {rows.map((characters,lane)=><g fill={lane?'#a63c38':'#12534e'}>
+          {characters.map(({letter,n},index)=>
+            <g data-aw-strip={lane} data-aw-item={index} data-aw-count={characters.length}
+              transform={'translate('+(360+(index-(characters.length-1)/2)*75)+' '+(203+lane*201)+')'}>
+              <text class="aw-glyph" text-anchor="middle" y="12">{letter}</text>
+              <text class="aw-order" text-anchor="middle" y="43">{String(n).padStart(2,'0')}</text>
+            </g>)}
+        </g>)}
+      </svg>}
+      {study==='lastreader'&&<svg viewBox="0 0 640 570" class="aw-last">
+        <g data-aw-circle="">
+          <circle cx="320" cy="285" r="244" stroke="currentColor" fill="none" stroke-width="1.4"/>
+          <g stroke="currentColor" stroke-width=".75">
+            {Array.from({length:15},(_,i)=><path d="M320 28v24" transform={'rotate('+i*24+' 320 285)'}/>)}
+          </g>
+          {Array.from('玉寒玉暖你還來嗎玉花月我愛你花').map((letter,i)=><text x={320+205*Math.sin(i*Math.PI*2/15)} y={296-205*Math.cos(i*Math.PI*2/15)} text-anchor="middle" fill={i<9?'#194f48':'#9e4630'}>{letter}</text>)}
+        </g>
+        {['another','machine',t('你','you')].map((word,i)=><text x="320" y="310" text-anchor="middle" class="aw-pronoun" data-aw-word={i} opacity={i===2?'1':'0'}>{word}</text>)}
+      </svg>}
+      {turns&&<span class="aw-measure"><span data-aw-number="">01 / 14</span><span data-aw-angle="">{steps[1].turn!.toFixed(1)}°</span></span>}
+    </div>
+    <figcaption class="aw-caption">
+      <div class="aw-kicker">{headings}</div>
+      <div class="aw-speech">
+        {chapters.map(([title,body],i)=><div data-aw-beat={i} hidden={i!==0}><h3>{title}</h3><p>{body}</p></div>)}
+      </div>
+      <div class="aw-nav" role="group" aria-label={headings}>
+        {chapters.map(([title],i)=><button type="button" aria-pressed={String(i===0)} aria-label={title} data-aw-pick={i}><span>{en?i+1:'一二三四'[i]}</span></button>)}
+      </div>
+    </figcaption>
+  </figure>
+</div>

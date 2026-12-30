@@ -1,0 +1,409 @@
+/* The host owns the travel distance, sticky positioning and stage height. */
+.class-trip[data-motion="seedbook"] {
+  --rp-ground: var(--paper, #f8f5ea);
+  --rp-pine: var(--pine, #172f26);
+  --rp-red: #a23721;
+  --rp-song: var(--song, 'Songti SC', 'Noto Serif CJK SC', serif);
+  --rp-roman: var(--roman, Georgia, serif);
+  color: var(--rp-pine);
+  background: var(--rp-ground);
+}
+
+@supports (color: color-mix(in srgb, red, black)) {
+  .class-trip[data-motion="seedbook"] {
+    --rp-red: color-mix(in srgb, var(--accent, #b63e27) 72%, #6c2012);
+  }
+}
+
+.class-trip[data-motion="seedbook"] > .class-stage {
+  box-sizing: border-box;
+  margin: 0;
+  width: 100%;
+  padding-block: 2svh;
+}
+
+.class-trip[data-motion="seedbook"] .rp-desk {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  margin: auto;
+  width: min(94%, 164svh, 96rem);
+  aspect-ratio: 9 / 5;
+  display: grid;
+  grid-template-columns: 51.5% 4% 44.5%;
+  grid-template-rows: 21% 53% 26%;
+  font: 400 1rem/1.3 var(--rp-song);
+  text-align: center;
+}
+
+.class-trip[data-motion="seedbook"]:lang(en) .rp-desk { font-family: var(--rp-roman); }
+
+.class-trip[data-motion="seedbook"] .rp-desk *,
+.class-trip[data-motion="seedbook"] .rp-desk *::before,
+.class-trip[data-motion="seedbook"] .rp-desk *::after {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+}
+
+.class-trip[data-motion="seedbook"] .rp-desk [hidden] { display: none; }
+.class-trip[data-motion="seedbook"] .rp-desk p {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  color: inherit;
+  text-indent: 0;
+  text-align: center;
+}
+.class-trip[data-motion="seedbook"] .rp-desk svg { display: block; pointer-events: none; }
+.class-trip[data-motion="seedbook"] .rp-red-fill { fill: var(--rp-red); }
+.class-trip[data-motion="seedbook"] .rp-red-stroke { stroke: var(--rp-red); }
+
+.class-trip[data-motion="seedbook"] .rp-tools {
+  grid-area: 1 / 3;
+  width: 100%;
+  height: 100%;
+  color: #362b20;
+}
+
+.class-trip[data-motion="seedbook"] .rp-blocks {
+  grid-area: 2 / 3;
+  display: grid;
+  grid-template-rows: 18% 82%;
+}
+
+.class-trip[data-motion="seedbook"] .rp-seeds {
+  grid-area: 3 / 3;
+  display: grid;
+  grid-template-rows: 26% 74%;
+  /* Leave the bottom right clear for the host's 66px control. */
+  padding-inline-end: max(0px, 74px - 3vw);
+}
+
+.class-trip[data-motion="seedbook"] .rp-rubric {
+  display: flex;
+  align-items: center;
+  gap: .78em;
+  font: inherit;
+  font-size: clamp(.8125rem, 1.8cqw, 1.5rem);
+  letter-spacing: .09em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.class-trip[data-motion="seedbook"]:lang(en) .rp-rubric { letter-spacing: .025em; }
+
+.class-trip[data-motion="seedbook"] .rp-rubric::before,
+.class-trip[data-motion="seedbook"] .rp-rubric::after {
+  content: '';
+  flex: 1;
+  height: 5px;
+  opacity: .67;
+  background: currentColor;
+  clip-path: polygon(0 40%, calc(100% - 9px) 40%, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, calc(100% - 9px) 60%, 0 60%);
+}
+
+.class-trip[data-motion="seedbook"] .rp-rubric::after { transform: scaleX(-1); }
+
+.class-trip[data-motion="seedbook"] .rp-rack {
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(4, 1fr);
+  gap: 2% 3.4%;
+}
+
+.class-trip[data-motion="seedbook"] .rp-desk button {
+  position: relative;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.class-trip[data-motion="seedbook"] .rp-desk button:enabled { cursor: pointer; }
+.class-trip[data-motion="seedbook"] .rp-desk button:focus-visible {
+  outline: 2px solid var(--rp-pine);
+  outline-offset: 1px;
+}
+
+/* End grain and the incised characters share a square inside each hit area. */
+.class-trip[data-motion="seedbook"] .rp-rack .read-prompt {
+  --rp-turn: -2.4deg;
+  --rp-block: #e7b877;
+  --rp-edge: #5f381b;
+  container-type: size;
+  color: #402311;
+  transform: rotate(var(--rp-turn));
+}
+
+.class-trip[data-motion="seedbook"] .read-prompt:nth-child(2n) { --rp-turn: 1.6deg; --rp-block: #deb079; }
+.class-trip[data-motion="seedbook"] .read-prompt:nth-child(3n) { --rp-turn: -1deg; --rp-block: #ecc48a; }
+.class-trip[data-motion="seedbook"] .read-prompt:nth-child(5n) { --rp-turn: 3deg; }
+.class-trip[data-motion="seedbook"] .read-prompt:nth-child(2n) .rp-rings { transform: translateX(112px) scaleX(-1); }
+
+.class-trip[data-motion="seedbook"] .rp-rack .read-prompt[aria-pressed="true"] {
+  --rp-block: var(--rp-red);
+  --rp-edge: #652111;
+  color: #fffae7;
+  transform: translateY(3%) rotate(.65deg);
+}
+
+.class-trip[data-motion="seedbook"] .read-prompt svg,
+.class-trip[data-motion="seedbook"] .rp-carving {
+  position: absolute;
+  inset: 0;
+  width: 100cqmin;
+  height: 100cqmin;
+  margin: auto;
+  pointer-events: none;
+}
+
+.class-trip[data-motion="seedbook"] .read-prompt svg {
+  stroke: var(--rp-edge);
+  filter: drop-shadow(0 2cqmin 1.2cqmin #5031164d);
+}
+
+.class-trip[data-motion="seedbook"] .rp-foot { fill: #925124; }
+.class-trip[data-motion="seedbook"] .rp-grain { stroke: #ebaf67; stroke-width: 1; }
+.class-trip[data-motion="seedbook"] .rp-face { fill: var(--rp-block); }
+.class-trip[data-motion="seedbook"] .rp-rings { stroke: currentColor; opacity: .52; }
+.class-trip[data-motion="seedbook"] .rp-rim { stroke: currentColor; }
+.class-trip[data-motion="seedbook"] [aria-pressed="true"] .rp-foot { fill: var(--rp-edge); }
+.class-trip[data-motion="seedbook"] [aria-pressed="true"] .rp-rim { stroke-width: 3.4; }
+
+.class-trip[data-motion="seedbook"] .rp-carving {
+  display: grid;
+  grid-template: repeat(2, 1fr) / repeat(2, 1fr);
+  grid-auto-flow: column;
+  direction: rtl;
+  place-items: center;
+  padding: 13cqmin 15cqmin 20cqmin;
+  font: 700 31.5cqmin/1 var(--rp-song);
+}
+
+.class-trip[data-motion="seedbook"] .rp-carving[data-cuts="2"] {
+  grid-template-columns: 1fr;
+  font-size: 33cqmin;
+}
+
+.class-trip[data-motion="seedbook"] .rp-carving[data-cuts="2"] span { transform: scaleX(1.23); }
+.class-trip[data-motion="seedbook"] .rp-carving[data-cuts="3"] span:first-child {
+  grid-row: span 2;
+  transform: scaleY(1.68);
+}
+
+.class-trip[data-motion="seedbook"] .rp-sowers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.class-trip[data-motion="seedbook"] .rp-sowers .read-seed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .15em;
+  font-size: clamp(.8125rem, 2.15cqw, 1.8rem);
+  line-height: 1.1;
+}
+
+.class-trip[data-motion="seedbook"] .read-seed svg { width: 90%; height: 50%; }
+.class-trip[data-motion="seedbook"] .rp-vein { stroke: var(--rp-ground); }
+.class-trip[data-motion="seedbook"] .read-seed span { position: relative; overflow-wrap: anywhere; }
+.class-trip[data-motion="seedbook"] .rp-sowers .read-seed[aria-pressed="true"] { color: var(--rp-red); }
+
+.class-trip[data-motion="seedbook"] .read-seed[aria-pressed="true"] span::after {
+  content: '';
+  position: absolute;
+  inset: auto -.18em -.21em;
+  height: max(2px, .11em);
+  border-radius: 90% 30% 40% 50%;
+  background: currentColor;
+  transform: rotate(-2.6deg);
+}
+
+/* A second, slightly skewed sheet shows through at the deckle edges. */
+.class-trip[data-motion="seedbook"] .rp-letter {
+  grid-area: 1 / 1 / 4 / 2;
+  position: relative;
+  container-type: size;
+  margin-inline: 1%;
+  color: #172f26;
+  background: #e6d8ba;
+  box-shadow: 0 .4cqw .75cqw #55320826, .18cqw .15cqw .24cqw #55320826;
+  transform: rotate(.7deg);
+}
+
+.class-trip[data-motion="seedbook"] .rp-stock,
+.class-trip[data-motion="seedbook"] .rp-proof,
+.class-trip[data-motion="seedbook"] [data-read-print] {
+  position: absolute;
+  inset: 0;
+}
+
+.class-trip[data-motion="seedbook"] .rp-stock,
+.class-trip[data-motion="seedbook"] .rp-proof {
+  transform: translate(-.6%, -.35%) rotate(-1.9deg);
+}
+
+.class-trip[data-motion="seedbook"] .rp-stock {
+  background:
+    repeating-linear-gradient(87deg, transparent 0 3px, #95672508 4px, transparent 5px 9px),
+    repeating-linear-gradient(6deg, transparent 0 6px, #68350706 7px, transparent 8px 11px),
+    radial-gradient(ellipse at 60% 40%, #fffdf3 20%, #fcf3db 92%, #eed7a8);
+  clip-path: polygon(.2% .5%, 18% 0, 24% .35%, 46% .15%, 47% .42%, 78% .12%, 99.9% .28%, 99.6% 18%, 100% 35%, 99.7% 73%, 100% 94%, 99.6% 100%, 79% 99.8%, 65% 100%, 42% 99.6%, 41% 100%, .1% 99.8%, .3% 80%, 0 79%, .25% 39%, 0 18%);
+}
+
+.class-trip[data-motion="seedbook"] .rp-river {
+  position: absolute;
+  inset: auto 0 20% 0;
+  width: 100%;
+  height: 22%;
+  color: #3a6356;
+}
+
+.class-trip[data-motion="seedbook"] .rp-script {
+  position: absolute;
+  inset: 5.5% 6% 29%;
+  display: grid;
+  grid-template: 100% / 80% 20%;
+  font: 500 min(14.1cqw, 13.1cqh)/1 var(--rp-song);
+  border-inline: 1px solid #a4402a66;
+  background: linear-gradient(90deg, transparent calc(100% - 1px), #ab543537 0) 0 0 / 20% 100%;
+}
+
+/* Rightmost column: the stamp. Four columns of four follow in reading order.
+   Cells, not lines of collapsible text, also give blank characters a full slot. */
+.class-trip[data-motion="seedbook"] .rp-start,
+.class-trip[data-motion="seedbook"] [data-read-row] {
+  display: grid;
+  grid-area: 1 / 1;
+  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+  grid-auto-flow: column;
+  direction: rtl;
+  place-items: center;
+}
+
+.class-trip[data-motion="seedbook"] .rp-start {
+  grid-column: 2;
+  grid-template-columns: 1fr;
+  color: var(--rp-red);
+  font-weight: 700;
+}
+
+.class-trip[data-motion="seedbook"] .rp-script span {
+  direction: ltr;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  white-space: pre;
+}
+
+.class-trip[data-motion="seedbook"] .rp-proof .rp-note {
+  position: absolute;
+  inset: 79.5% 5% 2%;
+  display: grid;
+  align-items: center;
+  font: inherit;
+  font-size: clamp(.8125rem, 5.25cqmin, 1.875rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.class-trip[data-motion="seedbook"]:lang(en) .rp-proof .rp-note {
+  font-size: clamp(.8125rem, 4.85cqmin, 1.75rem);
+  line-height: 1.2;
+}
+
+/* On a narrow leaf the brush shares a line with the stamp instruction. */
+@media (max-aspect-ratio: 1/1) {
+  .class-trip[data-motion="seedbook"] .rp-desk {
+    width: min(92%, 52.25svh, 46rem);
+    aspect-ratio: 11 / 20;
+    grid-template-columns: 36% 64%;
+    grid-template-rows: 49% 10% 27% 14%;
+  }
+
+  .class-trip[data-motion="seedbook"] .rp-letter { grid-area: 1 / 1 / 2 / 3; }
+  .class-trip[data-motion="seedbook"] .rp-tools { grid-area: 2 / 2; }
+  .class-trip[data-motion="seedbook"] .rp-blocks {
+    grid-area: 2 / 1 / 4 / 3;
+    grid-template-rows: 27% 73%;
+  }
+
+  .class-trip[data-motion="seedbook"] .rp-rubric { font-size: clamp(.8125rem, 4.6cqw, 1.375rem); }
+  .class-trip[data-motion="seedbook"] .rp-blocks .rp-rubric { width: 36%; gap: .25em; }
+  .class-trip[data-motion="seedbook"] .rp-seeds { grid-area: 4 / 1 / 5 / 3; }
+  .class-trip[data-motion="seedbook"] .rp-sowers .read-seed { font-size: clamp(.875rem, 4.85cqw, 1.625rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .class-trip[data-motion="seedbook"][data-read-ready] .read-prompt { transition: transform 150ms ease-out; }
+  .class-trip[data-motion="seedbook"] .read-prompt:enabled:active { transform: translateY(4%); }
+  .class-trip[data-motion="seedbook"] .read-seed:enabled:active { transform: translateY(2%); }
+
+  /* Only the newly exposed proof blooms. The type stays readable throughout. */
+  .class-trip[data-motion="seedbook"][data-read-ready] .rp-script::before {
+    content: '';
+    position: absolute;
+    inset: -5% -3%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 82% 24%, #a73c20, transparent 40%),
+                radial-gradient(ellipse at 35% 66%, #193528, transparent 64%);
+    opacity:calc(.17 * var(--rp-wash,0));
+    transform:scale(calc(1.06 - .28 * var(--rp-wash,0)));
+  }
+  .class-trip[data-motion="seedbook"][data-read-ready]:not([data-read-hand]) .rp-script span {
+    opacity:calc(1 - .14 * var(--rp-wash,0));
+    text-shadow:0 0 calc(.075em * var(--rp-wash,0)) currentColor;
+  }
+  .class-trip[data-motion="seedbook"][data-read-hand] .rp-script::before {
+    opacity:0;
+    animation: seedbook-wash 660ms ease-out;
+  }
+
+  .class-trip[data-motion="seedbook"][data-read-hand] .rp-script span {
+    animation: seedbook-ink 460ms ease-out backwards;
+  }
+
+  .class-trip[data-motion="seedbook"][data-read-hand] [data-read-row] span:nth-child(n+5) { animation-delay: 55ms; }
+  .class-trip[data-motion="seedbook"][data-read-hand] [data-read-row] span:nth-child(n+9) { animation-delay: 110ms; }
+  .class-trip[data-motion="seedbook"][data-read-hand] [data-read-row] span:nth-child(n+13) { animation-delay: 165ms; }
+
+  @keyframes seedbook-wash {
+    from { opacity: .2; transform: scale(.78); }
+    to { opacity: 0; transform: scale(1.06); }
+  }
+
+  @keyframes seedbook-ink {
+    from { opacity: .76; text-shadow: 0 0 .16em currentColor; }
+    38% { opacity: 1; text-shadow: 0 0 .045em currentColor; }
+    to { text-shadow: 0 0 0 transparent; }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .class-trip[data-motion="seedbook"] .read-prompt:enabled[aria-pressed="false"]:hover:not(:active) {
+    transform: translateY(-3%) rotate(var(--rp-turn));
+  }
+  .class-trip[data-motion="seedbook"] .read-seed:enabled:hover svg { color: var(--rp-red); }
+}
+
+@media (forced-colors: active) {
+  .class-trip[data-motion="seedbook"] .rp-desk button[aria-pressed="true"] { outline: 3px double Highlight; }
+  .class-trip[data-motion="seedbook"] .rp-desk button:focus-visible { outline-offset: 3px; }
+  .class-trip[data-motion="seedbook"] .read-prompt svg { visibility: hidden; }
+  .class-trip[data-motion="seedbook"] .rp-start { border-inline-start: 2px solid CanvasText; }
+}

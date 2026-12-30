@@ -1,0 +1,33 @@
+#register{box-sizing:border-box;background:var(--paper) var(--fibre) center/590px;background-blend-mode:soft-light;border:1px solid #b6a586;padding:clamp(20px,4vw,48px);color:var(--pine);width:min(92vw,750px);max-height:88svh;overflow:hidden;overscroll-behavior:contain}
+#register[open]{display:flex;flex-direction:column}
+#register>nav{flex:1 1 0;min-height:0;max-height:none;overflow:auto}
+#register>form,#register>.page-pair,#register>h2,#register>:not(nav):not(form):not(.page-pair):not(h2){flex:0 0 auto}
+#register::backdrop{background:#081e1aca}
+html:has(#register[open]){overflow:hidden}
+html.has-gutter:has(#register[open]){scrollbar-gutter:stable}
+.page-pair{display:flex;align-items:center;justify-content:space-between;font-size:15px;margin-top:.6em}
+.page-pair a{min-height:40px;display:grid;place-items:center;text-decoration:none;color:var(--accent);min-width:44px}
+.page-pair a:not([href]){visibility:hidden}
+#register form,.place{display:flex;gap:1.5em;align-items:center}
+#register form{justify-content:space-between}
+#register form{gap:.5em}
+#register h2{margin:0;font-size:29px;letter-spacing:.15em}
+#register nav{margin:.3em 0;columns:2;column-gap:2em;border-block:1px solid #44381755;padding-block:.65em}
+html:not(.moving) #register :is(a[href="#nightfall"],a[href="#calendar"],a[href="#publication-year"]){display:none}
+#register nav a{display:flex;gap:1em;align-items:baseline;break-inside:avoid;line-height:1.5;min-height:44px;padding-block:10px;text-decoration:none}
+#register nav a[aria-current],#register button,#register small{color:var(--accent)}
+#register nav a[aria-current] span{font-weight:800;text-decoration:underline}
+#register small{font:italic 15px var(--roman)}
+#register button{min-height:42px}
+#register button:hover{text-decoration:underline}
+#place-note{font-size:14px;line-height:1.7;margin-top:.3em}
+@media(max-width:630px){#register nav{columns:auto;max-height:none;min-height:0;overflow:auto}#register form{position:sticky;bottom:0;z-index:1;padding-block:.35em;background-color:var(--paper)}#register .place{gap:1em;font-size:14px}}
+@media (orientation:landscape) and (max-height:480px){#register{padding-block:12px}#register h2{font-size:24px}}
+@media(max-width:1050px){.enhanced .tail{padding-inline:26px}.enhanced .tail span{width:auto}}
+@media(max-width:480px){.enhanced .tail{padding:8px 42px 0 0;font-size:12px}.enhanced .tail a{font-size:13px}}
+@media print{#register{display:none!important}}
+html:lang(en) #register h2{letter-spacing:-.02em}
+html:lang(en) #register{font-size:18px}
+html:lang(en) #register .place{font-size:16px}
+html:lang(en) .page-pair{font-size:16px}
+#register nav a{overflow-wrap:anywhere}

@@ -1,0 +1,188 @@
+/* Chapters IV–V. Leave the floral branch on the right and write on the bare silk. */
+.class-trip .pear-proof,
+.class-trip[data-motion=calling] > .silk-pair {
+  background: #eddbb9 var(--orchard-art) center / cover no-repeat;
+  background-blend-mode: normal;
+  color: #2e3329;
+  padding-inline: 0 48%;
+}
+.class-trip .pear-proof { gap: 6svh }
+.class-trip .pear-line { font-size: min(10vw,19svh) }
+.class-trip .pear-versions { gap: 6vw }
+.class-trip .pear-versions button { font-size: min(3vw,4.5svh) }
+.class-trip[data-motion=calling] > .silk-pair { display:grid; place-items:center; font-family: var(--song) }
+.silk-pair .silk-inscription { width:90%; text-align:center; }
+.silk-pair .silk-columns { display:flex; justify-content:center; flex-direction:row-reverse; gap:3vw }
+.silk-pair .silk-column { width:45%; text-align:center; }
+.silk-pair [data-nd-seal] {
+  display:block; margin:auto; color:#923d26; letter-spacing:.11em;
+  opacity:var(--nd-rise,1); font:italic clamp(18px,2.3vw,37px)/1.2 var(--roman);
+}
+.silk-pair .silk-writing {
+  display:grid; place-items:center; padding-block:2svh; overflow:hidden;
+  font:500 min(9vw,18svh)/1.2 var(--song);
+}
+.silk-pair [data-nd-panel] { grid-area:1/1; writing-mode:vertical-rl; text-orientation:upright; letter-spacing:.11em }
+.silk-pair [data-nd-panel]:first-child {
+  writing-mode:horizontal-tb; font:italic min(5.4vw,12svh)/1 var(--roman); letter-spacing:-.03em;
+  opacity:calc(1 - var(--nd-rise,1)); transform:translateY(calc(-60% * var(--nd-rise,1)));
+}
+.silk-pair [data-nd-panel]:nth-child(2) {
+  opacity:calc(var(--nd-rise,1) - var(--nd-send,1));
+  transform:translateY(calc(50% * (1 - var(--nd-rise,1) - var(--nd-send,1))));
+}
+.silk-pair [data-nd-panel]:last-child {
+  opacity:var(--nd-send,1); transform:translateY(calc(55% * (1 - var(--nd-send,1))));
+}
+.silk-pair .silk-column:first-child [data-nd-panel]:last-child { color:#913d2b }
+.silk-pair .silk-annotation { min-height:3em; font:clamp(15px,1.5vw,24px)/1.5 var(--song); margin-top:2svh }
+.silk-pair .silk-annotation span { display:none }
+.silk-pair .silk-inscription:has(input[value="0"]:checked) .silk-annotation span:nth-child(1),
+.silk-pair .silk-inscription:has(input[value="1"]:checked) .silk-annotation span:nth-child(2),
+.silk-pair .silk-inscription:has(input[value="2"]:checked) .silk-annotation span:nth-child(3){ display:block }
+.class-trip .silk-pair .nd-bank { display:flex; align-items:center; justify-content:center; gap:3%; margin-top:5svh }
+.class-trip .silk-pair .nd-drawer {
+  display:grid; place-items:center; min-height:44px; width:31%; container-type:normal;
+  font:clamp(14px,1.45vw,26px)/1.3 var(--song); color:#56452f; text-wrap:balance;
+  background:none; box-shadow:none;
+}
+.silk-pair input { position:absolute; inset:0; width:100%; height:100%; opacity:0; margin:0; cursor:pointer }
+.silk-pair input:focus-visible + span { outline:1px solid; outline-offset:.2em }
+.silk-pair input:checked + span { color:#9a311e; font-weight:600 }
+.silk-pair .nd-drawer::before {
+  content:''; position:absolute; top:-.6em; width:.5em; height:.5em;
+  background:#9c3522; transform:rotate(-6deg); opacity:var(--nd-pull,0);
+}
+.class-trip .cafe-dial {
+  background:linear-gradient(100deg,#f1e4c892,#ecddc1ed 57%,#ebdbbb9e),var(--orchard-art) center / cover;
+  background-blend-mode:normal; color:#31362c
+}
+.class-trip .cafe-dial .ca-times { color:#594631 }
+.class-trip .cafe-dial .ca-times button[aria-pressed=true]{ color:#8a301f; box-shadow:none; font-style:italic }
+.class-trip .cafe-dial .ca-moments b { color:#66372a; font-weight:400 }
+
+/* The school bell hangs in the foreground, above the distant footbridge. */
+.class-trip .school-stage { height:100svh; background:#e4cfac var(--academy-art) center / cover }
+.class-trip .school-stage > svg { touch-action:pan-y; cursor:ew-resize }
+.class-trip .school-stage > figcaption {
+  position:absolute; inset:auto auto 24% 10%; text-align:left; justify-self:start; align-items:flex-start;
+  display:flex; flex-direction:column; gap:1.6svh; max-width:35%; padding:0; color:#403524;
+  font-family:var(--song); text-shadow:none
+}
+.class-trip .school-stage > figcaption::before,
+.class-trip .school-stage > figcaption > time::before,
+.class-trip .school-stage > figcaption > time::after { display:none }
+.class-trip .school-stage > figcaption > time { color:#8b372a; font-style:italic }
+.class-trip .school-stage > figcaption > span { color:#263328; font:500 min(6.5vw,10svh)/1.1 var(--song) }
+html:lang(en) .class-trip .school-stage > figcaption > span { font:italic min(5vw,8svh)/1 var(--roman); letter-spacing:0 }
+
+/* Each hour is another impression of the same circular garden window. */
+.class-trip[data-motion=windows] .silk-moon .tw-print {
+  color:#392f24; background:#e9d4ae var(--fibre) center / 520px;
+  background-blend-mode:multiply
+}
+.class-trip[data-motion=windows] .silk-moon :is(.tw-title,.tw-caption,.tw-hours,.tw-hours button) {
+  color:#433725; text-shadow:none; background:none
+}
+.class-trip[data-motion=windows] .silk-moon .tw-title { font-weight:400; letter-spacing:.13em }
+.class-trip[data-motion=windows] .silk-moon .tw-title::before,
+.class-trip[data-motion=windows] .silk-moon .tw-title::after,
+.class-trip[data-motion=windows] .silk-moon .tw-print::before,
+.class-trip[data-motion=windows] .silk-moon .tw-scene::before { display:none }
+.class-trip[data-motion=windows][data-windows-ready] .silk-moon .tw-scene {
+  --tw-width:min(69cqw,85cqh);
+  --tw-pitch:clamp(calc(.90 * var(--tw-width)),38cqw,calc(1.1 * var(--tw-width)))
+}
+.class-trip[data-motion=windows] .silk-moon .tw-window {
+  aspect-ratio:1; border-radius:50%; overflow:hidden;
+  opacity:calc(.58 + .42 * var(--tw-glow,1))
+}
+.silk-moon .tw-window::before,.silk-moon .tw-window svg {
+  content:''; position:absolute; inset:0; width:100%; height:100%
+}
+.silk-moon .tw-window::before { background:var(--lake-art) 72% center / cover }
+.silk-moon .tw-scene:nth-child(1) .tw-window::before { filter:saturate(.74) brightness(.78) hue-rotate(-21deg) }
+.silk-moon .tw-scene:nth-child(2) .tw-window::before { filter:brightness(1.04) saturate(1.15) }
+.silk-moon .tw-scene:nth-child(3) .tw-window::before { filter:brightness(1.08) hue-rotate(14deg) }
+.silk-moon .tw-scene:nth-child(4) .tw-window::before { filter:brightness(.76) hue-rotate(-25deg) saturate(1.35) }
+.silk-moon .tw-scene:nth-child(5) .tw-window::before { filter:saturate(.52) brightness(.52) hue-rotate(154deg) }
+.class-trip[data-motion=windows] .silk-moon .tw-hours button[aria-current=true] {
+  color:#992f21; text-shadow:none
+}
+.class-trip[data-motion=windows] .silk-moon .tw-hours button:focus-visible { outline-color:#992f21 }
+.class-trip[data-motion=windows] .silk-moon .tw-hours button[aria-current=true]::after { outline:none; transform:translateX(-50%) rotate(-5deg) }
+@media(max-aspect-ratio:1/1){
+  .class-trip .pear-proof,.class-trip[data-motion=calling] > .silk-pair {
+    padding:20svh 0 3svh;
+    background-position:60% 0; background-size:100% 62vw,100% auto;
+    background-image:linear-gradient(0deg,#ebd4ad 9%,transparent 50%),var(--orchard-art);
+    background-color:#ebd4ad;
+  }
+  .class-trip .pear-line {font-size:17vw}
+  .class-trip .pear-versions button {font-size:5vw}
+  .silk-pair .silk-writing {font-size:min(16vw,15svh)}
+  .silk-pair [data-nd-panel]:first-child {font-size:10vw}
+  .class-trip .school-stage { background-position:58% 50% }
+  .class-trip .school-stage > figcaption { inset:auto 0 8%; max-width:none; width:100%; align-items:center; text-align:center;
+    padding-block:8svh 1svh;pointer-events:none; background:linear-gradient(transparent,#e7cfa8e6 44%,#e7cfa8) }
+  .class-trip .school-stage::after {content:'';position:absolute;inset:92% 0 0;background:#e7cfa8;pointer-events:none}
+  .class-trip .school-stage .school-house > g { transform:translate(-66px,-213px) }
+  .class-trip .school-stage > figcaption > span { font-size:10vw }
+  html:lang(en) .class-trip .school-stage > figcaption > span {font-size:9vw}
+}
+@media(max-height:410px) and (orientation:landscape){
+  .class-trip .silk-pair .nd-bank {margin-top:2svh}
+  .silk-pair .silk-annotation { font-size:13px; margin-top:.4svh }
+  .class-trip .school-stage > figcaption {bottom:11%}
+  .class-trip .school-stage > figcaption > small { font-size:11px }
+  .class-trip .pear-versions button {font-size:16px}
+}
+
+/* The invitation runs along one painted street, toward three newly lit rooms. */
+.class-trip[data-motion=teahouse] > .class-stage {
+  background:#d7bc8e var(--academy-art) 51% 54% / cover;
+  color:#382c1e; font-family:var(--song);
+}
+.class-trip[data-motion=teahouse] .tw-plate::after {
+  background:linear-gradient(to top,#52392555,transparent 55%),var(--fibre) 0 0 / 450px;
+  opacity:.31; mix-blend-mode:multiply
+}
+.class-trip[data-motion=teahouse] .tw-caption {
+  background:#e5d1ac var(--fibre) center / 480px;
+  background-blend-mode:multiply;
+  color:#3c342a
+}
+.class-trip[data-motion=teahouse] .tw-caption::before {
+  top:-33%; bottom:100%; background:linear-gradient(transparent,#e5d1ac)
+}
+.class-trip[data-motion=teahouse] .tw-script p { color:#453822 }
+.class-trip[data-motion=teahouse] .tw-caption .tw-name strong { font-weight:500; color:#382e22 }
+.class-trip[data-motion=teahouse] .tw-signs [data-tw-choice] {
+  aspect-ratio:1; color:#53432d; width:clamp(41px,calc(var(--tw-sign) * .77),80px)
+}
+.class-trip[data-motion=teahouse] .tw-signs [data-tw-choice][aria-pressed=true] {
+  color:#9e3826; transform:none
+}
+.class-trip[data-motion=teahouse] .tw-signs [data-tw-choice]:focus-visible { outline-color:#923b25 }
+.class-trip[data-motion=porcelain] > .class-stage {
+  background:linear-gradient(#0e222d99,#081e2ed4),var(--post-art) center / cover;
+}
+.class-trip[data-motion=porcelain] .py-wood { opacity:.12 }
+
+/* School exercises are loose impressions on the same unbleached ground. */
+.class-trip[data-motion=coins] > .class-stage.time-account,
+.class-trip.gold-trip[data-motion=turn] > .gold-stage,
+.class-trip[data-motion=choices] > .class-stage {
+  background:#f2e4c6 var(--fibre) center / 450px;
+  background-blend-mode:multiply;
+}
+.class-trip[data-motion=coins] > .time-account > figcaption,
+.class-trip.gold-trip[data-motion=turn] > .gold-stage > figcaption { font-weight:500 }
+.class-trip.gold-trip[data-motion=turn] > .gold-stage > svg {
+  --lead-paper:#eddbb9;--lead-ink:#3a3929;--lead-red:#ad3c26;
+}
+.class-trip.proof-bundle .pb-desk {
+  background:linear-gradient(#0b272bc4,#172e31a8),var(--post-art) center / cover;
+}
+.class-trip.proof-bundle .pb-desk::before { opacity:.16 }
+.class-trip.proof-bundle .pb-desk::after { display:none }

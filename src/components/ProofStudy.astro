@@ -1,0 +1,20 @@
+---
+import Plate from './Plate.astro';
+import sheet from '../proof-study.css?raw';
+const {short=false,en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+const notes=[
+  t('把眼睛停在上面那一级台阶。','Find the first step in the upper line.'),
+  t('换一种颜色。台阶还在原来的位置。','The colours change. The step stays where it was.'),
+  t('上下两行之间，错开了一格。','The second line starts one place later.'),
+  t('换到最下面一排，仍旧错开一格。','The same gap survives in the bottom row.'),
+  t('六种颜色，同一个问题。哪些工作可以同时做？','Six palettes, one question. What can overlap?')
+];
+---
+<style is:inline set:html={sheet}></style>
+<div class="class-trip voice-study" data-motion="proofpan" data-travel={short?(en?18400:16500):en?27800:25900}>
+  <figure class="class-stage voice-silk">
+    <Plate file="color-study.png" caption={t('同一张图，六次试色。','One diagram, six colour studies.')}/>
+    <figcaption class="voice-comment">{notes.map((note,i)=><p hidden={i!==notes.length-1}>{note}</p>)}</figcaption>
+  </figure>
+</div>

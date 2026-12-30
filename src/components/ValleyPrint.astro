@@ -1,0 +1,258 @@
+---
+import { valleyFrame } from '../lib/valley-print.mjs';
+
+interface Props {
+  plateId: string;
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+const { en, labels, notes, plateId } = Astro.props;
+const f = valleyFrame(0);
+// SVG paint servers and references share the document's ID space, even across plates.
+// A stable per-placement name keeps unchanged offline editions reusable for capture.
+const prefix = `vp-${plateId}-`;
+const id = (part: string) => prefix + part;
+const ref = (part: string) => '#' + id(part);
+const ink = (part: string) => `url(${ref(part)})`;
+const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
+const wave = (n: number) => (1 + Math.sin(13.27 * n + 7 * Math.cos(2.51 * n))) / 2;
+const folios = ['I', 'II', 'III'];
+
+// Carved marks, not separate DOM nodes per stroke. Use the same blocks of grain
+// at different scales, like successive impressions of the same printing plate.
+const rakes = seq(19).map(i => {
+  const x = 6 * i - 60;
+  const y = Math.round(9 + wave(i) * 12);
+  return `M${x} -2 q20 ${y} 56 76 q-32 -51 -56 -73z M${x + 114} -2 q20 ${y} 56 76 q-32 -51 -56 -73z`;
+}).join(' ');
+const glints = seq(42).map(i => {
+  const x = Math.round(1160 * wave(i * 8));
+  const y = Math.round(407 + 148 * wave(i + 2));
+  const w = Math.round(18 + 86 * wave(i));
+  return `M${x} ${y}l${w} -1 -${w - 5} 2z`;
+}).join(' ');
+const bank = (x: number) => 0.23 * x + 9 * Math.sin(x / 64) + 4 * Math.sin(x / 23);
+const shore = 'M' + seq(81).map(i => `${10 * i},${bank(i * 10).toFixed(1)}`).join(' ') + ' H0Z';
+const treeline = seq(164).map(i => {
+  const x = Math.round(4.76 * i);
+  const y = Math.round(bank(x) + 3);
+  const h = Math.round((5 + wave(i) * 16) * (1 - x / 970));
+  return `M${x - 6} ${y}l4 -${h / 2}h-1l3 -${h / 2} 3 ${h / 2}h-1l5 ${h / 2 + 3}z`;
+}).join(' ');
+const strata = seq(28).map(i => ({
+  transform: `translate(${Math.round(50 * Math.sin(i * .21) - 2 * i)} ${Math.round(26 + i * 7.7 + .21 * i * i)})`,
+  dash: `${Math.round(40 + 199 * wave(i))} ${Math.round(4 + 84 * wave(i + 7))} 17 4`,
+  width: i % 6 === 1 ? 2.4 : i % 2 ? .7 : 1.1,
+}));
+---
+<div class="class-trip" data-motion="valley" data-travel="18000" lang={en ? 'en' : 'zh-Hans'}>
+  <figure class="class-stage">
+    <div class="vp-plate" data-vp-plate>
+      <svg class="vp-block vp-sky" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id={id('dusk')} x2="0" y2="1">
+            <stop stop-color="#f8f5ea"/>
+            <stop offset=".22" stop-color="#fbefd1"/>
+            <stop offset=".44" stop-color="#f9e6c0"/>
+            <stop offset=".63" stop-color="#c68f6e"/>
+            <stop offset="1" stop-color="#617362"/>
+          </linearGradient>
+          <pattern id={id('air')} width="128" height="17" patternUnits="userSpaceOnUse">
+            <path d="M0 1H128 M0 9H128M8 13H89" fill="none" stroke="#b78c50" stroke-width=".64"/>
+          </pattern>
+          <g id={id('cloud')}>
+            <path d="M0 26Q64 24 82 19L143 17Q163 15 178 9L223 6Q263 -6 305 5L334 9L315 11L226 14L271 17Q195 18 187 22L252 23L211 26ZM81 32L290 29L327 32Z"/>
+            <path d="M-68 31H31M214 21H356M188 37H277M20 39H125M342 10H394" stroke="currentColor" fill="none" stroke-width="1"/>
+          </g>
+        </defs>
+        <path fill={ink('dusk')} d="M0 0H1200V720H0Z" opacity=".25"/>
+        <path fill={ink('air')} d="M0 0H1200V720H0Z" opacity=".23"/>
+        <g fill="#fffbea" color="#cb965a" opacity=".76">
+          <use href={ref('cloud')} transform="translate(568 105) scale(.82 .6)"/>
+          <use href={ref('cloud')} transform="translate(1164 73) scale(-.75 .74)"/>
+          <use href={ref('cloud')} transform="translate(750 200) scale(-1.15 .83)"/>
+          <use href={ref('cloud')} transform="translate(1000 147) scale(1.15 .65)"/>
+          <use href={ref('cloud')} transform="translate(0 245) scale(1.7 .72)"/>
+        </g>
+      </svg>
+      <div class="vp-sun" data-vp-sun style={`left:${f.sun}%`} aria-hidden="true">
+        <svg viewBox="0 0 180 180">
+          <defs>
+            <linearGradient id={id('cinnabar')} x2="0" y2="1">
+              <stop stop-color="#bb482b"/>
+              <stop offset=".67" stop-color="#de723d"/>
+              <stop offset="1" stop-color="#b95c44"/>
+            </linearGradient>
+            <clipPath id={id('disc')}><circle cx="90" cy="90" r="68"/></clipPath>
+          </defs>
+          <g fill="none" stroke="#be8642">
+            <circle cx="90" cy="90" r="79" stroke-width=".65"/>
+            <circle cx="90" cy="90" r="87" stroke-width=".85" stroke-dasharray="1 5"/>
+          </g>
+          <circle cx="90" cy="90" r="68" fill={ink('cinnabar')}/>
+          <g clip-path={ink('disc')} fill="#ffedbd">
+            {seq(18).map(i => <path d={`M18 ${62 + i * 5.4}h144l-144 ${.26 + i * i * .011}z`}/>)}
+          </g>
+          <path fill="#fff6dd" d="M-18 99Q9 96 16 92L75 90L55 95L106 97L-23 101ZM96 122L203 117L232 120Z"/>
+          <g fill="#273c30">
+            <path d="M-58 56q10 -5 20 2q7 -10 19 -11q-11 5 -18 15q-10 -7 -21 -6Z"/>
+            <path d="M-31 77q6 -5 14 -2q3 -5 12 -5q-9 2 -12 8q-6 -4 -14 -1Z"/>
+            <path d="M-6 45q6 -1 10 3q4 -6 12 -7q-6 2 -12 10q-5 -5 -10 -6Z"/>
+          </g>
+        </svg>
+      </div>
+      <svg class="vp-block vp-ranges" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id={id('flank')} width="114" height="72" patternUnits="userSpaceOnUse">
+            <path d={rakes} fill="#f7e8bd"/>
+          </pattern>
+          <pattern id={id('scree')} width="89" height="56" patternUnits="userSpaceOnUse">
+            <path d={rakes} transform="translate(89 0) scale(-.781 .778)" fill="#1e4637"/>
+          </pattern>
+          <linearGradient id={id('haze')} x2="0" y2="1">
+            <stop stop-color="#ffe1a8" stop-opacity="0"/>
+            <stop offset=".31" stop-color="#ffdfa6" stop-opacity=".48"/>
+            <stop offset=".49" stop-color="#eac691"/>
+            <stop offset="1" stop-color="#879f88"/>
+          </linearGradient>
+          <path id={id('crest')} d="M0 240L72 206L86 197L111 192Q143 159 176 151L198 130L214 127L221 120L244 114L262 89L274 87L290 72L298 74L315 59L325 56L347 32L354 31L365 15L372 15L388 0L397 12L406 13L421 31L443 41L451 56L472 64L485 81L501 90L513 105L530 111L543 127L565 133L571 142L593 139L603 129L614 127L641 153L675 165L694 184L713 187L743 215L790 234V281H0Z"/>
+          <g id={id('ridge')}>
+            <use href={ref('crest')} fill="currentColor"/>
+            <use href={ref('crest')} fill={ink('flank')} opacity=".52"/>
+            <path fill="#173e33" opacity=".38" d="M388 0L373 34L385 43L354 73L346 109L309 146L331 144L291 205L264 226L163 259L200 225L176 230L246 174L269 129L295 114L286 108L314 86L344 46L365 15L372 15ZM256 117L236 137L223 168L208 171L177 211L120 236L160 190L122 202L176 151L198 130L214 127L221 120L244 114L262 89L274 87ZM607 130L576 175L550 188L553 178L516 192L523 179L493 142L513 149L508 122L540 143L565 133L571 142L593 139Z"/>
+            <path fill="#ffedbf" opacity=".58" d="M388 0L397 12L406 13L421 31L443 41L451 56L472 64L485 81L462 69L481 94L434 63L422 45L416 50L398 23L404 48L435 95L404 63L423 107L394 64L392 39L381 28ZM365 15L343 58L328 67L310 85L318 63L290 83L315 59L325 56L347 32L354 31ZM260 98L246 122L206 144L214 127L221 120L244 114ZM472 74L510 105L543 127L561 157L529 131L532 150L496 111L511 117Z"/>
+            <path fill="none" stroke="#ffefc4" stroke-width="1.6" opacity=".6" d="M392 30L385 59L363 79L355 116L320 156M376 84L366 123L323 181L300 221M414 70L456 113L496 137L523 177M436 77L467 107L491 120M320 76L309 104L254 147L238 179L187 217M346 85L297 132L274 164M210 140L194 164L143 202M619 140L660 173L679 178"/>
+            <path fill="none" stroke="#1d4338" opacity=".47" stroke-width="2" d="M389 65L379 113L333 202M394 78L387 134L422 203M413 87L421 118L451 158M335 77L314 109L280 140M372 41L343 71L323 114L269 151L248 185L193 222M472 103L508 127L548 171M600 154L579 192L532 221"/>
+          </g>
+          <g id={id('fir')}>
+            <path fill="currentColor" d="M-2 0L-1  -26L-8 -19L-7 -23L-23 -14L-18 -22L-27 -19L-13 -30L-6 -42L-17 -35L-15 -40L-24 -34L-13 -48L-18 -46L-5 -58L-16 -53L-9 -62L-14 -60L-5 -72L-10 -69L-4 -81L-7 -80L-2 -91L0 -106L3 -91L8 -83L4 -84L10 -75L5 -77L12 -64L7 -66L17 -55L7 -59L19 -43L13 -46L23 -36L11 -41L5 -47L14 -34L25 -27L17 -29L29 -17L15 -22L17 -18L5 -26L2 -30L3 0Z"/>
+            <path d="M0 -90L1 -8L-1 -45ZM1 -80L9 -70L1 -75ZM3 -55L18 -40L6 -48ZM-2 -38L-16 -25L-4 -40Z" fill="#f3d793" opacity=".56"/>
+          </g>
+          <g id={id('headland')}>
+            <path fill="currentColor" d={shore}/>
+            <path fill={ink('scree')} d={shore} opacity=".83"/>
+            <path fill="currentColor" d={treeline}/>
+            <path fill="#f2cf93" opacity=".64" d="M50 42L104 51L137 63L211 74L128 65ZM363 96L442 113L570 139L444 118ZM155 112L258 151L387 169L245 153ZM411 172L553 176H493ZM551 183L702 181L792 184Z"/>
+            <path d="M0 188H753M653 192H799M440 195H616M579 199H723" stroke="currentColor" stroke-width="1.8"/>
+            {seq(30).map(i => {
+              const x = Math.round(23 * i + 16 * wave(i));
+              const s = (.18 + wave(i * 3) * .49) * (1 - x / 870);
+              return <use href={ref('fir')} transform={`translate(${x} ${bank(x) + 6}) scale(${s})`}/>;
+            })}
+          </g>
+        </defs>
+        <g data-vp-far transform={f.far}>
+          <use href={ref('ridge')} transform="translate(-366 243) scale(1.18 .94)" color="#a5ae90"/>
+          <use href={ref('ridge')} transform="translate(78 265) scale(1.28 .82)" color="#b0b496"/>
+          <use href={ref('ridge')} transform="translate(1115 208) scale(1.28 1.08)" color="#b1b295"/>
+          <use href={ref('ridge')} transform="translate(623 166) scale(1.25 1.1)" color="#91a68d"/>
+          <g fill="#fff4d8" color="#ffe6b2" opacity=".75">
+            <use href={ref('cloud')} transform="translate(514 301) scale(1.38 .64)"/>
+            <use href={ref('cloud')} transform="translate(1412 258) scale(-1.35 .48)"/>
+          </g>
+        </g>
+        <g data-vp-near transform={f.near}>
+          <use href={ref('ridge')} transform="translate(-380 260) scale(1.39 1.03)" color="#72917b"/>
+          <use href={ref('ridge')} transform="translate(485 314) scale(1.05 .84)" color="#829b80"/>
+          <use href={ref('ridge')} transform="translate(1680 228) scale(-1.39 1.14)" color="#668a78"/>
+          <use href={ref('ridge')} transform="translate(1252 286) scale(1.17 .9)" color="#92a083"/>
+          <use href={ref('ridge')} transform="translate(1415 219) scale(1.27 1.01)" color="#61846c"/>
+          <path fill={ink('haze')} d="M-10 283H2100V564H-10Z"/>
+          <path fill="#96a78d" d="M-10 564H2100V800H-10Z"/>
+          <g fill="#fff3bf">
+            <path d={glints}/>
+            <path d={glints} transform="translate(944 6)"/>
+          </g>
+          <use href={ref('headland')} transform="translate(-192 305) scale(.96 .91)" color="#446f60"/>
+          <g color="#476c59">
+            <use href={ref('headland')} transform="translate(1477 292) scale(-1.06 .96)"/>
+            <use href={ref('headland')} transform="translate(1476 292) scale(.65 .96)"/>
+          </g>
+          <use href={ref('headland')} transform="translate(2095 290) scale(-.88 .93)" color="#476b59"/>
+          <use href={ref('headland')} transform="translate(-273 325) scale(1 1.12)" color="#244b3e"/>
+          <g color="#274e40">
+            <use href={ref('headland')} transform="translate(1592 306) scale(-1.1 1.22)"/>
+            <use href={ref('headland')} transform="translate(1591 306) scale(.45 1.22)"/>
+          </g>
+          <g color="#183c31">
+            <use href={ref('fir')} transform="translate(22 403) scale(.94 1.33)"/>
+            <use href={ref('fir')} transform="translate(86 426) scale(1.11 1.59)"/>
+            <use href={ref('fir')} transform="translate(185 462) scale(.91 1.08)"/>
+            <use href={ref('fir')} transform="translate(1010 483) scale(.75 1.11)"/>
+            <use href={ref('fir')} transform="translate(1065 470) scale(1.34 1.71)"/>
+            <use href={ref('fir')} transform="translate(1140 424) scale(1.39 1.86)"/>
+            <use href={ref('fir')} transform="translate(1184 411) scale(.86 1.21)"/>
+            <use href={ref('fir')} transform="translate(1318 389) scale(1.11 1.38)"/>
+            <use href={ref('fir')} transform="translate(1474 363) scale(1.3 1.44)"/>
+          </g>
+        </g>
+      </svg>
+      <div class="vp-wash" aria-hidden="true"></div>
+      <svg class="vp-block vp-section" viewBox="0 0 1200 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <path id={id('cut')} data-vp-cut d={f.cut}/>
+          <clipPath id={id('face')}><use href={ref('cut')}/></clipPath>
+          <pattern id={id('chisel')} width="228" height="138" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+            <path fill="#819167" d="M-10 27Q23 24 97 13L41 26L9 27L117 16L15 32ZM104 0L51 59L91 9ZM147 9L102 31L148 6L191 2ZM140 43L170 21L220 15L171 24ZM36 81L66 40L46 74L119 42L62 71ZM66 87L111 66L156 65L207 47L166 67L107 70ZM4 114L88 96L45 110L102 103L23 120L34 112ZM98 109L162 91L190 89L126 108ZM107 125L229 109L212 116L231 114L218 118ZM18 137L116 115L36 136Z"/>
+            <path fill="none" stroke="#9ea879" stroke-width="1.1" d="M5 16L78 8M134 22L159 12L226 4M1 42L43 35M94 47L150 36L196 11M69 88L104 78L161 73M115 88L178 75L221 46M186 95L224 88M36 104L83 90L203 75M52 122L119 116M146 133L201 122"/>
+          </pattern>
+        </defs>
+        <g data-vp-camera transform={f.camera}>
+          <use href={ref('cut')} fill="#172f26"/>
+          <g clip-path={ink('face')}>
+            <use href={ref('cut')} fill="#2c5141" transform="translate(-33 52)"/>
+            <use href={ref('cut')} fill={ink('flank')} opacity=".37"/>
+            <use href={ref('cut')} fill="#1c3d31" transform="translate(56 105)"/>
+            <use href={ref('cut')} fill={ink('chisel')} opacity=".72" transform="translate(56 105)"/>
+            <use href={ref('cut')} fill="#132c25" transform="translate(-45 195)"/>
+            <use href={ref('cut')} fill={ink('flank')} opacity=".16" transform="translate(10 221)"/>
+            <use href={ref('cut')} fill={ink('chisel')} opacity=".35"/>
+            <g fill="none" stroke="#91a87b" opacity=".86">
+              {strata.map((s, i) => <use href={ref('cut')} transform={s.transform} stroke={i < 3 || i % 8 === 2 ? '#d6a968' : '#87a578'} stroke-width={s.width} stroke-dasharray={s.dash}/>)}
+            </g>
+            <g fill="none">
+              <use href={ref('cut')} stroke="#172f26" stroke-width="36"/>
+              <use href={ref('cut')} stroke="#c6924f" stroke-width="1.55" transform="translate(0 17)"/>
+              <use href={ref('cut')} stroke="#d8ba7b" stroke-width="1" stroke-dasharray="108 15 18 5" transform="translate(0 12)"/>
+            </g>
+          </g>
+          <g fill="none">
+            <use href={ref('cut')} stroke="#423320" stroke-width="9"/>
+            <use href={ref('cut')} stroke="#fbe5b2" stroke-width="6.5"/>
+            <use href={ref('cut')} stroke="#9f5026" stroke-width="2.4"/>
+          </g>
+        </g>
+      </svg>
+      <div class="vp-fibre" aria-hidden="true"></div>
+      <div class="vp-measure" data-vp-measure>
+        <div class="vp-ruler" data-vp-ruler style={`--vp-inset:${50 - f.r / 12}%;top:${f.y / 7.2}%;--vp-drop:${f.drop * 100}%`}>
+          <div class="vp-chord" aria-hidden="true"></div>
+          <div class="vp-ticks" aria-hidden="true"></div>
+          <div class="vp-normal" aria-hidden="true"></div>
+          <div class="vp-mid" aria-hidden="true"></div>
+          {[en ? 'Left slope' : '左坡', en ? 'Right slope' : '右坡'].map((name, i) => (
+            <div class="vp-handle" data-vp-handle role="slider" tabindex="-1" aria-label={name}
+              aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow={f.level}
+              style={i === 0 ? 'left:0' : 'left:100%'}></div>
+          ))}
+        </div>
+        <div class="vp-hint">{en ? 'Drag either point' : '拖动任一点'}</div>
+      </div>
+      <div class="vp-foot" data-vp-foot aria-hidden="true" style={`left:${f.footX / 12}%;top:${f.footY / 7.2}%`}></div>
+    </div>
+    <figcaption class="vp-caption">
+      <div class="vp-index" role="group" aria-label={en ? 'Views' : '切换画面'}>
+        {folios.map((folio, i) => (
+          <button type="button" data-vp-select disabled aria-pressed={i === 0 ? 'true' : 'false'} aria-label={labels[i]}>{folio}</button>
+        ))}
+      </div>
+      {folios.map((_, i) => (
+        <div data-vp-page hidden={i !== 0}>
+          <p class:list={['vp-title', { 'vp-long': en && labels[i].length > 13 }]}>{labels[i]}</p>
+          <p class="vp-note">{notes[i]}</p>
+        </div>
+      ))}
+    </figcaption>
+  </figure>
+</div>

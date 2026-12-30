@@ -1,0 +1,247 @@
+/* The story owns the trip length, sticky positioning and stage height. */
+.class-trip.gold-trip[data-motion="turn"] {
+  --lead-paper: var(--paper, #f8f5ea);
+  --lead-ink: var(--pine, #172f26);
+  --lead-red: var(--accent, #a33825);
+  --lead-song: var(--song, "Songti SC", "Noto Serif CJK SC", serif);
+  color: var(--lead-ink);
+  background-color: var(--lead-paper);
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  gap: 1.4vh;
+  gap: 1.4svh;
+  padding-block: 2vh;
+  padding-block: 2svh;
+  font-family: var(--lead-song);
+}
+
+/* A running head between the double rules of the printed plate. */
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > figcaption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7em;
+  width: min(94%, 26em);
+  margin: 0;
+  font-size: clamp(1.375rem, 4vw, 2.5rem);
+  font-size: clamp(1.375rem, min(6vw, 5svh), 2.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.09em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > figcaption::before,
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > figcaption::after {
+  content: "";
+  flex: 1 1 1.5em;
+  border-block: 1px solid var(--lead-red);
+  height: 3px;
+}
+
+/* The hairline follows the same 240 by 110 radii as the two type blocks. */
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg {
+  --lead-heat: calc(4 * var(--lead-turn, 0) * (1 - var(--lead-turn, 0)));
+  --lead-rule: color-mix(in srgb, var(--lead-ink) 32%, transparent);
+  display: block;
+  width: min(100%, 126vh, 90rem);
+  width: min(100%, 126svh, 90rem);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  min-height: 0;
+  margin: 0;
+  background-image: radial-gradient(ellipse 40% 36.6667%,
+    transparent 99.25%, var(--lead-rule) 99.85%, var(--lead-rule) 100.1%, transparent 100.7%);
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg > g > rect {
+  fill: var(--lead-paper);
+  stroke: var(--lead-ink);
+  stroke-width: 1.5;
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg > g > rect + rect {
+  fill: none;
+  stroke-width: 0.8;
+  stroke-opacity: 0.7;
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg > g > text {
+  fill: var(--lead-ink);
+  font-family: var(--lead-song);
+  font-size: 46px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg > g:is(:first-of-type, :last-of-type) > rect:first-of-type {
+  stroke: var(--lead-red);
+  fill: var(--lead-ink);
+  fill: color-mix(in srgb, var(--lead-ink), var(--lead-red) calc(12% + 50% * var(--lead-heat)));
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg > g:is(:first-of-type, :last-of-type) > rect + rect {
+  stroke: var(--lead-paper);
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg > g:is(:first-of-type, :last-of-type) > text {
+  fill: var(--lead-paper);
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg[role="button"] {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg[role="button"]:focus-visible {
+  outline: 2px solid var(--lead-ink);
+  outline-offset: -3px;
+}
+
+/* Both readings have full ink before hydration. Neither leaves the layout. */
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > div {
+  display: grid;
+  gap: 0.34em;
+  margin: 0;
+  max-width: min(92%, 36em);
+  font-family: var(--roman, Georgia), var(--lead-song);
+  font-size: clamp(1.125rem, 2.8vw, 2rem);
+  font-size: clamp(1.125rem, min(3vw, 3.6svh), 2rem);
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > div > p {
+  --lead-weight: var(--lead-turn, 1);
+  position: relative;
+  padding-inline-start: 1.15em;
+  margin: 0;
+  opacity: calc(0.8 + 0.2 * var(--lead-weight));
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > div > p:first-of-type {
+  --lead-weight: calc(1 - var(--lead-turn, 0));
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > div > p::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.16em;
+  top: 0.74em;
+  width: 0.4em;
+  height: 0.4em;
+  transform: translateY(-50%) rotate(45deg);
+  border: 1px solid var(--lead-red);
+  background-color: color-mix(in srgb, var(--lead-paper), var(--lead-red) calc(100% * var(--lead-weight)));
+}
+
+.class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg[role="button"] + div::after {
+  content: attr(data-lead-hint);
+  margin-block-start: 0.4em;
+  font: 0.875rem/1.4 var(--lead-song);
+  letter-spacing: 0.14em;
+  text-align: center;
+}
+
+html:lang(en) .class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg[role="button"] + div::after {
+  font-family: var(--roman, Georgia), serif;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+
+@media (orientation: portrait) {
+  .class-trip.gold-trip[data-motion="turn"] > .gold-stage {
+    gap: clamp(1rem, 4svh, 3rem);
+  }
+}
+
+@media (max-height: 31rem) {
+  .class-trip.gold-trip[data-motion="turn"] > .gold-stage {
+    gap: 0.25rem;
+    padding-block: 0.25rem;
+  }
+
+  .class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg {
+    width: min(100%, 108svh);
+  }
+}
+
+/* In a sticky phone viewport, keep the plate above the settings button.
+   The host still owns the height, and recording uses the full frame. */
+@media (max-width: 40rem), (max-width: 60rem) and (max-height: 31rem) {
+  html:not(.recording) .class-trip.gold-trip[data-motion="turn"] > .gold-stage {
+    --lead-clearance: 68px;
+    padding-bottom: var(--lead-clearance);
+    gap: clamp(0.5rem, 2.5svh, 1.5rem);
+  }
+
+  html:not(.recording) .class-trip.gold-trip[data-motion="turn"] > .gold-stage > :is(figcaption, div) {
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+  }
+
+  html:not(.recording) .class-trip.gold-trip[data-motion="turn"] > .gold-stage > figcaption {
+    gap: 0.4em;
+    font-size: clamp(1.125rem, min(6vw, 5svh), 1.375rem);
+    line-height: 1.22;
+    letter-spacing: 0.035em;
+  }
+
+  html:not(.recording) .class-trip.gold-trip[data-motion="turn"] > .gold-stage > div {
+    font-size: clamp(1rem, min(5.3vw, 4.8svh), 1.125rem);
+    line-height: 1.36;
+  }
+}
+
+/* In landscape use the right edge instead, preserving scarce vertical space. */
+@media (orientation: landscape) and (max-width: 60rem) and (max-height: 31rem) {
+  html:not(.recording) .class-trip.gold-trip[data-motion="turn"] > .gold-stage {
+    padding: 0.25rem var(--lead-clearance) 0.25rem 0.5rem;
+    gap: 0.25rem;
+  }
+
+  html:not(.recording) .class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg {
+    width: auto;
+    max-width: 100%;
+    height: 54svh;
+  }
+
+  html:not(.recording) .class-trip.gold-trip[data-motion="turn"] > .gold-stage > div {
+    gap: 0.2em;
+  }
+}
+
+@media (forced-colors: active) {
+  .class-trip.gold-trip[data-motion="turn"] > .gold-stage {
+    --lead-ink: CanvasText;
+    --lead-paper: Canvas;
+    --lead-red: Highlight;
+  }
+
+  .class-trip.gold-trip[data-motion="turn"] > .gold-stage > svg {
+    forced-color-adjust: none;
+    background: none;
+  }
+
+  .class-trip.gold-trip[data-motion="turn"] > .gold-stage > div > p {
+    opacity: 1;
+  }
+
+  .class-trip.gold-trip[data-motion="turn"] > .gold-stage > div > p[aria-current="true"]::before {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background-color: CanvasText;
+  }
+}

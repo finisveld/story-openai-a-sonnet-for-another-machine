@@ -1,0 +1,207 @@
+/* The register keeps its own dimensions, paper, controls and modal behavior. */
+#register[data-edition="long"] .fold-index {
+  --fold-ink: var(--pine, #172f26);
+  --fold-paper: var(--paper, #f8f5ea);
+  --fold-red: var(--accent, #9c3423);
+  --fold-type: var(--roman, Georgia), var(--song, "Songti SC"), serif;
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  color: var(--fold-ink);
+  font-family: var(--fold-type);
+  text-align: start;
+}
+
+#register[data-edition="long"] .fold-index:lang(zh) {
+  --fold-type: var(--song, "Songti SC"), var(--roman, Georgia), serif;
+}
+
+/* A line of printed folio numbers, not a row of boxed controls. */
+#register[data-edition="long"] .fold-index > .fold-index__jumps {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  flex: none;
+  border-bottom: 1px solid var(--fold-ink);
+  border-bottom-color: color-mix(in srgb, var(--fold-ink) 36%, transparent);
+}
+
+#register[data-edition="long"] .fold-index .fold-index__jumps > button {
+  appearance: none;
+  position: relative;
+  inset: auto;
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  min-height: clamp(38px, 6svh, 46px);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--fold-ink);
+  font: 500 clamp(.72rem, 3.6vw, 1rem)/1 var(--roman, Georgia, serif);
+  text-align: center;
+  letter-spacing: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The small seal belongs to the reader's location. The rule follows browsing. */
+#register[data-edition="long"] .fold-index .fold-index__jumps > button[data-current]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--fold-red);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+#register[data-edition="long"] .fold-index .fold-index__jumps > button[data-active]::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 50%;
+  width: min(80%, 2em);
+  border-bottom: 2px solid var(--fold-red);
+  transform: translateX(-50%);
+}
+
+#register[data-edition="long"] .fold-index .fold-index__jumps > button:is(:hover, [data-active]) {
+  color: color-mix(in srgb, var(--fold-red) 65%, var(--fold-ink));
+  font-weight: 700;
+}
+
+/* Each heading starts a full row, even after an odd number of links. */
+dialog#register[data-edition="long"] .fold-index > nav {
+  position: relative;
+  display: grid;
+  columns: auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 0 clamp(1.25rem, 3vw, 2.25rem);
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  max-height: 38vh;
+  max-height: 38svh;
+  margin: 0;
+  padding: 0 .35rem .5rem 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fold-ink) var(--fold-paper);
+}
+
+@media (min-width: 40rem) {
+  dialog#register[data-edition="long"] .fold-index > nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Optional list wrappers stay in the DOM; their contents join the same grid. */
+#register[data-edition="long"] .fold-index > nav :is(ol, ul, li, div):has(a[href^="#"]) {
+  display: contents;
+}
+
+#register[data-edition="long"] .fold-index > nav .fold-index__chapter {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  min-width: 0;
+  margin: 0;
+  padding: .8em 0 .32em;
+  color: var(--fold-ink);
+  font: 600 clamp(1rem, 2.25vw, 1.2rem)/1.35 var(--fold-type);
+  letter-spacing: .055em;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-transform: none;
+}
+
+#register[data-edition="long"] .fold-index .fold-index__chapter > span:first-child {
+  flex: none;
+  color: var(--fold-red);
+  color: color-mix(in srgb, var(--fold-red) 65%, var(--fold-ink));
+  font: 500 .82em/1 var(--roman, Georgia, serif);
+  letter-spacing: .025em;
+}
+
+#register[data-edition="long"] .fold-index .fold-index__chapter::after {
+  content: "";
+  flex: 1 0 1.5em;
+  height: 3px;
+  background:
+    linear-gradient(to right, currentColor, transparent) left top / 100% 1px no-repeat,
+    linear-gradient(to right, currentColor, transparent) left bottom / 38% 1px no-repeat;
+  opacity: .55;
+}
+
+dialog#register[data-edition="long"] .fold-index > nav a[href^="#"] {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: .8em;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: .42em .12em;
+  color: var(--fold-ink);
+  font: 400 clamp(.9rem, 1.65vw, 1rem)/1.45 var(--fold-type);
+  text-align: start;
+  text-decoration: none;
+  white-space: normal;
+}
+
+dialog#register[data-edition="long"] .fold-index > nav a[href^="#"] > small:first-child {
+  min-width: 2.25em;
+  color: inherit;
+  opacity: 1;
+  font: 400 .82em/1.3 var(--roman, Georgia, serif);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+dialog#register[data-edition="long"] .fold-index > nav a[href^="#"] > span:last-child {
+  display: block;
+  min-width: 0;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+}
+
+dialog#register[data-edition="long"] .fold-index > nav a[href^="#"]:is(:hover, [aria-current="location"]) > span {
+  text-decoration: underline;
+  text-decoration-color: var(--fold-red);
+  text-underline-offset: .24em;
+}
+
+#register[data-edition="long"] .fold-index :is(button, a, .fold-index__chapter):focus-visible {
+  outline: 2px solid var(--fold-ink);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  #register[data-edition="long"] .fold-index .fold-index__jumps > button[data-current]::before {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

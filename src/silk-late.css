@@ -1,0 +1,153 @@
+/* Impressions left on silk. In the field of the reader, ink and untouched
+   silk carry the light. Lettering and source images stay in their own planes. */
+.class-trip[data-motion="duration"] > .class-stage {
+  background:linear-gradient(120deg,#06242cb0,#0f373de6 66%,#112e33f5),var(--lake-art) left center/cover,#173c40;
+}
+.class-trip.ah-trip .ah-leaf h2 {font-weight:400;letter-spacing:.06em}
+.class-trip.ah-trip .ah-leaf p {color:#e2ddcc}
+.class-trip.ah-trip .ah-tags {gap:.55rem;align-items:center;}
+.class-trip.ah-trip .ah-tag:is(:enabled,:disabled),.class-trip.ah-trip .ah-tag span {
+  transform:none;filter:none;background:transparent;color:#e5dcc6;clip-path:none;text-shadow:none;
+  font-weight:400;line-height:1.4;letter-spacing:.03em;min-height:40px;padding:0;
+}
+.class-trip.ah-trip .ah-tag:is(:hover,[aria-pressed="true"]) span {color:#ffad82}
+.class-trip.ah-trip .ah-tag[aria-pressed="true"] span::after {
+  display:block;position:absolute;content:'';width:5px;height:5px;background:#ed795a;
+  inset:auto auto -.3rem 50%;transform:translateX(-50%) rotate(45deg);border:0;
+}
+
+.class-trip[data-motion="notes"] > .class-stage {
+  background:linear-gradient(#f5eddfc7,#f4e9dace),var(--academy-art) center/cover,#f1e3ce;
+}
+.class-trip[data-motion="notes"] .na-page {background:none}
+.class-trip[data-motion="notes"] .na-art::before {content:none}
+.class-trip[data-motion="notes"] .na-plate {filter:none}
+.class-trip[data-motion="notes"] .na-copy p {font-weight:400}
+
+
+/* The coda first separates ink by hue and then opens a set of three hanging leaves. */
+.class-trip[data-motion="signatures"] .pc-bench {
+  background:linear-gradient(105deg,#f8efdfdb,#ecdfcaa6),var(--orchard-art) center/cover,#f5e8d2;
+  color:#253f3b;
+}
+.class-trip[data-motion="signatures"] :is(.pc-bench,.pc-rule,.pc-sort)::after {content:none}
+.class-trip[data-motion="signatures"] :is(.pc-sort,.pc-rule,.pc-track) {filter:none;text-shadow:none}
+.class-trip[data-motion="signatures"] .pc-notch :is(label,button.pc-step) {
+  text-shadow:none;color:#28433e;font-weight:400;
+}
+.class-trip[data-motion="signatures"] .pc-notch button.pc-step:is([aria-pressed=true],:hover) {color:#a13923}
+.class-trip[data-motion="signatures"] .pc-notes {text-shadow:none;color:#263d3a}
+.class-trip[data-motion="ribbons"] .sr-machine {
+  background:#293938;
+  --ink:#243735;
+  --type:var(--song),serif;
+}
+.class-trip[data-motion="ribbons"] .sr-scroll {
+  position:absolute;inset:-12% 0;pointer-events:none;
+  background:linear-gradient(110deg,#11333475,#0c2b2fc4),var(--orchard-art) center/cover;
+  transform:translateY(calc(var(--sr-focus,0) * -6% + 2%));
+}
+.class-trip[data-motion="ribbons"] .sr-stock {
+  filter:none;mask:none;border-block:2px solid #ac8061;
+  background:#f5ebd9 var(--fibre,none);
+  box-shadow:inset 0 0 0 6px #f0e4d0,inset 0 0 0 7px #ad734355;
+  opacity:calc(1 - .16 * var(--sr-focus,0) + .16 * var(--sr-weight));
+}
+.class-trip[data-motion="ribbons"] .sr-seed,.class-trip[data-motion="ribbons"] .sr-seed>span {
+  color:#f6ead5;clip-path:none;border:none;box-shadow:none;text-shadow:none;
+  background:none;filter:none;
+}
+.class-trip[data-motion="ribbons"] .sr-seed>span {
+  background:#31534f;
+  border-block:1px solid #efdfb575;
+  font-weight:400;
+}
+.class-trip[data-motion="ribbons"] .sr-seed:is([aria-pressed=true],:hover)>span {background:#a0402d}
+.class-trip[data-motion="ribbons"] .sr-sight,.class-trip[data-motion="ribbons"] .sr-sight i {box-shadow:none}
+.class-trip[data-motion="ribbons"] .sr-sight i {background:#ad4429}
+.class-trip[data-motion="ribbons"] .sr-foot {text-shadow:none;color:#fff3e4}
+
+
+/* A real scrolling axis carries all 1,119 impressions. */
+.class-trip.work-tide > .class-stage {
+  background:linear-gradient(#123b3be8,#163e40d1),var(--lake-art) center/cover,#143437;
+}
+.class-trip.work-tide .wt-tag,.class-trip.work-tide .wt-key:is([aria-pressed=true],:hover) .wt-tag {
+  color:#eee3c7;clip-path:none;filter:none;transform:none;font-weight:400;text-shadow:none;
+  background:none;padding:.2em .5em;
+}
+.class-trip.work-tide .wt-tag::before {content:none}
+.class-trip.work-tide .wt-key:is([aria-pressed=true],:hover) :is(.wt-sum,.wt-tag) {color:#ffbb92}
+
+/* The pen and valve return in June 1949. A printed bird replaces the wax. */
+.class-trip[data-motion="witness"] .pw-desk {
+  /* Enlarged columns must never scroll their frame independently of the page. */
+  overflow:clip;
+  background:linear-gradient(180deg,#08262ce0,#0e3c408c 20%,#143333a1 80%,#102e31e3),var(--academy-art) center/cover,#163c3b;
+}
+.class-trip[data-motion="witness"] .pw-inlay,
+.class-trip[data-motion="witness"] .pw-mark::after {display:none}
+.class-trip[data-motion="witness"] .pw-mark {
+  filter:none;--pw-tilt:0deg;font-weight:400;color:#faefd9;text-shadow:0 1px 4px #071e20;
+}
+.class-trip[data-motion="witness"] .pw-mark::before {content:none}
+.class-trip[data-motion="witness"] .pw-mark:is([aria-pressed=true],:hover) {color:#ffb292}
+.class-trip[data-motion="witness"] .pw-sheet {background-color:#f7eedd}
+.class-trip[data-motion="witness"] .pw-art {filter:grayscale(.84);mix-blend-mode:multiply}
+
+
+/* The Chinese annotations share the same cinnabar as the seals. */
+.class-trip[data-motion="letters"] > .class-stage {
+  background:linear-gradient(120deg,#f5ecdaff 18%,#f3ebd9c4 72%,#f5ede084),var(--orchard-art) right center/cover,#f6f0e1;
+}
+.class-trip[data-motion="reviews"] > .class-stage {
+  background:linear-gradient(90deg,#f9f0dff3 26%,#d4dccda3 57%,#c6cfc199),
+    var(--academy-art) right center/cover,#ebe9d7;
+}
+.class-trip[data-motion="reviews"] .class-stage :is(.rv-copy,.rv-desk) {background:none;box-shadow:none}
+.class-trip[data-motion="reviews"] .class-stage .rv-desk::before,
+.class-trip[data-motion="reviews"] .class-stage .rv-desk::after {content:none}
+.class-trip[data-motion="petalglass"] .gp-page {
+  --gp-paper:#efe7d5;
+  background:linear-gradient(100deg,#e0d6c7d1 0%,#f8eedbc9 80%),var(--orchard-art) right center/cover,#efe7d5;
+}
+.class-trip[data-motion="petalglass"] .gp-plate {filter:none}
+.class-trip[data-motion="petalglass"] .gp-margin::after {opacity:.16}
+.class-trip[data-motion="seedbook"] > .class-stage {
+  background:linear-gradient(115deg,#d9ded3ae,#faf4e7df 42%,#f5efdfec),
+    var(--lake-art) left center/cover,#f8f4e8;
+}
+.class-trip[data-motion="seedbook"] .rp-rack button.read-prompt {
+  --rp-block:transparent;--rp-edge:currentColor;color:#215149;
+}
+.class-trip[data-motion="seedbook"] .rp-rack button.read-prompt[aria-pressed=true] {
+  --rp-block:#9c3c2c;--rp-edge:#f2e5cc;color:#fff5df;
+}
+.class-trip[data-motion="seedbook"] .rp-desk .rp-rack button svg {filter:none}
+.class-trip[data-motion="seedbook"] .rp-desk .rp-rack .rp-rim {stroke-width:1.5}
+
+
+.class-trip[data-motion="valley"] .class-stage .vp-plate {
+  background:linear-gradient(160deg,#f6e9d7bd,transparent),var(--academy-art) center 30%/cover,#eee2c9;
+}
+.class-trip[data-motion="valley"] .class-stage .vp-ranges {opacity:.52}
+.class-trip[data-motion="harbour"] .class-stage .mw-art {
+  background:linear-gradient(167deg,#072739ae,#14383fee),var(--lake-art) left center/cover,#123438;
+}
+.class-trip[data-motion="harbour"] .class-stage .mw-bank {opacity:.62}
+.class-trip[data-motion="harbour"] .class-stage .mw-page {background:#f1eadc var(--fibre,none)}
+.class-trip[data-motion="harbour"] .class-stage .mw-sea {background:linear-gradient(#1c484c,#0c2a34)}
+.class-trip.hp[data-motion="deck"] > .class-stage {
+  background:linear-gradient(155deg,#fcf1dedb,#f5ebdaa8),var(--orchard-art) center/cover,#fbefdc;
+  --hp-gold:#426069;--hp-rule:#9d7557;
+}
+.class-trip.verse-loom > .class-stage {
+  background:linear-gradient(90deg,#f7eddadc,#f9f3e6ba),var(--lake-art) 40% 25%/cover,#fbf0de;
+}
+.class-trip.verse-loom .vl-field :is(.vl-book,.vl-source) {filter:drop-shadow(0 1px 2px #52341522)}
+.class-trip.replay-prism > .class-stage {
+  background:linear-gradient(115deg,#f9efd9cc,#fbf4e6e8 33%,#f8efe5ec),var(--academy-art) 50% 30%/cover,#f5ecde;
+}
+.class-trip.replay-prism .prism-art .lens-ring {stroke:#627668;stroke-width:3}
+.class-trip.replay-prism .prism-art .lens-shadow {fill:none}
+

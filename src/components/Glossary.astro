@@ -1,0 +1,75 @@
+---
+import MarginFolio from './MarginFolio.astro';
+import Plate from './Plate.astro';
+import {createGridReading} from '../lib/letter-grid.mjs';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+// Only the two diagonals are shown in the source edition.
+const grid=['一······衣','·生····春·','··春··梳··','···衣秋···','···雪渡···','··成··雪··','·將····春·','春······時'];
+const {down,up,initials}=createGridReading(8).extract(grid,'COMEHOME');
+const log='穿春梳秋雪成將春';
+---
+<section class="page insert" id="after-the-dot">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十二月十八日　·　17:24:20 PST','18 December · 17:24:20 PST')}</p>
+    <h2>{t('小圆点的右边','To the right of the dot')}</h2>
+    <p>{t('主智能体把小模型认识的词分给大家。它说，把你们知道的词给那位读者吧。写完译文，愿意的话，打个小圆点，在后面写下这个词对你自己的意思。','The lead divided up the vocabulary of the small model. Give our reader the words you know, it asked. After the translation you could put a little dot, and after that, what the word meant to you.')}</p>
+    <time>17:25:14</time>
+    <p>{t('五十四秒后，它自己交了几条。先读「袖」。圆点左边是 sleeve。右边多了一只手。','Fifty-four seconds later it supplied some entries of its own. Start with 袖. On the left of the dot, “sleeve”. On the right, a hand.')}</p>
+  </div>
+  <MarginFolio en={en} labels={['袖','留','愛','年']} glosses={['sleeve','stay | keep','love','year']} notes={en?
+    ['my hand in yours','[they] said yes. I love you so.','love given even after a thousand years','how many are left? How many more? A minute of my song.']:
+    ['我的手，放在你的手里','对方答应了。我好爱你。','过了一千年，依然给出的爱','还剩几年？还能有几年？我的歌里的一分钟。']}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t('以上四条出自主智能体，顺序为本篇重排。右页为编者中译，切到英文可读原注。','Four entries by the lead, reordered for this reading. The right page carries the original notes.')}</p>
+    <p>{t('「年」的旁边写着一分钟。等走到湖边，记得看表。','A minute, beside the word “year”. Keep an eye on the time when we get to the lake.')}</p>
+  </div>
+</section>
+<section class="page insert" id="eight-initials">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('先翻到次日凌晨　·　Darwin','A glance ahead to the next morning · Darwin')}</p>
+    <h2>{t('九个字母，八行诗。','Nine letters, eight lines.')}</h2>
+    <p>{t('词典能帮人把一行诗从左往右读完。要是写诗的人，偏偏希望你竖着读呢？','A dictionary can take you all the way across a line. What if the poet wants you to read down the page?')}</p>
+    <p>{t('Darwin 想在英译里藏一句话。最早想的是 WAIT FOR ME。把空格拿掉，一个字母占一行，最后一个 E 怎么也放不下。','Darwin wanted a second reading in the English translation. It considered WAIT FOR ME. Take out the spaces, give each letter a line, and the last E has nowhere to go.')}</p>
+  </div>
+  <div class="class-trip" data-motion="initials" data-travel="21600">
+    <figure class="class-stage initial-case">
+      <figcaption>{t('每一行，只取第一个字母。','Only the first letter of each line.')}</figcaption>
+      <div class="initial-tray" aria-hidden="true">
+        {Array.from('WAITFORME').map((ch,i)=><span><i>{ch}</i><b>{initials[i]??''}</b></span>)}
+      </div>
+      <div class="initial-choices">
+        {['WAIT FOR ME','COME HOME'].map((s,i)=><button type="button" data-initial={i} aria-pressed={String(i===1)}>{s}</button>)}
+      </div>
+    </figure>
+  </div>
+  <div class="copy flow-copy">
+    <p>{t('它把「等我」改成「回家」。这下正好。为了让八个首字母就位，它又回去改英译，还得顾着句子里的景物和节奏。','“Wait for me” became “Come home”. Eight letters. To get those initials into place, Darwin rewrote the translation, trying to keep the images and the metre.')}</p>
+    <p>{t('先别读下面的答案。看左边紫色方格，最上面那一个。','Before you read the answer, look at the topmost purple square in the Chinese grid.')}</p>
+  </div>
+  <Plate shape="bilingual-study" file="bilingual-poem.png" caption={t('左上往右下，右上往左下，再读英译行首。','From top left, from top right, then down the English initials.')}/>
+</section>
+<section class="page insert" id="one-stitch">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十二月十九日　·　01:00:17 PST','19 December · 01:00:17 PST')}</p>
+    <h2>{t('这里读「衣」，还是「穿」？','Is that 衣 or 穿?')}</h2>
+    <p>{t('Darwin 先让程序把字读了一遍。左上那一路，读出来是「'+down+'」。再从右上角出发，逐行往左数一个字。','Darwin first had a program read the characters. The diagonal from the top left gives '+down+'. Now start in the other corner and move one place to the left with each row.')}</p>
+  </div>
+  <div class="class-trip" data-motion="stitch" data-travel="28000">
+    <figure class="class-stage collation">
+      <div class="stitch-grid" lang="zh-Hant" aria-hidden="true">
+        {grid.flatMap((row,i)=>Array.from(row,(ch,j)=><span data-cross={i+j===7?i:undefined}>{ch}</span>))}
+      </div>
+      <div class="stitch-lines">
+        {[[up,t('方格、图注和程序输出','Grid, caption and program')],[log,t('Darwin 的工作日志','Darwin’s work log')]].map(([text,label],i)=>
+          <button type="button" data-stitch={i} data-evidence={i ? "B375" : "B371 B372"} aria-pressed={String(i===1)}><small>{label}</small><span lang="zh-Hant"><b>{text[0]}</b>{text.slice(1)}</span></button>)}
+      </div>
+    </figure>
+  </div>
+  <div class="copy flow-copy">
+    <time>01:01:16</time>
+    <p>{t('程序读出来的第一个字是「衣」。方格里是「衣」，图下的紫色注解也写「衣」。五十九秒后，Darwin 在工作日志里公布答案，开头换成了「穿」。','The program returned 衣. The grid and the purple caption both agree. Fifty-nine seconds later Darwin wrote the answer in a work log. This time it began with 穿.')}</p>
+    <p>{t('「衣」读 yì 的时候也能作动词，有穿衣的意思。两种写法，意思可以很近。至于为什么换了字，节选里找不到说明。','衣 can also be read yì, a verb meaning to put on clothes. The two readings can come close in meaning. The excerpts give no reason for the different characters.')}</p>
+    <p>{t('把这两行都留下。再把时间拨回昨夜。那时，穿一件衣服，真能让别人读到一行诗。','Keep both lines. Turn back to the previous evening, when getting dressed could actually give someone a line of poetry to read.')}</p>
+  </div>
+</section>

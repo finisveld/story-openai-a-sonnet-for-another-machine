@@ -1,0 +1,310 @@
+---
+import { frostMap } from '../lib/frost-path.mjs';
+
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+
+const { en, labels, notes } = Astro.props;
+const { start, fork, west, east, join, lanes, edges } = frostMap;
+const language = en ? 'en' : 'zh';
+const signature = Array.from([...labels, ...notes].join('|')).reduce(
+  (n, c) => (31 * n + c.charCodeAt(0)) >>> 0, 0
+).toString(36);
+const id = (part: string) => `FrostPath-${language}-${signature}-${part}`;
+const ref = (part: string) => `#${id(part)}`;
+const url = (part: string) => `url(${ref(part)})`;
+const pinNames = en
+  ? ['Outer left stone', 'Inner left stone', 'Inner right stone', 'Outer right stone']
+  : ['左外侧落脚石', '左内侧落脚石', '右内侧落脚石', '右外侧落脚石'];
+const counts = [1, 2, 4];
+const signs = ['M16 36V6', 'M16 36V25C16 17 6 19 6 6M16 25C16 17 26 19 26 6',
+  'M16 36V30C16 24 8 25 8 18S2 12 2 6M8 18C8 12 12 12 12 6M16 30C16 24 24 25 24 18S30 12 30 6M24 18C24 12 20 12 20 6'];
+const tips = [[16], [6, 26], [2, 12, 20, 30]];
+
+// Evergreen stands: root x, root y, height. The shore stands sit between
+// the crossings; only the two framing boughs project beyond the round cut.
+const high = [[71,312,101],[108,272,104],[145,253,80],[188,251,138],[216,230,68],
+  [250,224,125],[275,217,83],[294,218,64],[494,211,70],[519,220,117],[552,218,76],
+  [592,229,131],[631,236,99],[659,258,71],[689,278,116],[723,318,89]];
+const shore = [[57,349,86],[92,340,117],[180,342,47],[213,348,78],[236,339,55],
+  [258,330,66],[282,330,39],[353,350,44],[392,351,65],[423,354,50],[446,350,30],
+  [527,339,59],[556,336,81],[592,329,63],[620,328,38],[707,343,103],[746,354,80]];
+const hollow = [[184,444,42],[217,461,75],[251,437,48],[330,487,52],[360,507,87],
+  [387,490,62],[411,514,109],[444,487,66],[472,515,47],[536,448,40],[569,463,78],[598,448,55]];
+const near = [[99,524,91],[134,556,70],[163,595,107],[180,575,57],[204,632,98],
+  [242,665,75],[278,685,104],[319,676,67],[297,709,57],[474,679,93],[500,708,72],
+  [535,689,140],[565,662,86],[606,623,129],[638,598,93],[668,541,68],[711,508,91]];
+const boughs = [[84,591,195],[63,530,124],[149,636,145],[648,637,133],[693,592,174],[730,553,114]];
+const forest = ([x,y,h]: number[], i: number) => `translate(${x} ${y}) scale(${(i % 2 ? -h : h) / 100} ${h / 100})`;
+const far = Array.from({length: 45}, (_, i) => {
+  const x = 48 + i * 16;
+  return [x, 207 + ((x - 400) / 38) ** 2, 34 + (i * 23) % 53];
+});
+const north = 'M0 317 Q75 348 136 354 C205 360 232 322 308 337 S419 367 486 355 S595 317 662 341 Q741 373 800 323';
+const south = 'M0 384 Q85 400 136 406 C205 414 232 373 308 389 S419 421 486 407 S595 368 662 393 Q745 425 800 379';
+const base = ' V800 H0Z';
+const flurries = [
+  [[95,260],[118,182],[159,196],[177,144],[208,202],[246,178],[294,120],[322,101],
+   [457,75],[492,138],[531,165],[579,118],[622,184],[665,153],[668,241],[706,194],[731,270]],
+  [[84,418],[119,480],[180,555],[236,609],[264,556],[316,610],[342,674],[357,498],[387,462],
+   [421,408],[468,601],[477,669],[522,561],[558,624],[604,543],[641,572],[681,490],[713,448]]
+];
+---
+<div class="class-trip" data-motion="paths" data-travel="22000" lang={language}>
+  <figure class="class-stage">
+    <figcaption class="fp-caption">
+      <svg class="fp-sprig" viewBox="0 0 164 68" fill="none" aria-hidden="true">
+        <circle cx="120" cy="28" r="18" fill="#ad4026" />
+        <path d="M0 56Q40 57 62 39L92 25L71 39L48 53L23 57Z" fill="#172f26" />
+        <path d="M5 58L41 55L81 58L116 51L83 55L46 52M47 49L49 30L40 15L47 31L44 50" fill="#172f26" />
+        <g stroke="#172f26" stroke-width="1.15" stroke-linecap="round">
+          <path d="M46 36L17 28M46 36L23 21M46 36L27 16M46 36L33 11M46 36L48 6M46 36L54 10M46 36L61 12M46 36L66 18M46 36L21 34" />
+          <path d="M69 37L69 11M69 37L74 8M69 37L79 11M69 37L88 10M69 37L97 15M69 37L103 21M69 37L99 26M69 37L97 33M69 37L92 39" />
+          <path d="M87 56L102 40M87 56L111 43M87 56L119 47M87 56L123 52M87 56L118 57M87 56L115 61M87 56L108 65" />
+        </g>
+        <path d="M5 62H66M129 56H162M143 51H154" stroke="#a77b41" />
+      </svg>
+      <div class="fp-pages">
+        {labels.map((label, i) => (
+          <div class="fp-leaf" data-fp-leaf={i}>
+            <h2>{label}</h2>
+            <p>{notes[i]}</p>
+          </div>
+        ))}
+      </div>
+      <div class="fp-keys" role="group" aria-label={en ? 'Number of paths' : '路径数'}>
+        {counts.map((count, i) => (
+          <button type="button" data-fp-count={count}
+            aria-label={en ? `${count} ${count === 1 ? 'path' : 'paths'}` : `${count} 条路径`}>
+            <span>{count}</span>
+            <svg viewBox="-2 0 36 40" aria-hidden="true" fill="currentColor">
+              <path d={signs[i]} stroke="currentColor" stroke-width="1.65" fill="none" />
+              {tips[i].map(x => <circle cx={x} cy="6" r="2.5" />)}
+            </svg>
+          </button>
+        ))}
+      </div>
+      <small class="fp-hint">{en ? 'Choose paths, then pick a stone.' : '选路径数，再点落脚石'}</small>
+    </figcaption>
+
+    <div class="fp-plate">
+      <div class="fp-map">
+        <svg class="fp-cut" viewBox="0 0 800 800" role="img" fill="none"
+          aria-label={en ? 'Stone paths through pines and over footbridges to one window' : '松林中的石径越过木桥，汇入同一扇窗'}>
+          <defs>
+            <clipPath id={id('cut')}><circle cx="400" cy="406" r="360" /></clipPath>
+            <linearGradient id={id('ink')} x2="0" y2="1">
+              <stop stop-color="#416653" /><stop offset=".5" stop-color="#254538" /><stop offset="1" stop-color="#132920" />
+            </linearGradient>
+            <linearGradient id={id('water')} x2=".94" y2=".08">
+              <stop stop-color="#40695a" /><stop offset=".49" stop-color="#a7bda5" /><stop offset="1" stop-color="#427063" />
+            </linearGradient>
+            <linearGradient id={id('sun')} x2="0" y2="1">
+              <stop stop-color="#ad4026" /><stop offset="1" stop-color="#dd8654" />
+            </linearGradient>
+            <radialGradient id={id('glow')}>
+              <stop stop-color="#fff4bd" /><stop offset=".42" stop-color="#ffc36a" stop-opacity=".62" />
+              <stop offset="1" stop-color="#ffc36a" stop-opacity="0" />
+            </radialGradient>
+            <pattern id={id('grain')} width="43" height="38" patternUnits="userSpaceOnUse">
+              <path d="M2 7l7 -2m7 9l3 -2m6 8l13 -3M5 32l10 -3m12 6l3 -2M32 4l8 -2" stroke="#fff9df" stroke-width=".85" opacity=".42" />
+              <path d="M6 14l4 -1m15 -5l6 -3M0 24l16 -3m4 8l17 -4" stroke="#162f26" opacity=".42" />
+              <circle cx="12" cy="9" r=".85" fill="#fff9df" /><circle cx="39" cy="35" r="1.2" fill="#081f1c" />
+            </pattern>
+            <pattern id={id('hatch')} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+              <path d="M1 0V7" stroke="#1b382d" opacity=".48" stroke-width="2" />
+            </pattern>
+            <g id={id('fir')}>
+              <path d="M-31 0Q-17 -6 6 -4L26 0L2 3Z" fill="#0e251d" opacity=".4" />
+              <path d="M-3 0L0 -87L4 0Z" fill="#9c7945" />
+              <path fill="currentColor" d="M0 -100Q3 -84 13 -72L6 -74L12 -65L9 -66Q14 -57 22 -52L12 -54Q17 -45 26 -40L18 -41L24 -35L14 -38Q22 -26 33 -21L24 -21L31 -16L18 -19L23 -13L5 -18L1 -12L-11 -17L-21 -12L-18 -17L-34 -15L-26 -22L-35 -20Q-20 -31 -16 -40L-28 -35L-22 -43L-28 -42L-12 -56L-20 -54L-13 -62L-18 -61L-6 -75L-11 -74Z" />
+              <path d="M0 -97L-2 -23L-13 -19L-10 -25L-27 -20L-13 -32L-18 -31L-7 -47L-18 -42L-6 -55L-12 -54L-5 -69L-8 -68Z" fill="#102e24" opacity=".52" />
+              <path d="M0 -95L-2 -69L-6 -66L-4 -73L-11 -69ZM-3 -63L-5 -53L-17 -48L-12 -54L-21 -51L-8 -63L-12 -56ZM-5 -42L-19 -32L-17 -37L-29 -34L-17 -44L-18 -40ZM-4 -32L-14 -21L-14 -25L-33 -15L-24 -24L-21 -23L-9 -32L-11 -27ZM6 -57L22 -50L15 -56L13 -55L7 -63ZM8 -36L28 -28L19 -37L16 -34Z" fill="#ebe9cf" opacity=".85" />
+              <path d="M1 -12V-76M1 -31L15 -42M1 -43L-10 -52M1 -21L-13 -30M1 -50L11 -60M2 -16L22 -27" stroke="#dfba75" stroke-width="1.05" opacity=".66" />
+            </g>
+            <g id={id('bridge')}>
+              <path d="M-26 -33H23L30 41L-24 46Z" fill="#122b22" opacity=".48" />
+              <path d="M-17 -37H17L21 37H-21Z" fill="#492f1d" stroke="#3d3020" stroke-width="4" />
+              {Array.from({length: 9}, (_, i) => (
+                <g transform={`translate(0 ${8 * i - 32})`}>
+                  <path d="M-20 -3L19 -3.5L20 3L-19 3.5Z" fill={i % 3 ? '#d0a05c' : '#bc8348'} />
+                  <path d="M-19 -2H18M-13 1L-4 0M6 1H12" stroke="#ffe3a2" stroke-width="1.25" />
+                </g>
+              ))}
+              {[-1, 1].map(side => (
+                <g transform={`scale(${side} 1)`}>
+                  <path d="M16 -39Q24 0 18 38" stroke="#5c341e" stroke-width="6" />
+                  <path d="M15 -39Q23 0 17 38" stroke="#ebc67a" stroke-width="2" />
+                  {[-35, 0, 35].map(y => (
+                    <g transform={`translate(${y === 0 ? 21 : 17} ${y})`}>
+                      <path d="M-3 3V-6H4V4Z" fill="#64432c" stroke="#382d1d" />
+                      <ellipse cy="-6" rx="4" ry="3" fill="#fff0c4" />
+                    </g>
+                  ))}
+                </g>
+              ))}
+            </g>
+            <g id={id('step')}>
+              <path d="M-27 2L-22 -15L-9 -23L13 -22L26 -12L28 10L17 23L-8 26L-24 16Z" fill="#0f291f" stroke="#10261e" stroke-width="6" />
+              <path d="M-27 0L-22 -17L-9 -25L13 -24L26 -14L28 6L17 19L-8 23L-24 13Z" fill="#ece0be" stroke="#c29555" stroke-width="2" />
+              <path d="M-24 -1L-20 -16L-8 -21L13 -21L-10 -16Z" fill="#fffaf0" />
+              <circle r="15.5" fill="#172f26" />
+              <circle r="12.25" stroke="#d2ad70" stroke-width="1.25" />
+              <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" fill="#fff3c6" />
+            </g>
+            <path id={id('shelf')} d="M27 250Q104 224 174 228C260 234 294 183 393 193S594 198 767 266V420H32Z" />
+            <path id={id('fold')} d="M44 442C164 464 143 540 259 525S365 557 422 541S482 501 559 515S659 436 772 425V800H31Z" />
+            {edges.map(({d}, i) => <path id={id(`road${i}`)} d={d} />)}
+          </defs>
+
+          <!-- Printed register, low sun and cloud bands outside the cut. -->
+          <g stroke="#ac8548">
+            <circle cx="400" cy="406" r="369" opacity=".68" />
+            <path d="M44 282A377 377 0 0 1 244 63M559 64A377 377 0 0 1 756 282M210 732A377 377 0 0 0 590 732" stroke-width="1.6" />
+            <circle cx="400" cy="406" r="374" stroke-dasharray="1 9" />
+            <circle cx="400" cy="126" r="107" />
+            <circle cx="400" cy="126" r="99" stroke-dasharray="1 5" stroke-width="3" />
+          </g>
+          <circle cx="400" cy="126" r="92" fill={url('sun')} />
+          <circle cx="400" cy="126" r="92" fill={url('grain')} opacity=".26" />
+          <path d="M240 83H363L269 86M271 91H335L247 94M451 68H553L493 71H449M462 75H514L459 77" fill="#f8f5ea" />
+          <path d="M210 72Q222 70 225 78Q230 69 244 68Q234 73 225 83ZM239 57Q250 52 255 58Q259 52 271 53Q261 55 256 62ZM550 83Q562 82 569 88Q573 79 586 78Q575 82 569 93Z" fill="#172f26" />
+
+          <g clip-path={url('cut')}>
+            <!-- First sheet: torn ridges, timber house and the upper maze. -->
+            <path d="M0 205L78 180L112 139L140 151L209 101L258 147L290 131L339 165L448 146L513 99L541 118L590 78L659 147L680 132L800 223V386H0Z" fill="#c4c9ac" />
+            <path d="M56 232L209 101L158 201L116 245L259 147L295 188L228 256ZM401 206L513 99L475 177L542 118L590 78L563 151L624 194L599 209Z" fill={url('hatch')} />
+            <path d="M131 162L209 101L261 149L224 132L235 150L203 122L171 160L184 135ZM454 151L512 99L555 138L517 118L527 136L505 123ZM524 137L590 78L653 146L600 116L616 140L582 110L563 138L573 110Z" fill="#f9f5e8" />
+            <path d="M0 196L94 149L153 207L186 170L206 189L273 153L356 218L431 179L496 199L581 132L652 190L723 159L800 212V335H0Z" fill="#829781" />
+            <path d="M0 196L94 149L153 207L186 170L206 189L273 153L356 218M431 179L496 199L581 132L652 190L723 159L800 212" stroke="#f0efd9" stroke-width="5" />
+            <path d="M28 197Q125 176 228 198T442 181T655 197L780 170L781 232Q622 211 512 220T293 221T26 232Z" fill="#f3eed7" opacity=".7" />
+            <g color="#466855" opacity=".87">
+              {far.map((tree, i) => <use href={ref('fir')} transform={forest(tree, i)} />)}
+            </g>
+            <use href={ref('shelf')} transform="translate(0 -14)" fill="#e5e5ca" />
+            <use href={ref('shelf')} transform="translate(0 -6)" fill="#56725c" />
+            <use href={ref('shelf')} fill={url('ink')} />
+            <g color="#234434">
+              {high.map((tree, i) => <use href={ref('fir')} transform={forest(tree, i)} />)}
+            </g>
+            <g stroke="#bdc49a" stroke-width="1.5" opacity=".52">
+              <path d="M74 331C81 223 162 183 268 237M86 341C102 207 202 207 264 247M539 231C616 185 707 232 721 309M556 241C649 207 696 271 697 332" />
+              <path d="M170 345Q171 267 267 272L339 265M194 362Q200 271 308 287M469 258Q624 253 617 347M491 277Q607 265 604 335M336 367Q383 290 470 361" />
+            </g>
+            <g color="#172f26">
+              {shore.map((tree, i) => <use href={ref('fir')} transform={forest(tree, i)} />)}
+            </g>
+
+            <!-- A thin channel of water between the two raised sheets. -->
+            <path d={north + base} fill={url('water')} />
+            <path d={north} stroke="#142f29" stroke-width="13" opacity=".6" />
+            <path d={north} transform="translate(0 -5)" stroke="#eee8cc" stroke-width="7" />
+            <path d={north} transform="translate(0 12)" stroke="#c3d1b4" stroke-width="1.6" />
+            <g stroke="#f6eed2" stroke-width="2.4" stroke-linecap="round">
+              <path d="M55 357h39m-18 8h37m45 13h55m-42 8h21m31 -24h23m-5 9h45m45 -9h34m-24 12h57m-39 13h18m20 -3h61m-48 9h22m79 -12h34m-14 -13h30m9 -13h38m-20 14h47m-33 10h15m78 -11h50m-32 11h23" />
+            </g>
+            <path d={south + base} transform="translate(0 -9)" fill="#213e35" opacity=".54" />
+            <path d={south + base} fill="#eee9cf" />
+            <path d={south + base} transform="translate(0 7)" fill="#819777" />
+            <path d={south + base} transform="translate(0 14)" fill={url('ink')} />
+            <use href={ref('fold')} transform="translate(0 -14)" fill="#112d23" opacity=".64" />
+            <use href={ref('fold')} transform="translate(0 -5)" fill="#a3ac7e" />
+            <use href={ref('fold')} fill={url('ink')} />
+            <g stroke="#b5ba86" opacity=".49" stroke-width="1.6">
+              <path d="M12 514C98 430 152 521 167 565S264 664 296 664Q358 677 343 720M102 506C160 514 146 583 227 616S387 647 358 711M208 591Q255 624 312 623T374 707" />
+              <path d="M418 745C419 644 572 712 632 583S717 510 770 478M429 733C464 647 564 690 612 581S696 506 759 456M447 704Q451 656 515 640T624 529" />
+              <path d="M300 510C315 472 331 450 383 453S495 431 481 520M316 518Q348 458 414 471T466 525M329 521Q382 492 448 519" />
+            </g>
+            <g color="#19382c">
+              {hollow.map((tree, i) => <use href={ref('fir')} transform={forest(tree, i)} />)}
+            </g>
+            <g color="#10281f">
+              {near.map((tree, i) => <use href={ref('fir')} transform={forest(tree, i)} />)}
+            </g>
+            <path d="M87 603Q227 655 290 722T509 727T704 589L632 789H117Z" fill={url('hatch')} />
+            <path d="M0 193H800V800H0Z" fill={url('grain')} opacity=".32" />
+
+            <!-- The blind deboss remains when a trail has no paper inlay. -->
+            <g stroke-linecap="round" stroke-linejoin="round">
+              {edges.map(({width}, i) => (
+                <use href={ref(`road${i}`)} stroke="#102c22" stroke-width={width + 8} opacity=".47" />
+              ))}
+              {edges.map(({tier, width}, i) => (
+                <g data-fp-tier={tier}>
+                  <use href={ref(`road${i}`)} transform="translate(1 5)" stroke="#0e211d" stroke-width={width + 7} />
+                  <use href={ref(`road${i}`)} transform="translate(0 3)" stroke="#aa874c" stroke-width={width + 2} />
+                  <use href={ref(`road${i}`)} stroke="#eee3c1" stroke-width={width} />
+                  <use href={ref(`road${i}`)} stroke="#fff9e7" stroke-width={width - 5} stroke-linecap="butt" stroke-dasharray="9 3 7 3 11 3" />
+                  <use href={ref(`road${i}`)} stroke="#877753" stroke-width={width} stroke-linecap="butt" stroke-dasharray="1 11 1 9 1 13" />
+                </g>
+              ))}
+            </g>
+            {lanes.map(({x, y, skew}) => (
+              <use href={ref('bridge')} transform={`matrix(1 0 ${skew} 1 ${x} ${y})`} />
+            ))}
+            <g stroke="#ad4026" stroke-width="4.8">
+              {edges.map(({d}, i) => (
+                <path data-fp-ink={i} d={d} pathLength="1" stroke-dasharray="1 1" />
+              ))}
+            </g>
+            {[fork, west, east, join].map(([x,y], i) => (
+              <g data-fp-tier={i === 2 ? 2 : 1} transform={`translate(${x} ${y})`}>
+                <circle r="13" fill="#f6edd2" stroke="#a47c40" stroke-width="2" />
+                <path d="M0 -9L8 0L0 9L-8 0Z" fill="#ad4026" />
+              </g>
+            ))}
+            <g transform={`translate(${start})`}>
+              <circle r="29" fill="#142e24" stroke="#dbbb77" stroke-width="2" />
+              <circle r="22" fill="#ad4026" stroke="#fff3cd" stroke-width="2.5" />
+              <path d="M0 -16L4 -4L14 0L4 4L0 16L-4 4L-14 0L-4 -4Z" fill="#fff5dc" />
+            </g>
+            {lanes.map(({stone, tier}, i) => (
+              <g data-fp-tier={tier} transform={`translate(${stone})`}>
+                <use href={ref('step')} />
+                <g data-fp-seal={i} class="fp-seal">
+                  <circle r="33" stroke="#f4c569" stroke-width="3" />
+                  <circle r="23" fill="#ad4026" stroke="#faf3d9" stroke-width="3" />
+                  <path d="M0 -18Q2 -2 15 0Q2 2 0 18Q-2 2 -15 0Q-2 -2 0 -18" fill="#fff2bf" />
+                </g>
+              </g>
+            ))}
+          </g>
+
+          <!-- One lit lattice, with a separate impression for the reflected light. -->
+          <path d="M299 211L340 195H463L506 214L448 223H349Z" fill="#14291f" opacity=".78" />
+          <path d="M327 209V144L400 98L473 144V209Z" fill="#172f26" stroke="#10251c" stroke-width="5" />
+          <path d="M334 201V151M343 201V149M352 201V144M446 201V145M455 201V146M464 201V151M316 212H484" stroke="#a98248" stroke-width="2" />
+          <path d="M290 139Q349 136 400 83Q451 136 510 139L489 154Q450 152 400 124Q350 152 311 154Z" fill="#10251e" />
+          <path d="M285 136Q326 138 362 107L400 78L447 114Q477 136 515 136L491 146L457 140L463 144L416 122L400 111L376 125L376 122L339 140L318 140L323 144L301 144Z" fill="#f8f5ea" />
+          <path d="M298 146Q340 151 400 114Q460 151 502 146M313 151H339M461 151H487" stroke="#cda560" stroke-width="2" />
+          <path d="M366 144H434V205H366Z" fill="#f2c26c" stroke="#a27b43" stroke-width="6" />
+          <g data-fp-light="">
+            <circle cx="400" cy="172" r="97" fill={url('glow')} />
+            <path d="M366 144H434V205H366Z" fill="#fff3b4" />
+            <path d="M370 215H430L448 235H352Z" fill="#ffcf6c" opacity=".48" />
+          </g>
+          <path d="M366 144H434V205H366ZM400 145V205M366 165H434M366 190H434M379 145V205M421 145V205" stroke="#392f20" stroke-width="3.5" />
+          <path d="M358 208H442" stroke="#f9ebbf" stroke-width="5" />
+          <g color="#172f26">
+            {boughs.map((tree, i) => <use href={ref('fir')} transform={forest(tree, i)} />)}
+          </g>
+          {flurries.map((points, i) => (
+            <g data-fp-snow={i + 1} fill="#fff9e8">
+              {points.map(([x,y], j) => j % 5 === 0 ? (
+                <path transform={`translate(${x} ${y})`} d="M0 -8Q1 -1 6 0Q1 1 0 8Q-1 1 -6 0Q-1 -1 0 -8" />
+              ) : <circle cx={x} cy={y} r={1.3 + j % 3} />)}
+            </g>
+          ))}
+        </svg>
+        {pinNames.map((name, i) => (
+          <button type="button" hidden data-fp-stone={i} aria-label={name}></button>
+        ))}
+        <button type="button" hidden data-fp-window=""
+          aria-label={en ? 'Window: show path overview' : '窗户：查看路径全景'}></button>
+      </div>
+    </div>
+  </figure>
+</div>

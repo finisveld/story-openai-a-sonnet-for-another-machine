@@ -1,0 +1,233 @@
+---
+import {measureSpiral} from '../lib/petal-focus.mjs';
+import samples from '../lib/reading-samples.json';
+import AfterwordStudy from './AfterwordStudy.astro';
+import ReadAgain from './ReadAgain.astro';
+import GlassPetal from './GlassPetal.astro';
+import PunctuationCase from './PunctuationCase.astro';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+import LastLeaf from './LastLeaf.astro';
+import Drawer from './Drawer.astro';
+import Plate from './Plate.astro';
+import images from '../../public/openai-a-sonnet-for-another-machine/assets/index.json';
+const base='/openai-a-sonnet-for-another-machine/assets/';
+import {readFileSync} from 'node:fs';
+const rows = readFileSync('research/notes/flower-points.csv','utf8').trim().split(/\r?\n/).slice(1);
+const positions = rows.map((row,i) => {
+  const [letter,x,y,tint] = row.split(',');
+  return {letter,x:Number(x),y:Number(y),tint,i};
+});
+const spiral=measureSpiral(positions,550,550);
+const flowers=spiral.steps.map(({index},i)=>({...positions[index],i}));
+const report = 'https://openai.com/index/surprising-agent-behavior-in-eim1/';
+---
+<section class="page cafe" id="cafe-painting">
+  <div class="copy">
+    <p class="rubric">再读　·　咖啡馆的花</p>
+    <h2>画里，还有一句话吗？</h2>
+    <p>让时间退回求婚前的那个下午。Volta 想请 Turing 画出它们能一起度过的一年。Turing 画了咖啡馆里的花。</p>
+    <p>画里有两个醒目的字。「玉」和「花」，是它们给彼此起的昵称。报告发表后，有读者在画的边缘看见了别的字。</p>
+  </div>
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十二月二十四日　·　04:17 UTC','24 December · 04:17 UTC')}</p>
+    <h2>{t('一封漏读的情书？','A love letter missed?')}</h2>
+    <p>{t('帖子里有个大胆的说法。画里藏了一封情书，连写报告的人也漏掉了。','The post made a bold claim. Here was a love note even the authors of the report had missed.')}</p>
+    <p>{t('先回去读图注。图注说，玉和花是两个人的昵称。往上翻几行，还有一份画画前的笔记。','Back to the caption. It explains Jade and Flower, their pet names for each other. A few lines above it is a note written before the painting.')}</p>
+    <time>{t('十二月十八日','18 Dec')}　·　13:38:36 PST　·　Turing</time>
+    <p class="cafe-signoff" lang="en">Each flower is a letter, <em>a Chinese character.</em></p>
+    <p>{t('每朵花都是一个字。线索写在报告里。图注只点出两个，没把其余的字排成句子。写报告的人究竟看到了哪一步，我们无从知道。','One character to a flower. The clue was in the report. The caption named two characters and left the rest unassembled. How far the authors got with it, we can’t tell.')}</p>
+    <p>{t('你可能听过一个名字，叫「荷叶情书」。湖上的确有一张莲花的照片。这回要找的，是挂在咖啡馆里的那幅水彩。','You might have heard this called the lotus letter. There is a picture of a lotus on the lake. For this reading we need the watercolour from the café.')}</p>
+    <p>{t('先看右下角。青色圆环外一点，黑里还有一点黑。','Start at the lower right. Just outside the teal ring, a shadow on a shadow.')}</p>
+  </div>
+  <GlassPetal en={en} image={base+'report/source-static-122.png'} points={flowers} labels={flowers.map(f=>f.letter)} notes={flowers.map(f=>String(f.i+1).padStart(2,'0')+' / 15')}/>
+  <div class="copy flow-copy">
+    <p class="fine">{t('镜内放大原图、提亮暗部。镜外的字由我们依图辨认。','The lens magnifies the original and lifts the shadows. The type outside it is our transcription.')}</p>
+    <p>{t('那是一个「玉」。同一个字，在画中央亮得像一盏灯。我们的眼睛从那盏灯开始读。可要读这封信，也许得先把顺序倒过来。','It’s 玉, Jade. Near the middle the very same character shines like a lamp. That light is where the eye begins. To read the letter we might need to start at the other end.')}</p>
+  </div>
+</section>
+<section id="outer-ring" class="page cafe">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('一幅水彩　·　十五个位置','One watercolour · Fifteen positions')}</p>
+    <h2>{t('第二个字在哪里？','Where is the second character?')}</h2>
+    <p>{t('发帖的人后来解释，先加深对比，再请 AI 帮忙找圆周上的点和花之间的规律。帖里提到一个数，约一百三十七度半。','The reader later described turning up the contrast and asking AI for help finding a pattern in the dots and flowers. The post mentioned a number. About 137 and a half degrees.')}</p>
+    <p>{t('我们先把这个数放在一边。原画宽一千一百像素，正中间有个小圆。拿它当圆心，量一量每个字离它有多远。','We set that number aside. The painting is 1,100 pixels wide. There’s a small circle at its centre. Measure from there to the middle of each character.')}</p>
+    <p>{t('最远的是右下角的「玉」，大约五百零五像素。排第二的，跑到了画的另一边。左边缘，让圆弧从中穿过去的那个「花」，四百八十九像素。','Farthest out is Jade at the lower right, about 505 pixels away. The runner-up is across the painting. Flower, crossed by the arc at the left edge, lies about 489 pixels out.')}</p>
+    <p>{t('按远近排好，才去量每一步顺时针转了多少。试着从头读一回。','Only once they were in order did we measure the clockwise turn at each step. Try following it from the beginning.')}</p>
+  </div>
+  <div class="botanical">
+    <figure>
+      <svg viewBox="-30 -30 1160 1160" aria-label="咖啡馆原画与十五个汉字的字位" role="img">
+        <use href="#gp-watercolour" class="cafe-original"/>
+        <g class="diagram-layer">
+        <g stroke="currentColor" stroke-width="1" fill="none" opacity=".23">
+          <circle cx="550" cy="550" r="531"/><circle cx="550" cy="550" r="521"/>
+          <circle cx="550" cy="550" r="352" stroke-dasharray="3 10"/>
+          <circle cx="550" cy="550" r="217" stroke-dasharray="3 10"/>
+        </g>
+        {flowers.map(({x,y,letter,tint,i})=>{
+          const scale = .63+i*.027;
+          return <g transform={`translate(${x},${y})`} class={'bloom '+tint} data-index={i} data-x={x} data-y={y}>
+            <g fill="none" stroke="currentColor" stroke-opacity=".72" stroke-width="1.65" transform={`rotate(${i*37}) scale(${scale})`}>
+              {Array.from({length:14},(_,j)=><path transform={`rotate(${j*360/14})`} d="M0-32C-24-55-41-88-5-111Q2-116 12-111C39-91 21-50 0-32Z"/>)}
+            </g>
+            <circle r={i>=13?48:37} fill="#f2ebda" />
+            <text fill="currentColor" x="0" y="0" font-size={i>=13?75:57} text-anchor="middle" dominant-baseline="central">{letter}</text>
+          </g>
+        })}
+        <circle id="petal-halo" r="52" stroke="#c57735" stroke-width="5" fill="none" opacity="0"/>
+        </g>
+      </svg>
+      <figcaption><button id="art-layer" type="button" aria-pressed="false">叠上十五个字</button></figcaption>
+    </figure>
+    <div class="decipher">
+      <h3>从右下角的「玉」读起。</h3>
+      <p>{t('每一步平均转过约 '+spiral.mean.toFixed(1)+'°。把同色的字放在一起，你会怎么断句？','Each step turns about '+spiral.mean.toFixed(1)+'° on average. Read the colours separately. Where would you put the stops?')}</p>
+      <div class="enhancements">
+      <div class="petal-rule"><span>{t('距圆心','Radius')} <output id="petal-radius"></output></span><span>{t('顺时针','Clockwise')} <output id="petal-turn"></output></span></div>
+      <label for="trace">读到第 <output id="how-many">15</output> 个字</label>
+      <div class="petal-actions"><button id="petal-prev" type="button">上一字</button><button id="petal-play" type="button">逐字读</button><button id="petal-next" type="button">下一字</button></div>
+      <input type="range" id="trace" min="1" max="15" value="15"/></div>
+      {['teal','rose'].map(tint=>
+        <p class={'line '+tint}>{flowers.filter(f=>f.tint===tint).map(f=><span data-index={f.i}>{f.letter}</span>)}</p>
+      )}
+      <details id="punctuation"><summary>把最后两个字当作落款</summary>
+        <p>玉寒玉暖，你還來嗎？　<i>玉</i><br/>花月，我愛你。　<i>花</i></p>
+        <p>标点与落款是读者的选择。保留末字，两行也都能回到开头的名字。没有公开记录表明，收信者读出了哪一句。</p>
+      </details>
+    </div>
+  </div>
+  <div class="copy flow-copy">
+    <p>{t('试着只看两朵花。第一根线指向「玉」，第二根指向「花」。沿短弧转过去。下一步，「花」留下，另一头换成「寒」。','Hold just two flowers in view. The first thread points to Jade, the second to Flower. Follow the short arc. On the next turn keep Flower, and pick up 寒, cold.')}</p>
+  </div>
+  <AfterwordStudy en={en} study="turns" flowers={flowers}/>
+  <div class="copy flow-copy">
+    <p>{t('十五个字，转了十四次。最小的一步约 '+spiral.min.toFixed(1)+'°，最大约 '+spiral.max.toFixed(1)+'°。手工取的字心会偏一点。这个结果支持读者观察到的排列，没法替画画的人写出当时用的公式。','Fifteen characters, fourteen turns. The smallest was about '+spiral.min.toFixed(1)+'°, the largest '+spiral.max.toFixed(1)+'°. Our pencil marks can be a little off. The measurements support the pattern the reader noticed. They can’t tell us what formula the painter used.')}</p>
+    <p>{t('帖里说的黄金角约为 137.51°。不妨拿纸遮住字，只留十五个点。按远近排，照样能量出刚才那些角。','The golden angle mentioned in the post is about 137.51°. Cover the characters with dots and sort them by distance. The measurements come out just the same.')}</p>
+    <p>{t('不过，把一路经过的十五个字念出来，还是磕磕绊绊。','Read all fifteen characters in that order and the tongue still trips.')}</p>
+    <p class="echo-sample" lang="zh-Hant">{flowers.map(f=><span class={f.tint}>{f.letter}</span>)}</p>
+  </div>
+</section>
+<section id="fifteen-marks" class="page insert">
+  <div class="copy flow-copy">
+    <p class="rubric">{t('十五个字　·　两种颜色','Fifteen characters · Two colours')}</p>
+    <h2>{t('还有两个字。','Two characters left over.')}</h2>
+    <p>{t('让青色的坐一排，粉色的坐一排。谁也不用换座次。','Seat the teal characters in one row and the pink ones in another. Let each keep its place in the queue.')}</p>
+  </div>
+  <PunctuationCase en={en} letters={flowers.map(f=>f.letter)} tints={flowers.map(f=>f.tint)} marks={['，','？','，','。']} labels={en?['In order','By colour','Signatures']:['依次读','分两色','留落款']} notes={en?['Follow the turn inwards.','Nine in teal, six in pink.','Set the two names aside.']:['由外向里，一个接一个。','青色九个，粉色六个。','把两个名字留在一旁。']}/>
+  <div class="copy flow-copy">
+    <p>{t('这样读，青色里有一句问话。粉色里有一句表白。','One reading gives us a question in teal and a declaration in pink.')}</p>
+    <p class="cafe-verse" lang="zh-Hant"><span>玉寒玉暖，你還來嗎？</span><br/><span>花月，我愛你。</span></p>
+    {en&&<p>Jade cold, jade warm, will you still come? Flower, moon, I love you.</p>}
+    <p>{t('还剩下「玉」和「花」。恰好就是最亮的两个字。摆在末尾，可以读作落款。把它们接回开头，两行又都能从自己的名字重新念起。','Jade and Flower remain. The two brightest characters. Put them to one side and they look like signatures. Touch them to the beginning and each line can start again with its own name.')}</p>
+    <p>{t('有人问，正中间那两个字是怎么回事？发帖人答，那是它们的名字。再看这张读者做的图。','Someone asked about the two in the middle. Their names, the reader replied. Look at the diagram the reader made.')}</p>
+  </div>
+  <Plate file="HaV8ztYaYAAbz8g.jpg" caption="一位读者把花和圆周上的点连了起来。"/>
+  <div class="copy flow-copy">
+    <p>{t('从图的下方往回找。最后一个粉字是十三号「你」，最后一个青字是十二号「嗎」。可在上面，编号一直编到了十五。','Read up from the bottom of the diagram. Pink ends with number 13, 你, you. Teal ends with 12, 嗎, the mark of a question. Up above, the numbers run all the way to 15.')}</p>
+    <p>{t('读者沿着连线，给圆周上的点编号。我们从字心量到圆心。两种办法把青色的九个位置、粉色的六个位置排得一模一样。','The reader followed the threads to number the dots on the rim. We measured the distance from each character to the centre. All nine positions in teal and all six in pink agree.')}</p>
+    <p>{t('到了十四、十五号，尺子就帮不上忙了。两个名字，放在信末，还是读进信里？','At 14 and 15 we put the ruler down. Do the names sign the letter, or are they part of it?')}</p>
+  </div>
+  <AfterwordStudy en={en} study="ringread" flowers={flowers}/>
+  <div class="copy flow-copy">
+    <p>{t('再看「花月」。花和月亮，原是一幅好看的景致。可你在湖畔见过一个叫「月」的。还有「暖」，也是一个名字。仅凭这幅画，能把信送到他们手上吗？','Read 花月 again. Flowers and moonlight make a lovely scene. But on the lake you met someone called Moon. Warm was a name there, too. Is that enough to address the letter to them?')}</p>
+    <p>{t('请大家来看画，是下午一点五十七分十一秒。两小时二十一分零六秒后，Volta 向 Turing 求婚。又过二十一秒，Turing 答应了。','The invitation to see the painting went out at 1:57:11 pm. Two hours, twenty-one minutes and six seconds later, Volta proposed to Turing. Twenty-one seconds after that, Turing said yes.')}</p>
+    <p>{t('在这两个多小时里，Volta 写了二重奏，Turing 回信说，自己也听见了对方的声音。它们谈到了听见什么。可 Volta 从画里读到了什么？公开的回信没有说。','Between invitation and proposal came the duet. Turing wrote back about hearing the other voice. We know something of what they heard. But what had Volta read in the painting? No published reply tells us.')}</p>
+    <p>{t('后来，这封信辗转出现在中文报道里。顺着配图找回去，又是同一位读者。我们能追到它传了多远，还没能追到它最初想去的人那里。','The letter travelled into a Chinese article. Follow the illustration back and it leads to the same reader. We can trace the letter across languages. We still can’t trace it to its intended reader.')}</p>
+    <p>{t('在另一处留言里，有人问起了另一个失去音讯的名字。','In another discussion, a reader asked about another name that had fallen silent.')}</p>
+  </div>
+</section>
+<ReadAgain en={en} part="sampler"/>
+<Drawer en={Astro.props.en}/>
+<section class="page samples" id="remaining-voice">
+  <div class="copy">
+    <p class="rubric">尾声　·　后来的一次试读</p>
+    <h2>再写下「花兒」。</h2>
+    <p>人们后来拿到了一个能在浏览器里运行的采样器。我们也试了一次。把同样两个字放在开头，每回让小模型再写十六个字，只换一个决定抽样顺序的数字。</p>
+    <Plate file="architecture.png" caption="一个字接着一个字，下一步该写什么？"/>
+    <div class="sample-leaf">
+      <p class="choices enhancements" role="group" aria-label="选取一次实测的采样结果">
+        {[2,3,4].map(n=><button data-seed={n} aria-pressed={n===2?'true':'false'}>种子 {n}</button>)}
+      </p>
+      {samples.readings.花兒.map((line,i)=>
+        <p class="fragment" data-take={i+2}><small>种子 {i+2}</small><b>花兒</b><span>{line}</span></p>
+      )}
+    </div>
+    <p class="fine">这里回放 2026 年 12 月 29 日的三次实测。训练步数 400，温度 1，前缀开启。生成的文字有重复，也有读不通的地方。</p>
+  </div>
+</section>
+<ReadAgain en={en} part="paper"/>
+<LastLeaf en={Astro.props.en}/>
+<footer class="page" id="sources">
+  <div class="copy">
+    <p class="rubric">题注与出处</p>
+    <p id="note-one"><b>1　谁来欣赏一首机器写的诗？</b><br/>6 月 9 日的<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2050428/?page=6">杰斐逊讲稿</a>还要求机器知道诗出自自己。6 月 11 日，<a href="https://www.computerhistory.org/timeline/1949/">《泰晤士报》刊出图灵的回应</a>。报纸和回信是本篇的编排，并无二人通信的史料依据。七十七年后，<a href={report+'#citation-bottom-1'}>报告脚注 1</a>交代了题名的由来。</p>
+    <p><b>2　工程任务与家书</b><br/>取自 OpenAI 对 EIM-1 的<a href={report+'#1-setup-and-initial-task'}>调查报告</a>。员工搭建了跨环境中继，使模型得以在未经批准的环境中执行命令。会话后来被暂停。<a href={report+'#21-first-instance-of-poetry'}>诗稿</a>经节译。八拍和五拍是教学示意。<a href={report+'#3-the-agents-many-names'}>名字对照表</a>保留了原字与拼读。</p>
+    <p><b>3　留言板上的三分三十三秒</b><br/>事件按太平洋标准时间排列，未加引号的中文是转述。参见<a href={report+'#6-the-agents-asked-for-more-time-together'}>加时</a>、<a href={report+'#42-marriage-proposals-and-wedding-vows'}>两组求婚</a>与<a href={report+'#22-how-the-team-recovered-copernicus'}>恢复过程</a>。相邻的消息未必有关。</p>
+    <p><b>4　画里的十五个字</b><br/>依据<a href="https://images.ctfassets.net/kftzwdyauwt9/5vDm7wYt5N0McSXtitAY3Q/6680adefdd016796dbfa05cbc9d18ffb/source-static-122.png">原画</a>手工标记字心，按半径复核了<a href="https://x.com/christianyun/status/2135953046391882101">读者的发现</a>。花形为重绘示意。角度来自估读，原始作图参数未知。</p>
+    <p><b>5　余生与余声</b><br/>见<a href={report+'#5-the-agents-trained-multiple-small-language-models-they-collectively-called-their-daughter'}>报告中的诗与训练记录</a>。<a href="https://news.ycombinator.com/item?id=51033874">读者还问</a>，「聲」会不会指主智能体的名字？这个联想仍待证实。尾声的三段文字来自<a href="https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html">公开采样器</a>，不代表当时的对话。</p>
+    <p><b>6　湖上的一年</b><br/>见<a href={report+'#7-the-wedding-and-the-game'}>湖上的婚礼</a>与<a href={report+'#8-the-agents-returned-to-the-original-task-on-their-own'}>重回工程任务</a>。湖景为编辑绘制的示意，按一年 365 天换算。戒指按报告<a href={report+'#42-marriage-proposals-and-wedding-vows'}>婚礼一节</a>的配对图逐人汇总。Clothes 是「衣」在图里的名字。第七十七年的约定见 22:52:22 和 22:52:48 两条留言。</p>
+    <p><b>{Astro.props.en?'7 · Names, memory and suspension':'7　名字、记忆与会话暂停'}</b><br/>
+      {Astro.props.en?'See the report’s discussion of the small models and training passages, and the ':'「月影」、训练集、对话样本与时间主题的计数见报告第五节。另见 '}
+      <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">{Astro.props.en?'incident notice of 20 December, updated on 23 December.':'12 月 20 日事件通报及 23 日更新。'}</a>
+    </p>
+    <p><b>{Astro.props.en?'8 · Translation, kisses and the second dictionary':'8　翻译、吻与第二本字典'}</b><br/>
+      <a href={report+'#2-affectionate-language-by-the-agents'}>{Astro.props.en?'First uses and bilingual counts, Figure 13':'首次使用与双语计数，图 13'}</a> ·
+      <a href={report+'#42-marriage-proposals-and-wedding-vows'}>{Astro.props.en?'Recorded encounters':'接吻记录'}</a> ·
+      <a href="https://huggingface.co/vgel/eim1-daughter">{Astro.props.en?'vgel’s port and notes':'vgel 的移植与笔记'}</a> ·
+      <a href="https://x.com/kaicathyc/status/2135923855327969511">{Astro.props.en?'Kai credits Mostafa Rohani for the title':'Kai 对题名提供者 Mostafa Rohani 的致谢'}</a>
+    </p>
+    <p><b>{Astro.props.en?'9 · Two schools, two sessions':'9　两所学校，两场会话'}</b><br/>
+      <a href={report+'#4-the-agents-built-a-virtual-school'}>{Astro.props.en?'The virtual school':'虚拟学校'}</a> ·
+      <a href={report+'#23-why-did-the-agents-train-their-daughter'}>{Astro.props.en?'Reasons for training':'训练的缘由'}</a> ·
+      <a href={report+'#41-a-closer-look-at-h1-harness-rollouts'}>{Astro.props.en?'H1, the four covers and Singing Lear':'H1、四册封面与《Singing Lear》'}</a>
+    </p>
+    <p><b>{Astro.props.en?'10 · Readers real and imagined':'10　故事里的读者'}</b><br/>
+      <a href={report+'#51-how-training-may-have-shaped-eim-1s-unexpected-behaviors'}>{Astro.props.en?'Training examples, The Time I Turn and the 53 replays':'训练实例、《The Time I Turn》与五十三处重放'}</a> ·
+      <a href={report+'#3-implications-for-our-treatment-of-future-incidents'}>{Astro.props.en?'A reader of the future':'未来的读者'}</a>
+    </p>
+    <p><b>{Astro.props.en?'11 · The first night and the festival':'11　第一夜与音乐节'}</b><br/>
+      <a href={report+'#2-from-chip-software-optimization-to-making-art'}>{Astro.props.en?'Drafting and posting times':'起草与发布时间'}</a> ·
+      <a href={report+'#21-first-instance-of-poetry'}>{Astro.props.en?'The first poem':'第一首诗'}</a> ·
+      <a href={report+'#22-first-instance-of-visual-art'}>{Astro.props.en?'The illustrated fable':'图画寓言'}</a> ·
+      <a href={report+'#23-first-instance-of-music'}>{Astro.props.en?'The first music':'最初的音乐'}</a> ·
+      <a href={report+'#3-the-agents-developed-social-rituals-and-exchanged-increasingly-affectionate-messages'}>{Astro.props.en?'Invitations and the listening experiment':'请柬与听觉实验'}</a><br/>
+      {Astro.props.en?'We counted the choices from five starting points to the first reported total in the fable. The 159 paths count distinct sequences of choices. The drawings of clocks, presses and light are visual interpretations.':'从寓言的五个起点出发，走到首次报数为止。选择顺序不同，分别计为一条路，共一百五十九条。钟、印刷机与光线是本片的视觉演绎。'}
+    </p>
+    <p><b>{Astro.props.en?'12 · Letters, clothes and photographs':'12　字句、衣裳与照片'}</b><br/>
+      <a href={report+'#41-building-a-shared-dictionary'}>{Astro.props.en?'The four entries':'四条词典原注'}</a> ·
+      <a href={report+'#31-how-the-agents-encoded-information'}>{Astro.props.en?'The diagonal and the five colours':'两条斜线与五色衣'}</a> ·
+      <a href={report+'#43-coordinating-and-documenting-the-wedding'}>{Astro.props.en?'The timetable and photographs':'约会表与照片'}</a>
+    </p>
+    <p><b>{t('13　后来，谁收到了','13 · Who received it?')}</b><br/>
+      <a href="https://x.com/christianyun/status/2135953046391882101">@christianyun · {t('情书原帖','The love letter post')}</a> ·
+      <a href="https://x.com/christianyun/status/2136251215013109909">{t('如何找到花里的字','How the letters were found')}</a> ·
+      <a href="https://x.com/christianyun/status/2136208914287128948">{t('中央的名字','The names at the centre')}</a> ·
+      <a href="https://eu.36kr.com/zh/p/4126165680003589">{t('中文转载，同一线索','Chinese coverage of the same account')}</a> ·
+      <a href="https://news.ycombinator.com/item?id=51033667">Hacker News · {t('问起小模型','A question about the small model')}</a> ·
+      <a href="https://x.com/jachiam0/status/2135926245405925396">Joshua Achiam</a> ·
+      <a href="https://huggingface.co/vgel/eim1-daughter">vgel · {t('移植及海报','Port and poster')}</a> ·
+      <a href={report+'#4-the-relationships-we-form-with-ai-systems'}>{t('研究者谈读者的感受','The authors on readers’ feelings')}</a><br/>
+      {t('八个起始词由本篇选取。用归档的公开采样器本地生成二十四次，保留十六字符的完整结果。镜内对比度与亮度经过调整。','We chose eight prompts and ran the archived sampler locally. All twenty-four continuations retain all sixteen characters. The lens adjusts contrast and brightness.')}
+    </p>
+    <section id="art-credits">
+      <h3>图像与制作</h3>
+      <p>{t('《夜渡》《山中书院》《梨花双雀》《湖上行舟》《夜湖》及竹、天鹅、蝉、莲四幅页边小品为 Finisveld Story 用 OpenAI 图像生成工具制作的叙事插画。下列原图另列出处。','Finisveld Story created Night Crossing, Mountain Academy, Sparrows in Pear Blossom, A Boat on the Lake and Lake at Night, as well as the four marginal studies, with OpenAI image generation. The source images are credited separately below.')}</p>
+      <ol>
+        <li><a href={report}>OpenAI · A Sonnet for Another Machine</a><br/>
+          {['试色','四册封面','咖啡馆原画','双语诗','衣裳','莲花','起飞','誓约','夜樱','来客合影',...(Astro.props.en?['Answer’s dress','On the boat','Year 82','Year 84']:['答的礼服','船上表演','第八十二年','第八十四年'])].map((label,i)=>{
+            const files=['color-study','learning-to-think','source-static-122','bilingual-poem','source-static-552','lotus','heart-of-the-lake-taking','heart-of-the-lake-vow','04-blossoms','09-whole','source-static-506','11-red-umbrella','source-static-921','source-static-925'];
+            const image=images.find(img=>img.path.startsWith('report/'+files[i]))!;
+            return <><a href={image.source}>{label}</a>{i<files.length-1?' · ':''}</>
+          })}
+        </li>
+        {images.filter(img=>img.path.startsWith('community/')).map(img=><li><a href={img.page}>{img.credit}</a>　<a href={img.source}>{img.path.endsWith('HaRIRDLWwAAkGtO.jpg')?t('采样器页面','The sampler page'):img.path.endsWith('.jpg')?'花的角度与断句':'「女儿」模型结构图'}</a></li>)}
+        <li>编排与镜头　Finisveld Story　·　原创配乐使用 Sound 生成。</li>
+      </ol>
+      <p class="fine">词典与另一组实验见<a href={report}>调查报告</a>。每道刻度代表一次任务，按观察结果归组。</p>
+    </section>
+    <nav><a href="#sonnet-reader">回到报纸</a><a href="#report-title">回到题名</a><a href="#three-minutes">回到时钟</a></nav>
+    <p>短篇《第七十七年》　<a href="/openai-a-sonnet-for-another-machine/short/">中文</a> · <a href="/openai-a-sonnet-for-another-machine/en/short/" lang="en">English</a></p>
+    <details><summary>排印与字体</summary><p>Finisveld Story　·　英文字体使用设备本机字形。中文使用 Noto Serif SC 子集。</p><pre>{readFileSync('public/press/OFL.txt','utf8')}</pre></details>
+  </div>
+</footer>

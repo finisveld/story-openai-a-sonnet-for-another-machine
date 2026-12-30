@@ -1,0 +1,420 @@
+/* The host owns the trip and sticky positioning. Only the illustration clips. */
+.class-trip.leaf-press {
+  --lp-paper: #f8f5ea;
+  --lp-red: #ad4026;
+  --lp-green: #172f26;
+  --lp-song: var(--song, 'Songti SC'), 'STSong', 'SimSun', serif;
+  --lp-roman: var(--roman, 'Baskerville'), 'Times New Roman', serif;
+  width: 100%;
+}
+
+.leaf-press > .class-stage {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+
+.leaf-press .lp-scene,
+.leaf-press .lp-scene * {
+  box-sizing: border-box;
+}
+
+.leaf-press .lp-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  width: 100%;
+  min-width: 0;
+  background: #442917;
+  color: var(--lp-paper);
+  font-family: var(--lp-song);
+  text-align: left;
+}
+
+.leaf-press .lp-desk,
+.leaf-press .lp-scene::before,
+.leaf-press .lp-scene::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+}
+
+.leaf-press .lp-scene::before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(180deg, #25180d38, transparent 12%, transparent 58%, #17140eca 86%, #101713f2);
+}
+
+.leaf-press .lp-scene::after {
+  content: '';
+  z-index: -1;
+  background-image: var(--fibre, none);
+  opacity: .3;
+}
+
+/* Layout the caption first; both book dimensions use the space left over. */
+.leaf-press .lp-table {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  height: min(58vw, 940px);
+}
+
+html.moving .leaf-press .lp-scene {
+  height: 100svh;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+html.moving .leaf-press .lp-table {
+  height: auto;
+}
+
+.leaf-press .lp-book {
+  --lp-gaze: -1;
+  --lp-close: 0;
+  position: relative;
+  display: flex;
+  width: min(96cqw, 213cqh);
+  height: min(62cqw, 95cqh);
+  transform: translate(calc(-.42% * var(--lp-gaze)), -1.4%)
+             rotate(calc(-1.65deg + .72deg * var(--lp-gaze)))
+             scale(calc(.978 + .022 * var(--lp-close)));
+}
+
+.leaf-press .lp-book::before {
+  content: '';
+  position: absolute;
+  inset: 15% 3% 7%;
+  border-radius: 12% 14% 5% 4%;
+  background: #140d09;
+  box-shadow: 0 3cqh 4cqh #110d09c9;
+  pointer-events: none;
+}
+
+.leaf-press .lp-page {
+  position: relative;
+  container-type: size;
+  flex: none;
+  height: 100%;
+  color: var(--lp-green);
+}
+
+.leaf-press .lp-zh { width: 49%; }
+.leaf-press .lp-en {
+  width: 51%;
+  transform-origin: left center;
+  transform: skewY(1.4deg);
+}
+
+.leaf-press .lp-sheet {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(1px 4px 4px #150d088a);
+  pointer-events: none;
+}
+
+.leaf-press .lp-zh .lp-wash { opacity: calc(.055 + .055 * var(--lp-gaze)); }
+.leaf-press .lp-en .lp-wash { opacity: calc(.055 - .055 * var(--lp-gaze)); }
+
+.leaf-press .lp-ribbon {
+  position: absolute;
+  left: 49%;
+  top: 80%;
+  width: 13%;
+  height: 25%;
+  pointer-events: none;
+  filter: drop-shadow(2px 5px 3px #1e090794);
+}
+
+/* Each type area follows the slope of its own side of the opened block.
+   Coordinates refer to 600 x 600 plates, with the crease at 600 or 0. */
+.leaf-press .lp-lines {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  position: absolute;
+  top: 20.8%;
+  height: 48%;
+}
+
+.leaf-press .lp-zh .lp-lines {
+  left: 23%;
+  width: 64%;
+  transform: skewX(-2.3deg) skewY(-2deg);
+}
+
+.leaf-press .lp-en .lp-lines {
+  left: 12%;
+  width: 74%;
+  transform: skewX(2.3deg) skewY(2deg);
+}
+
+.leaf-press .lp-line {
+  appearance: none;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+  color: var(--lp-green);
+  -webkit-text-fill-color: currentColor;
+  font: inherit;
+  text-align: center;
+  text-transform: none;
+  text-indent: 0;
+  letter-spacing: normal;
+  white-space: nowrap;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+html.directing .leaf-press .lp-line,
+.leaf-press .lp-line:disabled { cursor: default; }
+.leaf-press .lp-line:focus-visible {
+  outline: 2px solid var(--lp-red);
+  outline-offset: -1px;
+}
+
+.leaf-press .lp-line[data-lp-line='0'] { --ink: var(--lp-ink-0, 1); --mark: var(--lp-mark-0, 1); }
+.leaf-press .lp-line[data-lp-line='1'] { --ink: var(--lp-ink-1, 0); --mark: var(--lp-mark-1, 0); }
+.leaf-press .lp-line[data-lp-line='2'] { --ink: var(--lp-ink-2, 0); --mark: var(--lp-mark-2, 0); }
+.leaf-press .lp-line[data-lp-line='3'] { --ink: var(--lp-ink-3, 0); --mark: var(--lp-mark-3, 0); }
+
+.leaf-press .lp-letters {
+  display: block;
+  pointer-events: none;
+  opacity: calc(.71 + .29 * var(--ink));
+}
+
+.leaf-press .lp-zh .lp-letters {
+  font: 500 min(6.85cqw, 9.25cqh)/1.1 var(--lp-song);
+  letter-spacing: .08em;
+  padding-left: .08em;
+  -webkit-text-stroke: calc(.023em * var(--ink)) currentColor;
+}
+
+.leaf-press .lp-en .lp-letters {
+  width: 100%;
+  height: 96%;
+  overflow: visible;
+  font-family: var(--lp-roman);
+  stroke: currentColor;
+  stroke-width: calc(.55px * var(--ink));
+}
+
+.leaf-press .lp-stroke {
+  color: var(--lp-red);
+  position: absolute;
+  bottom: 0;
+  width: 86%;
+  height: 10%;
+  left: 7%;
+  pointer-events: none;
+  opacity: calc(.8 * var(--mark));
+  transform: scaleX(var(--mark));
+  transform-origin: right;
+}
+
+.leaf-press .lp-en .lp-stroke { transform-origin: left; }
+
+.leaf-press .lp-marker {
+  position: absolute;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  top: 0;
+  height: 25%;
+  pointer-events: none;
+  transform: translateY(var(--lp-y, 0%));
+}
+
+.leaf-press .lp-zh .lp-marker {
+  left: 100%;
+  width: 15.5%;
+}
+
+.leaf-press .lp-en .lp-marker {
+  right: 100%;
+  width: 13.4%;
+  transform: translateY(var(--lp-y, 0%)) scaleX(-1);
+}
+
+.leaf-press .lp-marker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(1px 2px 1px #49230f59);
+  transform-origin: 30% 85%;
+  transform: rotate(var(--lp-swing, 0deg));
+}
+
+/* Stack the three captions in the same cell. Hidden copies still reserve
+   their actual typeset height, including when a local font wraps differently. */
+.leaf-press .lp-caption {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(18px, 2.8vw, 48px);
+  justify-self: center;
+  width: min(100%, 1660px);
+  min-height: clamp(106px, 16svh, 174px);
+  padding: 13px max(80px, 6vw) 22px 6vw;
+  text-shadow: 0 1px 3px #1d1009;
+}
+
+.leaf-press .lp-caption:lang(en) { font-family: var(--lp-roman); }
+
+.leaf-press .lp-copy {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 28%) minmax(0, 1fr);
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+
+.leaf-press .lp-copy[aria-hidden='true'] { visibility: hidden; }
+
+.leaf-press .lp-label {
+  font-weight: 500;
+  font-size: clamp(21px, 2.1vw, 36px);
+  line-height: 1.24;
+  letter-spacing: .08em;
+  color: #f4d89e;
+  text-wrap: balance;
+  padding-right: 1.3vw;
+}
+
+.leaf-press .lp-label:lang(en) {
+  font-style: italic;
+  letter-spacing: .015em;
+}
+
+.leaf-press .lp-note {
+  padding-left: clamp(16px, 2.3vw, 42px);
+  border-left: 1px solid #cda06194;
+  font-size: clamp(16px, 1.42vw, 23px);
+  letter-spacing: .025em;
+  line-height: 1.54;
+  text-wrap: pretty;
+}
+
+.leaf-press .lp-note:lang(en) { letter-spacing: .006em; }
+
+.leaf-press .lp-guide {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  grid-area: 1 / 2;
+  font-size: clamp(13px, 1.08vw, 17px);
+  line-height: 1.3;
+  color: #e2c893;
+  letter-spacing: .07em;
+  white-space: nowrap;
+}
+
+.leaf-press .lp-guide::before {
+  content: '';
+  width: .78em;
+  height: .56em;
+  border: 1px solid currentColor;
+  border-radius: 95% 0;
+  transform: rotate(-12deg);
+}
+
+.leaf-press:not([data-lp-live]) .lp-guide,
+html.directing .leaf-press .lp-guide,
+html.recording .leaf-press .lp-guide { visibility: hidden; }
+
+@media (max-width: 960px), (max-height: 500px) {
+  .leaf-press .lp-caption {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 94px;
+    row-gap: 5px;
+    padding: 8px 76px 12px 4.5vw;
+  }
+  .leaf-press .lp-copy { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); }
+  .leaf-press .lp-guide { grid-area: 2 / 1; }
+  .leaf-press .lp-note { font-size: 15px; line-height: 1.4; }
+  .leaf-press .lp-label { font-size: 20px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .leaf-press .lp-caption { padding-block: 5px 7px; min-height: 72px; }
+  .leaf-press .lp-note { font-size: 13px; line-height: 1.26; padding-left: 12px; }
+  .leaf-press .lp-label { font-size: 16px; }
+  .leaf-press .lp-guide { font-size: 12px; }
+}
+
+/* A pair of separate, slightly offset plates rather than a scaled-down spread. */
+@media (max-aspect-ratio: 9/10), (orientation: portrait) and (max-width: 700px) {
+  .leaf-press .lp-table { height: min(180vw, 1180px); }
+  .leaf-press .lp-book {
+    flex-direction: column;
+    width: min(95cqw, 86cqh);
+    height: min(99cqh, 184cqw);
+    transform: translateY(calc(-.42% * var(--lp-gaze))) scale(calc(.988 + .012 * var(--lp-close)));
+  }
+  .leaf-press .lp-book::before { display: none; }
+  .leaf-press .lp-page { width: 98.5%; height: 50%; transform-origin: center; }
+  .leaf-press .lp-zh { align-self: flex-start; transform: rotate(-1.2deg); }
+  .leaf-press .lp-en { align-self: flex-end; transform: rotate(1deg); }
+  .leaf-press .lp-page::after {
+    content: '';
+    position: absolute;
+    top: 9.6%;
+    height: 89%;
+    width: 1.25%;
+    background: linear-gradient(90deg, #382616, #654525 22%, #193b2f 34% 78%, #ad8144 79% 88%, #12271e 91%);
+    border-radius: 0 60% 50% 0;
+    pointer-events: none;
+  }
+  .leaf-press .lp-zh::after { right: -1%; }
+  .leaf-press .lp-en::after { left: -1%; transform: scaleX(-1); }
+  .leaf-press .lp-ribbon {
+    left: auto;
+    right: 1.5%;
+    top: 40%;
+    width: 21%;
+    height: 13.6%;
+    transform: scaleX(-1);
+  }
+  .leaf-press .lp-caption {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: 8px;
+    padding: 8px max(76px, 7vw) 16px 5.5vw;
+    min-height: clamp(118px, 18svh, 186px);
+  }
+  .leaf-press .lp-copy { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .leaf-press .lp-label { font-size: clamp(18px, 5.2vw, 27px); padding: 0; }
+  .leaf-press .lp-note {
+    padding: 0;
+    border: none;
+    font-size: clamp(14px, 4vw, 19px);
+    line-height: 1.42;
+    letter-spacing: .015em;
+  }
+  .leaf-press .lp-guide { grid-area: 2 / 1; font-size: 12px; }
+}

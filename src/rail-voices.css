@@ -1,0 +1,412 @@
+/* The host supplies the travel height and sticky positioning. The sole grid
+   row also sizes intrinsically when the reading is printed or not moving. */
+.class-trip[data-motion="reviews"] > .class-stage {
+  --rv-paper: #f8f5ea;
+  --rv-green: #172f26;
+  --rv-brass: #946521;
+  display: grid;
+  grid-template-columns: minmax(min(42%, 390px), 36fr) minmax(0, 64fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  isolation: isolate;
+  color: var(--rv-green);
+  background: var(--rv-paper);
+}
+
+.class-trip[data-motion="reviews"] :is(.rv-copy, .rv-desk, .rv-copy *) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.class-trip[data-motion="reviews"] svg {
+  display: block;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* The left leaf is a title page, not a fixed-width control panel. */
+.class-trip[data-motion="reviews"] .rv-copy {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  gap: clamp(18px, 5svh, 72px);
+  margin: 0;
+  padding: clamp(18px, 5svh, 84px) clamp(22px, 4vw, 88px);
+  background-color: var(--rv-paper);
+  background-image:
+    linear-gradient(90deg, transparent 90%, #8a67200b 95%, #63411c1a 99%, #57391436),
+    radial-gradient(ellipse at 20% 40%, #fffef955, transparent 74%),
+    repeating-linear-gradient(97deg, transparent 0 3px, #9d784308 3px 4px),
+    var(--fibre, none);
+  font-family: var(--song, 'Songti SC'), STSong, SimSun, serif;
+  font-style: normal;
+  font-weight: 400;
+  text-align: start;
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+
+.class-trip[data-motion="reviews"] .rv-copy:lang(en) {
+  font-family: var(--roman, Georgia), 'Times New Roman', serif;
+}
+
+.class-trip[data-motion="reviews"] .rv-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75em;
+  color: #ad4026;
+  font-size: clamp(13px, 2svh, 20px);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+
+.class-trip[data-motion="reviews"] .rv-heading:lang(en) {
+  font-size: clamp(12px, 1.8svh, 18px);
+  letter-spacing: .21em;
+}
+
+.class-trip[data-motion="reviews"] .rv-heading svg {
+  width: clamp(58px, 11.5svh, 130px);
+  height: auto;
+}
+
+.class-trip[data-motion="reviews"] .rv-heading span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.class-trip[data-motion="reviews"]:not([data-rv-live]) .rv-switch,
+.class-trip[data-motion="reviews"][data-rv-live] .rv-static {
+  display: none;
+}
+
+.class-trip[data-motion="reviews"] .rv-heading span::before,
+.class-trip[data-motion="reviews"] .rv-heading span::after {
+  content: '';
+  flex: 1;
+  height: 3px;
+  border-block: 1px solid #9465217a;
+}
+
+.class-trip[data-motion="reviews"] .rv-voices {
+  --number: clamp(19px, min(8.4cqi, 4.8svh), 50px);
+  --indent: clamp(12px, 5cqi, 34px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+.class-trip[data-motion="reviews"] :is([data-rv-choice], [data-rv-note]) {
+  display: grid;
+  grid-template-columns: var(--number) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--indent);
+  grid-column: 1;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-choice] {
+  appearance: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: .21em 0;
+  min-height: clamp(48px, 11svh, 138px);
+  background: none;
+  box-shadow: none;
+  color: var(--rv-green);
+  font: inherit;
+  font-size: clamp(20px, min(var(--rv-fit), 6.8svh), 82px);
+  line-height: 1.15;
+  letter-spacing: .035em;
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  opacity: 1;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-choice]:lang(en) {
+  letter-spacing: -.03em;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-choice]:enabled {
+  cursor: pointer;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-choice]:focus-visible {
+  outline: 2px solid var(--rv-accent);
+  outline-offset: 2px;
+}
+
+.class-trip[data-motion="reviews"] .rv-number {
+  width: 100%;
+  height: auto;
+  color: var(--rv-accent);
+}
+
+.class-trip[data-motion="reviews"] .rv-name {
+  position: relative;
+  justify-self: start;
+  max-width: 100%;
+}
+
+.class-trip[data-motion="reviews"] .rv-stroke {
+  position: absolute;
+  inset: auto auto -.16em -.08em;
+  width: calc(100% + .28em);
+  height: .28em;
+  color: var(--rv-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  /* Never let a CSS clock trail a seek, including the selected underline. */
+  transition: none;
+}
+
+.class-trip[data-motion="reviews"] [aria-pressed="true"] {
+  color: var(--rv-accent);
+}
+
+.class-trip[data-motion="reviews"] [aria-pressed="true"] .rv-number {
+  color: var(--rv-paper);
+}
+
+.class-trip[data-motion="reviews"] [aria-pressed="true"] .rv-flag {
+  fill: var(--rv-accent);
+  stroke: var(--rv-accent);
+}
+
+.class-trip[data-motion="reviews"] [aria-pressed="true"] .rv-stroke {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  html:not(.directing) .class-trip[data-motion="reviews"] [aria-pressed="false"]:hover .rv-stroke {
+    transform: scaleX(.35);
+  }
+}
+
+/* A cursor or keyboard focus left over from reading isn't part of a frame. */
+html.directing .class-trip[data-motion="reviews"] [data-rv-choice] {
+  pointer-events: none;
+  outline: none;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-note] {
+  align-items: start;
+  color: var(--rv-accent);
+  font-size: clamp(16px, min(5.8cqi, 2.95svh), 31px);
+  line-height: 1.64;
+  margin: .45em 0 1.3em;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-note]:lang(en) {
+  line-height: 1.42;
+  font-style: italic;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-note] svg {
+  margin-top: .14em;
+  width: 95%;
+  height: auto;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-note] p {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  text-align: start;
+  text-indent: 0;
+  color: #332e23;
+}
+
+/* Without a controller these are three short, consecutive readings. Once
+   mounted, keep the tallest note in flow so switching never moves a name. */
+.class-trip[data-motion="reviews"][data-rv-live] [data-rv-choice] {
+  grid-row: var(--rv-row);
+}
+
+.class-trip[data-motion="reviews"][data-rv-live] [data-rv-note] {
+  grid-row: 4;
+  margin: clamp(14px, 4.3svh, 60px) 0 0;
+}
+
+.class-trip[data-motion="reviews"] [data-rv-note][aria-hidden="true"] {
+  visibility: hidden;
+}
+
+.class-trip[data-motion="reviews"] .rv-tail {
+  align-self: center;
+  width: min(50%, 21svh);
+  height: auto;
+  color: var(--rv-brass);
+}
+
+/* Dark buckram, two fillets of rubbed gold and the shadow in the joint. */
+.class-trip[data-motion="reviews"] .rv-desk {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--rv-green);
+  background-image:
+    linear-gradient(90deg, #0009, #0002 2%, transparent 6%),
+    radial-gradient(ellipse at 44% 38%, #526d4e8c, transparent 76%),
+    repeating-linear-gradient(84deg, #ece7ad0d 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(-6deg, #08180e54 0 1px, transparent 1px 3px),
+    var(--fibre, none);
+  box-shadow: inset 0 0 44px #03140d66;
+}
+
+.class-trip[data-motion="reviews"] .rv-desk::before {
+  content: '';
+  display: block;
+  width: 100%;
+  aspect-ratio: 960 / 850;
+}
+
+.class-trip[data-motion="reviews"] .rv-desk::after {
+  content: '';
+  position: absolute;
+  inset: clamp(7px, 1.6vmin, 24px);
+  border: 1px solid #c8a35d9e;
+  border-radius: 2px;
+  outline: 1px solid #c8a35d75;
+  outline-offset: 3px;
+  box-shadow: inset 0 1px 2px #0005;
+}
+
+.class-trip[data-motion="reviews"] .rv-art {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+/* All moving artwork lives inside the annotation, never on its paper. */
+.class-trip[data-motion="reviews"] .rv-slider {
+  --glance: var(--rv-light, var(--rv-rest));
+  color: var(--rv-dye, #172f26);
+  transform: translateY(calc(var(--rv-y, var(--rv-start)) + var(--glance) * var(--rv-shift)));
+  transition: none;
+}
+
+.class-trip[data-motion="reviews"] .rv-glint {
+  opacity: calc(.57 * var(--glance));
+}
+
+.class-trip[data-motion="reviews"] .rv-trace {
+  opacity: var(--glance);
+  stroke-dashoffset: calc(1 - var(--glance));
+}
+
+.class-trip[data-motion="reviews"] .rv-proof {
+  opacity: calc(.67 + .33 * var(--glance));
+}
+
+.class-trip[data-motion="reviews"] .rv-ring { opacity: var(--rv-ink-0, 1); }
+.class-trip[data-motion="reviews"] .rv-caret { opacity: var(--rv-ink-1, 0); }
+.class-trip[data-motion="reviews"] .rv-bracket { opacity: var(--rv-ink-2, 0); }
+
+/* Compact the running head first, leaving the type and touch areas intact. */
+@media (max-aspect-ratio: 1/1), (max-height: 640px) {
+  .class-trip[data-motion="reviews"] .rv-copy {
+    --rv-copy-inset: clamp(18px, 5.9vw, 64px);
+    padding: clamp(10px, 2.8svh, 32px) var(--rv-copy-inset);
+    gap: clamp(7px, 1.4svh, 24px);
+  }
+
+  .class-trip[data-motion="reviews"] .rv-heading {
+    flex-direction: row;
+    gap: 1em;
+  }
+
+  .class-trip[data-motion="reviews"] .rv-heading span::before { display: none; }
+  .class-trip[data-motion="reviews"] .rv-heading svg { width: clamp(38px, 7.4svh, 84px); }
+  .class-trip[data-motion="reviews"] .rv-tail { display: none; }
+
+  .class-trip[data-motion="reviews"] .rv-voices {
+    --number: clamp(17px, 6.2cqi, 31px);
+    --indent: clamp(9px, 4cqi, 26px);
+  }
+
+  .class-trip[data-motion="reviews"] [data-rv-choice] {
+    min-height: clamp(44px, 7.6svh, 78px);
+    font-size: clamp(16px, min(var(--rv-fit), 5svh), 47px);
+    padding-block: .16em;
+  }
+
+  .class-trip[data-motion="reviews"] [data-rv-note] {
+    font-size: clamp(15px, min(5.45cqi, 2.35svh), 24px);
+    line-height: 1.45;
+  }
+
+  .class-trip[data-motion="reviews"][data-rv-live] [data-rv-note] {
+    margin-top: clamp(9px, 2svh, 24px);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .class-trip[data-motion="reviews"] > .class-stage {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .class-trip[data-motion="reviews"] .rv-desk { grid-row: 1; }
+  .class-trip[data-motion="reviews"] .rv-copy {
+    grid-row: 2;
+    min-height: max(47svh, 100svh - 100vw);
+    box-shadow: inset 0 12px 16px -16px #402508bd;
+  }
+
+  /* Only the stacked notes reach the host's bottom-right control. Count the
+     existing gutter toward its 68px exclusion, plus 4px for italic overhang. */
+  .class-trip[data-motion="reviews"] [data-rv-note] {
+    justify-self: start;
+    max-width: calc(100% + var(--rv-copy-inset) - 72px);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (min-height: 750px) {
+  .class-trip[data-motion="reviews"] .rv-tail { display: block; }
+}
+
+@media (orientation: landscape) and (max-height: 640px) {
+  .class-trip[data-motion="reviews"] .rv-copy {
+    padding-inline: 3vw;
+    overflow: auto;
+    justify-content: safe center;
+  }
+}
+
+/* A 320px-high rotated phone needs the full measure for long quotations. */
+@media (orientation: landscape) and (max-height: 420px) and (max-width: 700px) {
+  .class-trip[data-motion="reviews"] > .class-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .class-trip[data-motion="reviews"] [data-rv-note] {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  .class-trip[data-motion="reviews"] [data-rv-note] svg { display: none; }
+}

@@ -1,0 +1,241 @@
+---
+interface Props {
+  en: boolean;
+  labels: string[];
+  notes: string[];
+}
+
+const { en, labels, notes } = Astro.props;
+const id = (part: string) => `FableDial-${en ? 'en' : 'zh'}-${part}`;
+const ref = (part: string) => `#${id(part)}`;
+const ink = (part: string) => `url(${ref(part)})`;
+const beats = Array.from({ length: 8 }, (_, i) => {
+  const read = i % 2 === 0;
+  const letter = Math.floor(i / 2) + 1;
+  const signal = en
+    ? `${read ? 'Read' : 'Write'} · Letter ${letter}`
+    : `${read ? '读' : '写'} · 信笺 ${letter}`;
+  return { angle: 22.5 + i * 45, glyph: read ? 'book' : 'quill', signal };
+});
+const papers = ['tide', 'lattice', 'plum', 'fan'];
+// A sector is drawn pointing north. The button rotates about the same pivot as the flower.
+const sector = 'M-118.38 -293 A316 316 0 0 1 118.38 -293 L67.8 -167.82 A181 181 0 0 0 -67.8 -167.82Z';
+---
+<div class="class-trip fable-dial" data-motion="ticks" data-travel="22000" lang={en ? 'en' : 'zh'}>
+  <figure class="class-stage">
+    <div class="fd-art">
+      <div class="fd-clock" role="group" aria-label={en ? 'Eight-beat clock' : '八拍钟'}>
+        <svg class="fd-engraving" viewBox="0 0 800 960" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id={id('brass')} x1="0" y1="0" x2="0.86" y2="1">
+              <stop offset="0" stop-color="#6e6947"/><stop offset="0.5" stop-color="#b8a477"/><stop offset="1" stop-color="#9e895b"/>
+            </linearGradient>
+            <linearGradient id={id('flute')}>
+              <stop offset="0" stop-color="#7c6540"/><stop offset="0.5" stop-color="#ad9363"/><stop offset="1" stop-color="#867251"/>
+            </linearGradient>
+            <linearGradient id={id('pine')} x1=".19" y1="0" x2=".69" y2="1">
+              <stop stop-color="#405b49"/><stop offset=".32" stop-color="#1b382e"/>
+              <stop offset=".7" stop-color="#0e251f"/><stop offset="1" stop-color="#213f32"/>
+            </linearGradient>
+            <radialGradient id={id('bob')} cx=".33" cy=".23" r=".8">
+              <stop stop-color="#fff1b6"/><stop offset=".28" stop-color="#efc077"/>
+              <stop offset=".63" stop-color="#b0793d"/><stop offset=".9" stop-color="#714621"/>
+              <stop offset="1" stop-color="#c2924a"/>
+            </radialGradient>
+            <radialGradient id={id('enamel')} cx=".35" cy=".25" r=".8">
+              <stop offset="0" stop-color="#fcf4dd"/><stop offset="0.5" stop-color="#f4ebd0"/><stop offset="1" stop-color="#ead5ac"/>
+            </radialGradient>
+            <linearGradient id={id('lacquer')} x1="0" y1="0" x2=".5" y2="1">
+              <stop stop-color="#d36843"/><stop offset=".56" stop-color="#ad4026"/><stop offset="1" stop-color="#762617"/>
+            </linearGradient>
+            <pattern id={id('hatch')} patternUnits="userSpaceOnUse" width="5" height="5">
+              <path d="M0 5 5 0" stroke="#231707" stroke-width="1.2" opacity=".29"/>
+            </pattern>
+            <pattern id={id('tide')} width="44" height="22" patternUnits="userSpaceOnUse">
+              <rect width="44" height="22" fill="#235952"/>
+              <path d="M-22 22a22 22 0 0 1 44 0a22 22 0 0 1 44 0 M-15 22a15 15 0 0 1 30 0m14 0a15 15 0 0 1 30 0 M-8 22a8 8 0 0 1 16 0m28 0a8 8 0 0 1 16 0" stroke="#fae7af" stroke-width="2.4" fill="none"/>
+            </pattern>
+            <pattern id={id('lattice')} width="38" height="38" patternUnits="userSpaceOnUse">
+              <rect width="38" height="38" fill="#b54c30"/>
+              <path d="M19 0 38 19 19 38 0 19Z" fill="none" stroke="#ffd898" stroke-width="3"/>
+              <path d="M19 8 27 19 19 30 11 19Z" fill="#f8f5ea"/>
+            </pattern>
+            <pattern id={id('plum')} width="45" height="45" patternUnits="userSpaceOnUse">
+              <rect width="45" height="45" fill="#374b61"/>
+              <path d="M22 17C6 -1 1 30 17 22C-1 39 30 44 22 27C39 45 44 14 27 22C45 5 14 0 22 17Z" fill="#f8f5ea"/>
+              <circle cx="22" cy="22" r="5" fill="#dda64d"/>
+              <path d="M0 0H8L0 8M45 45H37L45 37" fill="#dda64d"/>
+            </pattern>
+            <pattern id={id('fan')} width="48" height="48" patternUnits="userSpaceOnUse">
+              <rect width="48" height="48" fill="#eab754"/>
+              <path d="M24 48 0 8 18 0ZM24 48 30 0 48 8Z" fill="#813c23"/>
+              <path d="M0 21 24 48 48 21M24 48V0" stroke="#fff0b9" stroke-width="3" fill="none"/>
+            </pattern>
+            <g id={id('book')} stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M0 -8Q-7 -14 -16 -11V9Q-8 6 0 12Q8 6 16 9V-11Q7 -14 0 -8V12"/>
+              <path d="M-11 -5Q-8 -5 -5 -3M5 -3Q8 -5 11 -5M-11 0Q-8 0 -5 2M5 2Q8 0 11 0" stroke-width="1.6"/>
+            </g>
+            <g id={id('quill')} stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M-14 13Q-12 2-5 1L10-15L14-11L-2 4Q-2 10-14 13ZM-6 0L-2 4M5-9L9-5M-4 14H13"/>
+            </g>
+            <!-- One carved shoulder and one lower scroll, reflected across the arbor. -->
+            <g id={id('shoulder')}>
+              <path d="M404 101Q356 87 332 48Q303 7 259 58Q226 100 165 111Q121 118 128 166L200 199Z"/>
+              <path d="M314 61Q283 29 254 80T160 131Q151 104 183 108Q256 86 264 52Q302 16 328 62Z"/>
+              <path d="M371 58Q342 59 342 29Q364 32 371 58M300 68Q273 38 247 94Q201 138 149 139" fill="none" stroke="#e1ba75" stroke-width="3"/>
+              <path d="M62 266Q58 353 25 370Q-5 407 25 446Q58 463 62 550L105 435Z"/>
+              <path d="M42 363Q5 411 42 453Q30 407 42 363" fill={ink('brass')} stroke="none"/>
+              <circle cx="151" cy="135" r="13" fill={ink('bob')}/>
+            </g>
+            <g id={id('scroll')}>
+              <path d="M148 606Q168 682 244 727C296 763 257 828 222 800C202 785 224 753 239 774Q215 765 231 794Q281 812 257 753Q277 755 304 791Q333 847 405 839V682Z"/>
+              <path d="M220 688Q273 718 285 754Q310 826 400 826" fill="none"/>
+              <path d="M255 703Q304 753 342 769Q322 788 303 769Q317 828 368 789L402 794V721Z"/>
+              <path d="M287 731Q315 759 329 756M338 779Q350 817 385 775" fill="none" stroke-width="2"/>
+            </g>
+            <g id={id('screw')}>
+              <circle r="10" fill="#0b231b"/><circle r="8" fill={ink('bob')}/>
+              <path d="M-5 4 5 -4" stroke="#67431d" stroke-width="2.5"/>
+            </g>
+            <g id={id('petal')}>
+              <path d="M0 -53C-31 -74 -80 -123 -29 -148Q-9 -156 0 -171Q9 -156 29 -148C80 -123 31 -74 0 -53Z" fill={ink('flute')} stroke="#64441f" stroke-width="2"/>
+              <path d="M0 -72C-32 -109 -60 -133 0 -153C60 -133 32 -109 0 -72Z" fill="none" stroke="#855a2b" stroke-width="2.5"/>
+              <path d="M0 -75C31 -121 29 -133 0 -148Z" fill={ink('hatch')}/>
+              <path d="M0 -89Q-5 -109 0 -137Q5 -109 0 -89M-11 -105Q-32 -129 -11 -137Q-20 -130 -11 -105M11 -105Q32 -129 11 -137Q20 -130 11 -105" fill="#764e25"/>
+            </g>
+          </defs>
+
+          <!-- Hanging eye, brass pendulum and braided pull are behind the woodwork. -->
+          <g stroke="#513619" stroke-width="3" fill={ink('brass')}>
+            <path fill-rule="evenodd" d="M400 6a32 32 0 1 0 0 64a32 32 0 1 0 0 -64M400 16a22 22 0 1 1 0 44a22 22 0 1 1 0 -44"/>
+            <path d="M379 55Q380 32 400 28Q420 32 421 55L443 78H357Z"/>
+          </g>
+          <g data-fd-pendulum transform="rotate(-9 400 408)">
+            <path d="M400 704V944" stroke="#70431c" stroke-width="21"/>
+            <path d="M397 704V942" stroke="#efc978" stroke-width="9"/>
+            <g transform="translate(400 875)">
+              <rect x="-16" y="57" rx="5" width="32" height="14" fill={ink('flute')}/>
+              <circle r="66" fill={ink('pine')} stroke="#10251e" stroke-width="3"/>
+              <circle r="61" fill={ink('bob')} stroke={ink('brass')} stroke-width="5"/>
+              <circle r="53" fill="none" stroke="#6b411b" stroke-width="2"/>
+              <circle r="48" fill="none" stroke="#ffe5a2" stroke-width="1.8"/>
+              {beats.map(({ angle }) => (
+                <path transform={`rotate(${angle})`} d="M0 -44Q-18 -29 0 -5Q18 -29 0 -44M0 -35V-10" fill="none" stroke="#754d23" stroke-width="2"/>
+              ))}
+              <use href={ref('screw')}/>
+            </g>
+          </g>
+          <g data-fd-rope transform="translate(113 0)">
+            <path d="M0 499V787" stroke="#762617" stroke-width="11"/>
+            <path d="M-5 499V779M4 499V779" stroke="#dfa855" stroke-width="3"/>
+            <path d="M0 499V779" stroke="#e28e51" stroke-dasharray="4 6" stroke-width="8"/>
+            <path d="M0 767Q-13 784 -27 862Q-6 851 7 866Q18 875 33 862Q12 795 0 767" fill={ink('lacquer')} stroke="#782918" stroke-width="2"/>
+            <path d="M-19 856Q-16 817 0 789L-8 855M3 859 0 789 18 863M25 861 4 789" fill="none" stroke="#ed9e57" stroke-width="3"/>
+            <circle cy="759" r="17" fill={ink('bob')}/>
+            <path d="M-11 774H11L20 795H-20Z" fill={ink('flute')} stroke="#81552b" stroke-width="2"/>
+          </g>
+          {[false, true].map(mirror => (
+            <g transform={mirror ? 'translate(800 0) scale(-1 1)' : undefined} fill={ink('pine')} stroke={ink('brass')} stroke-width="4" stroke-linejoin="round">
+              <use href={ref('scroll')}/><use href={ref('shoulder')}/>
+            </g>
+          ))}
+          <g transform="translate(400 408)">
+            <circle r="364" fill={ink('pine')} stroke="#0b211a" stroke-width="4"/>
+            <circle r="358" fill="none" stroke={ink('brass')} stroke-width="4"/>
+            <circle r="348" fill="none" stroke={ink('brass')} stroke-width="11"/>
+            <circle r="335" fill="none" stroke={ink('hatch')} stroke-width="13"/>
+            {beats.map((_, i) => (
+              <g transform={`rotate(${i * 45})`}>
+                <use href={ref('screw')} y="-335"/>
+                <path d="M17 -335Q131 -328 224 -249M29 -333Q136 -304 216 -258" fill="none" stroke="#d9b97b" stroke-width="1.7"/>
+              </g>
+            ))}
+            <circle r="324" fill={ink('brass')} stroke="#563717" stroke-width="3"/>
+            <circle r="319" fill="none" stroke="#fff0b7" stroke-width="2"/>
+            <circle r="178" fill={ink('pine')} stroke="#573915" stroke-width="5"/>
+            <circle r="173" fill="none" stroke="#ebcc82" stroke-width="2"/>
+            <g data-fd-wheel transform="rotate(22.5)">
+              {beats.map((_, i) => <use href={ref('petal')} transform={`rotate(${i * 45})`}/>)}
+              <path d="M0 -175 -16 -144 0 -128 16 -144Z" fill={ink('lacquer')} stroke="#ffdf91" stroke-width="3"/>
+              <circle cy="-145" r="5" fill="#ffe8ac"/>
+            </g>
+
+            <!-- The fixed envelope masks the foot of the moving, block-printed sheet. -->
+            <path d="M-110 -21 -11 -101Q0 -108 11 -101L110 -21V83H-110Z" fill="#402916" opacity=".65"/>
+            <path d="M-108 -25 -9 -104Q0 -111 9 -104L108 -25V74H-108Z" fill="#af8548" stroke="#fff0c1" stroke-width="3"/>
+            <clipPath id={id('pocket')}><rect x="-106" y="-100" width="212" height="160"/></clipPath>
+            <g clip-path={ink('pocket')}>
+              {papers.map((pattern, i) => (
+                <g data-fd-paper visibility={i === 0 ? 'visible' : 'hidden'}>
+                  <rect x="-94" y="-87" width="188" height="129" rx="4" fill={ink(pattern)} stroke="#fff9df" stroke-width="5"/>
+                  <rect x="-79" y="-37" width="158" height="69" fill="#fff9e6"/>
+                  <path data-fd-script d="M-58 -12Q-45 -27 -48 -12T-35 -15Q-34 -4 -23 -15Q-25 -6 -12 -16L-4 -13Q12 -33 11 -18T0 -12Q13 -14 21 -19T21 -12Q27 -11 37 -17T40 -12Q53 -16 58 -14" fill="none" stroke="#294637" stroke-width="3.6" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/>
+                </g>
+              ))}
+            </g>
+            <g fill={ink('enamel')} stroke="#ae8145" stroke-width="2.4" stroke-linejoin="round">
+              <path d="M-108 -25 9 35 -108 75ZM108 -25 -9 35 108 75Z"/>
+              <path d="M-108 75 -7 14Q0 10 7 14L108 75Z"/>
+            </g>
+            <path d="M-89 68H89L0 21Z" fill="none" stroke="#d2af73" stroke-width="2"/>
+            <circle cy="28" r="25" fill={ink('lacquer')} stroke="#772d18" stroke-width="2"/>
+            <circle cy="28" r="19" fill="none" stroke="#f59760" stroke-width="2"/>
+            <path d="M0 13Q2 26 13 28Q2 30 0 43Q-2 30 -13 28Q-2 26 0 13" fill="#f5ce82"/>
+            <g data-fd-pen visibility="hidden">
+              <path d="M0 0Q-1-24 16-27L84-109L95-101L26-19Q18-4 0 0Z" fill={ink('lacquer')} stroke="#6e2a17" stroke-width="2"/>
+              <path d="M0 0Q23 -50 81 -98" fill="none" stroke="#ffe0a4" stroke-width="4"/>
+              <path d="M0 0 3 -21 15 -15Z" fill={ink('flute')} stroke="#3e2b17" stroke-width="2"/>
+            </g>
+          </g>
+        </svg>
+
+        {beats.map(({ angle, signal, glyph }, i) => (
+          <button type="button" class="fd-cell" style={`--fd-angle:${angle}deg`} disabled
+            data-fd-beat={i + 1} data-signal={signal} data-state={i ? 'waiting' : 'now'}
+            aria-label={en ? `Beat ${i + 1}, ${signal}` : `第 ${i + 1} 拍，${signal}`}
+            aria-pressed={i === 0 ? 'true' : 'false'}>
+            <svg viewBox="-124 -320 248 160" aria-hidden="true" focusable="false">
+              <path d={sector} fill={ink('enamel')}/>
+              <path class="fd-inlay" d={sector} fill={ink(i % 2 ? 'lacquer' : 'pine')}/>
+              <path class="fd-fillet" d="M-108 -289A309 309 0 0 1 108 -289L63 -177A188 188 0 0 0 -63 -177Z" fill="none" stroke="currentColor" stroke-width="2"/>
+              <g class="fd-print">
+                <g transform={`translate(0 -240) rotate(${-angle})`}>
+                  <text y="29" fill="currentColor" text-anchor="middle">{i + 1}</text>
+                </g>
+                <use href={ref(glyph)} transform={`translate(0 -290) rotate(${-angle})`}/>
+              </g>
+              <g class="fd-bud" stroke="#94713c" stroke-width="3" fill="none">
+                <path d="M0 -202V-282M0 -226Q-76 -205 -59 -261Q-22 -268 0 -226ZM0 -226Q76 -205 59 -261Q22 -268 0 -226Z"/>
+                <path d="M-49 -252Q-12 -226 0 -226Q12 -226 49 -252M0 -248Q-36 -273 0 -295Q36 -273 0 -248Z"/>
+                <path d="M0 -289Q-15 -271 0 -257Q15 -271 0 -289" fill="#ae8647"/>
+                <circle cy="-207" r="5" fill="#94713c"/>
+              </g>
+            </svg>
+          </button>
+        ))}
+        <button type="button" class="fd-hub" data-fd-hub disabled
+          aria-label={en ? 'Next beat' : '下一拍'}></button>
+      </div>
+    </div>
+
+    <figcaption class="fd-caption">
+      <p class="fd-status" aria-live="polite" aria-atomic="true">
+        <span class="fd-ordinal" data-fd-ordinal>01</span><span class="fd-total">⁄ 08</span>
+        <span class="fd-rule" aria-hidden="true"></span>
+        <svg viewBox="-19 -17 38 34" aria-hidden="true" focusable="false">
+          <use data-fd-icon href={ref('book')}/>
+        </svg>
+        <span data-fd-signal>{beats[0].signal}</span>
+      </p>
+      <div class="fd-copy">
+        {labels.map((label, i) => (
+          <div data-fd-chapter aria-hidden={i === 0 ? 'false' : 'true'}>
+            <h2>{label}</h2>
+            <p>{notes[i]}</p>
+          </div>
+        ))}
+      </div>
+      <p class="fd-guide">{en ? 'Select any beat on the dial' : '点按钟面任一格'}</p>
+    </figcaption>
+  </figure>
+</div>

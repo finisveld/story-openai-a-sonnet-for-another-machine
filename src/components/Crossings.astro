@@ -1,0 +1,34 @@
+---
+import style from '../crossings.css?raw';
+const {en}=Astro.props;
+const html=await Astro.slots.render('default');
+// Composition is done at build time. Nothing enters the flow on hydration.
+const leaves=[
+ ['proofs','letter','17','一页纸的两面，隔了三秒。','Three seconds between facing pages.',12600],
+ ['two-voices','strings','01','把读和写，分给两只耳朵。','One ear for the read. One for the write.',13900],
+ ['two-letters','orchard','梨','两个声部，开始有了称呼。','Two voices begin to call each other by name.',14600],
+ ['schoolhouse','academy','字','一首诗，怎样教给另一个人？','How do you teach someone else a poem?',13800],
+ ['missing-thread','post','衣','写给昨天的你，今天谁来收？','If I write to yesterday’s you, who gets the letter today?',15600],
+ ['translations','lake','春','等到回音，还得把它读懂。','The reply has come. Can we read it?',13400],
+ ['return-work','twilight','時','岸上的钟，走了多久？','How much time has passed on shore?',14300],
+ ['cafe-painting','dew','花','画没变。读画的人多了。','The painting is the same. It has new readers.',14600]
+] as const;
+let edited=html;
+for(const [i,[id,plate,glyph,zh,english,travel]] of leaves.entries()){
+  const hook=new RegExp('<section\\b[^>]*\\bid="'+id+'"[^>]*>');
+  const opening=edited.match(hook)?.[0];
+  if(!opening)throw Error('Chapter entrance missing: '+id);
+  const marks=Array.from({length:5},(_,j)=>'<path data-stroke="'+j+'"/>').join('');
+  const pan=['letter','strings','dew'].includes(plate);
+  const trace=pan?'':`<svg viewBox="0 0 900 420" fill="none" aria-hidden="true">${marks}<circle r="5" fill="#bd5136"/></svg>`;
+  const scene=`<div class="class-trip passage-track" data-motion="crossing-${i}" data-passage="${i}" data-travel="${travel}"${pan?` data-pan="${plate}"`:''}>
+  <figure class="class-stage passage-art">
+   <img src="/openai-a-sonnet-for-another-machine/silk/${plate}.webp" alt="" loading="lazy" decoding="async"/>
+   ${trace}
+   <figcaption><i lang="zh-Hans">${glyph}</i><span>${en?english:zh}</span></figcaption>
+  </figure></div>`;
+  edited=edited.replace(opening,()=>scene+opening);
+}
+---
+<style is:inline set:html={style}/>
+<Fragment set:html={edited}/>

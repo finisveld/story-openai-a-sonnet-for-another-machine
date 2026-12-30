@@ -1,0 +1,412 @@
+.fable-dial {
+  --fd-ink: #172f26;
+  --fd-red: #ad4026;
+  --fd-paper: #f8f5ea;
+  --fd-gold: #a07a3e;
+  --fd-numbers: var(--roman, 'Times New Roman'), serif;
+  --fd-type: var(--song, 'Songti SC', SimSun), serif;
+  color: var(--fd-ink);
+  background-color: var(--fd-paper);
+}
+
+.fable-dial:lang(en) {
+  --fd-type: var(--fd-numbers);
+}
+
+.fable-dial > .class-stage {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  place-items: center;
+  gap: min(5vw, 90px);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-block: 1.6svh;
+  padding-inline: max(4vw, 50% - 48rem) max(74px, 6vw, 50% - 48rem);
+  color: var(--fd-ink);
+  background-color: var(--fd-paper);
+  background-image: var(--fibre, none), radial-gradient(ellipse at 26% 55%, #d6bb8340, transparent 56%);
+  text-align: start;
+}
+
+.fable-dial .fd-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.fable-dial .fd-clock {
+  position: relative;
+  flex: none;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  isolation: isolate;
+}
+
+html.moving .fable-dial .fd-clock {
+  width: min(100%, 80svh);
+}
+
+.fable-dial .fd-clock::before {
+  content: '';
+  position: absolute;
+  inset: 4.6% 4.5% 19.6%;
+  border-radius: 50%;
+  box-shadow: 2px 5px 6px #53320f45, 6px 19px 36px #704d202b;
+}
+
+.fable-dial .fd-engraving,
+.fable-dial .fd-cell svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.fable-dial .fd-engraving {
+  position: absolute;
+  inset: 0;
+}
+
+.fable-dial .fd-cell,
+.fable-dial .fd-hub {
+  appearance: none;
+  display: block;
+  box-sizing: border-box;
+  position: absolute;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--fd-ink);
+  opacity: 1;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-fill-color: currentColor;
+  touch-action: manipulation;
+  transition: none;
+}
+
+.fable-dial .fd-cell:enabled,
+.fable-dial .fd-hub:enabled {
+  cursor: pointer;
+}
+
+/* (400, 408) in the 800 x 960 engraving. Radius 160 stays inside the eight sectors. */
+.fable-dial .fd-hub {
+  left: 50%;
+  top: 42.5%;
+  width: 40%;
+  height: calc(100% / 3);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  clip-path: circle(50%);
+}
+
+.fable-dial .fd-hub:disabled {
+  pointer-events: none;
+}
+
+.fable-dial .fd-hub:focus-visible {
+  outline: 2px solid var(--fd-paper);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 6px var(--fd-ink);
+}
+
+/* 248 x 160 at (276, 88) in the 800 x 960 engraving. The common pivot is
+   (400, 408), or (124, 320) in a button. Clip the hit area as well as the ink. */
+.fable-dial .fd-cell {
+  left: 34.5%;
+  top: calc(100% * 88 / 960);
+  width: 31%;
+  height: calc(100% / 6);
+  border-radius: 0;
+  transform-origin: 50% 200%;
+  transform: rotate(var(--fd-angle));
+  clip-path: polygon(0 17%, 24% 3%, 50% 0, 76% 3%, 100% 17%, 79% 97%, 64% 91%, 50% 89%, 36% 91%, 21% 97%);
+}
+
+.fable-dial .fd-cell:nth-of-type(even) {
+  color: var(--fd-red);
+}
+
+.fable-dial .fd-cell text {
+  font: 600 86px/1 var(--fd-numbers);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0;
+}
+
+.fable-dial .fd-cell[data-state='now'] {
+  color: var(--fd-paper);
+}
+
+.fable-dial .fd-inlay,
+.fable-dial .fd-bud {
+  display: none;
+}
+
+.fable-dial [data-state='now'] .fd-inlay {
+  display: block;
+}
+
+/* Without enhancement the dial is a complete printed plate, not seven blanks. */
+html.moving .fable-dial [data-state='waiting'] .fd-print,
+.fable-dial[data-fd-live] [data-state='waiting'] .fd-print {
+  display: none;
+}
+
+html.moving .fable-dial [data-state='waiting'] .fd-bud,
+.fable-dial[data-fd-live] [data-state='waiting'] .fd-bud {
+  display: block;
+}
+
+.fable-dial .fd-fillet {
+  stroke: var(--fd-gold);
+  opacity: .6;
+}
+
+.fable-dial [data-state='now'] .fd-fillet {
+  stroke: #ffe6a7;
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .fable-dial .fd-cell:enabled:hover .fd-fillet {
+    opacity: 1;
+    stroke-width: 5;
+  }
+}
+
+.fable-dial .fd-cell:focus-visible .fd-fillet {
+  stroke: currentColor;
+  stroke-dasharray: 15 6;
+  stroke-width: 8;
+  opacity: 1;
+}
+
+.fable-dial .fd-caption {
+  width: min(100%, 34rem);
+  min-width: 0;
+  justify-self: start;
+  margin: 0;
+  padding: 0;
+  text-align: start;
+  color: var(--fd-ink);
+  font: 400 clamp(17px, min(1.65vw, 3svh), 26px)/1.7 var(--fd-type);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.fable-dial .fd-caption :is(p, h2) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  text-indent: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.fable-dial .fd-caption .fd-status {
+  display: flex;
+  align-items: center;
+  gap: .42em;
+  margin-bottom: 1.4em;
+  color: var(--fd-red);
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.fable-dial .fd-ordinal {
+  font: 400 3.3em/.97 var(--fd-numbers);
+  letter-spacing: -.045em;
+}
+
+.fable-dial .fd-total {
+  font: italic 1.18em/1 var(--fd-numbers);
+  color: #795727;
+  white-space: nowrap;
+}
+
+.fable-dial .fd-rule {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 6em;
+  height: 1px;
+  margin: 0 .45em;
+  background: var(--fd-gold);
+}
+
+.fable-dial .fd-rule::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: .32em;
+  aspect-ratio: 1;
+  background: var(--fd-gold);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.fable-dial .fd-status svg {
+  flex: none;
+  width: 1.5em;
+  height: 1.4em;
+}
+
+/* Let the longest translation reserve its lines in every chapter. */
+.fable-dial .fd-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fable-dial [data-fd-chapter] {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.fable-dial [data-fd-chapter][aria-hidden='true'] {
+  visibility: hidden;
+}
+
+.fable-dial .fd-copy h2 {
+  font-size: clamp(34px, min(4.35vw, 8svh), 70px);
+  font-weight: 600;
+  line-height: 1.17;
+  margin-bottom: .38em;
+  text-wrap: balance;
+}
+
+.fable-dial:lang(en) .fd-copy h2 {
+  letter-spacing: -.028em;
+  line-height: 1.08;
+}
+
+.fable-dial:lang(en) .fd-copy p {
+  line-height: 1.48;
+}
+
+.fable-dial .fd-caption .fd-guide {
+  visibility: hidden;
+  box-sizing: border-box;
+  padding-top: 2.6em;
+  color: #675432;
+  font-size: max(14px, .76em);
+  line-height: 1.35;
+  letter-spacing: .04em;
+}
+
+.fable-dial .fd-guide::before {
+  content: '';
+  display: inline-block;
+  width: .41em;
+  height: .41em;
+  margin-inline: .15em .86em;
+  border: 1px solid currentColor;
+  transform: translateY(-.09em) rotate(45deg);
+}
+
+html:not(.recording):not(.directing) .fable-dial[data-fd-live] .fd-guide {
+  visibility: visible;
+}
+
+@media (orientation: landscape) and (max-width: 900px), (orientation: landscape) and (max-height: 550px) {
+  .fable-dial > .class-stage {
+    padding-inline: 2vw 72px;
+    gap: 2vw;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .fable-dial .fd-caption {
+    font-size: clamp(14px, 2vw, 18px);
+    line-height: 1.45;
+  }
+
+  .fable-dial .fd-caption .fd-status {
+    font-size: .94em;
+    margin-bottom: .65em;
+  }
+
+  .fable-dial .fd-ordinal {
+    font-size: 2em;
+  }
+
+  .fable-dial .fd-copy h2 {
+    font-size: clamp(22px, min(4.1vw, 7svh), 36px);
+    margin-bottom: .24em;
+  }
+
+  .fable-dial .fd-caption .fd-guide {
+    padding-top: 1em;
+    font-size: 13px;
+  }
+}
+
+@media (orientation: portrait) {
+  .fable-dial > .class-stage {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1svh 2% 0;
+    gap: clamp(10px, 2svh, 24px);
+    background-image: var(--fibre, none), radial-gradient(ellipse at 46% 30%, #d6bb8340, transparent 55%);
+  }
+
+  html.moving .fable-dial > .class-stage {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .fable-dial .fd-clock {
+    max-width: 38rem;
+  }
+
+  html.moving .fable-dial .fd-art {
+    height: 100%;
+    container-type: size;
+  }
+
+  /* Fit the actual space left after typesetting, including two-line headings. */
+  html.moving .fable-dial .fd-clock {
+    width: min(100%, 48svh);
+    width: min(100%, 83.333cqh);
+  }
+
+  .fable-dial .fd-caption {
+    justify-self: center;
+    width: min(92%, 34rem);
+    font-size: clamp(15px, 4.55vw, 21px);
+    line-height: 1.48;
+  }
+
+  .fable-dial .fd-caption .fd-status {
+    font-size: .96em;
+    margin-bottom: clamp(7px, 1.35svh, 18px);
+  }
+
+  .fable-dial .fd-ordinal {
+    font-size: 2.28em;
+  }
+
+  .fable-dial .fd-copy h2 {
+    font-size: clamp(26px, 8.45vw, 48px);
+    margin-bottom: .21em;
+  }
+
+  /* Only the left-aligned instruction enters the bottom 68 px. Keep its
+     footprint even during playback so the artwork never changes size. */
+  .fable-dial .fd-caption .fd-guide {
+    width: calc(100% - 68px);
+    min-height: max(70px, 10svh);
+    padding-top: 1.15em;
+    font-size: clamp(13px, 3.65vw, 16px);
+    letter-spacing: normal;
+  }
+}

@@ -1,0 +1,12 @@
+---
+import images from '../../public/openai-a-sonnet-for-another-machine/assets/index.json';
+const {file,caption='',shape=''}=Astro.props;
+const base='/openai-a-sonnet-for-another-machine/assets/';
+const item=images.find(i=>i.path.endsWith('/'+file))!;
+---
+<figure class={'original '+shape}>
+  <a href={base+item.path} target="_blank" rel="noopener">
+    <img src={base+item.path} width={item.width} height={item.height} loading="lazy" decoding="async" alt={caption}/>
+  </a>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

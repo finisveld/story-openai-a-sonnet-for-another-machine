@@ -2,6 +2,7 @@
 import {execFileSync} from 'node:child_process';
 import {existsSync,lstatSync,readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {seriesIssues} from '../src/lib/print-match.mjs';
 import {cutChapters,selectChapter} from '../src/lib/film-splice.mjs';
 
 const slug='openai-a-sonnet-for-another-machine';
@@ -53,8 +54,11 @@ function entry([edit,zh,en,edition='study'],lang){
     return {id,ms,title:c.tags.title};
   });
   const captions=short?readFileSync(check(src+'.vtt'),'utf8'):undefined;
-  if(short&&(!captions.startsWith('WEBVTT')||indexed.find(m=>m.id==='ident')?.ms!==data.identFrame*1000/30))
-    throw Error('Missing captions or ident '+file);
+  if(short){
+    const decoded=chapters.map((c,i)=>({id:indexed[i].id,start:Math.round(c.start_time*30),end:Math.round(c.end_time*30)}));
+    const issues=seriesIssues(decoded,data.identFrame);
+    if(!captions.startsWith('WEBVTT')||issues.length)throw Error('Check captions and series opening for '+file+' '+issues.join(', '));
+  }
   return {file,short,edition,title:lang==='zh'?zh:en,frames,marks:indexed,captions};
 }
 const bills={zh:[],en:[]};
@@ -67,7 +71,7 @@ for(const [lang,films] of Object.entries(bills)){
     const route='/'+slug+'/'+(lang==='en'?'en/':'')+(film.short?'short/':'');
     const html=readFileSync(check(join(import.meta.dirname,'../dist',route,'index.html')),'utf8');
     for(const mark of film.marks){
-      const id=mark.id==='ident'?'report-title':mark.id;
+      const id=mark.id;
       if(!html.includes('id="'+id+'"'))throw Error('No reading anchor for '+id);
       mark.page=route+'#'+id;
     }

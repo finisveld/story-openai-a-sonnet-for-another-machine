@@ -1,5 +1,6 @@
 const toolsPanel=mountPreferences($('#reader-tools'),$('#settings'),$('#preferences'),all('.branch button'));
 const recording=location.protocol==='file:' && new URLSearchParams(location.search).has('studio');
+let scheduleIdentSound=()=>{};
 const musicSwitch=$('#music');
 const musicState=$('#music-state');
 if(!recording && !musicSwitch.disabled){
@@ -8,6 +9,9 @@ if(!recording && !musicSwitch.disabled){
   let current=$('#score-audio'), outgoing=null, selected, score, frame=0, fadeFrame=0;
   let waiting=false, enabled=true, failed=false, generation=0, pending=false;
   try{enabled=device?.getItem(key)!=='off'}catch{}
+  // Load the short cue during the title, never on a direct chapter jump.
+  const markAudio=new Audio();
+  markAudio.preload='auto';
   function indicate(){
     musicSwitch.setAttribute('aria-checked',String(enabled));
     musicState.textContent=failed?localText('点击重试','Retry'):
@@ -30,6 +34,7 @@ if(!recording && !musicSwitch.disabled){
     current.pause();current.volume=selected?.gain??0;indicate();
   }
   function play(){
+    if(selected?.id==='ident'&&(identClock===null||!screen.matches))return indicate();
     if(!enabled||document.hidden||!selected?.key||pending||current.ended||!current.paused)return indicate();
     const ticket=++generation;
     pending=true;
@@ -48,22 +53,25 @@ if(!recording && !musicSwitch.disabled){
   function changeCue(next){
     if(!next||next.id===selected?.id)return;
     const first=!selected;
+    const hardCut=next.id==='ident'||selected?.id==='ident';
     generation++;pending=false;finishFade();
     const prior=current, previousVolume=current.volume;
     if(!first){
-      current=new Audio();
+      current=next.id==='ident'?markAudio:new Audio();
       current.id='score-audio';
       current.preload='none';
       prior.replaceWith(current);
       prior.removeAttribute('id');
-      if(prior.paused||prior.ended||!enabled)release(prior);
+      if(hardCut||prior.paused||prior.ended||!enabled)release(prior);
       else outgoing=prior;
     }
     selected=next;
     current.dataset.cue=next.id;
     current.loop=next.loop;
     current.volume=outgoing?0:next.gain;
-    if(next.key)current.src=files[next.key];
+    if(next.id==='report-title'&&!markAudio.hasAttribute('src'))markAudio.src=files.ident;
+    if(next.key&&current.getAttribute('src')!==files[next.key])current.src=files[next.key];
+    if(next.id==='ident'&&identClock!==null)current.currentTime=identClock/1000;
     current.onended=indicate;
     const start=performance.now();
     function fade(now){
@@ -76,6 +84,18 @@ if(!recording && !musicSwitch.disabled){
     if(outgoing)fadeFrame=requestAnimationFrame(fade);
     play();
   }
+  // Scrubbing and direct links stay quiet. Play resumes on the exact pose.
+  scheduleIdentSound=ms=>{
+    if(ms===null){
+      if(selected?.id==='ident')stopMusic();
+      return;
+    }
+    if(selected?.id!=='ident')sample();
+    if(selected?.id==='ident'&&enabled&&current.paused&&!pending&&!waiting){
+      current.currentTime=ms/1000;
+      play();
+    }
+  };
   function sample(){
     frame=0;
     changeCue(score.at(Math.max(0,scrollY)+.75));

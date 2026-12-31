@@ -34,6 +34,7 @@ function measureCut(){
     const travelMs=/^\d+$/.test(raw)&&Number.isSafeInteger(ms)&&ms>0?ms:readingMs(end-start);
     trips.push({start,end,travelMs});
   }
+  const performedShots=stagedRanges();
   const timed={'sonnet-reader':2100,reply:2500,'report-title':2000,'paper-letter':5400,'counterpoint':1600,'lake-year':1500,'wedding-rings':5667,'publication-year':2100};
   stop(0,2100,'sonnet-reader');
   for(const {id,top:y} of pageIndex()){
@@ -92,6 +93,7 @@ function measureCut(){
     if(point.action!=='journal'&&point.y>=positions[0]&&point.y<=positions.at(-1))continue;
     // Reserve the whole shot before merging nearby prose and chapter marks.
     const margin=point.action==='journal'||point.y===0||point.y===limit?0:gap;
+    if(performedShots.some(shots=>point.y>=shots[0].y-margin&&point.y<=shots.at(-1).y+margin))continue;
     if(trips.some(({start,end})=>point.y>=start-margin&&point.y<=end+margin))continue;
     const prev=marks.at(-1);
     if(prev&&point.y-prev.y<gap){
@@ -103,7 +105,8 @@ function measureCut(){
     marks.push({y:start,holdMs:900,action:'class-start',travelMs},
       {y:end,holdMs:2000,action:'class-end'});
   }
-  if(trips.length)marks.sort((a,b)=>a.y-b.y);
+  for(const shots of performedShots)marks.push(...shots);
+  if(trips.length||performedShots.length)marks.sort((a,b)=>a.y-b.y);
   function consecutive(a,b){
     if(a.nextElementSibling!==b)return false;
     // A bare text caption also breaks the run, but indentation does not.
@@ -158,8 +161,13 @@ function measureCut(){
 function directAt(route,ms){
   const pose=route.at(ms);
   const stop=route.stops[pose.index];
+  identClock=stop.action==='ident'&&screen.matches?ms-route.timeAt(stop.y):null;
   scrollTo({top:pose.y,behavior:'instant'});
   lastTop=scrollY;
+  if(identClock!==null){
+    scheduleIdentSound(identClock);
+    onScroll();
+  }
   if(pose.elapsed!==undefined||stop.action==='journal'){
     const elapsed=pose.elapsed??times.at(-1);
     if(innerWidth<=720){
@@ -191,6 +199,10 @@ function directAt(route,ms){
 }
 function indicateDirector(on){
   activeDirector=on;
+  if(!on){
+    identClock=null;
+    scheduleIdentSound(null);
+  }
   readerRoot.classList.toggle('directing',on);
   directorButton.setAttribute('aria-pressed',String(on));
   directorButton.dataset.tip=on?localText('暂停导演模式','Pause director mode'):localText('导演模式 · 从这里播放','Director mode · Play from here');

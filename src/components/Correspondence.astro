@@ -1,4 +1,5 @@
 ---
+import still from '../lib/story-hold.svg?raw';
 const {quill, valve, en=false} = Astro.props;
 ---
 <section id="sonnet-reader" aria-label={en?"Who would read it?":"一九四九年，谁来读这首诗"}>
@@ -65,6 +66,8 @@ const {quill, valve, en=false} = Astro.props;
         </div>
       </div>
     </article>
+    <canvas class="series-picture" aria-hidden="true" hidden></canvas>
     <i class="carry" aria-hidden="true">another machine</i>
   </div>
+  <div id="ident" aria-label="Finisveld Story"><Fragment set:html={still}/></div>
 </section>

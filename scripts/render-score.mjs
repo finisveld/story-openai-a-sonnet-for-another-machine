@@ -1,4 +1,4 @@
-// Render the uninterrupted reader timeline. The film adds its ident at assembly.
+// Render the uninterrupted reader timeline. The reader and film already include the same mark.
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {readFileSync, writeFileSync, mkdirSync, renameSync} from 'node:fs';

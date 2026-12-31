@@ -1,10 +1,9 @@
 // Finish chapter one or join all nine from original silent reels. Encode AAC once.
-import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync,mkdtempSync,renameSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {localFile} from './chapter-files.mjs';
-import {stageReel} from './stage-reel.mjs';
+import {scoreBlocks,stageCapture} from './series-opening.mjs';
 import {scoreSampler} from './score-sampler.mjs';
 import {muxChapter} from './chapter-mux.mjs';
 import {masterTimeline} from '../src/lib/master-timeline.mjs';
@@ -56,44 +55,15 @@ for(const part of selected){
     reels.push(path.replaceAll('\\','/'));
   }
 }
-const {at,count,sheet,captions,frames:total,chapters,samples}=masterTimeline(selected,index,proof);
-const ident=join(root,'../story-intro/motion/finisveld-story-1.6s.mp4');
-const run=args=>execFileSync('ffmpeg',['-nostdin','-v','error','-xerror','-n',...args],{windowsHide:true,maxBuffer:4000000});
-const sting=run(['-i',ident,'-vn','-ar','48000','-ac','2','-f','f32le','pipe:1']);
-assert.ok(sting.length>=count*1600*8);
-const logo=new Float32Array(sting.buffer,sting.byteOffset,sting.length/4);
+const {at,sheet,captions,frames:total,chapters,samples}=masterTimeline(selected,index,proof);
 const meter=createScoreMeter();
-function* track(){
-  const length=(total-count)*1600;
-  const score=scoreSampler(edition.marks,{durationMs:length/48});
-  const cut=at*1600;
-  for(let i=0;i<length;){
-    if(i===cut){
-      const insert=logo.slice(0,count*3200);
-      for(let k=0;k<insert.length;k++)insert[k]*=.29;
-      meter.push(insert);
-      yield Buffer.from(insert.buffer);
-    }
-    const n=Math.min(48000,(i<cut?cut:length)-i);
-    const pcm=score(i,n);
-    for(let k=0;k<n;k++){
-      const gain=Math.min(1,Math.abs(i+k-cut)/4800);
-      pcm[2*k]*=gain;pcm[2*k+1]*=gain;
-    }
-    meter.push(pcm);
-    yield Buffer.from(pcm.buffer,pcm.byteOffset,pcm.byteLength);
-    i+=n;
-  }
-}
+const score=scoreSampler(edition.marks,{durationMs:total*1000/30});
 const stem=first?parts[0].file.slice(0,-4):file+'-film';
 const work=mkdtempSync(join(folder,'master-'));
 try{
-  stageReel(work,reels[0],'source');
-  const input=join(work,'reel-source.mp4');
-  const filter='[0:v]split=2[a][b];[a]trim=end_frame='+at+',setpts=PTS-STARTPTS[pre];[b]trim=start_frame='+at+',setpts=PTS-STARTPTS[post];[1:v]fps=30,scale=1920:1080:out_range=tv,format=yuv420p,setsar=1,trim=end_frame=48,setpts=PTS-STARTPTS[id];[pre][id][post]concat=n=3:v=1:a=0[v]';
-  run(['-i',input,'-i',ident,'-filter_complex',filter,'-map','[v]','-an','-c:v','libx264','-crf','16','-threads','4','-preset','veryfast','-r','30','-pix_fmt','yuv420p','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-video_track_timescale','90000',join(work,'reel-0.mp4')]);
-  for(let i=1;i<reels.length;i++)stageReel(work,reels[i],i);
-  const {movie}=await muxChapter(work,{request:{iso:lang==='en'?'eng':'zho',lang},reelCount:reels.length,sheet,captions,pcm:track()});
+  stageCapture(work,reels);
+  const pcm=scoreBlocks({frames:total,score,meter});
+  const {movie}=await muxChapter(work,{request:{iso:lang==='en'?'eng':'zho',lang},reelCount:reels.length,sheet,captions,pcm});
   const mix=meter.finish();
   assert.equal(mix.frames,total*1600);
   assert.equal(mix.clipped,0);

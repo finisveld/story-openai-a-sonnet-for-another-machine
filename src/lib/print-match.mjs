@@ -164,15 +164,29 @@ function compareChapterLists(actual, expected, issues) {
   }
 }
 
-function checkIdent(chapters, issues) {
+// Check the decoded ranges independently of the editing plan. A stale print
+// can have matching frame totals and still cut the quotation in half.
+export function seriesIssues(chapters, expectedStart) {
+  const issues = [];
   const matches = chapters.filter(chapter => chapter.id === 'ident');
   if (matches.length !== 1) {
     addIssue(issues, `ident must occur exactly once; found ${matches.length}`);
-    return;
+    return issues;
   }
   const [ident] = matches;
-  if (ident.part !== 0) addIssue(issues, 'ident must be in the first part');
+  if (ident.part !== undefined && ident.part !== 0) addIssue(issues, 'ident must be in the first part');
   if (ident.end - ident.start !== 48) addIssue(issues, 'ident must span exactly 48 frames');
+  if (expectedStart !== undefined && ident.start !== expectedStart) {
+    addIssue(issues, 'ident must begin on the first frame of the reader ident');
+  }
+  const position = chapters.indexOf(ident);
+  const title = chapters[position - 1], next = chapters[position + 1];
+  if (title?.id !== 'report-title' || title.end !== ident.start ||
+      next?.id !== 'textbook' || next.start !== ident.end ||
+      chapters.some(c => c.id === 'reply-resume')) {
+    addIssue(issues, 'expected a continuous report-title, ident, textbook sequence');
+  }
+  return issues;
 }
 
 /**
@@ -189,6 +203,6 @@ export function comparePrints(parts, master) {
     addIssue(issues, `Frame total mismatch: expected ${expected.frames}, got ${actual.frames}`);
   }
   compareChapterLists(actual.chapters, expected.chapters, issues);
-  checkIdent(actual.chapters, issues);
+  issues.push(...seriesIssues(actual.chapters));
   return { issues, offsets };
 }

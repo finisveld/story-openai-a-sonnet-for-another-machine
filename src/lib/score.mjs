@@ -1,7 +1,7 @@
 // A cue starts at the same named leaf in every cut. Missing leaves are skipped.
 // Long rests are editorial decisions. Newsprint and wedding music play once.
 export const scoreCues = [
- ['sonnet-reader','press',.7,false],['ident',null,0],['report-title','reading',.62],
+ ['sonnet-reader','press',.7,false],['report-title','reading',.62],['ident','ident',.29,false],
  ['textbook','pulse',.51],['after-the-fact','reading',.56],['seventeen-rooms','pulse',.53],
  ['same-total','night',.58],['two-times','ink',.47],['facing-pages','call',.41],
  ['proofs','pulse',.52],['river-swan','water',.52],['letter-address','ink',.52],

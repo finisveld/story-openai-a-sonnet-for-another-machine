@@ -1,3 +1,6 @@
+import ident from './story-ident.mjs?raw';
+import plan from './camera-plan.mjs?raw';
+import settle from './shot-settle.mjs?raw';
 import {dispatchCode} from './dispatch';
 import letterStyles from '../letters.css?raw';
 import score from './score.mjs?raw';
@@ -16,4 +19,4 @@ import foldIndexCss from '../fold-index.css?raw';
 import registerCss from '../register.css?raw';
 import {library} from './press';
 export const toolsStyle=registerCss+'\n'+foldIndexCss+'\n'+settingsCss+'\n'+letterStyles;
-export const toolsCode=[library(folio,'createFolioIndex,reachableStops'),library(foldIndex,'mountIndex'),library(controls,'mountPreferences'),register,library(score,'cuesFor,crossfadeMs'),library(scorePathCode,'scorePath'),library(pace,'dwellMs,flowPace,finalReadMs,timeLetter'),dispatchCode,settings,switches,library(timeline,'createReadingCut'),director].join('\n');
+export const toolsCode=[library(folio,'createFolioIndex,reachableStops'),library(foldIndex,'mountIndex'),library(controls,'mountPreferences'),register,library(score,'cuesFor,crossfadeMs'),library(scorePathCode,'scorePath'),library(pace,'dwellMs,flowPace,finalReadMs,timeLetter'),dispatchCode,settings,switches,library(timeline,'createReadingCut'),library(ident,'drawStory'),library(plan,'placeOpening'),library(settle,'pinStage'),director].join('\n');

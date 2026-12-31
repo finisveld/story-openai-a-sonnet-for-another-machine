@@ -10,7 +10,9 @@ import {localFile} from './chapter-files.mjs';
 import {cutChapters,selectChapter} from '../src/lib/film-splice.mjs';
 import {chapterFrames} from '../src/lib/press-cues.mjs';
 import {screeningIndex} from '../src/lib/screening-index.mjs';
-import {comparePrints} from '../src/lib/print-match.mjs';
+import {comparePrints,seriesIssues} from '../src/lib/print-match.mjs';
+import {editionFrames} from '../src/lib/edition-audit.mjs';
+import {titleBoundary} from '../src/lib/title-boundary.mjs';
 import {reviewStereo} from '../src/lib/stereo-review.mjs';
 import {holdReview} from '../src/lib/hold-review.mjs';
 
@@ -69,13 +71,14 @@ function currentShort(reader){
     .update(bytes('scripts/record-short.mjs')).digest('hex').slice(0,14);
   return index.scale===1.5&&index.paths.length>0&&index.paths.every(p=>p.startsWith('.renders/'+reader+'-'+hash+'/'));
 }
-function review(stem,frames){
+function review(stem,frames,openingAt){
   const file=stem+'.mp4';
   function load(){
     if(!exists(stem+'.review.json')||!exists(stem+'.review.html'))return;
     const record=read(stem+'.review');
     const {size,mtimeNs}=meta(file);
     if(record.film!==file||String(mtimeNs)!==record.print?.mtimeNs||Number(size)!==record.print?.bytes)return;
+    if(openingAt!==undefined)assert.deepEqual(seriesIssues(record.chapters,openingAt),[],file+' series opening');
     assert.equal(record.frames,frames,file+' length changed');
     assert.equal(record.width,1920,file);
     assert.equal(record.height,1080,file);
@@ -99,27 +102,29 @@ for(const [i,lang] of ['zh','en'].entries()){
   assert.equal(parts.length,9);
   const html=data(file+'.html');
   const short=editions[i?'shortEn':'shortZh'];
-  const attach=(n,title,stem,length,reader,match)=>{
+  const attach=(n,title,stem,length,reader,match,openingAt)=>{
     const ready=Boolean(match&&exists(stem+'.mp4'));
-    const report=ready?review(stem,length):null;
+    const report=ready?review(stem,length,openingAt):null;
     rows[n][lang]={title,stem,frames:length,reader,ready,review:Boolean(report)};
     return report;
   };
-  attach(0,i?'Year Seventy-Seven':'第七十七年',short.file+'-film',short.frames+48,
-    short.file+'.html#sonnet-reader',currentShort(short.file));
+  const opening=titleBoundary(parts[0].chapters);
+  const shortOpening=titleBoundary(editionFrames(read(short.file+'.chapters')));
+  attach(0,i?'Year Seventy-Seven':'第七十七年',short.file+'-film',short.frames,
+    short.file+'.html#sonnet-reader',currentShort(short.file),shortOpening);
   const prints=[];
   for(const [j,part] of parts.entries()){
     const stem=part.file.slice(0,-4);
     // The raw index is published before the final mux. Exclude that gap.
     const match=exists(part.file)&&exists(stem+'.json')&&meta(part.file).mtimeNs>=meta(stem+'.json').mtimeNs&&
       currentCut(read(stem),part,html,lang);
-    prints.push(attach(j+2,String(j+1).padStart(2,'0')+'　'+titles[j][i],stem,part.frames+(j===0?48:0),
-      file+'.html#'+part.chapters[0].id,match));
+    prints.push(attach(j+2,String(j+1).padStart(2,'0')+'　'+titles[j][i],stem,part.frames,
+      file+'.html#'+part.chapters[0].id,match,j===0?opening:undefined));
   }
   const film=file+'-film';
   const all=prints.every(Boolean)&&exists(film+'.mp4')&&prints.every(p=>meta(p.film).mtimeNs<=meta(film+'.mp4').mtimeNs);
-  const full=attach(1,i?'A Sonnet for Another Machine':'给另一个机器的十四行诗',film,frames+48,
-    file+'.html#sonnet-reader',all);
+  const full=attach(1,i?'A Sonnet for Another Machine':'给另一个机器的十四行诗',film,frames,
+    file+'.html#sonnet-reader',all,opening);
   if(full){
     const timeline=comparePrints(prints.map(({film:file,frames,chapters})=>({file,frames,chapters})),full);
     const stereo=reviewStereo(prints.map(p=>p.audio),full.audio);

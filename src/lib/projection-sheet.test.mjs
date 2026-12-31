@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { projectionSheet } from './projection-sheet.mjs';
+import { projectionSheet, readerHref } from './projection-sheet.mjs';
 
 const root = '/openai-a-sonnet-for-another-machine/';
 const film = 'sonnet.en-short.mp4';
@@ -19,6 +19,39 @@ function render(overrides = {}) {
 function links(html) {
   return Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1]);
 }
+
+function seekFragments(html) {
+  const prefix = `${film}#t=`;
+  return links(html).filter(href => href.startsWith(prefix)).map(href => href.slice(prefix.length));
+}
+
+test('readerHref resolves ordinary scenes and the post-title series mark in every language and cut', () => {
+  for (const [edition, file] of [
+    ['', 'sonnet-reader.html'], ['en/', 'sonnet-reader-en.html'],
+    ['short/', 'sonnet-short.html'], ['en/short/', 'sonnet-short-en.html'],
+  ]) {
+    for (const [id, anchor] of [
+      ['scene-2', 'scene-2'], ['ident', 'ident'], ['textbook', 'textbook'],
+    ]) {
+      assert.equal(readerHref(id, `${root}${edition}#${anchor}`), `${file}#${anchor}`);
+    }
+  }
+});
+
+test('readerHref rejects alternate paths and mismatched fragments', () => {
+  for (const page of [
+    `${root}short/en/#reply`, `${root}en/en/#reply`, `${root}en//short/#reply`,
+    `${root}en/../short/#reply`, `${root}en/short/%2e%2e/#reply`, `${root}en%2Fshort/#reply`,
+    `${root}en\\short/#reply`, `${root}en/?cut=short#reply`, `${root}en/#reply#report-title`,
+    `${root}short/#reply%2F..`, `//example.org${root}en/#reply`, 'sonnet-reader-en.html#reply',
+    `${root}en/#reply-resume`, `${root}en/#report-title`, undefined,
+  ]) {
+    assert.throws(() => readerHref('reply-resume', page), TypeError);
+  }
+  assert.throws(() => readerHref('ident', `${root}#report-title`), TypeError);
+  assert.throws(() => readerHref('reply', `${root}#reply-resume`), TypeError);
+  assert.throws(() => readerHref(null, `${root}#reply`), TypeError);
+});
 
 test('standalone English sheet preserves bilingual and unbroken titles and all local editions', () => {
   const long = '継続'.repeat(80) + 'Unbroken'.repeat(40);
@@ -98,10 +131,10 @@ test('captionIssues must be an array of nonblank strings, including every array 
   }
 });
 
-test('audio and picture checks link to the same offline scenes as the film-only chapters', () => {
+test('audio and picture checks link to the same offline scenes as the film chapters', () => {
   const chapters = [
-    chapter('ident', 0, 30, 'en/short/', 'report-title'),
-    chapter('reply-resume', 30, 90, 'en/short/', 'reply'),
+    chapter('ident', 0, 30, 'en/short/', 'ident'),
+    chapter('textbook', 30, 90, 'en/short/'),
   ];
   const observations = [
     { kind: 'white', startMs: 2000, endMs: 3000 },
@@ -111,18 +144,18 @@ test('audio and picture checks link to the same offline scenes as the film-only 
   ];
   const html = render({ chapters, observations });
   assert.match(html, /Audio dropout.*Audio phase.*Black frames.*White frames/s);
-  const intro = 'sonnet-short-en.html#report-title';
-  const reply = 'sonnet-short-en.html#reply';
+  const intro = 'sonnet-short-en.html#ident';
+  const assignment = 'sonnet-short-en.html#textbook';
   assert.deepEqual(links(html), [
     `${film}#t=0`, intro, `${film}#t=0.5`, intro,
-    `${film}#t=1`, reply, `${film}#t=2`, reply,
-    `${film}#t=0`, intro, `${film}#t=1`, reply,
+    `${film}#t=1`, assignment, `${film}#t=2`, assignment,
+    `${film}#t=0`, intro, `${film}#t=1`, assignment,
   ]);
 });
 
-test('film-only anchor aliases are exact and one-way; ordinary ids still match themselves', () => {
+test('the series mark links to its own shot and the retired reply return is invalid', () => {
   for (const [id, anchor] of [
-    ['ident', 'ident'], ['reply-resume', 'reply-resume'], ['ident', 'reply'],
+    ['ident', 'report-title'], ['reply-resume', 'reply'], ['reply-resume', 'reply-resume'], ['ident', 'reply'],
     ['reply-resume', 'report-title'], ['report-title', 'ident'], ['reply', 'reply-resume'],
     ['another', 'reply'], ['Ident', 'report-title'], ['ident', 'report-title#extra'],
   ]) {
@@ -170,6 +203,40 @@ test('distinguishes exact samples from just after a cut; seeks do not round into
   ]);
   assert.match(html, /00:00:00:01<\/a> – 00:00:00:02/);
   assert.match(html, /00:00:00:02<\/a> – 00:00:00:03/);
+});
+
+test('30 fps: exact decimal fragments stay inside every one-frame shot, including second boundaries', () => {
+  const frames = 150;
+  const chapters = Array.from({ length: frames }, (_, i) => chapter(`shot-${i}`, i, i + 1));
+  const observations = chapters.map(({ start, end }) => ({
+    kind: 'blank', startMs: start * 1000 / 30, endMs: end * 1000 / 30,
+  }));
+  const html = render({ frames, chapters, observations });
+  const targets = seekFragments(html);
+  assert.equal(targets.length, frames * 2);
+  assert.deepEqual(targets.slice(0, frames), targets.slice(frames)); // findings and index
+  for (let frame = 0; frame < frames; frame++) {
+    assert.match(targets[frame], /^\d+(?:\.\d{1,6})?$/);
+    const [seconds, fraction = ''] = targets[frame].split('.');
+    const micros = Number(seconds) * 1_000_000 + Number(fraction.padEnd(6, '0'));
+    // Cross-multiply in exact integers: 0 <= t - frame/30 < 1 microsecond.
+    const error = 30 * micros - frame * 1_000_000;
+    assert.ok(error >= 0 && error < 30, `frame ${frame}: ${targets[frame]}`);
+  }
+});
+
+test('30 fps: model how a player can lose a frame when converting a fragment', () => {
+  const html = render({ frames: 124, chapters: [
+    chapter('first', 0, 1), chapter('cut', 1, 123), chapter('last', 123, 124),
+  ] });
+  const [, cut, last] = seekFragments(html).map(Number);
+  // These are different selection policies, not claims about any particular browser.
+  assert.equal(Math.floor(cut * 30), 1); // containing frame at 0.033334 s
+  assert.equal(Math.ceil(cut * 30), 2); // first presentation timestamp at or after it
+  const truncatedMs = Math.trunc(cut * 1000);
+  assert.equal(Math.floor(truncatedMs * 30 / 1000), 0);
+  assert.equal(last, 4.1);
+  assert.equal(Math.floor(last * 30), 122); // binary64: 122.99999999999999, not 123
 });
 
 test('long runtime: no 24-hour wrap, 32-bit truncation or per-frame output', () => {

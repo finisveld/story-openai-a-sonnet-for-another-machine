@@ -17,7 +17,7 @@ function probe(cwd, file, final = false) {
   {cwd, windowsHide: true, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
 }
 
-async function mux(cwd, {iso, lang}, pcm) {
+async function mux(cwd, {iso, lang, title, captionLabel}, pcm) {
   const child = spawn('ffmpeg', ['-nostdin', '-v', 'error', '-xerror', '-n',
     ...fileOnly, '-f', 'concat', '-safe', '1', '-i', 'reels.ffconcat',
     '-f', 'f32le', '-ar', String(RATE), '-ac', '2', '-i', 'pipe:0',
@@ -27,7 +27,8 @@ async function mux(cwd, {iso, lang}, pcm) {
     '-map', '0:v:0', '-map', '1:a:0', '-map', '3:s:0', '-map_chapters', '2',
     '-c:v', 'copy', '-video_track_timescale', '90000', '-c:a', 'aac', '-b:a', '192k',
     '-c:s', 'mov_text', '-disposition:s:0', '0', '-metadata:s:s:0', `language=${iso}`,
-    '-metadata:s:v:0', `language=${iso}`, '-metadata:s:s:0', `handler_name=${lang === 'en' ? 'Chapter titles' : '章节标题'}`,
+    '-metadata:s:v:0', `language=${iso}`, '-metadata:s:s:0', `handler_name=${captionLabel ?? (lang === 'en' ? 'Chapter titles' : '章节标题')}`,
+    ...(title ? ['-metadata', 'title=' + title] : []),
     '-movie_timescale', String(RATE), '-use_editlist', '1', '-movflags', '+faststart', 'movie.mp4'],
   {cwd, windowsHide: true, stdio: ['pipe', 'ignore', 'inherit']});
   const exit = new Promise((resolve, reject) => {
@@ -48,11 +49,12 @@ export async function muxChapter(work, {request, reelCount, sheet, captions, pcm
   const reels = concatReels(probes, sheet.frames);
   writeFileSync(join(work, 'reels.ffconcat'), reels.list);
   writeFileSync(join(work, 'chapters.ffmetadata'), sheet.metadata);
-  writeFileSync(join(work, 'titles.vtt'), captions);
+  const subtitle = join(work, 'titles.vtt');
+  writeFileSync(subtitle, captions, {flag: 'wx'});
   await mux(work, request, pcm);
   const movie = join(work, 'movie.mp4');
   optionalCaptions(movie);
   const report = probe(work, 'movie.mp4', true);
   checkMovie(report, sheet, reels.codec, request.iso);
-  return {movie, report};
+  return {movie, report, subtitle};
 }

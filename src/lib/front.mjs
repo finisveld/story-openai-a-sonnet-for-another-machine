@@ -4,6 +4,9 @@ const unit = n => Math.min(1,Math.max(0,n));
 const blend = (a,b,t) => a+(b-a)*t;
 const screen = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 535px) and (min-width: 320px)');
 const stack = $('.folio-stack');
+let identClock=null;
+const seriesPicture = $('.series-picture');
+const renderIdent = painter(seriesPicture,drawStory);
 const paper = $('.front');
 const letter = $('.letter');
 const title = $('.title-leaf');
@@ -32,10 +35,53 @@ const given = $('#given');
 const taken = $('#taken');
 const polygon = points => points.length ? 'polygon('+points.map(p=>p[0]+'px '+p[1]+'px').join(',')+')' : 'inset(100%)';
 
+function painter(canvas,render) {
+  let prior;
+  const ctx=canvas.getContext('2d');
+  return (w,h,t)=>{
+    if(!ctx||!w||!h)return;
+    const ratio=Math.min(devicePixelRatio||1,2,2160/w,1800/h);
+    const key=[w,h,t,ratio].join('/');
+    if(key===prior)return;
+    prior=key;
+    const width=Math.round(w*ratio),height=Math.round(h*ratio);
+    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+    ctx.setTransform(width/w,0,0,height/h,0,0);
+    ctx.clearRect(0,0,w,h);
+    render(ctx,w,h,t);
+  };
+}
+function stagedRanges(nearY){
+  if(!screen.matches)return [];
+  const top=id=>Math.round($(id).getBoundingClientRect().top+scrollY);
+  const shots=placeOpening(inEnglish,top('#sonnet-reader'),top('#report-title'),top('#ident'));
+  // A single nudge through the title plays across the mark. It must
+  // never land on the first, almost empty, frame of the drawing.
+  const assignment=top('#textbook');
+  if(nearY!=null)shots[shots.length-1]={y:assignment};
+  const ranges=[shots];
+  // Plain prose can contribute a stop above its heading. Protect all
+  // 48 frames even when the assignment has no camera track of its own.
+  if(nearY==null&&!ranges.some(range=>range[0].y===assignment))
+    shots.push({y:assignment,holdMs:650,action:'textbook'});
+  return ranges;
+}
+
 function page({width, height, top, travel}) {
   const state = reading(top,travel);
   const flip = glide(state.pageTurn);
   const u = glide(state.titleTurn);
+  // The title and the mark use the same pinned stage. An absolute waypoint
+  // keeps the title link and the assignment at their own reading positions.
+  const start=Math.round(travel+height*.1),end=Math.round(travel+height);
+  const showingMark=-top>=start&&-top<end;
+  pinStage(region,stack,false,top<=0&&-top<end);
+  stack.style.visibility=-top>=end?'hidden':'visible';
+  seriesPicture.hidden=!showingMark;
+  if(showingMark){
+    const ms=identClock??1600*unit((-top-start)/(end-start));
+    renderIdent(width,height,ms);
+  }
   // A small corner remains lifted on the first exposure.
   const fold = liftedLeaf(width,height,flip);
   const {nx,ny,offset} = fold;
@@ -55,7 +101,7 @@ function page({width, height, top, travel}) {
   title.style.opacity = fadeIn;
   paper.inert = flip > .5;
   letter.inert = flip <= .5 || u > .5;
-  title.inert = u <= .5;
+  title.inert = u <= .5 || showingMark;
   // Keep one phrase visible between two typesettings. Measure after font swaps.
   const moving = u>0 && u<1;
   given.style.visibility = taken.style.visibility = moving ? 'hidden' : '';
@@ -85,7 +131,8 @@ function arrange() {
     else leaf.prepend(anchor);
   }
   if (!active) {
-    for (const piece of [paper,letter,title,given,taken]) {
+    pinStage(region,stack);
+    for (const piece of [paper,letter,title,given,taken,stack]) {
       piece.inert = false;
       piece.removeAttribute('style');
     }

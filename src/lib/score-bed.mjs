@@ -104,9 +104,10 @@ export function createScoreBed({tracks, cues, rate = 48000, fadeMs = 2400}) {
       throw new TypeError('Expected nonnegative finite gain and boolean loop');
     }
     const first = Math.ceil(position);
-    const full = score.length ? Math.ceil(position + fade) : first;
+    const hardCut = cue.id==='ident'||score.at(-1)?.id==='ident';
+    const full = score.length && !hardCut ? Math.ceil(position + fade) : first;
     if (!Number.isSafeInteger(full)) throw new RangeError('Fade exceeds the sample clock');
-    score.push({first, position, full, pcm: bank.get(key), gain, loop});
+    score.push({id:cue.id, first, position, full, pcm: bank.get(key), gain, loop});
     previous = startMs;
   }
 

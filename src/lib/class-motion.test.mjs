@@ -364,6 +364,7 @@ async function record(roots, {
     journal, times: [0, 3], eventGeometry: () => ({ centers: [8000, 9000], sight: 0 }),
     createDispatchTrack: () => ({ secondsAt: y => (y - 8000) * .003 }),
     scrollTo: noop, onScroll: noop, flush: noop,
+    stagedRanges: () => [], performClock: noop,
     createReadingCut(points) {
       stops = Array.from(points, p => ({ ...p }));
       const starts = new Map();

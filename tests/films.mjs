@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {editionFrames} from '../src/lib/edition-audit.mjs';
 import {readFileSync} from 'node:fs';
 
 for(const [name,language] of [['sonnet-short-film','zho'],['sonnet-short-en-film','eng']]){
@@ -17,7 +18,23 @@ for(const [name,language] of [['sonnet-short-film','zho'],['sonnet-short-en-film
   assert.equal(s.disposition.default,0);
   assert.equal(chapters.length,marks.length);
   for(const [i,ch] of chapters.entries())assert.ok(Math.abs(Number(ch.start_time)*1000-marks[i].ms)<1.6);
-  assert.equal(chapters.find(c=>c.tags.title==='Finisveld Story').start_time*fps,identFrame);
+  const at=marks.findIndex(m=>m.id==='ident');
+  assert.ok(at>0&&at+1<chapters.length);
+  assert.equal(chapters[at].tags.title,'Finisveld Story');
+  assert.equal(Math.round(chapters[at].start_time*fps),identFrame);
+  assert.equal(Math.round(chapters[at].end_time*fps),identFrame+48);
+  const source=JSON.parse(readFileSync(base.replace(/-film$/,'.reels.json')));
+  const original=editionFrames(source);
+  assert.deepEqual(marks.map(m=>m.id),original.map(c=>c.id));
+  assert.equal(identFrame,original.find(c=>c.id==='ident').start);
+  assert.equal(epoch,source.epoch);
+  assert.equal(frames,original.at(-1).end);
+  assert.equal(marks[at-1].id,'report-title');
+  assert.equal(marks[at+1].id,'textbook');
+  assert.equal(Math.round(chapters[at-1].end_time*fps),identFrame);
+  assert.equal(Math.round(chapters[at+1].start_time*fps),identFrame+48);
+  assert.equal(chapters[at-1].tags.title,source.titles['report-title']);
+  assert.equal(chapters[at+1].tags.title,source.titles.textbook);
   const subtitles=execFileSync('ffmpeg',['-v','error','-i',file,'-map','0:s:0','-f','srt','pipe:1'],{windowsHide:true,encoding:'utf8'});
   const starts=[...subtitles.matchAll(/^(\d+):(\d+):(\d+),(\d+) -->/gm)].map(([,h,m,s,ms])=>h*3600000+m*60000+s*1000+Number(ms));
   assert.deepEqual(starts,[0,6,41,50,71,127,158,179,213].map(sec=>Math.ceil(epoch+sec*1000)));
@@ -29,7 +46,7 @@ for(const [name,language] of [['sonnet-short-film','zho'],['sonnet-short-en-film
   };
   assert.ok(peak(0,5)>.003, 'Newsprint should be audible during the unvoiced cold open');
   assert.ok(peak(identFrame*1000/fps,1.6)>.01);
-  assert.ok(peak(11500,12)>.01);
+  assert.ok(peak((identFrame+48)*1000/fps,12)>.01);
   assert.ok(peak(epoch+179080,33.8)<.0001);
   assert.ok(peak(epoch+218000,22)>.005);
   console.log(name,frames,'frames,',chapters.length,'chapters, local captions, ident, score and silent interval OK');

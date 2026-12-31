@@ -44,9 +44,9 @@ for(const edition of ['sonnet-short','sonnet-short-en','sonnet-reader','sonnet-r
   }
   if(short){
     const film='.renders/'+edition+'-film';
-    const {marks,frames}=read(film);
+    const {marks:filmMarks,frames}=read(film);
     const sample=scoreSampler(marks,{short:true,durationMs:frames*1000/30});
-    for(const id of ['textbook','heard','lake-year'])check(film+'.mp4',marks.find(m=>m.id===id).ms/1000+1,sample);
+    for(const id of ['textbook','heard','lake-year'])check(film+'.mp4',filmMarks.find(m=>m.id===id).ms/1000+2,sample);
   }
   reviews[edition]=checks;
   console.log(edition,checks.length,'checks',Math.min(...checks.map(c=>c.similarity)).toFixed(5),'minimum similarity',Math.max(...checks.map(c=>Math.abs(c.lag))),'max offset (samples)',checks.filter(c=>!c.videoFrameConfidence).length,'ambiguous');

@@ -33,7 +33,7 @@ for(const [i,{file,chapters,frames}] of parts.entries()){
   assert.match(from,/^[a-z][a-z0-9-]*$/);
   assert.match(to,/^[a-z][a-z0-9-]*$/);
   assert.equal(file,'cut-'+lang+'-'+from+'-'+to+'.mp4');
-  if(what==='plan')console.log(i+1,file,frames+(i?0:48),'frames');
+  if(what==='plan')console.log(i+1,file,frames,'frames');
   if(what==='all'||Number(what)===i+1){
     run('record-chapter',from,to,workers);
     if(i===0)run('finish-feature','opening');
@@ -41,4 +41,4 @@ for(const [i,{file,chapters,frames}] of parts.entries()){
   }
 }
 if(what==='join'||what==='all')run('finish-feature','all');
-if(what==='plan')console.log(file+'-film.mp4',frames+48,'frames at 30 fps including the ident');
+if(what==='plan')console.log(file+'-film.mp4',frames,'frames at 30 fps including the ident');

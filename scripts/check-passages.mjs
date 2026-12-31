@@ -1,5 +1,4 @@
 // Audit the master score through the last page of one chapter and the first of the next.
-// Reader frames exclude the 48-frame series ident, which lands before every passage.
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -31,9 +30,8 @@ for(const name of ['sonnet-reader','sonnet-reader-en']){
     assert.ok(first<last&&last<=seam);
     // Use presentation timestamps after the coarse seek. AAC packets can\n    // start either side of that second, so start_sample would drift. Keep two
     // seconds either side of the passage, and the entire change of cue.
-    const offset=mode==='film'?48*1600:0;
     const origin=Math.floor(first/rate)-4;
-    const skip=first+offset-origin*rate-2*rate;
+    const skip=first-origin*rate-2*rate;
     const count=seam+6*rate-(first-2*rate);
     const data=execFileSync('ffmpeg',['-nostdin','-v','error','-xerror','-protocol_whitelist','file',
       '-ss',String(origin),'-i',file,'-map','0:a:0','-vn','-ss',String(skip/rate),'-t',String(count/rate),

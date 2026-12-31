@@ -24,6 +24,25 @@ yarn preview
 
 Test the bottom-right gear, director playback, contents, language, length and music. Scrolling, clicking the text or hiding the tab pauses playback. Left enters a focused menu, Right returns to its icon and Escape closes one level. Check bookmarks, autoplay restrictions and persistent mute. Verify reduced motion and script-free reading. The [older opening](opening/README.md) retains its pan and underlines. The current page turns a leaf.
 
+## Review the directed cut
+
+[The series guide](../principle/direction.md) sets the direction. Follow the [reader walkthrough](../principle/review.md) and the [camera notes](WEB.md#camera-and-reader). To review a new cut alongside existing masters, keep its offline copies and proofs separate.
+
+```powershell
+$env:SONNET_READERS = ".checks/directed-preview"
+node node_modules/astro/bin/astro.mjs build
+node scripts/portable.mjs dist $env:SONNET_READERS
+node scripts/chapters.mjs $env:SONNET_READERS
+node scripts/preflight.mjs dist $env:SONNET_READERS
+node tests/directed-takes.mjs $env:SONNET_READERS
+node tests/letter-flight.mjs
+node tests/cafe-camera.mjs $env:SONNET_READERS
+node scripts/opening-proof.mjs $env:SONNET_READERS .checks/openings zh
+node scripts/opening-proof.mjs $env:SONNET_READERS .checks/openings en
+```
+
+The two proof movies end where the investigation begins. The JSON records the exact source digest, time boundaries and audio levels. Each VTT marks chapter entries in the same language as its film. The long films require their own fresh queue and review. A previous render can have the right filename and a different cut.
+
 ## Editorial and engineering references
 
 - [Opening cuts and rendering](opening/README.md) · [Narrative and shots](DESIGN.md) · [Reader and film architecture](WEB.md)
@@ -59,7 +78,7 @@ yarn review
 
 ## Short films
 
-Set `$env:SONNET_HD='1'` in PowerShell for HD. Build and run `yarn film` with Chrome and FFmpeg. The series opener comes from `../story-intro/motion/finisveld-story-1.6s.mp4`. Only the film inserts it after the reply on the reverse of the newspaper. The reader turns straight to the title.
+Set `$env:SONNET_HD='1'` in PowerShell for HD. Build and run `yarn film` with Chrome and FFmpeg. The [series mark](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#ident) runs for 1.6 seconds between title and assignment in all editions. Play from the [title](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#report-title) to hear the original cue with music enabled. Scrubbing is silent during the mark. A direct [assignment link](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#textbook) skips it. Static reading shows the settled lockup. Refresh the local drawing, still and sound from the [reader export](../story-intro/README.md#episode-readers). Both cuts give 77 years a separate shot between the reply and the title.
 
 For separate stages use `node scripts/record-short.mjs 8` and `node scripts/finish-short.mjs`. The number controls recording concurrency. Completed segments are reused according to page and script content. Find the films, captions for nine messages and frame schedules including the opener in `.renders/sonnet-short-film.*` and `.renders/sonnet-short-en-film.*`. The epoch is the first message's position in milliseconds. Preserve real intervals between messages and fade the score over the final 34 seconds.
 
@@ -67,9 +86,9 @@ For separate stages use `node scripts/record-short.mjs 8` and `node scripts/fini
 
 ## Movement samples
 
-After `yarn build` run `yarn capture` and `yarn captions` with local Chrome, FFmpeg and ffprobe. Outputs `.renders/sonnet-movement-cc.mp4` and `.renders/sonnet-movement-en-cc.mp4` each contain 1,957 frames at 1280 × 720 and 30 fps, with independent typesetting, matching captions and original music. Reserve the series mark for finished films.
+After `yarn build` run `yarn capture` and `yarn captions` with local Chrome, FFmpeg and ffprobe. Outputs `.renders/sonnet-movement-cc.mp4` and `.renders/sonnet-movement-en-cc.mp4` each contain 1,957 frames at 1280 × 720 and 30 fps, with independent typesetting, matching captions and original music. These movement samples start later in the story.
 
-`yarn chapters` derives JSON schedules and FFmetadata from four offline editions at 1280 × 720. Export the wedding sequence with `node scripts/album.mjs zh-Hans` and `node scripts/album.mjs en` and check all seventeen guests. Refresh the bilingual table separately with `node scripts/schedule.mjs`. Review chapter frames, differences and estimated reading times beyond still holds in `.renders/schedule.md`. Director timing excludes the opener and future narration. Run `./scripts/kit.ps1` after export for `.renders/sonnet-reading-kit.zip`.
+`yarn chapters` derives JSON schedules and FFmetadata from four offline editions at 1280 × 720. Export the wedding sequence with `node scripts/album.mjs zh-Hans` and `node scripts/album.mjs en` and check all seventeen guests. Refresh the bilingual table separately with `node scripts/schedule.mjs`. Review chapter frames, differences and estimated reading times beyond still holds in `.renders/schedule.md`. Director timing includes the mark. Rebuild schedules and recapture old reels before assembly. Run `./scripts/kit.ps1` after export for `.renders/sonnet-reading-kit.zip`.
 
 ## Sources and release
 

@@ -352,6 +352,10 @@ export function createReadingCut(stops) {
   }
 
   const {startSlopes, endSlopes} = flowSlopes(positions, arrivals, departures, flows);
+  // Timed artwork already eases its own strokes. Its scroll axis is time.
+  for (let i=0;i<count-1;i++) {
+    if(stops[i].linear) startSlopes[i]=endSlopes[i]=1;
+  }
 
   function boundedTime(ms, name) {
     assertFiniteNumber(ms, name);

@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { comparePrints } from './print-match.mjs';
+import { comparePrints, seriesIssues } from './print-match.mjs';
 
 function fixture() {
   const parts = [
     {
       file: 'chapter-01.mp4', frames: 300,
       chapters: [
-        { id: 'reply', title: '回复', start: 0, end: 100 },
+        { id: 'report-title', title: '题名', start: 0, end: 100 },
         { id: 'ident', title: '系列片头 🎬', start: 100, end: 148 },
-        { id: 'reply-resume', title: '回复', start: 148, end: 300 },
+        { id: 'textbook', title: '教科书', start: 148, end: 300 },
       ],
     },
     {
@@ -24,9 +24,9 @@ function fixture() {
   const master = {
     frames: 600,
     chapters: [
-      { id: 'reply', title: '回复', start: 0, end: 100 },
+      { id: 'report-title', title: '题名', start: 0, end: 100 },
       { id: 'ident', title: '系列片头 🎬', start: 100, end: 148 },
-      { id: 'reply-resume', title: '回复', start: 148, end: 300 },
+      { id: 'textbook', title: '教科书', start: 148, end: 300 },
       { id: 'next', title: '第二章 — 日本語', start: 300, end: 510 },
       { id: 'last', title: '结尾 / 終章', start: 510, end: 600 },
     ],
@@ -125,4 +125,15 @@ test('malformed top-level values still return the stable result shape', () => {
     ],
     offsets: [],
   });
+});
+
+test('matching obsolete opening timelines and a one-frame shift both fail review', () => {
+  const {parts, master} = fixture();
+  assert.deepEqual(seriesIssues(master.chapters, 100), []);
+  assert.match(seriesIssues(master.chapters, 99)[0], /first frame/);
+  for (const chapters of [parts[0].chapters, master.chapters]) {
+    chapters[0].id = 'reply';
+    chapters[2].id = 'reply-resume';
+  }
+  assert.match(comparePrints(parts, master).issues[0], /report-title, ident, textbook/);
 });

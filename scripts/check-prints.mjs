@@ -8,6 +8,8 @@ import {localFile} from './chapter-files.mjs';
 import {scanPicture,unplannedHolds} from '../src/lib/pixel-watch.mjs';
 import {createStereoDecoder} from '../src/lib/stereo-print.mjs';
 import {compareVtt} from '../src/lib/text-roundtrip.mjs';
+import {seriesIssues} from '../src/lib/print-match.mjs';
+import {editionFrames} from '../src/lib/edition-audit.mjs';
 import {projectionSheet} from '../src/lib/projection-sheet.mjs';
 import {asVtt,chapterCues} from '../src/lib/caption-press.mjs';
 import {cutTimeline} from '../src/lib/chapter-finish.mjs';
@@ -54,16 +56,11 @@ function structure(stem,movie){
     ({frames,identFrame}=data);
     expected=source(stem+'.vtt');
     ids=(short?data.marks:data.chapters).map(c=>c.id);
-    const cut=identFrame*1000/30;
     const original=json(short?reader+'.reels':'cut-'+(english?'en':'zh')+'-sonnet-reader-facing-pages');
-    // The reading score precedes insertion of the series ident. Full-length
-    // masters also have the exact pre-encode meter from the final mix.
-    rests=short?json('score/'+reader).silences.map(({startMs,endMs})=>({
-      startMs:startMs+(startMs>=cut?1600:0),endMs:endMs+(endMs>cut?1600:0)
-    })):data.mix.silences;
-    holds=original.holds.map(({start,end})=>({
-      startMs:start+(start>=cut?1600:0),endMs:end+(end>cut?1600:0)
-    }));
+    const boundary=editionFrames(original).find(c=>c.id==='ident');
+    assert.equal(identFrame,boundary?.start,'Wrong source frame for series opening');
+    rests=data.mix.silences;
+    holds=original.holds.map(({start,end})=>({startMs:start,endMs:end}));
   }else{
     const data=json(stem);
     const all=cutChapters(data.marks,data.durationMs,30);
@@ -84,9 +81,9 @@ function structure(stem,movie){
   assert.equal(listed.length,ids.length);
   const chapters=listed.map(({start_time,end_time,tags},n)=>{
     const id=ids[n];
-    const anchor=id==='reply-resume'?'reply':id==='ident'?'report-title':id;
-    return {start:Math.round(start_time*30),end:Math.round(end_time*30),title:tags.title,id,page:route+'#'+anchor};
+    return {start:Math.round(start_time*30),end:Math.round(end_time*30),title:tags.title,id,page:route+'#'+id};
   });
+  if(master)assert.deepEqual(seriesIssues(chapters,identFrame),[]);
   const excludedRanges=master?[{startMs:identFrame*1000/30,endMs:(identFrame+48)*1000/30}]:[];
   return {frames,durationMs,holds,rests,expected,chapters,excludedRanges,english};
 }

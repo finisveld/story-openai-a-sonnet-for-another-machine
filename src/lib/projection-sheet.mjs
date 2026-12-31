@@ -1,10 +1,11 @@
 const filmName = /^[A-Za-z0-9][A-Za-z0-9_-]*(?:\.[A-Za-z0-9_-]+)*\.mp4$/;
 const edition = /^\/openai-a-sonnet-for-another-machine\/(?<english>en\/)?(?<short>short\/)?#(?<anchor>[A-Za-z0-9][A-Za-z0-9_-]*)$/;
-const filmOnlyAnchors = new Map([['ident', 'report-title'], ['reply-resume', 'reply']]);
 
-function readerHref(id, page) {
+
+/** Resolve a film chapter id and its canonical site route to a sibling offline reader. */
+export function readerHref(id, page) {
   const route = typeof page === 'string' && edition.exec(page)?.groups;
-  if (!route || typeof id !== 'string' || route.anchor !== (filmOnlyAnchors.get(id) ?? id)) {
+  if (!route || typeof id !== 'string' || id === 'reply-resume' || route.anchor !== id) {
     throw new TypeError('Expected a local edition page with the matching chapter anchor');
   }
   // Under file: the site root is not the report directory. Only emit sibling filenames.
@@ -85,7 +86,8 @@ function timecode(frame, fps) {
     .map(n => String(n).padStart(2, '0')).join(':');
 }
 
-// Round the fractional part up to a microsecond so the seek never lands one frame early.
+// The decimal target is in [frame/fps, frame/fps + 1 microsecond). A player
+// may quantize the time again; the fragment alone cannot guarantee a decoded frame.
 function seekSeconds(frame, fps) {
   const whole = Math.floor(frame / fps);
   const micros = Math.ceil((frame % fps) * 1_000_000 / fps);

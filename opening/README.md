@@ -1,8 +1,12 @@
-# Opening proof for A Sonnet for Another Machine
+# Opening studies for A Sonnet for Another Machine
+
+The [current film proof](../README.md#review-the-directed-cut) runs from the newspaper through the silver swan. The film and [web playback](../WEB.md#camera-and-reader) join the title to the assignment with the same 1.6-second series mark. The older studies below preserve the original design and edit for comparison.
+
+## Early horizontal study
 
 `sonnet-reader` · Simplified Chinese · 1920 × 1080 · 60 fps · BT.709
 
-Start with the longer cut to follow *another machine* from Turing's response to the report title. The shorter cut ends on the series mark. Both are narration-free. The [web sequence](../DESIGN.md) skips the series mark.
+Start with the longer cut to follow *another machine* from Turing's response to the report title. The shorter cut ends on the series mark. Both are narration-free. The web study at that time skipped the series mark.
 
 | Local film | Length | Content |
 | --- | --- | --- |

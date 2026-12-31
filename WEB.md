@@ -6,7 +6,7 @@ Astro generates static pages. Readers turn pages through native scrolling. TypeS
 
 ## Opening and bilingual sample
 
-Start on the 1949 newspaper. Turn the lower-right corner to reveal Turing's response. The words *another machine* recur in the report title. Open footnote ¹ and close it without losing position. Without scripts the link goes to the endnote. Skip the series opener on the web.
+Start on the newspaper. Let the last two words of Turing's reply come forward, clear the page for 77 years and settle back into the report title. The quotation appears once. Keep the observation about the two prepositions in the endnote. Footnote ¹ opens in place or goes to the note without scripts. The `ident` waypoint shares the fixed opening stage. Its 1.6-second drawing follows the complete title and cuts to the assignment in both modes. The director supplies milliseconds to the same [vector drawing](src/lib/story-ident.mjs) as manual travel. Reduced motion and script-free entry use the [settled frame](src/lib/story-hold.svg).
 
 The [Astro page](src/pages/openai-a-sonnet-for-another-machine.astro) uses [leaf geometry](src/lib/leaf.mjs) for paper, fold and reverse, [reading position](src/lib/reading.mjs) for three holds, scroll batching and resize, and [the short curve](opening/reply.mjs) for distance samples or an eight-second frame map. The [reader](src/lib/reader.mjs) keeps native gestures. Without scripts, pages follow document order.
 
@@ -62,7 +62,7 @@ The [studio view](src/lib/studio.mjs) activates only on offline files with `?stu
 
 - Use Astro, TypeScript and CSS. Keep narration and paragraphs in Markdown and track stable IDs, originals, sources, static equivalents, assets and rights in structured shot records. Generate [static routes](https://docs.astro.build/en/guides/routing/) per language and cut. Reserve [islands](https://docs.astro.build/en/concepts/islands/) for complex interactions.
 - Equal progress must yield equal images. For `letter-address` move from letter through address to four data blocks. Derive web progress from layout and film progress from the edit. Pick one film branch and keep all choices online. Give the 213-second real-time sequence its own pausable clock.
-- Hide controls in capture. Drive Playwright by viewport and frame. Wait for fonts, decoded images and paint before composing audio and captions with FFmpeg. Verify sync on a small extract. Insert the 1.6-second series opener (96 frames at 60 fps) after the cold open. Share shot IDs and time each edit independently.
+- Hide controls in capture. Drive Playwright by viewport and frame. Wait for fonts, decoded images and paint before composing audio and captions with FFmpeg. Verify sync on a small extract. Check the 48 recorded frames of the series mark against the 96 poses at 60 fps. Reject old reels missing the shot. Share shot IDs and time each edit independently.
 - Keep `/openai-a-sonnet-for-another-machine` as the Chinese full entry and place variants beneath it, such as `/openai-a-sonnet-for-another-machine/en/short/`. Share deep links like `#cafe-painting` directly. Register only ready, fragment-free entries by language, length and format. Register interactive and film editions separately. Keep builds independent of neighboring repositories and research archives at runtime.
 
 ## Prototype checks

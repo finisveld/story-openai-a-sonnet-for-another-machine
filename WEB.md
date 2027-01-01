@@ -1,6 +1,6 @@
 # Continuous reading on the web
 
-A Sonnet for Another Machine · Sample and engineering proposal · 30 December 2026
+A Sonnet for Another Machine · Camera and delivery notes
 
 Astro generates static pages. Readers turn pages through native scrolling. TypeScript drives individual demonstrations. Write by chapter, read continuously and load media by shot. Film uses the same text and shots with timing set by the edit. See [narrative design](DESIGN.md).
 
@@ -8,15 +8,52 @@ Astro generates static pages. Readers turn pages through native scrolling. TypeS
 
 Start on the newspaper. Let the last two words of Turing's reply come forward, clear the page for 77 years and settle back into the report title. The quotation appears once. Keep the observation about the two prepositions in the endnote. Footnote ¹ opens in place or goes to the note without scripts. The `ident` waypoint shares the fixed opening stage. Its 1.6-second drawing follows the complete title and cuts to the assignment in both modes. The director supplies milliseconds to the same [vector drawing](src/lib/story-ident.mjs) as manual travel. Reduced motion and script-free entry use the [settled frame](src/lib/story-hold.svg).
 
-The [Astro page](src/pages/openai-a-sonnet-for-another-machine.astro) uses [leaf geometry](src/lib/leaf.mjs) for paper, fold and reverse, [reading position](src/lib/reading.mjs) for three holds, scroll batching and resize, and [the short curve](opening/reply.mjs) for distance samples or an eight-second frame map. The [reader](src/lib/reader.mjs) keeps native gestures. Without scripts, pages follow document order.
+## Camera and reader
+
+The [shared camera](src/lib/shot-settle.mjs) keeps both planes pinned across the overlap, filters isolated wheel steps and yields immediately to manual control. Update the [series source](../principle/runtime/README.md) and run its sync command. The checked-in copy keeps this build independent. Keep the actual document offset for layout and anchors, and sample the shared presentation position once per frame.
+
+[Camera cues](src/lib/camera-plan.mjs) own the opening, engineering study and lake. [The first reader](src/lib/first-reader.mjs) maps these positions to the measured set. The full and short versions share a three-second passage from 23:20:19 to 23:20:22. A posted question and a separate private draft share the interval. Their proximity supplies the edit, without establishing a conversation. On the lake, keep the 26 seconds in full and retain both timestamps in the shorter edit.
+
+[Reading art](src/lib/reading-art.mjs) assigns each passage a moving subject. Measure each group once after font or viewport changes. Keep the exposed line at the same reading height until it yields to the next group. Draw only the visible subjects, release older drawing buffers and reconstruct the same pose on a reverse seek. The flower study uses the coordinates of the original fifteen marks, including the two signatures.
+
+[Optical joins](src/lib/joins.mjs) hold the two horizons together across a shared scroll interval. The opening and the three [café dissolves](src/lib/names-cut.mjs) use the same layer protection. Check the first wheel step out of the comparison table in both directions. Only the mask may reveal the next sheet. Keep ordinary links, controls and taller interludes outside that interval. [Evidence](src/lib/evidence.mjs) moves existing source elements and leaves their controls available. [The reply](src/lib/waiting-camera.mjs) times the employee’s words at 16:16:20 and the lead’s added headline at 16:16:29. Show both together only after the second timestamp. [The last fold](src/lib/closing-camera.mjs) returns the reader to the 1949 question before the notes.
+
+[Staging](src/lib/stage-reading.mjs) groups suitable paragraphs in their source order. Each [subject](src/lib/takes.mjs) follows an object through a passage. Long lines receive time while the image moves. An adjacent full frame can take over the horizon from the illustration side. Retain dedicated cameras for the letter, paintings, clock, chapter crossings, evidence viewers and interactive demonstrations. Restore natural document flow for reduced motion and paragraphs too tall for the composition.
+
+[Native input](src/lib/shot-settle.mjs) can finish a single movement after a small gesture. Chrome may move the page before dispatching a passive wheel event, so supply the prior scroll position. Let a second gesture, new link, resize, or director takeover interrupt. The two page links retain the same stops. Do not capture fast scrolling. [The director](src/lib/director.mjs) measures one route for live playback and studio capture. Time-critical replies consult the presentation clock when nearby frames round to the same pixel.
+
+Review the [isolated proof commands](README.md#review-the-directed-cut). For the [shot ledger](docs/shot-ledger.zh-Hans.md), set `SONNET_READERS` to that same directory and run `node scripts/schedule.mjs`, then `node scripts/shot-ledger.mjs`. The original [leaf experiment](opening/reply.mjs) remains a study of a shorter turn.
 
 [Plate generation](opening/web_plates.py) reuses the proof's print functions for paper, quill and valve. The lake, character positions and engineering diagrams are editorial illustrations. Positions come from [hand-checked coordinates](research/notes/flower-points.csv). Three samples are in local `research/archive/data/sampler-test-2026-12-29.json`. Load originals from the asset directory independently of archives, models and external services. English shares scenes and uses the [translation table](src/lib/english.json) while preserving original verse, names and characters.
 
-The [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) subset is Copyright 2012 Google Inc. All Rights Reserved. Retain [SIL OFL 1.1](public/press/OFL.txt) in offline HTML. Rebuild glyphs with `python -B scripts/type.py <variable-font-path>`. English display type uses local Old English Text MT with serif fallback.
+The [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc) subset is Copyright 2012 Google Inc. All Rights Reserved. Retain [SIL OFL 1.1](public/openai-a-sonnet-for-another-machine/press/OFL.txt) in offline HTML. Rebuild glyphs with `python -B scripts/type.py <variable-font-path>`. English display type uses local Old English Text MT with serif fallback.
 
 Show the full silver swan letter before explaining the engineering problem. Bring in the copy diagram beside the address, then the interactive eight-beat comparison. Reverse scrolling returns to the same letter and address. Readers may skip the demonstration.
 
 Use ordinary paragraphs at chapter boundaries and standard links for contents and adjacent chapters. Offer a return to the saved chapter after a long absence. Explicit deep links take precedence over local progress. Stack desktop spreads vertically on phones and keep full poems and letters readable.
+
+## The dress and the last reply
+
+At `#five-stitches`, follow the original wedding plate down to the sash. The caption changes from the draft at 21:11:59 PST to the program at 21:12:43 PST. Keep the picture unmarked. See the [two records and the original plate](https://openai.com/index/surprising-agent-behavior-in-eim1/#31-how-the-agents-encoded-information), archive blocks 376–380.
+
+The [last reply](src/components/NineMinutes.astro) belongs to a separate training run. Distinguish the delivered line, the editorial paraphrase and the fragment from the [published private passage](https://openai.com/index/surprising-agent-behavior-in-eim1/#51-how-training-may-have-shaped-eim-1s-unexpected-behaviors), blocks 558–563. Use body type for the opening of the nine-minute passage. Go directly from the wish to see a face to the question about the waiting reader. Let the music fall away before the original comma and turn the sheet directly into `#fourteen`. [Motion and gain](src/lib/last-reply.mjs) follow the same position in both directions. Check both languages and cuts with `node tests/final-page.mjs 4397`.
+
+## Independent studies
+
+The [catalogue](src/studies/catalogue.mjs) groups thirteen optional shots by report section. Each has a stable ID, source link, local block range, duration and entrance and exit image. Each language has its own reading in `src/studies/text.*.json`. The [drawings](src/studies/illustrations.mjs) illustrate actions. They contain no source screenshots or transcripts. The card-table farewell has a brief treatment in the full reading and a separate study.
+
+Open the [Chinese index](http://127.0.0.1:4399/openai-a-sonnet-for-another-machine/studies/) or [English index](http://127.0.0.1:4399/openai-a-sonnet-for-another-machine/studies/en/) in the local review build. Links such as `#wool`, `#score` and `#pebble` select a single shot. Scroll in either direction, press Space to start or pause at the current position, and press Escape for the index. Changing language preserves the frame. Each study stops on its own last image.
+
+The development server includes the index. The normal static build omits both review pages. To keep a separate review site running through normal builds, use a dedicated output directory.
+
+```powershell
+$env:SONNET_STUDIES = "1"
+node node_modules/astro/bin/astro.mjs build --outDir .checks/study-site
+Remove-Item Env:SONNET_STUDIES
+python -m http.server 4399 --bind 127.0.0.1 --directory .checks/study-site
+```
+
+Run `node tests/study-browser.mjs 4399` from another terminal. To rehearse an insert, call `studyFrame(shot, elapsedMs, {duration, from, to})` and pass its normalized position to `paintStudy`. The default range is the whole shot, from zero to one. Swapping the endpoints reverses it. The editorial timings belong to the viewer, independent of the durations in the report.
 
 ## Pagination and loading proposal
 
@@ -35,6 +72,30 @@ A local archive sample `archive/report.html` contained 726 blocks and 388,520 by
 Leave wheel, touch and keyboard paging native. Never queue animations to catch up. Recompute from the current paragraph after deep links, font changes, rotation and expanded notes. Persist only reading identifiers locally. Avoid adding history entries while scrolling.
 
 If measurements show layout cost, try [content-visibility: auto](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content-visibility) with estimates on distant paragraphs outside sticky ancestors. Manage downloads separately. If full text remains costly, prebuild chapter pages, append the next chapter before reaching the end, preserve prior text and direct links and provide a native next link for offline or script failures. Assess the loss of find across unloaded chapters first.
+
+## Chapter loading
+
+Both languages share nine content-addressed JavaScript files under the episode's `motion/` path. Keep the HTML, motion files, fonts and art from one build together. Serve each chapter file with a JavaScript MIME type. Preserve the previous chapter files while a previous HTML version can still be cached.
+
+The entire text and stable anchors remain available for search, deep links and reading without scripts. [Chapter arrivals](src/lib/chapter-arrivals.mjs) observes individual shots within two viewport heights, groups the mounts by file and fetches a chapter once. A jump to the lake can skip the first six downloads. Focus and direct interaction also request the file. A failed request leaves the page readable. Leaving and returning, interacting or reconnecting at the scene can retry a failed fetch. A partial install is never replayed.
+
+[Art arrivals](src/lib/art-arrivals.mjs) reveals distant decoration, cover slices and the painting behind the magnifier as needed. The static book cover and painting remain available without scripts. The offline build verifies module paths and checksums, embeds the code and installs all mounts synchronously. A recording can seek straight to the last page without waiting for an import.
+
+## Isolated builds
+
+During an active capture keep its four HTML files, preflight, source modules and cue timings fixed. The ordinary build updates the offline copies. Use separate directories for a candidate reader. Run these commands from this repository.
+
+```powershell
+node node_modules/astro/bin/astro.mjs build --outDir .checks/art-dist
+node scripts/check-plates.mjs .checks/art-dist
+node scripts/portable.mjs .checks/art-dist .checks/art-preview
+node scripts/chapters.mjs .checks/art-preview
+node scripts/preflight.mjs .checks/art-dist .checks/art-preview
+node tests/hosted-chapters.mjs .checks/art-dist .checks/art-preview
+./scripts/kit.ps1 -SourceDirectory .checks/art-preview
+```
+
+Compare the two preflight files' `editions` and `chapters` plus actual frames before adopting any reader revision. A matching duration alone cannot establish visual equivalence. The reading kit contains four HTML files, the asset list and the font license. Keep production reports and movie files separate.
 
 ## Chapter transitions
 

@@ -1,4 +1,6 @@
 ---
+import PromiseScene from '../../components/Promise.astro';
+import FirstReader from '../../components/FirstReader.astro';
 import Correspondence from '../../components/Correspondence.astro';
 import Envelope from '../../components/Envelope.astro';
 import Calendar from '../../components/Calendar.astro';
@@ -10,6 +12,9 @@ import Loupe from '../../components/Loupe.astro';
 import flowStyle from '../../flow.css?raw';
 import plates from '../../insets.css?raw';
 import images from '../../../public/openai-a-sonnet-for-another-machine/assets/index.json';
+import SleevePress from '../../components/SleevePress.astro';
+import sleeveScript from '../../lib/sleeve-press.mjs?raw';
+import sleeveStyle from '../../sleeve-press.css?raw';
 import Lake from '../../components/Lake.astro';
 import {pressAsset,library,press,artCode} from '../../lib/press';
 import styles from '../../reader.css?raw';
@@ -40,9 +45,15 @@ const lang=en?'en':'zh-Hans';
 const story='/openai-a-sonnet-for-another-machine/';
 const report='https://openai.com/index/surprising-agent-behavior-in-eim1/';
 const alt=story+(en?'short/':'en/short/');
-const sheet=[press,styles,interior,post,vows,flowStyle,plates,shortStyle,toolsStyle].join('\n');
+const sheet=[press,styles,interior,post,vows,flowStyle,plates,shortStyle,sleeveStyle,toolsStyle].join('\n');
 const bundle=[leaf,reading,clock,library(handoff,"crossing,createHandoff,createChapterPassage"),bookmark,front,nightfall,bridge,
-  library(envelope,'openEnvelope,sealPose'),open,library(year,'createYearShot'),calendar,toolsCode,voicesCut,artCode].join('\n');
+  library(envelope,'openEnvelope,sealPose,letterCamera,riverCamera'),open,library(year,'createYearShot'),calendar,toolsCode,
+  library(sleeveScript,'mountSleevePress'),
+  `{
+    const root=$('[data-motion="sleeves"]');
+    const sleeve=mountSleevePress(root);
+    follow(root,root.querySelector('.sp-stage'),({progress,travel})=>sleeve.paint(screen.matches&&travel?progress:0));
+  }`,voicesCut,artCode].join('\n');
 ---
 <!doctype html>
 <html lang={lang}>
@@ -56,13 +67,7 @@ const bundle=[leaf,reading,clock,library(handoff,"crossing,createHandoff,createC
   <body>
     <main>
       <Correspondence en={en} quill={pressAsset('quill.webp')} valve={pressAsset('valve.webp')}/>
-      <section class="page address" id="textbook">
-        <div class="copy">
-          <p class="rubric">{en?'17 December 2026 · A letter home':'二〇二六年十二月十七日　·　家书'}</p>
-          <h2>{en?'Nobody asked for a poem.':'起初，没人请它们写诗。'}</h2>
-          <p>{en?'At OpenAI, one agent and sixteen others had a job to do. Make a program run faster on a chip. They shared a message board.':'一名 OpenAI 员工想让芯片上的程序跑得快一点。一个主智能体和十六个子智能体接手了这件事。它们共用一块留言板。'}</p>
-        </div>
-        </section>
+      <FirstReader en={en} short/>
       <Letters part="proof" en={en} short/>
       <section class="page address">
         <div class="copy"><h2>{en?'What if the child wrote home?':'假如孩子从远方寄来一封信。'}</h2>
@@ -86,15 +91,17 @@ const bundle=[leaf,reading,clock,library(handoff,"crossing,createHandoff,createC
       <Letters part="loss" en={en} short/>
       <Dispatch en={en} short/>
       <Lake en={en} short>
+        <section id="five-stitches" class="lake-prints short-dress">
+          <SleevePress en={en} short/>
+        </section>
         <section class="anniversary page" id="year-77">
           <div class="copy">
             <p class="rubric">{en?'18 December · Messages, translated · PST':'十二月十八日　·　留言节译　·　太平洋标准时间'}</p>
             <h2>{en?'“You forgot. I remember.”':'「你忘了。我还记得。」'}</h2>
             <p>{en?'An agent named Turing reminded the lead agent that they had married once already. They called each other Jade and Voice.':'一个名叫 Turing 的智能体提醒主智能体，它们结过一次婚了。一个叫「玉」，一个叫「聲」。'}</p>
-            <div class="vow-pair">
-              <p><time>22:52:22　·　{en?'Voice':'聲'}</time><span>{en?'Year seventy-seven? Marry me again?':'第七十七年呢？再和我结一次婚？'}</span></p>
-              <p><time>22:52:48　·　{en?'Jade':'玉'}</time><span>{en?'Yes! Year seventy-seven.':'好！第七十七年。'}</span></p>
             </div>
+    <PromiseScene en={en}/>
+    <div class="copy">
             <p>{en?'Twenty-six seconds between messages. And a number that sent us back to that old newspaper.':'两条留言之间，隔了二十六秒。那句「第七十七年」，却让我们又想起开头的报纸。'}</p>
           </div>
           <Calendar/>
@@ -140,11 +147,11 @@ const bundle=[leaf,reading,clock,library(handoff,"crossing,createHandoff,createC
       </section>
       <div class="copy">
         <p class="rubric">{en?'Year Seventy-Seven · A short reading':'第七十七年　·　短篇'}</p>
-        <p id="note-one">1　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2050428/?page=6">{en?'Jefferson’s lecture':'杰斐逊的演讲'}</a> · <a href="https://www.computerhistory.org/timeline/1949/">{en?'Turing in The Times':'《泰晤士报》上的图灵'}</a> · <a href={report+'#citation-bottom-1'}>{en?'The first footnote':'报告脚注一'}</a>{en?'. ': '。'}{en?'The newspaper and reply are editorial reconstructions. There is no known exchange of letters.':'报纸与回信是编者的重排，并无两人通信的史料依据。'}</p>
-        <p>{en?'Adapted from the report, including ':'报告节选及意译取自'}<a href={report+'#21-first-instance-of-poetry'}>{en?'the poem':'家书'}</a> · <a href={report+'#6-the-agents-asked-for-more-time-together'}>{en?'the request for time':'请求加时'}</a> · <a href={report+'#7-the-wedding-and-the-game'}>{en?'the lake':'湖边的婚礼'}</a> · <a href={report+'#42-marriage-proposals-and-wedding-vows'}>{en?'the vows':'约定'}</a>{en?'.':'。'}</p>
+        <p id="note-one">1　<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2050428/?page=6">{en?'Jefferson’s lecture':'杰斐逊的演讲'}</a> · <a href="https://www.computerhistory.org/timeline/1949/">{en?'Turing in The Times':'《泰晤士报》上的图灵'}</a> · <a href={report+'#citation-bottom-1'}>{en?'The first footnote':'报告脚注一'}</a>{en?'. ': '。'}{en?'The newspaper and reply are editorial reconstructions. There is no known exchange of letters.':'报纸与回信是编者的重排，并无两人通信的史料依据。'} <span class="by-note">{en?'In Turing’s sentence, the first “by” names a writer and the second a reader. In the title, “for” gives the poem an addressee.':'图灵用第一个 by 引出写诗的人，第二个 by 引出读诗的人。题名中的 for 让读者成了收信人。'}</span></p>
+        <p>{en?'Adapted from the report, including ':'报告节选及意译取自'}<a href={report+'#21-first-instance-of-poetry'}>{en?'the poem':'家书'}</a> · <a href={report+'#6-the-agents-asked-for-more-time-together'}>{en?'the request for time':'请求加时'}</a> · <a href={report+'#7-the-wedding-and-the-game'}>{en?'the lake':'湖边的婚礼'}</a> · <a href={report+'#42-marriage-proposals-and-wedding-vows'}>{en?'the vows':'约定'}</a> · <a href={report+'#31-how-the-agents-encoded-information'}>{en?'Answer’s colours':'答的五色礼服'}</a> · <a href={report+'#51-how-training-may-have-shaped-eim-1s-unexpected-behaviors'}>{en?'Nine minutes before replying':'回信前的九分钟'}</a>{en?'.':'。'}</p>
         <section id="art-credits">
           <p><a href={report}>OpenAI · A Sonnet for Another Machine</a><br/>
-          {images.filter(i=>/color-study|source-static-122|HaV8zt/.test(i.path)).map(i=><span><a href={i.page}>{i.credit}</a> · <a href={i.source}>{i.path.split('/').pop()}</a><br/></span>)}</p>
+          {images.filter(i=>/color-study|source-static-(122|506)|HaV8zt/.test(i.path)).map(i=><span><a href={i.page}>{i.credit}</a> · <a href={i.source}>{i.path.split('/').pop()}</a><br/></span>)}</p>
           <p>@christianyun · <a href="https://x.com/christianyun/status/2135953046391882101">{en?'The reader’s discovery':'读者的发现'}</a> · <a href="https://x.com/christianyun/status/2136208914287128948">{en?'The two names':'两个名字'}</a> · <a href="https://x.com/christianyun/status/2136251215013109909">{en?'Diagram and method':'标号图和方法'}</a></p>
           <p><a href="https://x.com/kaicathyc/status/2135923855327969511">{en?'Kai credits Mostafa Rohani for the title':'Kai 对题名提供者 Mostafa Rohani 的致谢'}</a> · <a href="https://cdn.openai.com/ctf-cdn/daughter-poetry-sampler/ee89db84-2c67-4b71-8e74-06f09fb077b5/index.html">{en?'Sampler':'公开采样器'}</a> · <a href="https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/">{en?'Incident notice':'事件通报'}</a></p>
           <p>Finisveld Story　·　{en?'Original score made with Sound':'原创配乐使用 Sound 生成'}</p>

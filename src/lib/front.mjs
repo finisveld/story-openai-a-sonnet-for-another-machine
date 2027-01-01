@@ -15,17 +15,19 @@ const shade = $('.cast-shadow');
 const carry = $('.carry');
 const region = $('#sonnet-reader');
 const note = $('#citation');
-const markLink = $('sup a[href="#note-one"]');
 if (typeof note.showModal === 'function') {
   const paragraph = $('#note-one').cloneNode(true);
   paragraph.removeAttribute('id');
   note.prepend(paragraph);
-  markLink.setAttribute('aria-haspopup','dialog');
-  markLink.addEventListener('click',event=>{
-    if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-    event.preventDefault();
-    note.showModal();
-  });
+  for (const link of all('sup a[href="#note-one"]')) {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click',event=>{
+      if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+      event.preventDefault();
+      stopDirector();
+      note.showModal();
+    });
+  }
   note.addEventListener('click',e=>{
     const box = note.getBoundingClientRect();
     if (e.target===note && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom)) note.close();
@@ -60,6 +62,7 @@ function stagedRanges(nearY){
   const assignment=top('#textbook');
   if(nearY!=null)shots[shots.length-1]={y:assignment};
   const ranges=[shots];
+  collectStageRanges(ranges,nearY);
   // Plain prose can contribute a stop above its heading. Protect all
   // 48 frames even when the assignment has no camera track of its own.
   if(nearY==null&&!ranges.some(range=>range[0].y===assignment))
@@ -70,7 +73,8 @@ function stagedRanges(nearY){
 function page({width, height, top, travel}) {
   const state = reading(top,travel);
   const flip = glide(state.pageTurn);
-  const u = glide(state.titleTurn);
+  const p=travel ? unit(-top/travel) : 0;
+  const u=unit((p-.5)*2);
   // The title and the mark use the same pinned stage. An absolute waypoint
   // keeps the title link and the assignment at their own reading positions.
   const start=Math.round(travel+height*.1),end=Math.round(travel+height);
@@ -82,6 +86,16 @@ function page({width, height, top, travel}) {
     const ms=identClock??1600*unit((-top-start)/(end-start));
     renderIdent(width,height,ms);
   }
+  const print=stack.querySelector('.decades');
+  const leave=glide((u-.018)/.21);
+  // Only expose the prefix once the italic type has reached its baseline.
+  const join=glide((u-.835)/.148);
+  const imprint=glide((u-.239)/.117)*(1-glide((u-.571)/.105));
+  print.style.opacity=imprint;
+  print.style.setProperty('--depth',String(.86+.24*u));
+  print.style.setProperty('--expose',String(glide((u-.22)/.33)));
+  letter.style.setProperty('--withdraw',String(leave));
+  title.style.setProperty('--arrive',String(join));
   // A small corner remains lifted on the first exposure.
   const fold = liftedLeaf(width,height,flip);
   const {nx,ny,offset} = fold;
@@ -95,27 +109,27 @@ function page({width, height, top, travel}) {
     $('.bleed').style.transform = 'matrix('+[1-2*nx*nx,-2*nx*ny,-2*nx*ny,1-2*ny*ny,2*nx*offset,2*ny*offset].join(',')+')';
   }
   for (const layer of [verso,shade,paper]) layer.style.visibility=midway?'visible':'hidden';
-  const fadeOut = unit(1-u*2.25);
-  const fadeIn = unit((u-.48)/.52);
-  letter.style.opacity = fadeOut;
-  title.style.opacity = fadeIn;
+  letter.style.opacity=1-leave;
+  title.style.opacity=join;
   paper.inert = flip > .5;
   letter.inert = flip <= .5 || u > .5;
   title.inert = u <= .5 || showingMark;
   // Keep one phrase visible between two typesettings. Measure after font swaps.
   const moving = u>0 && u<1;
   given.style.visibility = taken.style.visibility = moving ? 'hidden' : '';
-  carry.hidden = !moving;
   carry.style.visibility = moving ? 'visible' : 'hidden';
   if (moving) {
-    const from = given.getBoundingClientRect(), to = taken.getBoundingClientRect();
-    const area = stack.getBoundingClientRect();
-    const w = blend(from.width,to.width,u);
-    const h = blend(from.height,to.height,u);
-    const x = blend(from.left,to.left,u)-area.left;
-    const cy = blend(from.top+from.height/2,to.top+to.height/2,u)-area.top;
-    carry.style.letterSpacing = (-.044*u)+'em';
-    carry.style.transform = 'translate('+x+'px,'+(cy-h*.45)+'px) scale('+(w/carry.offsetWidth)+','+(h/45)+')';
+    const from=given.getBoundingClientRect(), to=taken.getBoundingClientRect();
+    const area=stack.getBoundingClientRect();
+    const focus=glide((u-.035)/.21), release=glide((u-.634)/.2);
+    const mix=(a,b,c)=>blend(blend(a,b,focus),c,release);
+    const w=mix(from.width,Math.min(width*.74,height*.94),to.width);
+    const x=mix(from.left-area.left,(width-w)/2,to.left-area.left);
+    const y=mix(from.top-area.top+from.height/2,height*.5,to.top-area.top+to.height/2);
+    carry.style.letterSpacing=(-.044*release)+'em';
+    carry.style.opacity=1-glide((u-.215)/.075)+glide((u-.624)/.094);
+    const scale=w/carry.offsetWidth;
+    carry.style.transform='translate('+x+'px,'+(y-scale*carry.offsetHeight/2)+'px) scale('+scale+')';
   }
 }
 
@@ -132,7 +146,7 @@ function arrange() {
   }
   if (!active) {
     pinStage(region,stack);
-    for (const piece of [paper,letter,title,given,taken,stack]) {
+    for (const piece of [paper,letter,title,given,taken,stack,carry,stack.querySelector(".decades")]) {
       piece.inert = false;
       piece.removeAttribute('style');
     }

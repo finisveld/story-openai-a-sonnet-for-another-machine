@@ -4,7 +4,7 @@ import numpy as np
 from PIL import Image
 import press
 
-OUT = Path(__file__).resolve().parents[1] / 'public' / 'press'
+OUT = Path(__file__).resolve().parents[1] / 'public' / 'openai-a-sonnet-for-another-machine' / 'press'
 OUT.mkdir(parents=True, exist_ok=True)
 press.S = 3
 for draw in [press.quill, press.valve]:

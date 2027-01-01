@@ -12,7 +12,7 @@ const decode=args=>{
 };
 const loops={},reviews={};
 for(const key of new Set(scoreCues.map(c=>c.key).filter(Boolean))){
-  const file=key==='reading'?'public/press/reading.mp3':'public/openai-a-sonnet-for-another-machine/score/'+key+'.mp3';
+  const file='public/openai-a-sonnet-for-another-machine/score/'+key+'.mp3';
   const pcm=decode(['-i',file]);
   const loop=inspectLoop(pcm,48000);
   const silence=edgeSilence(pcm,48000);

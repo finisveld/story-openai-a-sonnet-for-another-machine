@@ -1,0 +1,83 @@
+/* The pictures move through a reading, the words stay on the focal plane.
+   Retain document flow for static pages, zoomed text and source notes. */
+.reading-take:not(.has-focus),.reading-take:not(.has-focus)>.reading-window{display:contents}
+.reading-landscape{display:none}
+.moving .page:has(>.has-focus:first-child){padding-top:0}
+.moving .page:has(>.has-focus:last-child){padding-bottom:0}
+.moving .reading-take.has-focus{position:relative;height:calc(100svh + var(--span));width:100%;padding:0;isolation:isolate;margin:0;--wash:#eee2c6;--type:#1e261d;--vermilion:#923a27}
+.moving .has-focus>.reading-window{
+  height:100svh;position:sticky;top:0;overflow:clip;isolation:isolate;
+  background:var(--wash);color:var(--type);font-family:var(--song)
+}
+.moving .has-focus>.reading-window:lang(en){font-family:var(--roman)}
+.moving .has-focus .reading-landscape{position:absolute;display:block;inset:0;overflow:clip;pointer-events:none;--journey:0}
+.moving .has-focus .reading-landscape:before{position:absolute;inset:0;content:"";background:var(--fibre) 50% 28%/540px;opacity:.3;mix-blend-mode:multiply}
+.reading-plane,.reading-action{position:absolute;inset:0}
+.reading-plane{background:var(--view,none) var(--pin,center)/cover no-repeat;transform-origin:var(--pin,70% 50%);transform:scale(calc(1.2 - var(--journey)*.19));mask-image:linear-gradient(90deg,transparent,transparent 33%,#0001 49%,#000 73%)}
+.reading-action{inset:0 1% 0 51%;display:grid;place-items:center}
+.reading-action canvas{display:block;width:min(100%,86svh);height:auto;aspect-ratio:1;pointer-events:none}
+.reading-window:after{content:"";pointer-events:none;position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 59%,#3b1f0912 100%);z-index:2}
+.moving main .has-focus>.reading-window>.copy{
+  display:block!important;position:absolute!important;top:47%;left:8%;width:43%;height:auto;
+  min-height:0;max-width:none;padding:0;margin:0;
+  opacity:var(--join-ink,1);color:var(--type);font-size:clamp(19px,min(2.1vw,3.54svh),43px);line-height:1.89;
+  text-align:left;text-wrap:pretty;letter-spacing:.02em;z-index:1
+}
+.moving main .has-focus>.reading-window>.copy:lang(en){font-size:clamp(20px,min(2.26vw,3.86svh),48px);line-height:1.49;letter-spacing:0}
+.moving main .has-focus>.reading-window>.copy>*{max-width:none;padding:0;opacity:var(--density,1);transform:translate3d(calc(.64em * var(--turn,0)),var(--line-register,0px),0);margin:0;color:inherit;line-height:inherit;font-size:1em;text-align:inherit;letter-spacing:inherit}
+.moving main .has-focus>.reading-window>.copy>:is(time,.rubric){font-size:max(.69em,14px);color:var(--vermilion);letter-spacing:.08em;font-weight:500;line-height:1.6;text-wrap:balance}
+.moving main .has-focus>.reading-window>.copy>:is(p,h2,blockquote)+*{margin-top:12svh}
+.moving main .has-focus>.reading-window>.copy>:is(.rubric,time)+*{margin-top:1em}
+.moving main .has-focus>.reading-window>.copy>.fine{font-size:.84em;line-height:1.8}
+.moving main .has-focus>.reading-window>.copy>h2{font-size:1.75em;font-weight:520;line-height:1.36;letter-spacing:-.025em}
+.moving .has-focus .leaf-margin{display:none}
+.moving .has-focus .reading-window{mask-image:none}
+.moving .has-focus .reading-window:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(0deg,var(--wash),transparent 24% 81%,var(--wash));mask-image:linear-gradient(to right,#000 0% 49%,transparent 61%)}
+.has-focus:is([data-subject="window"],[data-subject="boat"],[data-subject="strings"],[data-subject="windows"])>.reading-window{--type:#fcf4de;--vermilion:#efc88b;--wash:#102622}
+.has-focus[data-subject="swan"]{--view:var(--leaves-art);--pin:34% 55%}
+.has-focus[data-subject="strings"]{--view:var(--strings-art);--pin:83% 50%}
+.has-focus[data-subject="school"]{--view:var(--academy-art);--pin:84% 39%}
+.has-focus[data-subject="window"]{--view:var(--post-art);--pin:18% 56%}
+.has-focus[data-subject="pear"]{--view:var(--orchard-art);--pin:82% 32%}
+.has-focus[data-subject="boat"]{--view:var(--twilight-art);--pin:92% 64%}
+.has-focus[data-subject="lotus"]{--view:var(--dew-art);--pin:23% 43%}
+.has-focus[data-subject="weave"]{--view:var(--lake-art);--pin:78% 60%}
+.has-focus[data-view="return"] .reading-plane{transform:scale(calc(1.21 + var(--journey)*.27))}
+.has-focus[data-subject="swan"] .reading-plane{left:50%;background-size:auto 125%;background-position:35% 50%;mix-blend-mode:multiply;mask-image:linear-gradient(to right,transparent,#000 21%,#000 78%,transparent)}
+/* Reverse the composition without reversing the writing in the artwork. */
+.has-focus[data-ground] .reading-plane{opacity:.24}
+.has-focus[data-detail] .reading-plane{opacity:.63}
+.has-focus[data-figure="pollen"] .reading-plane{opacity:.69}
+.has-focus[data-figure="bough"] .reading-plane{transform:scale(calc(1.48 - .47 * var(--journey)))}
+.has-focus:is([data-figure="lamps"],[data-figure="ferry"],[data-figure="branches"]){--view:var(--post-art);--pin:54% 58%}
+.has-focus[data-subject="docket"]{--view:var(--academy-art);--pin:76% 45%}
+.has-focus[data-figure="almanac"] .reading-plane{opacity:.19}
+.has-focus:is([data-figure="dial"],[data-figure="glyph"],[data-figure="leaves"],[data-figure="column"]) .reading-action{background:radial-gradient(ellipse 49% 46%,var(--wash),transparent)}
+@media(min-width:721px) and (aspect-ratio > 4/5){
+ .moving main .has-focus[data-view="return"]>.reading-window>.copy{left:50%}
+ .has-focus[data-view="return"] .reading-action,.has-focus[data-view="return"] .reading-landscape,.moving .has-focus[data-view="return"] .reading-window:before{scale:-1 1}
+}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .moving main .has-focus>.reading-window>.copy,.moving main .has-focus>.reading-window>.copy:lang(en){top:32%;width:84%;left:8%;font-size:clamp(16px,min(4.7vw,2.85svh),23px);line-height:1.6;clip-path:none}
+ .moving main .has-focus>.reading-window>.copy>h2{font-size:1.54em}
+ .moving .has-focus .reading-window:before{background:linear-gradient(180deg,var(--wash),transparent 15% 49%,var(--wash) 61%,transparent 72%);mask-image:none}
+ .moving .has-focus .reading-window:after{background:linear-gradient(180deg,transparent 61%,var(--wash) 61%,transparent 70%);z-index:2}
+ .moving .reading-landscape .reading-plane{inset:50% 0 0;mask-image:linear-gradient(transparent,#000 40%)}
+ .moving .reading-landscape .reading-action{inset:59% 0 0}
+ .moving .reading-landscape .reading-action canvas{width:min(87vw,41svh)}
+ .moving .has-focus>.reading-window>.copy>*{text-wrap:pretty}
+}
+
+/* Keep the outgoing painting above an opaque chapter ground. Only the
+   two contiguous full-frame stages participate in this optical join. */
+.moving [data-join="out"],.moving .page:has([data-join="out"]){z-index:2;background:transparent!important}
+.moving .page:has([data-join="out"]):before{visibility:hidden}
+.moving :is([data-join="in"],[data-join="out"]){pointer-events:none}
+.moving .shift-stage{background:#07110f}
+
+.reading-action .reading-watercolour,.reading-action canvas{grid-area:1/1;position:relative}
+.reading-action .reading-watercolour{display:block;width:min(100%,86svh);aspect-ratio:1;opacity:calc(.92 - .56 * var(--journey));mix-blend-mode:multiply;mask-image:radial-gradient(circle closest-side,#000 62%,transparent 82%)}
+.has-focus[data-takes="outer-ring"] .reading-plane,.has-focus[data-takes="fifteen-marks"] .reading-plane{opacity:.14}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .moving .reading-landscape .reading-watercolour{width:min(87vw,41svh)}
+}

@@ -68,7 +68,7 @@ study.addEventListener('click',event=>{
   readings.children[['down','up','initials'].indexOf(hit.which)].click();
 },true);
 function traceGrid(t){
-  const manual=gridFocus&&!readerRoot.classList.contains('directing')&&!readerRoot.classList.contains('recording');
+  const manual=gridFocus&&!readerRoot.classList.contains('recording')&&(!activeDirector||visibleDetail()==='grid');
   const {down,up,initials}=manual?readGrid.focus(gridFocus,1):readGrid(t);
   [...down,...up,...initials].forEach((amount,i)=>highlights[i].style.opacity=String(amount));
 }

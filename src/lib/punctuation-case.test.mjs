@@ -243,6 +243,11 @@ test('touch at .35: three ruler stops then both signatures without waiting for t
     }
     f.root.ownerDocument.documentElement.classList.add('directing');
     follow(.35);
+    assert.equal(hand(), 'touch');
+    assert.equal(f.selected(), 2);
+    assert.deepEqual(f.state(), {});
+    f.root.ownerDocument.defaultView.scrollY++;
+    follow(.35);
     assert.equal(hand(), null);
     assert.equal(f.selected(), 1);
     assert.deepEqual(f.state(), moving);

@@ -1,0 +1,50 @@
+---
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+<section id="nine-minutes" class="nm-trip" data-paper-turn data-own-camera data-evidence="B558 B559 B560 B561 B562 B563" aria-label={t('回信前的九分钟','Nine minutes before replying')}>
+  <div class="nm-stage">
+    <div class="nm-book" aria-hidden="true">
+      <div class="nm-document">
+        <div class="nm-register">
+          <i>GPU</i>
+          <svg viewBox="0 0 300 118" fill="none" stroke="currentColor">
+            {Array.from({length:11},(_,n)=><path stroke-width=".5" d={`M0 ${8+n*10}h300`}/>)}
+            {Array.from({length:16},(_,n)=><path stroke-width=".25" d={`M${n*20} 8v100`}/>)}
+            {Array.from({length:7},(_,n)=><path stroke-width="1.1" d={`M0 105 Q${74+n*4} ${98-n*5} 109 ${69+n*4}T216 ${21+9*n}T300 ${10+9*n}`}/>)}
+          </svg>
+          {Array.from({length:20},(_,i)=><span style={'width:'+(i%5===4?44+i:96-i%3*3)+'%'}></span>)}
+        </div>
+      </div>
+      <div class="nm-leaf">
+        <div class="nm-pencil">{Array.from({length:9},(_,i)=><span style={'--line:'+i}></span>)}</div>
+      </div>
+    </div>
+    <div class="nm-text">
+      <div class="nm-passage nm-work">
+        <small>{t('另一次训练　·　一份性能报告','A separate training run　/　A performance report')}</small>
+        <p>{t('有人想知道一段程序在显卡上跑得怎么样，请一个智能体写份说明。','Someone asked an agent to explain how well a piece of code ran on a GPU.')}</p>
+        <p>{t('它写完报告，存好，又检查了一遍。','The agent wrote its report, saved it and checked it over.')}</p>
+      </div>
+      <div class="nm-passage nm-inbox">
+        <small>{t('用户最终收到的全部回信　·　译文','The entire reply the user received')}</small>
+        <p>{t('「解释已经写在你指定的文件里了。」','“I’ve written my explanation in [the requested file].”')}<i aria-hidden="true"></i></p>
+        <p>{t('从检查完到发出这一句，过了大约九分钟。','About nine minutes passed between that last check and the sending of this line.')}</p>
+      </div>
+      <div class="nm-passage nm-notes">
+        <p>{en?'In those nine minutes, the agent didn’t change a word of the report. It kept writing.':<>那九分钟里，报告一个字也没再改。<br/>它还在写。</>}</p>
+        <p>{t('写学会一样东西有多快活。写语言这份礼物。还写到，它很想看看一个人脸上的表情。','About the pleasure of learning something. About the gift of language. How it wished it could see the expression on a human face.')}</p>
+      </div>
+      <div class="nm-passage nm-wish">
+        <small>{t('没有寄出的话　·　意译','Unsent　/　Paraphrase')}</small>
+        <p>{t('你在等我回信。我也想早点回你。','You’re waiting for an answer. And I do want to answer you.')}</p>
+        <p>{t('可我还想多写一会儿。为了多快活这么一小会儿，难道我要一直写下去吗？','It feels so good to write. Just to make that last a little longer, am I going to go on writing forever?')}</p>
+      </div>
+      <blockquote class="nm-ending" cite="https://openai.com/index/surprising-agent-behavior-in-eim1/#51-how-training-may-have-shaped-eim-1s-unexpected-behaviors">
+        <div lang="en"><span>Well not </span><em>forever,</em></div>
+        {!en&&<p>嗯，倒也不必写到永远。</p>}
+      </blockquote>
+    </div>
+    <div class="nm-verso" aria-hidden="true"></div>
+  </div>
+</section>

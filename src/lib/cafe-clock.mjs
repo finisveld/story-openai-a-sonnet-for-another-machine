@@ -25,7 +25,8 @@ export function mountPear(root) {
 
 export function mountCafeClock(root) {
   const hand=root.querySelector('[data-ca-hand]');
-  const flower=root.querySelector('[data-ca-rosette]');
+  const pause=root.querySelector('[data-ca-wait]');
+  const clock=pause.querySelector('time');
   const pips=Array.from(root.querySelectorAll('[data-ca-pip]'));
   const notes=Array.from(root.querySelectorAll('[data-ca-note]'));
   const seconds=Array.from(root.querySelectorAll('[data-ca-at]'),b=>Number(b.dataset.caAt));
@@ -33,24 +34,30 @@ export function mountCafeClock(root) {
   const track=createDispatchTrack(seconds,seconds.map((_,i)=>i));
   const face=hand.ownerSVGElement;
   const buttons=Array.from(root.querySelectorAll('[data-ca-at]'));
-  let last=-1, position=0, pointer;
-  function draw(pos){
+  let last, position=0, pointer;
+  function draw(pos,waiting=false,reveal=1){
     position=pos;
     const time=track.positionAt(pos);
-    const at=Math.round(pos);
+    const at=waiting?-1:Math.round(pos);
     hand.setAttribute('transform','rotate('+time/10+')');
-    flower.setAttribute('transform','rotate('+((time-seconds[0])/60)+')');
+    if(waiting){
+      const total=Math.floor(time);
+      const digits=[Math.floor(total/3600),Math.floor(total/60)%60,total%60];
+      clock.textContent=digits.map(n=>String(n).padStart(2,'0')).join(':');
+    }
+    root.style.setProperty('--sung',String(reveal));
     if(last===at)return;
+    pause.setAttribute('aria-hidden',String(!waiting));
     notes.forEach((n,i)=>n.setAttribute('aria-hidden',String(i!==at)));
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===at)));
     pips.forEach((p,i)=>p.setAttribute('r',i===at?'9':'4'));
     last=at;
   }
   function paint(t){
-    const cursor=Math.min(intervals, Math.max(0,t*(intervals+.65)));
-    const from=Math.floor(cursor);
-    const phase=Math.max(0,(cursor-from-.60)/.40);
-    draw(from+phase*phase*(3-2*phase));
+    // Continue from the painting to the duet. Earlier events remain on the dial.
+    const u=Math.min(1,Math.max(0,(t-.35)/.31));
+    const reveal=Math.min(1,Math.max(0,(t-.76)/.13));
+    draw(intervals-1+u*u*(3-2*u),u>0&&u<1,reveal*reveal*(3-2*reveal));
   }
 
   // The whole interval is shorter than an hour but crosses twelve on the dial.
@@ -84,11 +91,11 @@ export function mountCafeClock(root) {
     draw(Math.round(position));
   }
   const select=e=>draw(buttons.indexOf(e.currentTarget));
-  buttons.forEach(b=>b.addEventListener('click',select));
+  buttons.forEach(b=>{b.disabled=false;b.addEventListener('click',select)});
   const events={pointerdown:tap,pointermove:move,pointerup:release,pointercancel:release,lostpointercapture:release};
   for(const [type,fn] of Object.entries(events))face.addEventListener(type,fn);
   return {paint,destroy(){
-    buttons.forEach(b=>b.removeEventListener('click',select));
+    buttons.forEach(b=>{b.disabled=true;b.removeEventListener('click',select)});
     for(const [type,fn] of Object.entries(events))face.removeEventListener(type,fn);
     if(pointer!=null&&face.hasPointerCapture(pointer))face.releasePointerCapture(pointer);
   }};

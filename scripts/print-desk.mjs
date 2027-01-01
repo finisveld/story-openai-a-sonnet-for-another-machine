@@ -1,6 +1,6 @@
 // A local cutting-room index. It never enters dist or the offline reader zip.
-// node scripts/print-desk.mjs [--inspect] [--complete]
-import {readFileSync,writeFileSync,renameSync,existsSync,statSync} from 'node:fs';
+// node scripts/print-desk.mjs [--inspect] [--complete] [--checksums]
+import {createReadStream,readFileSync,writeFileSync,renameSync,existsSync,statSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -14,10 +14,11 @@ import {comparePrints,seriesIssues} from '../src/lib/print-match.mjs';
 import {editionFrames} from '../src/lib/edition-audit.mjs';
 import {titleBoundary} from '../src/lib/title-boundary.mjs';
 import {reviewStereo} from '../src/lib/stereo-review.mjs';
+import {compareVtt} from '../src/lib/text-roundtrip.mjs';
 import {holdReview} from '../src/lib/hold-review.mjs';
 
 import {picture,shortSource} from '../src/lib/film-format.mjs';
-const {cacheName,planCut,timingOf}=await import('../src/lib/chapter-record.mjs');
+const {cacheName,planCut,timingOf,reelCapacity,shortHash}=await import('../src/lib/chapter-record.mjs');
 const root=join(import.meta.dirname,'..');
 const folder=join(root,'.renders');
 const exists=name=>existsSync(join(folder,name));
@@ -32,9 +33,10 @@ function save(name,contents){
   renameSync(tmp,file);
 }
 const flags=process.argv.slice(2);
-if(flags.some(f=>!['--complete','--inspect'].includes(f)))throw Error('Use --inspect and/or --complete');
+if(flags.some(f=>!['--complete','--inspect','--checksums'].includes(f)))throw Error('Use --inspect, --complete or --checksums');
 const inspect=flags.includes('--inspect');
-const complete=flags.includes('--complete');
+const checksums=flags.includes('--checksums');
+const complete=checksums||flags.includes('--complete');
 const {editions}=read('preflight');
 const titles=[
   ['谁来读这首诗','Who will read the poem?'],
@@ -67,8 +69,9 @@ function currentCut(raw,part,html,lang){
 }
 function currentShort(reader){
   const index=read(reader+'.reels');
-  const hash=createHash('sha256').update(String(picture.scale)).update(data(reader+'.html'))
-    .update(shortSource(bytes('scripts/record-short.mjs'),version)).digest('hex').slice(0,14);
+  const size=reelCapacity(Math.ceil(index.durationMs*30/1000));
+  const source=shortSource(bytes('scripts/record-short.mjs'),version);
+  const hash=shortHash(picture.scale,data(reader+'.html'),source,size);
   return index.scale===picture.scale&&index.paths.length>0&&index.paths.every(p=>p.startsWith('.renders/'+reader+'-'+hash+'/'));
 }
 function review(stem,frames,openingAt){
@@ -92,7 +95,7 @@ function review(stem,frames,openingAt){
     assert.ok(report,'No current report for '+file);
   }
   if(report){
-    const holds=holdReview(report.observations,report.chapters);
+    const holds=holdReview(report.observations,report.chapters,30,{preserveCuts:true});
     reports[stem]={frames,holds,notes:report.observations.filter(o=>o.kind!=='hold')};
   }
   return report;
@@ -138,3 +141,33 @@ save('screening-desk.json',JSON.stringify({rows,reports,recaps},null,2));
 const ready=rows.flatMap(row=>[row.zh,row.en]).filter(r=>r.review).length;
 console.log(ready+'/22 current review sheets in .renders/screening-desk.html');
 if(complete)assert.equal(ready,22,'Not all prints have a current inspection');
+
+if(checksums){
+  const files=new Map();
+  for(const {stem,frames} of rows.flatMap(row=>[row.zh,row.en])){
+    const film=stem+'.mp4',sub=stem+'.vtt';
+    const movie=localFile(root,'.renders/'+film);
+    const original=read(stem+'.review').print;
+    const sidecar=data(sub);
+    const decoded=execFileSync('ffmpeg',['-nostdin','-v','error','-xerror','-protocol_whitelist','file',
+      '-f','mov','-i',movie,'-map','0:s:0','-f','webvtt','pipe:1'],{windowsHide:true,encoding:'utf8'});
+    const result=compareVtt(sidecar.toString('utf8'),decoded,{durationMs:frames*1000/30});
+    assert.ok(result.decodedCount>0,film+' missing captions');
+    assert.deepEqual(result.issues,[],sub+' does not match the embedded titles');
+    const hash=createHash('sha256');
+    for await(const chunk of createReadStream(movie))hash.update(chunk);
+    const stat=meta(film);
+    assert.equal(original.mtimeNs,String(stat.mtimeNs),film+' changed after review');
+    assert.equal(original.bytes,Number(stat.size),film+' changed after review');
+    assert.ok(sidecar.equals(data(sub)),sub+' changed while hashing');
+    files.set(film,hash.digest('hex'));
+    files.set(sub,createHash('sha256').update(sidecar).digest('hex'));
+  }
+  assert.equal(files.size,44,'Expected 22 separate movies and sidecars');
+  const lines=[...files].map(([name,hash])=>hash.toUpperCase()+'  '+name);
+  const list='sonnet-01-prints.sha256';
+  if(exists(list))assert.deepEqual(data(list).toString('utf8').trimEnd().split(/\r?\n/),lines,
+    'Prints differ from the saved list. Archive the previous manifest before accepting a new edition.');
+  else save(list,lines.join('\n')+'\n');
+  console.log('Verified '+files.size+' local files against .renders/'+list);
+}

@@ -16,14 +16,14 @@ for(const [route,filename] of pages){
   let html=fs.readFileSync(site+route+'index.html','utf8');
   if (!route.endsWith('short/')) html=bindPortableChapters(html, file=>fs.readFileSync(site+file));
   for (const name of ['reader.woff2','paper.webp','quill.webp','valve.webp']) {
-    const path='/press/'+name;
+    const path=root+'press/'+name;
     const type=name.endsWith('.woff2')?'font/woff2':'image/webp';
     html=html.replaceAll(path,'data:'+type+';base64,'+fs.readFileSync(site+path).toString('base64'));
   }
   const sheet=html.match(/<script[^>]*id="score-files"[^>]*>([^<]+)<\/script>/);
   if(!sheet)throw Error('Missing music catalogue');
   for(const path of Object.values(JSON.parse(sheet[1]))){
-    if(!/^\/(?:press|openai-a-sonnet-for-another-machine\/score)\/[a-z]+\.mp3$/.test(path))throw Error('Unexpected audio source');
+    if(!/^\/openai-a-sonnet-for-another-machine\/score\/[a-z]+\.mp3$/.test(path))throw Error('Unexpected audio source');
     html=html.replaceAll(path,'data:audio/mpeg;base64,'+fs.readFileSync(site+path).toString('base64'));
   }
   // Story paintings live outside the source-plate catalogue.

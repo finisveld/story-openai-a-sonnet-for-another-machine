@@ -1,10 +1,3 @@
-for(const line of all('.vow-pair p')){
-  follow(line,line,({top})=>{
-    const ink=screen.matches?glide((innerHeight*.96-top)/(innerHeight*.19)):1;
-    line.style.setProperty('--ink',String(.27+.73*ink));
-    line.style.setProperty('--rise',String((1-ink)*14)+'px');
-  });
-}
 const calendarMs=2350;
 const dateReel=createYearShot(1949,2026,{durationMs:calendarMs,holdMs:110});
 const wheels=all('.type-date span');

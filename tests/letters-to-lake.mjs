@@ -64,7 +64,7 @@ try {
       }
     }
     assert.deepEqual(await find('[data-stitch] span').allTextContents(),['衣春梳秋雪成將春','穿春梳秋雪成將春']);
-    assert.equal(await find('.sp-verse span').textContent(),'愛你又千年');
+    assert.deepEqual(await find('.sp-verse b').allTextContents(),['愛你又一年','愛你又千年']);
     assert.equal(await find('.sp-word,[data-sp-part]').count(),0);
     const sleeves='[data-motion=sleeves]';
     if(moving){
@@ -83,7 +83,10 @@ try {
     const first=await find('.bilingual-study a i').nth(8).evaluate(el=>[el.style.left,el.style.top,el.style.opacity].map(parseFloat));
     assert.ok(first[0]>37 && first[1]<27 && first[2]===1);
     for(const id of ['five-stitches','fourth-photograph','other-side']){
-      await go('#'+id);
+      // Seek the actual plate. The preceding copy can still cover the
+      // image while it enters through the pinned paper fold.
+      if(moving&&id==='five-stitches')await go(sleeves,.18);
+      else await go('#'+id);
       const img=find('#'+id+' .original img');
       await img.scrollIntoViewIfNeeded();
       await img.evaluate(el=>el.decode());

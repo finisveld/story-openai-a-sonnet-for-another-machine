@@ -1,8 +1,8 @@
-// PowerShell: $env:RUN_CHAPTER_FFMPEG='1'; node --test test/finish-chapter.ffmpeg.test.mjs
+// PowerShell: $env:RUN_CHAPTER_FFMPEG='1'; node --test tests/finish-chapter.ffmpeg.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdtempSync, rmSync} from 'node:fs';
+import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {muxChapter} from '../scripts/chapter-mux.mjs';
@@ -33,11 +33,12 @@ for (const [lang, iso, titles] of [
 
     const sheet = chapterSheet(titles.map((id, i) => ({id, ms: i * 200})), 400, 30);
     const captions = asVtt(titles.map((text, i) => ({start: i * 200, end: (i + 1) * 200, text})));
-    const {report} = await muxChapter(work, {
+    const {report, subtitle} = await muxChapter(work, {
       format: {width:1280, height:720},
       request: cutRequest([lang, 'schoolhouse', 'teacher']), reelCount: 1, sheet, captions, pcm: [silence],
     });
 
+    assert.equal(readFileSync(subtitle, 'utf8'), captions);
     // Inspect the final probe, after optionalCaptions. The missing-QT-track
     // regression fell back to untitled 1/10000000 Nero chapters on FFmpeg 9.
     assert.deepEqual(report.chapters.map(c => [c.tags?.title, c.time_base, c.start, c.end]), [

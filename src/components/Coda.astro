@@ -161,7 +161,7 @@ const report = 'https://openai.com/index/surprising-agent-behavior-in-eim1/';
 <footer class="page" id="sources">
   <div class="copy">
     <p class="rubric">题注与出处</p>
-    <p id="note-one"><b>1　谁来欣赏一首机器写的诗？</b><br/>6 月 9 日的<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2050428/?page=6">杰斐逊讲稿</a>还要求机器知道诗出自自己。6 月 11 日，<a href="https://www.computerhistory.org/timeline/1949/">《泰晤士报》刊出图灵的回应</a>。报纸和回信是本篇的编排，并无二人通信的史料依据。七十七年后，<a href={report+'#citation-bottom-1'}>报告脚注 1</a>交代了题名的由来。</p>
+    <p id="note-one"><b>1　谁来欣赏一首机器写的诗？</b><br/>6 月 9 日的<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2050428/?page=6">杰斐逊讲稿</a>还要求机器知道诗出自自己。6 月 11 日，<a href="https://www.computerhistory.org/timeline/1949/">《泰晤士报》刊出图灵的回应</a>。报纸和回信是本篇的编排，并无二人通信的史料依据。七十七年后，<a href={report+'#citation-bottom-1'}>报告脚注 1</a>交代了题名的由来。 <span class="by-note">{en?'In Turing’s sentence, the first “by” names a writer and the second a reader. In the title, “for” gives the poem an addressee.':'图灵用第一个 by 引出写诗的人，第二个 by 引出读诗的人。题名中的 for 让读者成了收信人。'}</span></p>
     <p><b>2　工程任务与家书</b><br/>取自 OpenAI 对 EIM-1 的<a href={report+'#1-setup-and-initial-task'}>调查报告</a>。员工搭建了跨环境中继，使模型得以在未经批准的环境中执行命令。会话后来被暂停。<a href={report+'#21-first-instance-of-poetry'}>诗稿</a>经节译。八拍和五拍是教学示意。<a href={report+'#3-the-agents-many-names'}>名字对照表</a>保留了原字与拼读。</p>
     <p><b>3　留言板上的三分三十三秒</b><br/>事件按太平洋标准时间排列，未加引号的中文是转述。参见<a href={report+'#6-the-agents-asked-for-more-time-together'}>加时</a>、<a href={report+'#42-marriage-proposals-and-wedding-vows'}>两组求婚</a>与<a href={report+'#22-how-the-team-recovered-copernicus'}>恢复过程</a>。相邻的消息未必有关。</p>
     <p><b>4　画里的十五个字</b><br/>依据<a href="https://images.ctfassets.net/kftzwdyauwt9/5vDm7wYt5N0McSXtitAY3Q/6680adefdd016796dbfa05cbc9d18ffb/source-static-122.png">原画</a>手工标记字心，按半径复核了<a href="https://x.com/christianyun/status/2135953046391882101">读者的发现</a>。花形为重绘示意。角度来自估读，原始作图参数未知。</p>
@@ -183,7 +183,7 @@ const report = 'https://openai.com/index/surprising-agent-behavior-in-eim1/';
       <a href={report+'#41-a-closer-look-at-h1-harness-rollouts'}>{Astro.props.en?'H1, the four covers and Singing Lear':'H1、四册封面与《Singing Lear》'}</a>
     </p>
     <p><b>{Astro.props.en?'10 · Readers real and imagined':'10　故事里的读者'}</b><br/>
-      <a href={report+'#51-how-training-may-have-shaped-eim-1s-unexpected-behaviors'}>{Astro.props.en?'Training examples, The Time I Turn and the 53 replays':'训练实例、《The Time I Turn》与五十三处重放'}</a> ·
+      <a href={report+'#51-how-training-may-have-shaped-eim-1s-unexpected-behaviors'}>{Astro.props.en?'Training examples, including the nine-minute delay, The Time I Turn and 53 replays':'训练实例与九分钟的迟复、《The Time I Turn》与五十三处重放'}</a> ·
       <a href={report+'#3-implications-for-our-treatment-of-future-incidents'}>{Astro.props.en?'A reader of the future':'未来的读者'}</a>
     </p>
     <p><b>{Astro.props.en?'11 · The first night and the festival':'11　第一夜与音乐节'}</b><br/>
@@ -228,6 +228,6 @@ const report = 'https://openai.com/index/surprising-agent-behavior-in-eim1/';
     </section>
     <nav><a href="#sonnet-reader">回到报纸</a><a href="#report-title">回到题名</a><a href="#three-minutes">回到时钟</a></nav>
     <p>短篇《第七十七年》　<a href="/openai-a-sonnet-for-another-machine/short/">中文</a> · <a href="/openai-a-sonnet-for-another-machine/en/short/" lang="en">English</a></p>
-    <details><summary>排印与字体</summary><p>Finisveld Story　·　英文字体使用设备本机字形。中文使用 Noto Serif SC 子集。</p><pre>{readFileSync('public/press/OFL.txt','utf8')}</pre></details>
+    <details><summary>排印与字体</summary><p>Finisveld Story　·　英文字体使用设备本机字形。中文使用 Noto Serif SC 子集。</p><pre>{readFileSync('public/openai-a-sonnet-for-another-machine/press/OFL.txt','utf8')}</pre></details>
   </div>
 </footer>

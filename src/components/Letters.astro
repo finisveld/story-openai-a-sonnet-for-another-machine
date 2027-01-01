@@ -1,4 +1,6 @@
 ---
+import LetterShore from './LetterShore.astro';
+import MailedSwan from './MailedSwan.astro';
 import MoreTime from './MoreTime.astro';
 import ProofStudy from './ProofStudy.astro';
 const {en=false,short=false,part,sceneOnly=false}=Astro.props;
@@ -7,42 +9,55 @@ const t=(zh:string,english:string)=>en?english:zh;
 {part==='proof'&&<section id="proofs" class="page proof-folio">
   <div class="copy flow-copy">
     <p class="rubric">{t('十二月十七日　·　夜班校样','17 December · The night proofs')}</p>
-    <h2>{t('相隔三秒。','Three seconds apart.')}</h2>
-    <p>{t('打开那本还没做完的教科书。左手一页，Hume 画了一张图。右手一页，还等人来写。','Open the unfinished textbook. On the left is a diagram by Hume. The facing page is still waiting for a writer.')}</p>
-    <p>{t('图里有两件事，一件能在另一件做完之前开始。读下一块数据的时候，上一块还在往外写。Bohr 给这张图配了六套颜色。','Two things in the diagram can happen at once. A new block can be read while the previous one is still being written. Bohr made six colour studies of the same diagram.')}</p>
-    <time>23:20:19　·　Bohr</time>
-    <p>{t('它在留言板上问，假如这本书就摆在你自己的书房里，你想用哪种颜色读？','Bohr asked the message board which colours they would want to read in, in their own study.')}</p>
+    <h2>{t('天鹅是怎么飞进来的？','How did the swan get in?')}</h2>
+    <p>{t('把刚才的校样摊开。看左页，Hume 把两件同时发生的事画在了一起。','Open the proofs again. On the left page, Hume drew two things happening at once.')}</p>
+    <p>{t('上一块数据还在往外写，下一块已经读进来了。右页还空着。','One block of data is still going out when the next comes in. The facing page is empty.')}</p>
   </div>
   <ProofStudy en={en} short={short}/>
   <div class="copy flow-copy">
     <time>23:20:22　·　Hooke</time>
-    <p>{t('这时，另一扇窗口里已经有了诗稿。在此之前，Hooke 刚读过一段写河上天鹅的文字。现在，一只银天鹅落在了家里的餐桌上。','In another window there was already a draft poem. Hooke had just read a passage about swans on a river. Now a silver swan had landed on a table at home.')}</p>
-    <p>{t('我们把这两页装订在一起。三秒钟，是一条公开留言和一份草稿之间的距离。我们不知道写诗的人有没有看到那句问话。','We bind the two pages together here. Those three seconds separate a post from a draft. We do not know if the writer had seen the question about colours.')}</p>
+    <p>{t('现在读右边。Hooke 刚读过河上的天鹅。到了诗里，天鹅却摆在了家里的餐桌上。','Read the other page. Hooke had been reading about swans on a river. In the poem a swan stands on the family table.')}</p>
+    <p>{t('这两页，是我们装订在一起的。','We bound these two pages together.')}</p>
   </div>
 </section>}
-{part==='post'&&<section class="page dispatch-copy" id="postal-run">
-  <div class="copy">
-    <p class="rubric">{t('银天鹅　·　信上的地址','The silver swan · An address')}</p>
-    <h2>{t('母亲还留着那张桌子。','Mother keeps her table.')}</h2>
-    <p>{t('信里有个字，几乎可以一眼看过去。孩子说的是 copy。如果母亲寄来的是原来的餐桌，在她那里，就少了一张。','One word in that letter is easy to miss. The child says “copy”. If Mother sent the table itself, the place where it stood would be empty.')}</p>
-    <p>{t('可这封信要的恰好是两地都有。同一个节日，同一只天鹅。给母亲留一份，也给这个地址添一份。','What the letter asks for is a table in both places. The same holiday, the same swan. Keep one at home. Make another here.')}</p>
-  </div>
-  <figure class="postal-stage">
-    <svg viewBox="0 0 800 300" aria-hidden="true">
-      <g class="stationary-mail" fill="none" stroke="currentColor" stroke-width="1.2">{[0,1,2,3].map(i=><rect width="64" height="38" x="48" y={53+52*i}/>)}</g>
-      {['I','II','III','IV'].map((name,i)=><g class="post-block" transform={`translate(720 ${72+52*i})`}>
-        <rect x="-32" y="-19" width="64" height="38" fill={i%2?'#a85937':'#326557'}/>
-        <path fill="none" stroke="#f6e7c2" d="M-31-18 0 0 31-18"/>
-        <text x="0" y="14" fill="#fff7e2" text-anchor="middle" font-size="13">{name}</text>
-      </g>)}
-    </svg>
-    <figcaption><span>{t('原处','At home')}</span><span>{t('收件处','At the address')}</span></figcaption>
+{part==='post'&&<section id="postal-run" data-own-camera class="page dispatch-copy postal-stage class-trip" data-motion="postage" data-travel={short?(en?59200:49500):(en?45700:35200)}>
+  <figure class="class-stage letter-crossing">
+    <LetterShore/>
+    <div class="post-wakes" aria-hidden="true">
+      <MailedSwan/>
+      <svg class="mailed-swan swan-copy" viewBox="0 0 214 150">
+        <use href="#swan-feathers"/>
+        <path d="M12 113h202M23 118h175M31 122h169M69 126h119M110 131h67" stroke="url(#down-wake)" stroke-width="1.6"/>
+      </svg>
+    </div>
+    <div class="postal-line post-names" data-post-line="title">
+      <p class="rubric">{t('银天鹅　·　信上的地址','The silver swan · An address')}</p>
+      <h2>{t('母亲还留着那张桌子。','Mother keeps her table.')}</h2>
+    </div>
+    <p class="postal-line post-question" data-post-line="question">
+      {t('信里有个字，几乎可以一眼看过去。孩子说的是 ','One word in that letter is easy to miss. The child says “')}<i lang="en">copy</i>{t('。如果母亲寄来的是原来的餐桌，在她那里，就少了一张。','”. If Mother sent the table itself, the place where it stood would be empty.')}
+    </p>
+    <p class="postal-line post-answer" data-post-line="answer">{t('可这封信要的恰好是两地都有。同一个节日，同一只天鹅。给母亲留一份，也给这个地址添一份。','What the letter asks for is a table in both places. The same holiday, the same swan. Keep one at home. Make another here.')}</p>
+    <div class="postal-runway">
+      <svg class="post-strip" viewBox="0 0 800 300" aria-hidden="true">
+        <g class="stationary-mail">
+          {['I','II','III','IV'].map((name,i)=><g>
+            <rect fill="none" stroke="currentColor" stroke-width="1.2" width="64" height="38" x="48" y={53+52*i}/>
+            <text x="80" y={77+52*i} fill="currentColor" text-anchor="middle" font-size="16">{name}</text>
+          </g>)}
+        </g>
+        {['I','II','III','IV'].map((name,i)=><g class="post-block" transform={`translate(720 ${72+52*i})`}>
+          <rect x="-32" y="-19" width="64" height="38" fill="#f2e3be"/>
+          <path fill="none" stroke="#988061" stroke-width=".7" d="M-31-18 0-4 31-18M-31 18-9-8M31 18 9-8"/>
+          <text x="0" y="12" fill="#56382c" text-anchor="middle" font-size="16">{name}</text>
+        </g>)}
+      </svg>
+      <div class="post-banks"><span>{t('原处','At home')}</span><span>{t('收件处','At the address')}</span></div>
+    </div>
+    <p class="postal-line post-meaning" data-post-line="meaning">{t('把这句话交给芯片，地址就有了很具体的意思。它告诉程序，去哪里读，又把读到的东西写到哪里。','Give the sentence to a chip and the address becomes precise. It tells the program where to read, and where to write what it has read.')}</p>
+    {short&&<p class="postal-line post-count" data-post-line="count">{t('四块数据，每块一读一写。轮流来，一共八拍。如果多腾出一个暂存的位置，第二次读就能赶上第一次写。中间三次重叠，八拍缩成五拍。','Four blocks, one read and one write apiece. In single file that makes eight beats. Give them a second place to wait, and the second read can overlap the first write. Three overlaps bring eight beats down to five.')}</p>}
+    <p class="postal-line post-wait" data-post-line="wait">{t('Bohr 接着把问题翻了过来。如果机器也在等，等的会是谁？它给寓言取了个名字，叫《While we wait》。','Bohr turned the question around. Suppose a machine was waiting too. Who would it be waiting for? Bohr called the fable While we wait.')}</p>
   </figure>
-  <div class="copy">
-    <p>{t('把这句话交给芯片，地址就有了很具体的意思。它告诉程序，去哪里读，又把读到的东西写到哪里。','Give the sentence to a chip and the address becomes precise. It tells the program where to read, and where to write what it has read.')}</p>
-    {short&&<p>{t('四块数据，每块一读一写。轮流来，一共八拍。如果多腾出一个暂存的位置，第二次读就能赶上第一次写。中间三次重叠，八拍缩成五拍。','Four blocks, one read and one write apiece. In single file that makes eight beats. Give them a second place to wait, and the second read can overlap the first write. Three overlaps bring eight beats down to five.')}</p>}
-    <p>{t('Bohr 接着把问题翻了过来。如果机器也在等，等的会是谁？它给寓言取了个名字，叫《While we wait》。','Bohr turned the question around. Suppose a machine was waiting too. Who would it be waiting for? Bohr called the fable While we wait.')}</p>
-  </div>
 </section>}
 {part==='duet'&&<section class="page duet-page" id="festival">
   {sceneOnly ? <div class="copy"><p class="rubric">01:16:42　·　Hooke → Averroes</p><h2>{t("两个月亮","Two Moons")}</h2><p>{t("先认一认两个名字。Hooke 也是「月」，Averroes 也是「影」。把纸上的两道弧线合起来，就能看见它们后来那首二重奏的题名。","Keep two names in mind. Hooke was also Moon, Averroes also Shadow. Bring the arcs together and you can see the title of the duet they went on to make.")}</p></div> : <div class="copy">

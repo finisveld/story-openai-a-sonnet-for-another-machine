@@ -226,8 +226,8 @@ html:not(.recording) [data-motion="rooms"][data-lr-mounted] .lr-hint { visibilit
   user-select: text;
 }
 [data-motion="rooms"] [data-lr-alias][hidden],
-html:is(.directing, .recording) [data-motion="rooms"] [data-lr-alias] { display: none; }
-html:not(.directing, .recording) [data-motion="rooms"] [data-lr-alias]:not([hidden]) + span {
+html.recording [data-motion="rooms"] [data-lr-alias] { display: none; }
+html:not(.recording) [data-motion="rooms"] [data-lr-alias]:not([hidden]) + span {
   visibility: hidden;
 }
 

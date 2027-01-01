@@ -92,3 +92,63 @@ export function sealPose(progress, width, height, stageHeight = height) {
     angle: 18 * u,
   };
 }
+
+// Measurements are relative to the letter centre before the camera moves.
+// The original address becomes the light across the water in both layouts.
+export function letterCamera(progress, frame) {
+  const {width, height, sheetWidth, sheetHeight, dx, dy, addressWidth, lampX, lampY} = frame;
+  const read = Math.min(1, Math.max(0, progress * 2));
+  const t = Math.max(0, progress * 2 - 1);
+  const pull = ease(t, .035, .57);
+  const leave = ease(t, .60, .965);
+  const close = Math.max(1, Math.min(1.24, width * .97 / Math.max(1, sheetWidth), height * .96 / Math.max(1, sheetHeight)));
+  const skim = 1 + (close - 1) * ease(read, 0, .84);
+  const room = Math.max(0, (height - skim * sheetHeight) * .4);
+  const pan = Math.min(room, .07 * height) * Math.sin(read * Math.PI * 1.45);
+  const focus = Math.max(close, Math.min(2.5, width * .64 / Math.max(1, addressWidth)));
+  const scale = (skim + (focus - skim) * pull) * (1 - leave * .94);
+  return {
+    x: -dx * pull * scale + lampX * leave,
+    y: -dy * pull * scale + lampY * leave + pan * (1 - pull) - height * .055 * pull * (1 - leave),
+    scale,
+    read,
+    ink: 1 - ease(t, .055, .39),
+    paper: 1 - ease(t, .33, .575),
+    copper: 1 - ease(t, .462, .51),
+    address: 1 - ease(t, .83, .955),
+    flame: ease(t, .73, .94),
+  };
+}
+
+// The director moves through one smoothstep across this entire panorama.
+// End segments have more screen time than equal lengths in the middle.
+// Keep both versions synchronized to the original and the departing copy.
+export function riverCamera(progress, short) {
+  const u = Math.min(1, Math.max(0, progress));
+  const [begin, question, answer, meaning] = short
+    ? [.024, .163, .355, .58] : [.033, .20, .456, .787];
+  const wait = short ? .898 : meaning;
+  const incoming = ease(u, question, answer - .04);
+  const shore = 1 - ease(u, answer - .036, answer + .011);
+  const parcels = ease(u, answer, short ? .62 : .756);
+  // Clear the first line before the next ink comes in, including on reverse.
+  const enter = point => ease(u, point, point + .011);
+  const exit = point => 1 - ease(u, point - .011, point);
+  return {
+    title: exit(begin),
+    question: enter(begin) * exit(question),
+    answer: enter(question) * exit(answer),
+    meaning: enter(answer) * exit(meaning),
+    count: short ? enter(meaning) * exit(wait) : 0,
+    wait: enter(wait),
+    original: ease(u, .008, .056) * shore,
+    duplicate: ease(u, question, question + .06) * shore,
+    flight: incoming,
+    arc: incoming * (1 - incoming) * 4,
+    map: ease(u, answer - .025, answer + .018) * exit(wait),
+    parcels,
+    sourceLight: .1 + .9 * ease(u, 0, begin),
+    farLight: 1 - .8 * ease(u, .01, question) + .8 * incoming,
+    drift: .5 - .5 * Math.cos(2 * Math.PI * u),
+  };
+}

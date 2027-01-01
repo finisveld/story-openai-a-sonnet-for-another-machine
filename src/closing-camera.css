@@ -1,0 +1,139 @@
+/* The fourteen slips on a single newspaper forme. */
+.return-trip{position:relative;overflow:clip;background:#f5edd8;color:var(--ink)}
+.last-leaf{
+  display:grid;align-items:center;justify-items:center;padding-block:8svh;
+  background:radial-gradient(ellipse at 51% 43%,#fffef334,transparent 54%,#77573712 86%,#67412021),var(--fibre);
+  background-size:cover,620px;
+}
+.moving .return-trip{height:475svh}
+.moving .last-leaf{position:sticky;top:0;min-height:100svh;padding-block:5svh}
+.closing-press{display:grid;width:min(86%,157svh,1440px);gap:5svh}
+.closing-press header{
+  display:flex;align-items:baseline;border-top:5px double;border-bottom:1px solid;
+  padding:.5em 0 .6em;gap:1.2em;font-size:clamp(15px,min(2.4svh,1.34vw),22px)
+}
+.closing-press header em{font:normal 2em/1 var(--roman);letter-spacing:-.055em;margin-right:auto}
+.closing-press header span{font-weight:600;letter-spacing:.08em}
+.closing-press header b{font:italic 1.23em/1 var(--roman);color:var(--accent)}
+.closing-press ol{
+  position:relative;padding:0;display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;
+  grid-template-columns:1fr 1fr;gap:1.82svh 7%;list-style:none;
+  font-size:clamp(16px,min(1.65vw,3.2svh),28px);
+}
+.closing-press ol:before{content:"";position:absolute;inset:0 auto 0 49.2%;border-left:1px solid #37250b4d}
+.closing-press li a{display:flex;align-items:baseline;gap:1.05em;text-decoration:none;line-height:1.39}
+.closing-press li a:hover{color:var(--accent)}
+.closing-press li small{font:italic .7em var(--roman);min-width:1.4em;opacity:.6}
+.closing-press li:last-child{color:#92361f;font-size:1.2em;font-style:italic}
+.last-fold{
+  position:relative;display:grid;align-items:center;min-height:12svh;overflow:clip;
+  border-block:1px solid #332919b5;
+  background:linear-gradient(#4a341314,transparent 12%,#fbf5e755 65%,transparent);
+  font-size:clamp(16px,min(1.75vw,3.3svh),29px)
+}
+.last-fold p{text-align:center;line-height:1.54;text-wrap:balance;padding:.55em 2em}
+.last-fold sup{font:italic .75em var(--roman);color:var(--accent);padding-inline:.15em}
+.last-fold a{text-decoration:none;padding:.2em}
+.fold-paper,.fold-back,.fold-shadow{display:none;pointer-events:none;position:absolute;inset:0}
+.moving .fold-paper{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 4%;background:linear-gradient(#fcf2d859,transparent 65%,#86563111),var(--fibre) center/620px,#f0e3c4;
+  font:normal .78em var(--roman)
+}
+.fold-paper em{font-size:1.46em}
+.moving .fold-back{
+  display:block;background:linear-gradient(var(--fold-angle),#89663e33 calc(var(--fold-seam) - 90px),
+  #ffffedbe calc(var(--fold-seam) - 23px),#835d305e calc(var(--fold-seam) - 3px),#56361989 var(--fold-seam)),var(--fibre) center/620px,#ecdcba;
+}
+.moving .fold-shadow{
+  display:block;background:linear-gradient(var(--fold-angle),transparent var(--fold-seam),
+  #24150273 calc(var(--fold-seam) + 1px),#24150215 calc(var(--fold-seam) + 19px),
+  transparent calc(var(--fold-seam) + 39px))
+}
+
+/* Keep the original column and its anchors in the page flow. */
+.closing-plate{display:none}
+.moving #sources{
+  --credit-width:min(90%,1360px);
+  --plate-size:calc(var(--credit-width)*.28);
+  padding:0;border:0;min-height:125dvh;
+  background:linear-gradient(#f5edd8,#f9f3e6 35svh,var(--paper))
+}
+.moving #sources:before{opacity:.54}
+.moving #sources>.copy{
+  position:relative;width:var(--credit-width);padding:11svh 3% 15svh calc(var(--plate-size) + 4%);
+  line-height:1.82;text-wrap:pretty;
+}
+.moving #sources>.copy>.rubric{font-size:1.45em;letter-spacing:.07em;padding-bottom:.55em;border-bottom:3px double}
+.moving #sources>.copy>p+p{margin-top:1.65em}
+.moving #sources>.copy a{text-decoration-color:#96402499;text-decoration-thickness:1px}
+.moving #sources #art-credits{margin-top:3em}
+.moving #sources #art-credits h3{border-top:3px double;padding-top:1.3em;margin-bottom:1em}
+.moving #sources #art-credits ol{padding-left:1.6em}
+.moving #sources #art-credits li{font-size:1em}
+.moving #sources>.copy nav{gap:1em;flex-wrap:wrap}
+.moving .closing-plate{
+  display:flex;align-items:center;justify-content:flex-end;gap:2%;position:sticky;top:0;
+  pointer-events:none;width:var(--plate-size);height:100dvh;margin:0 0 -100dvh calc((100% - var(--credit-width))/2);
+  mix-blend-mode:multiply;
+}
+.closing-plate img{display:block;flex:none;object-fit:contain;max-height:47svh;width:47%;mix-blend-mode:multiply}
+.closing-plate img:first-child{transform:translateY(calc((var(--pen-drift,0) - .45)*15svh)) rotate(calc((1 - var(--pen-drift,0))*-7deg));transform-origin:40% 93%}
+.closing-plate img:last-child{
+  opacity:calc(.15 + var(--valve-ink,0)*.85);
+  transform:translateY(calc((1 - var(--pen-drift,0))*13svh))
+}
+
+/* Short edition credit proof. The ink takes on the same press in two passes. */
+.moving #sources.last-impression{height:280svh}
+.moving #sources .end-print{
+  position:sticky;top:0;width:min(90%,1400px);height:100svh;margin-inline:auto;
+  grid-template-columns:35% 1fr;grid-template-rows:repeat(5,auto);
+  align-items:center;gap:3.4svh 6%;font-size:min(1.63vw,3.03svh);line-height:1.44;
+}
+.moving #sources .end-print .closing-plate{margin:0;width:82%;height:33svh;grid-column:1;grid-row:3/5;align-self:start}
+.moving #sources .end-print img{max-height:28svh}
+.moving #sources .end-print em{grid-column:1;grid-row:1;font-size:3.2svh}
+.moving #sources .end-print h2{grid-column:1;grid-row:2;font-size:min(3.5vw,5.68svh);color:var(--ink)}
+.moving #sources .end-print p{
+  grid-column:2;justify-self:stretch;text-align:left;
+  opacity:calc(.55 + var(--letterpress,0)*.45);transform:translateY(calc((1 - var(--letterpress,0))*3svh));
+}
+.moving #sources .end-print small{
+  grid-column:1/-1;grid-row:5;justify-self:stretch;border-top:3px double;padding-top:1.45em;
+  font:italic .96em var(--roman);opacity:calc(.3 + var(--edition,0)*.7)
+}
+
+@media(max-width:840px){
+  .moving #sources>.copy{padding-inline:1%;font-size:16px}
+  .moving #sources>.closing-plate{position:sticky;width:56vw;margin-left:40vw;opacity:.065;overflow:clip}
+}
+@media(max-width:720px){
+  .closing-press{width:89%;gap:2.25svh}
+  .moving .last-leaf{padding:3svh 0 8svh}
+  .closing-press header{font-size:min(3.68vw,16px);gap:.8em;padding-block:.6em}
+  .closing-press header em{font-size:1.5em}
+  .closing-press header span{letter-spacing:0}
+  .closing-press ol{display:flex;flex-direction:column;gap:.81svh;font-size:clamp(14px,3.88vw,19px)}
+  .closing-press ol:before{display:none}
+  .last-fold{font-size:clamp(13px,3.74vw,17px);min-height:9svh}
+  .last-fold p{padding-inline:.7em}
+  .fold-paper em{font-size:1.19em}
+  .fold-paper time{display:none}
+  .moving.recording #sources .end-print{display:grid;grid-template-columns:100%;grid-template-rows:auto;font-size:min(3.7vw,2.42svh);gap:2.2svh}
+  .moving #sources .end-print>p,.moving #sources .end-print>small{grid-column:1;grid-row:auto;text-align:center}
+  .moving #sources .end-print .closing-plate{position:absolute;width:64%;inset:20% auto auto 18%;opacity:.08}
+  .moving #sources .end-print h2{font-size:min(9vw,5.7svh)}
+  .moving #sources .end-print small{overflow-wrap:anywhere}
+}
+@media(max-width:720px) and (max-height:700px){
+  .moving .closing-press{gap:1.5svh}
+  .moving .closing-press ol{gap:.47svh;font-size:clamp(13px,min(3.85vw,2.43svh),16px)}
+  .moving .last-fold{font-size:13px}
+}
+@media print{
+  .moving .return-trip,.moving #sources{height:auto;min-height:0}
+  .moving .last-leaf,.moving #sources>.copy{position:static;padding:2em 0}
+  .last-leaf li{opacity:1!important;transform:none!important}
+  .moving .closing-plate,.moving .last-fold>div{display:none}
+}

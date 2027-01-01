@@ -1,0 +1,86 @@
+---
+import {press} from '../../../lib/press';
+import {catalogue} from '../../../studies/catalogue.mjs';
+import zh from '../../../studies/text.zh-Hans.json';
+import english from '../../../studies/text.en.json';
+import style from '../../../studies/studies.css?raw';
+
+export function getStaticPaths(){
+  // These plates have no position in a released cut.
+  return import.meta.env.DEV||process.env.SONNET_STUDIES==='1'
+    ? [undefined,'en'].map(locale=>({params:{locale}})) : [];
+}
+const en=Astro.params.locale==='en';
+const t=(z:string,e:string)=>en?e:z;
+const text:Record<string,{title:string,lines:string[]}>=en?english:zh;
+const other='/openai-a-sonnet-for-another-machine/studies/'+(en?'':'en/');
+const groups=[
+  ['h1',t('H1　·　另一所学校与一对姐妹','H1　/　A school and two sisters')],
+  ['training',t('另一些训练任务','Other training runs')],
+  ['reading',t('训练中的读与写','Reading and writing in training')]
+];
+const title=t('别处的十三则','Thirteen stories from elsewhere');
+---
+<!doctype html>
+<html lang={en?'en':'zh-Hans'}>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex,nofollow"/>
+  <title>{title} · Finisveld Story</title>
+  <link rel="icon" href="data:,"/>
+  <style is:global set:html={press+style}></style>
+</head>
+<body>
+  <main data-art-ready>
+    <section id="shelf">
+      <div class="frontispiece">
+        <div><i>Finisveld Story</i><h1>{title}</h1></div>
+        <canvas id="sample" width="960" height="810" aria-hidden="true"></canvas>
+        <small>{t('给另一个机器的十四行诗　·　独立试镜','A Sonnet for Another Machine　/　Studies')}</small>
+      </div>
+      <nav aria-label={title}>
+        {groups.map(([key,heading])=><div>
+          <h2>{heading}</h2>
+          {catalogue.filter(s=>s.group===key).map(shot=><a href={'#'+shot.id} data-study={shot.id}>
+            <span>{text[shot.id].title}</span><i>{shot.duration/1000}″</i>
+          </a>)}
+        </div>)}
+        <a class="translate" href={other}>{en?'中文':'English'}</a>
+      </nav>
+    </section>
+    <section id="study" hidden>
+      <div class="frame">
+        <header>
+          <a class="back" href="#shelf"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M13 5 4 14l9 9M5 14h20"/></svg>{title}</a>
+          <a id="report" target="_blank" rel="noopener"><i>OpenAI</i><small></small></a>
+        </header>
+        <div class="print">
+          <canvas id="plate" width="1280" height="1080" aria-hidden="true"></canvas>
+          <article>
+            <h2 tabindex="-1" id="heading"></h2>
+            <div class="passages"></div>
+          </article>
+        </div>
+        <footer>
+          <input id="playhead" type="range" min="0" max="10000" step="1" value="0" aria-label={t('镜头位置','Position')}/>
+          <a class="translate" href={other}>{en?'中文':'English'}</a>
+          <button id="play" type="button" aria-label={t('从这里播放','Play from here')} data-play={t('从这里播放','Play from here')} data-pause={t('暂停','Pause')} data-restart={t('重新播放','Replay')}>
+            <svg viewBox="0 0 28 28" aria-hidden="true"><path class="start" d="M8 5 23 14 8 23Z"/><path class="stop" d="M10 6v16M18 6v16"/></svg>
+          </button>
+        </footer>
+      </div>
+    </section>
+    <section class="archive">
+      {catalogue.map(shot=><article id={shot.id}><h2>{text[shot.id].title}</h2>
+        {text[shot.id].lines.map(line=><p>{line}</p>)}
+        <a href={shot.source}>{t('原报告','Source report')}</a> · <a href="#shelf">{title}</a>
+      </article>)}
+    </section>
+  </main>
+  <script>
+    import {mountStudies} from '../../../studies/viewer.mjs';
+    mountStudies();
+  </script>
+</body>
+</html>

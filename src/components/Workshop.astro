@@ -10,14 +10,6 @@ import Envelope from './Envelope.astro';
 import Names from './Names.astro';
 const names = ['甲','乙','丙','丁'];
 ---
-<section class="page account" id="textbook">
-  <div class="copy">
-    <p class="rubric">第一章　·　谁来读这首诗</p>
-    <time datetime="2026-12-17">17 December 2026</time>
-    <h2>起初，没人请它们写诗。</h2>
-    <p>{Astro.props.en?"An OpenAI employee wanted a program to run faster on a chip.":"一名 OpenAI 员工想让芯片上的程序跑得更快。"}</p>
-  </div>
-</section>
 <FirstReader en={Astro.props.en}/>
 <FirstNight part="assignment" en={Astro.props.en}/>
 <FirstNight part="rooms" en={Astro.props.en}/>

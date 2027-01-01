@@ -26,8 +26,8 @@ async function visit(route, narrow=false, reduced=false, javaScriptEnabled=true)
   });
   await page.route('**/*',async route=>{
     const u = new URL(route.request().url());
-    if (u.origin!==origin) {
-      errors.push('Unexpected network request to '+u.origin);
+    if (u.origin!==origin || !u.pathname.startsWith(slug)) {
+      errors.push('Unexpected network request to '+u.origin+u.pathname);
       return route.abort();
     }
     const path = u.pathname;
@@ -105,6 +105,8 @@ async function verifyArt(page) {
   await place(page,'petalglass');
   const painting = page.locator('#gp-watercolour');
   await page.waitForFunction(()=>document.querySelector('#gp-watercolour')?.hasAttribute('href'));
+  assert.equal(await painting.count(),1);
+  assert.ok(await painting.evaluate(el=>el.matches('[data-cafe-copy]')));
   assert.equal(await painting.getAttribute('href'),await page.locator('[data-motion="petalread"] .original img').getAttribute('src'));
   const covers = page.locator('.cover-group');
   await covers.scrollIntoViewIfNeeded();

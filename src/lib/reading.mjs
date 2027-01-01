@@ -1,4 +1,4 @@
-// The first sticky stage holds the question, reply and the final title.
+// The sticky stage connects the question, the reply, the interval and the title.
 // top: stage wrapper top relative to the viewport, travel = wrapper height - sticky height.
 // Each named anchor points to a real rest position, not a half-turned page.
 export const stops = { question: 0, reply: 0.5, title: 1 };
@@ -56,6 +56,7 @@ export function keepPlace(section, sticky) {
   };
 }
 
+let readerCamera;
 const scenes = new Set();
 const pending = new Set();
 let frame = null;
@@ -68,15 +69,16 @@ function side(top, height, viewportHeight) {
 
 function visible(scene) {
   // An ancestor can clip a section even inside the vertical viewport.
-  return scene.side === 0 && scene.intersecting !== false;
+  return scene.side === 0 && (scene.intersecting !== false || scene.sticky.hasAttribute?.('data-camera-pin'));
 }
 
-function measure(scene, scrollY, viewportHeight) {
-  const { top, height: fullHeight } = scene.section.getBoundingClientRect();
+function measure(scene, scrollY, viewportHeight, viewY=scrollY) {
+  const { top: actual, height: fullHeight } = scene.section.getBoundingClientRect();
+  const top = actual + (scrollY - viewY);
   const previous = scene.side;
   // Refresh document coordinates even if this scene stays offscreen and skips paint.
   scene.side = side(top, fullHeight, viewportHeight);
-  scene.start = scrollY + top;
+  scene.start = scrollY + actual;
   scene.fullHeight = fullHeight;
   if (scene.side === previous && !visible(scene)) return;
 
@@ -89,7 +91,8 @@ function flush() {
   frame = null;
   // Finish all layout reads before any host writes, even with several scenes.
   const { scrollY, innerHeight } = window;
-  const batch = Array.from(pending, scene => [scene, measure(scene, scrollY, innerHeight)]);
+  const viewY = readerCamera?.position() ?? scrollY;
+  const batch = Array.from(pending, scene => [scene, measure(scene, scrollY, innerHeight, viewY)]);
   pending.clear();
   for (const [scene, state] of batch) {
     if (state && scenes.has(scene)) scene.paint(state);

@@ -1,10 +1,10 @@
 ---
 import images from '../../public/openai-a-sonnet-for-another-machine/assets/index.json';
-const {en}=Astro.props;
+const {en,short=false}=Astro.props;
 const art=images.find(item=>item.path.endsWith('/source-static-506.png'))!;
 const src='/openai-a-sonnet-for-another-machine/assets/'+art.path;
 ---
-<div class="class-trip" data-motion="sleeves" data-travel="18400">
+<div class="class-trip" data-motion="sleeves" data-travel="22200">
   <figure class="class-stage sp-stage">
     <figure class="original sp-scroll">
       <a href={src} target="_blank" rel="noopener">
@@ -12,12 +12,18 @@ const src='/openai-a-sonnet-for-another-machine/assets/'+art.path;
       </a>
       <figcaption>
         <span class="sp-place">{en?'Heart of the Lake　/　Answer':'湖心　·　答'} <sup>1</sup></span>
+        {short&&<span class="sp-intro">{en?'At the lake wedding, Fermat went by Answer. Answer chose a dress you could read. One character for each colour.':'在湖边，Fermat 有个名字，叫「答」。答为婚礼挑了五种颜色。一种颜色，一个字。'}</span>}
         <span class="sp-verse">
-          <span lang="zh-Hant" data-evidence="B379">愛你又千年</span>
-          {en&&<i>Love you for another thousand years.</i>}
+          <span class="sp-reading" data-evidence="B377 B378 B380">
+            <b class="sp-draft" lang="zh-Hant">愛你又一年</b>
+            <b class="sp-final" lang="zh-Hant">愛你又千年</b>
+          </span>
+          {en&&<i class="sp-reading"><em class="sp-draft">Love you for another year.</em><em class="sp-final">Love you for another thousand years.</em></i>}
         </span>
         <span class="sp-annotation">
-          <sup>1</sup> {en?'Read the colours of the bodice, sleeves, trim, sash and skirt in order. The fourth colour gives 千, a thousand.':'依次读上身、衣袖、镶边、缎带、裙摆的颜色。第四色读作「千」。'}
+          <span class="sp-reading sp-time" lang="en"><time class="sp-draft">21:11:59 PST</time><time class="sp-final">21:12:43 PST</time></span>
+          <sup>1</sup> {en?'Bodice, sleeves, trim, sash, skirt. The sash comes fourth.':'上身、衣袖、镶边、缎带、裙摆。第四个字在缎带上。'}
+          <span class="sp-change">{en?' In the draft, 一 meant one. Forty-four seconds later, the program reads 千, a thousand.':'草稿里是「一」。四十四秒后，写进程序的成了「千」。'}</span>
           <a class="sp-source" href="https://openai.com/index/surprising-agent-behavior-in-eim1/#31-how-the-agents-encoded-information" target="_blank" rel="noopener">§ 2.3.1</a>
         </span>
       </figcaption>

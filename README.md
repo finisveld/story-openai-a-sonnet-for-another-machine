@@ -4,11 +4,13 @@ This source edition runs without a Cloudflare account. A fresh checkout uses num
 
 Finisveld Story 01 · 给另一个机器的十四行诗
 
-Who can read what a machine writes? The Chinese and English samples follow Turing's 1949 remarks through a letter in a chip optimization task to the readers at the edge of a painting. The bilingual short edition 《第七十七年》 returns to the source of the title. Work continues on the complete nine chapters and feature edit. See the [series principles](../principle/README.md) and [original scene guide](READING.zh-Hans.md).
+Who can read what a machine writes? The Chinese and English editions follow Turing's 1949 remarks through a letter in a chip optimization task to the readers at the edge of a painting. The bilingual short edition 《第七十七年》 returns to the source of the title. Each language has a nine-chapter edition and a short edition, with local films for both. The reader keeps its original score and effects. The [bilingual narration scripts and recording workflow](narration/README.md) add independent voice tracks to the two local film cuts. See the [series principles](../principle/README.md) and [original scene guide](READING.zh-Hans.md).
+
+Both lengths now visit [Answer’s dress](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/short/#five-stitches) and end with [the nine-minute reply](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#nine-minutes) before the fourteen marginal notes. [Thirteen independent studies](WEB.md#independent-studies) have a separate local viewer. They do not extend the reading order of either cut.
 
 ## Local reading
 
-Run `yarn dev` for the [Chinese sample](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/), [English sample](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/en/), [Chinese short](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/short/) and [English short](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/en/short/).
+Run `yarn dev` for the [Chinese long edition](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/), [English long edition](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/en/), [Chinese short](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/short/) and [English short](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/en/short/).
 
 Use Node.js 26 and Yarn 4. The repository supplies the prints, paper and fonts for ordinary builds.
 
@@ -17,10 +19,14 @@ yarn install --immutable
 yarn build
 yarn test
 yarn check:reader
+yarn preflight
+yarn check:hosted
 yarn preview
 ```
 
 `yarn check:reader` uses installed Chrome or a Chromium executable supplied in `BROWSER_PATH`. The build writes `dist/openai-a-sonnet-for-another-machine/index.html` and self-contained offline editions. Keep `sonnet-reader.html`, `sonnet-reader-en.html`, `sonnet-short.html` and `sonnet-short-en.html` together in `.renders/` for navigation. External sources load only when followed.
+
+`yarn check:hosted` uses the built site and matching offline copies. It checks deferred chapter controls, a failed request and recovery, script-free paintings and offline timing. With the built site running locally, `node tests/mobile-reading.mjs 4397` compares the served HTML with `dist` and makes three round trips through the long editions. See [isolated builds](WEB.md#isolated-builds) before working during an active film capture.
 
 Test the bottom-right gear, director playback, contents, language, length and music. Scrolling, clicking the text or hiding the tab pauses playback. Left enters a focused menu, Right returns to its icon and Escape closes one level. Check bookmarks, autoplay restrictions and persistent mute. Verify reduced motion and script-free reading. The [older opening](opening/README.md) retains its pan and underlines. The current page turns a leaf.
 
@@ -65,6 +71,18 @@ node scripts/opening-proof.mjs $env:SONNET_READERS .checks/openings en
 
 The two proof movies end where the investigation begins. The JSON records the exact source digest, time boundaries and audio levels. Each VTT marks chapter entries in the same language as its film. The long films require their own fresh queue and review. A previous render can have the right filename and a different cut.
 
+## Rehearse delivery
+
+After building the site, run `yarn rehearse` with PowerShell 7. For an isolated candidate use `./scripts/rehearse.ps1 -SiteDirectory .checks/art-dist`. It makes a fresh timestamped directory under `.checks/packages/`. Each run packages the site, unpacks it, builds the offline reader from that unpacked site and tests both unpacked archives in Chrome. It leaves the film queue and `.renders/` unchanged.
+
+- `sonnet-web.zip` contains the episode directory for a future mount on the series site. Its root is `openai-a-sonnet-for-another-machine/`. All four pages, the motion files, fonts, artwork and score stay below it. Preserve that path and the assets of any cached edition.
+- `sonnet-reading-kit.zip` contains four local HTML files, image credits and the font license. Extract them together. Open `sonnet-reader.html` or `sonnet-reader-en.html` and use the gear to switch to the short edition.
+- `archives.sha256` is written only after the checks finish. Keep the checksum lists, unpacked test folders and rehearsal logs local. The archive integrity checks do not establish redistribution rights. Review [notices](NOTICE.md) before public delivery.
+
+With the loopback preview serving the same build, run `node tests/entry-points.mjs .checks/packages/<run>/site .checks/packages/<run>/reader 4397` after substituting the run name. It starts a fresh browser context at each chapter, Turing’s reply, the guest list, the short edition and the credits. It compares each HTTP response with the unpacked HTML and checks the destination after layout.
+
+No part of the rehearsal publishes the episode, mounts a route on another project or registers a homepage link.
+
 ## Editorial and engineering references
 
 - [Opening cuts and rendering](opening/README.md) · [Narrative and shots](DESIGN.md) · [Reader and film architecture](WEB.md)
@@ -96,7 +114,7 @@ yarn review
 
 ## Score and feature
 
-[Score and mastering](docs/score-and-masters.md) covers eleven original cues, four mixes, frame sampling and bilingual nine-chapter export. The reader keeps its original score and effects. The [bilingual narration scripts and recording workflow](narration/README.md) add independent voice tracks to the two local film cuts.
+[Score and mastering](docs/score-and-masters.md) covers eleven original cues, four mixes, frame sampling and bilingual nine-chapter export. For local review, open `.renders/screening-desk.html` for both features, both shorts and the eighteen chapter exports. Each MP4 has a matching WebVTT file.
 
 ## Short films
 

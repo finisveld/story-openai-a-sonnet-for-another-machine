@@ -25,6 +25,7 @@ export function sleeveFrame(t) {
     scale,
     focus,
     out: ease(t, .84, 1),
+    revision: ease(t, .5, .60),
   };
 }
 
@@ -34,9 +35,10 @@ export function mountSleevePress(root) {
 
   function paint(t) {
     if (destroyed) return;
-    const { x, y, scale, focus, out } = sleeveFrame(t);
+    const { x, y, scale, focus, out, revision } = sleeveFrame(t);
     camera.style.transform = `translate(${x}%, ${y}%) scale(${scale})`;
     root.style.setProperty('--sp-focus', String(focus));
+    root.style.setProperty('--sp-revision', String(revision));
     root.style.setProperty('--sp-out', String(out));
   }
 

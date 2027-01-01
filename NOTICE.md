@@ -8,4 +8,4 @@ The source edition uses original diagrams, short attributed quotations, editoria
 
 The [image manifest](public/openai-a-sonnet-for-another-machine/assets/index.json) records credits, source URLs, dimensions and checksums for selected originals from OpenAI and community contributors. Provenance does not establish redistribution permission. Check rights for every image, quotation, audio cue and language edition before publication.
 
-The Noto Serif SC subset remains under the [SIL Open Font License](public/press/OFL.txt). Consult the [research guide](research/README.md), [original score notes](docs/score-and-masters.md) and [series production guide](https://github.com/finisveld/story-principles).
+The Noto Serif SC subset remains under the [SIL Open Font License](public/openai-a-sonnet-for-another-machine/press/OFL.txt). Consult the [research guide](research/README.md), [original score notes](docs/score-and-masters.md) and [series production guide](https://github.com/finisveld/story-principles).

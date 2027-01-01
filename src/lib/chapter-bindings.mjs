@@ -25,15 +25,26 @@ export function chapterBindings(groups, loader) {
 
 export function bindPortableChapters(html, readSheet) {
   const first = html.indexOf(begin);
-  const last = html.indexOf(end, first);
+  const last = html.indexOf(end);
   if (first === -1 || last < first || html.indexOf(begin, first + 1) !== -1 ||
       html.indexOf(end, last + 1) !== -1) throw Error('Expected a single chapter manifest');
   const line = html.slice(first + begin.length + 1, last).split('\n', 1)[0];
   if (!line.startsWith(binding) || !line.endsWith(';')) throw Error('Missing chapter entries');
   const groups = JSON.parse(line.slice(binding.length,-1));
   if (!Array.isArray(groups) || groups.length !== 9) throw Error('Expected nine chapter modules');
-  const imports = groups.map(({file}, i) => {
+  const files = new Set();
+  const seen = new Set();
+  for (const {file, keys} of groups) {
     checkSheetPath(file);
+    if (files.has(file)) throw Error('Duplicate chapter file');
+    files.add(file);
+    if (!Array.isArray(keys)) throw Error('Missing scene keys');
+    for (const key of keys) {
+      if (typeof key !== 'string' || seen.has(key)) throw Error('Invalid or duplicate scene key');
+      seen.add(key);
+    }
+  }
+  const imports = groups.map(({file}, i) => {
     const source = readSheet(file);
     verifySheet(file,source);
     return "import __chapter" + i + " from '" + moduleURL(source) + "';";

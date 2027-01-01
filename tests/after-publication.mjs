@@ -43,8 +43,8 @@ try{
       },t);
       await ready();
     };
-    assert.deepEqual((await find('#register nav a').evaluateAll(els=>els.map(a=>a.hash.slice(1)))).slice(-11),
-      ['cafe-painting','outer-ring','fifteen-marks','still-here','characters','remaining-voice','three-strips','two-echoes','another-reader','fourteen','sources']);
+    assert.deepEqual((await find('#register nav a').evaluateAll(els=>els.map(a=>a.hash.slice(1)))).slice(-12),
+      ['cafe-painting','outer-ring','fifteen-marks','still-here','characters','remaining-voice','three-strips','two-echoes','another-reader','nine-minutes','fourteen','sources']);
     assert.equal(await find('.botanical .cafe-original').evaluate(el=>el.getBBox().width),1100);
     assert.deepEqual(await find('.decipher .line').allTextContents(),['玉寒玉暖你還來嗎玉','花月我愛你花']);
     await place('.botanical');

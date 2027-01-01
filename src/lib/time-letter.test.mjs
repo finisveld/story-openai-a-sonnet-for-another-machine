@@ -33,3 +33,24 @@ test('leave reduced motion, other trips and intervening stops untouched',()=>{
     assert.equal(timeLetter(stops),stops);
   }
 });
+
+test('the sticky crossing gives the letter a guided read followed by a separate address close-up',()=>{
+  const source=[
+    {action:'sealed-letter',y:210,holdMs:14000,travelMs:1440},
+    {action:'paper-letter',y:490,holdMs:5400,travelMs:5660},
+    {action:'class-start',y:1601,holdMs:900,travelMs:35200},
+    {action:'class-end',y:3905,holdMs:2000,travelMs:0}
+  ].map(Object.freeze);
+  const edited=timeLetter(Object.freeze(source));
+  const initial=createReadingCut(source),cut=createReadingCut(edited);
+  assert.equal(edited[1].holdMs,1100);
+  assert.ok(edited[1].travelMs>12000);
+  assert.equal(edited[2].action,'address-ink');
+  assert.equal(edited[2].y,1046);
+  assert.equal(edited[2].holdMs,0);
+  assert.equal(edited[2].travelMs,5660);
+  assert.equal(cut.timeAt(1601),initial.timeAt(1601));
+  assert.equal(cut.durationMs,initial.durationMs);
+  assert.equal(timeLetter(edited),edited);
+  assert.ok(cut.at(12000).y>490&&cut.at(12000).y<1046);
+});

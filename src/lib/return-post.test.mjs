@@ -245,7 +245,7 @@ test('reduced motion, recording and directing apply choices without starting a f
   scene.destroy();
 });
 
-test('driver preserves stationary edits; scroll, held director frames and static mode take over', () => {
+test('live holds preserve the selected address until motion resumes, while capture follows the score', () => {
   const f = fixture({ motion: true });
   const media = new ElementStub();
   media.matches = true;
@@ -271,6 +271,11 @@ test('driver preserves stationary edits; scroll, held director frames and static
     f.pick(0);
     f.flags.add(flag);
     seek(.55);
+    if(flag==='directing'){
+      f.checkFocus(0);
+      ++f.view.scrollY;
+      seek(.56);
+    }
     f.flags.delete(flag);
     f.checkFocus(1);
     assert.ok(f.animations.every(a => a.cancelled));

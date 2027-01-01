@@ -14,6 +14,6 @@ font = subset.load_font(str(sys.argv[1]), options, lazy=True)
 worker = subset.Subsetter(options=options)
 worker.populate(text=''.join(sorted(chars)))
 worker.subset(font)
-out = root/'public'/'press'/'reader.woff2'
+out = root/'public'/'openai-a-sonnet-for-another-machine'/'press'/'reader.woff2'
 subset.save_font(font, str(out), options)
 print(len(chars), 'characters,', out.stat().st_size, 'bytes')

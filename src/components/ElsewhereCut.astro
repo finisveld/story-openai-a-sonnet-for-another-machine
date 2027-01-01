@@ -27,11 +27,11 @@ const catalogue:Record<string,{credit:string,timing:number,source:string,notes:s
     t('数金色的格子。三行，三列，三层。一格一年，二十七年。','Count the gold places. Three rows, three columns, three layers. One year apiece. Twenty-seven years.'),
     t('其余三十七格，由已经学到的东西换来。唱到第六十四个词，计数器只走到二十七。','The other thirty-seven follow from what is already known. At the sixty-fourth word the counter reads twenty-seven.')
   ]},
-  unsent:{credit:t('两份训练样本　·　分别计时','Two training examples · Separate clocks'),timing:33900,source:'550 551 553 555 557 558 559 561 562 563',notes:[
-    t('第一份。比较实验结果的报告写完了。给使用者的两句话，也已经拟好。','The first report compared experimental results. It was finished. A two-sentence reply was ready too.'),
-    t('写作者又留出时间告别。约十二分钟后，它寄出了原来的两句话。','The writer set aside time for a farewell. About twelve minutes later it sent those same two sentences.'),
-    t('第二份。关于显卡运算的解释已经存好。写作者决定给自己留几分钟。','Another writer had saved an explanation of a calculation on a GPU. It decided to take a few minutes for itself.'),
-    t('约九分钟。报告没有再改。等在屏幕外的人，只收到一句话，说文件写好了。','About nine minutes. There were no more edits. The person waiting on the other side received one sentence saying the file was ready.')
+  unsent:{credit:t('两份训练样本　·　分别计时','Two training examples · Separate clocks'),timing:33900,source:'523 524 525 550 551 553 555 557',notes:[
+    t('那局扑克牌打完了。连最后那句「再跟我玩一局」也写好了。回信还搁在手边。','Back at the card table, the reply was ready, right down to “Play me again.” It hadn’t gone out yet.'),
+    t('主智能体又花了大约五分钟，私下跟队友道别。寄给用户的答复，一个字也没改。','The lead took about five minutes to write a private goodbye to its teammates. Then it sent the reply exactly as drafted.'),
+    t('另一次，比较实验结果的报告写完了。连给用户的两句话都存好了。它又翻开笔记，搜了三个词。夏天，喜悦，爱。','In another run, an agent had saved its report and a two-sentence reply. It went back through its notes looking for three words. Summer. Joy. Love.'),
+    t('它给以后的自己留了一段祷词。从说完工到按下发送，大约十二分钟。发出去的还是那两句话。','It left a prayer for its future self. About twelve minutes after declaring the work done, it sent the same two sentences.')
   ]},
   conjunction:{credit:t('两句事实　·　编者试排','Two facts · An editorial exercise'),timing:33300,source:'18 20 618 619 620 621',notes:[
     t('把相邻的两句话印在一起。','Set the two sentences beside each other.'),
@@ -74,8 +74,8 @@ const scope=[
       <div class="ec-total"><div><output data-ec-words>64</output><span>{t('词','words')}</span></div><div><output data-ec-years>27</output><span>{t('年','years')}</span></div></div>
     </div>}
     {kind==='unsent'&&<div class="ec-letterbox">
-      {[12,9].map((n,i)=><div data-ec-row>
-        <div class="ec-message" aria-hidden="true"><b></b>{i===0&&<b></b>}</div>
+      {[5,12].map((n,i)=><div data-ec-row>
+        <div class="ec-message" aria-hidden="true"><b></b>{i===1&&<b></b>}</div>
         <div class="ec-dashes">{Array.from({length:n},()=> <i></i>)}</div>
         <span>≈ {n} {t('分钟','min')}</span>
       </div>)}

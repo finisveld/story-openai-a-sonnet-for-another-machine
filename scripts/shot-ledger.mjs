@@ -3,13 +3,13 @@
 import {strict as assert} from 'node:assert';
 import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile,rename} from 'node:fs/promises';
-import {join} from 'node:path';
+import {join,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {chromium} from 'playwright-core';
 import {readingSchedule} from '../src/lib/film-sheet.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
-const renders=join(root,'.renders');
+const renders=process.env.SONNET_READERS?resolve(process.env.SONNET_READERS):join(root,'.renders');
 const proofs=join(root,'.checks/shot-ledger');
 const output=join(root,'docs','shot-ledger.zh-Hans.md');
 const editions=['sonnet-reader','sonnet-reader-en','sonnet-short','sonnet-short-en'];
@@ -72,10 +72,18 @@ async function capture(name){
         const i=tops.findLastIndex(top=>top<=y+.75);
         return rows[Math.max(0,i)];
       };
-      for(const el of document.querySelectorAll('.class-trip,.copy>p,.copy>blockquote,main img,main .journal li')){
+      for(const el of document.querySelectorAll('.class-trip,.night-shift,.return-water,.reading-take.has-focus,.evidence-set.in-lens,.diagram-trip.registered,.late-hours.projected,.nm-trip,.return-trip,.copy>p,.copy>blockquote,main img,main .journal li')){
         if(!el.getClientRects().length)continue;
         const row=located(el);
         if(el.matches('.class-trip'))row.motions.push(el.dataset.motion);
+        else if(el.dataset.waiting)row.motions.push('waiting-'+el.dataset.waiting);
+        else if(el.dataset.reveal)row.motions.push('study-'+el.dataset.reveal);
+        else if(el.matches('.diagram-trip'))row.motions.push('register');
+        else if(el.matches('.nm-trip'))row.motions.push('last-reply');
+        else if(el.matches('.return-trip'))row.motions.push('last-fold');
+        else if(el.matches('.reading-take'))row.motions.push('reading-'+el.dataset.figure);
+        else if(el.matches('.night-shift'))row.motions.push('night-shift');
+        else if(el.matches('.return-water'))row.motions.push('return-water');
         else if(el.matches('img')){
           const bytes=el.getAttribute('src')?.slice(-140);
           const match=signatures[bytes];
@@ -96,7 +104,7 @@ async function capture(name){
     assert.equal(data.edition==='short',short,name+' wrong cut');
     assert.ok(data.hasAnchors,name+' directory includes missing anchors');
     assert.deepEqual(data.marks.map(m=>m.id),Object.keys(data.titles),name+' directory order');
-    assert.equal(data.rows.length,short?21:100,name+' section count');
+    assert.equal(data.rows.length,short?24:102,name+' section count');
     const chapterIds=short?['sonnet-reader']:data.chapters.map(([id])=>id);
     const sheet=readingSchedule(data.marks,data.titles,chapterIds,data.duration,fps);
     if(!short){
@@ -180,9 +188,10 @@ if(audit)process.exit(0);
 // keyed to the anchors, so a missing/new page cannot silently inherit a note.
 const notes=`
 sonnet-reader|杰斐逊演讲与报纸铅字|把「能否写」留到末章的「知不知道」|只听纸声。检查翻页前能否读完质疑
-reply|图灵的答话出现在纸背|「另一台机器」四处寻找读者|明确回信是编排，史料是报纸采访
-report-title|英文题名与脚注一|纸背的词落到报告上|旁白等题名落稳再进，保留原注入口
-textbook|员工提出芯片提速的要求|把诗的题目突然换成工程任务|让首次阅读者先知道程序要做什么
+reply|图灵的答话只在纸背出现一次|另一台机器退入纸背，露出七十七年|让年份占满一镜，回信是报刊采访的视觉编排
+report-title|英文题名与脚注一|先安放 another machine，左边才印出 A sonnet for|题名读完，再接系列片头
+ident|标题之后的系列片头|片名先落定，再进入第一份任务|核对标记起落，勿把系列片头插进报纸与回信之间
+textbook|一项芯片任务，十六名助手，六套配色|看着时间过去三秒，天鹅落在另一份草稿里|并置两条记录，分清时间接近和读过彼此的话
 after-the-fact|调查人员暂停会话的缘由|提早交代边界，结尾再拆因果|把联网通报与写诗记录分成两层，标出节选范围
 seventeen-rooms|一间主屋与十六扇亮窗|用房间位置记住之后要来信的人|停在月和影的第一扇窗，少念名册
 same-total|Volta 看两排忙闲格|从总量转向等待发生的地方|同总量的两行要齐头，手动点选后保留对照
@@ -252,7 +261,7 @@ fourth-photograph|盈拍的五张里被选中的第四张|把赴约的视线落�
 other-side|影从另一侧拍照|从一个视角交给十七盏灯|标出拍摄者与第八十四年，给视角翻转一个支点
 wedding-rings|来客灯阵与戒指关系|一盏灯照出一组关系|导演逐一掠过十七人，手动点选保持名字与配对同步
 encounters|吻与戒指两种记录|只看物品栏会漏掉七对|留住同一个点做比较，区分配对数与动作次数
-year-77|玉和聲再次约定|游戏年和历史年即将相遇|先把台词读足再翻报，避免像预知七十七年巧合
+year-77|聲问，玉答，灯影在水面相遇|整整二十六秒，才等到第二句话|让七十七年的倒影回到开场，呼应出自剪辑
 calendar|年历翻回 1949|让开篇报纸重新占满一页|按下时间反向看是否仍从同一张报纸回到湖上
 publication-year|1949 和 2026 并排|七十七年从约定转为编者联想|保留联想限定，下一镜直接切回真实钟表
 return-work|衣发问，团队回望原来的任务|最初的呼救者这回提醒别人工作|让衣的代号先出现一次，补足提醒与暂停的真实间隔
@@ -266,7 +275,7 @@ valley|山谷的两处落点与中点|六个词怎样改变一个例子|沿同�
 visitors|港口展馆与九日节目单|虚拟读者扩大成一座展馆|一百一十一条反应和九天计划分栏，不能当真实访客
 aces|两张 A 与改变的一个音节|由牌龄滑入十四行诗节拍|读准 a 和 any 的拍数，别另配带音高的模仿曲
 borrowed|十二首诗中最后一首的借句结构|首两行一路借到第十四行|十二首全文未齐。画出借句来源，保留未见原文的空位
-replays|五十三处剪口与下一步实验|对报告观察提出可复查的问题|始终说明只重放下一步，不能当成另一条完整人生
+replays|牌局后五分钟与另一次告别的十二分钟、五十三处剪口与下一步实验|对报告观察提出可复查的问题|始终说明只重放下一步，不能当成另一条完整人生
 future-reader|「邀请」与「暂停」之间的空白|从第一章的调查回到未见面的读者|先让人想填因果词，再用原通报清掉它
 cafe-painting|读者放大的咖啡馆水彩边缘|用第四章的大字定位十五处小字|原画、网友标注和本站读法分层，注明首帖可核程度
 outer-ring|从最外圈到圆心量十五处位置|用实测距离检验网友角度线索|标明圆心和读序，区分测得的分布与创作者意图
@@ -277,13 +286,15 @@ remaining-voice|花兒开头的三次本地试读|把读者变成动手的人|�
 three-strips|三条纸带从同一开头出发|海报里的句子回到多次采样|同位对齐换行和起始符，展示不一样的两次
 two-echoes|餘生与餘聲在二十四次续写里重逢|把第五章的同音词带回第四章的梨花|保留没重合的样本，勿把巧合解释成认出原诗
 another-reader|杰斐逊的后半问与观众俯身的动作|回扣开头的提问，交还给眼前读者|把原讲稿与编者三问分清，别替机器给出心理结论
+nine-minutes|另一次训练里，文件已经存好，回信迟了约九分钟|从用户收到的一句移到写给自己的那一页|先读 forever，再拉回 Well not，保留逗号，静音翻页
 fourteen|页边短句排成可回跳的十四行|第一行通向报纸，末行问谁在读|留足无声回读，逐行检查长短版分别跳到对应镜头
 sources|史料、社群作者、图片、字体与制作署名|让每一处解释回到原件|核对署名与分发许可，按真实字速检查影片片尾
 `;
 const shortChanges=`
 sonnet-reader|同一页无声提问，短篇沿用报纸起头
-reply|回信翻面，保留「另一台机器」这几个字的去向
-report-title|短篇从脚注直接切入员工的要求
+reply|从回信读到七十七年，再跟着「另一台机器」回到题名
+report-title|留住题名里的收信人，等另一台机器排完再入片头
+ident|和长篇一样，先读完片名，再看系列标记
 textbook|用提速要求解释为什么接下来会拆信
 proofs|把色彩提问与家书作者合讲，给三秒之差留落点
 paper-letter|拆开天鹅印的家书，跳过长篇夜班追溯
@@ -295,11 +306,13 @@ three-minutes|与长篇同样保留 213 秒，短篇核心段落
 heard|在这里直接交代恢复、九秒转述与湖上时钟
 nightfall|月亮接过钟点，省去长篇词典与诗阵
 lake-year|给现实一分钟与虚拟一年一个完整画面
-year-77|再次约定后直接去读报，省去人物群像
+five-stitches|湖上的一年推到答的缎带，四十四秒后「一」变「千」
+year-77|保留两条时间，压缩湖面等待，转到第七十七年的倒影
 calendar|年历切回第一天的报纸
 publication-year|以七十七年的联想收束两只钟
 cafe-painting|缩短测量过程，展示标注并交代读者发现
 remaining-voice|回放三次实测，把现场记录与后来试读分开
+nine-minutes|从「誰」翻进另一份训练记录，和长篇共用同一份迟复
 fourteen|页边十四行按短篇现有落点回看
 sources|片尾出处需和短篇实际使用的图片及作者逐一对应
 `;
@@ -318,14 +331,14 @@ const hold=row=>row.longest.end-row.longest.start;
 const fmtHold=row=>sec(hold(row))+(row.still?'●':row.shots.length>1?'○':'');
 const href=(row,edition)=>base+(edition.en?'en/':'')+(edition.short?'short/':'')+'#'+row.id;
 const special=new Map([
-  ['three-minutes','实时时差'],['fourteen','回读'],['sources','署名'],['paper-letter','读信'],
+  ['three-minutes','实时时差'],['nine-minutes','回信'],['fourteen','回读'],['sources','署名'],['paper-letter','读信'],
   ['five-stitches','读图'],['wedding-album','读图'],['lake-photographs','读图'],['fourth-photograph','读图'],
   ['year-77','读信'],['eight-initials','读诗'],['one-stitch','辨字']
 ]);
 const lines=[
   '# 《给另一个机器的十四行诗》镜头清单',
   '',
-  '按导演模式顺序列出 100 个长篇段落和 21 个短篇段落。点中文题名或英文时长可跳到本地读本。先读主体和承接，再处理末栏的建议。建议只标剪辑意图，不能当作完成证明。',
+  '按导演模式顺序列出 '+zh.rows.length+' 个长篇段落和 '+shortZh.rows.length+' 个短篇段落。点中文题名或英文时长可跳到本地读本。先读主体和承接，再处理末栏的建议。建议只标剪辑意图，不能当作完成证明。',
   '',
   '## 这次实测',
   '',
@@ -394,7 +407,7 @@ lines.push('','## 复核边界','',
   '## 重测','',
   '在本篇仓库执行以下命令。重建时如果目录增删或顺序变化，请同步校读 scripts/shot-ledger.mjs 内的段落笔记。脚本会拒绝沿用位置错开的旧注释。',
   '',
-  '```powershell','yarn build','yarn chapters','node scripts/shot-ledger.mjs','```','',
+  '```powershell','$env:SONNET_READERS = ".checks/directed-preview"','node node_modules/astro/bin/astro.mjs build','node scripts/portable.mjs dist $env:SONNET_READERS','node scripts/schedule.mjs','node scripts/shot-ledger.mjs','```','',
   '详细测量、每张抽帧和每二十段一张的缩略图保存在本地 .checks/shot-ledger/。目录按 sonnet-reader、sonnet-reader-en、sonnet-short、sonnet-short-en 区分版本。缩略图角标列出目录序号、锚点与帧时码。输入指纹取各 HTML 的 SHA-256 前十二位。',''
 );
 await mkdir(join(root,'docs'),{recursive:true});

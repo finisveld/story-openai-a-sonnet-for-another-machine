@@ -1,6 +1,7 @@
 const toolsPanel=mountPreferences($('#reader-tools'),$('#settings'),$('#preferences'),all('.branch button'));
 const recording=location.protocol==='file:' && new URLSearchParams(location.search).has('studio');
-let scheduleIdentSound=()=>{};
+// The unsent line falls silent on the page. Do not change the reader's preference.
+let setReplyLevel=()=>{},scheduleIdentSound=()=>{};
 const musicSwitch=$('#music');
 const musicState=$('#music-state');
 if(!recording && !musicSwitch.disabled){
@@ -8,10 +9,20 @@ if(!recording && !musicSwitch.disabled){
   const files=JSON.parse($('#score-files').textContent);
   let current=$('#score-audio'), outgoing=null, selected, score, frame=0, fadeFrame=0;
   let waiting=false, enabled=true, failed=false, generation=0, pending=false;
-  try{enabled=device?.getItem(key)!=='off'}catch{}
+  let replyLevel=1, blend=1;
   // Load the short cue during the title, never on a direct chapter jump.
   const markAudio=new Audio();
   markAudio.preload='auto';
+  function mix(){
+    const level=(selected?.gain??0)*blend;
+    current.volume=selected?.key==='farewell'&&selected.id!=='sources'?level*replyLevel:level;
+  }
+  setReplyLevel=value=>{
+    if(replyLevel===value)return;
+    replyLevel=value;
+    mix();
+  };
+  try{enabled=device?.getItem(key)!=='off'}catch{}
   function indicate(){
     musicSwitch.setAttribute('aria-checked',String(enabled));
     musicState.textContent=failed?localText('点击重试','Retry'):
@@ -31,7 +42,7 @@ if(!recording && !musicSwitch.disabled){
   }
   function stopMusic(){
     generation++;pending=false;finishFade();
-    current.pause();current.volume=selected?.gain??0;indicate();
+    current.pause();blend=1;mix();indicate();
   }
   function play(){
     if(selected?.id==='ident'&&(identClock===null||!screen.matches))return indicate();
@@ -68,7 +79,7 @@ if(!recording && !musicSwitch.disabled){
     selected=next;
     current.dataset.cue=next.id;
     current.loop=next.loop;
-    current.volume=outgoing?0:next.gain;
+    blend=outgoing?0:1;mix();
     if(next.id==='report-title'&&!markAudio.hasAttribute('src'))markAudio.src=files.ident;
     if(next.key&&current.getAttribute('src')!==files[next.key])current.src=files[next.key];
     if(next.id==='ident'&&identClock!==null)current.currentTime=identClock/1000;
@@ -77,7 +88,7 @@ if(!recording && !musicSwitch.disabled){
     function fade(now){
       const u=Math.min(1,Math.max(0,(now-start)/crossfadeMs));
       outgoing.volume=previousVolume*Math.cos(u*Math.PI/2);
-      current.volume=next.gain*Math.sin(u*Math.PI/2);
+      blend=Math.sin(u*Math.PI/2);mix();
       if(u<1)fadeFrame=requestAnimationFrame(fade);
       else finishFade();
     }
@@ -98,17 +109,22 @@ if(!recording && !musicSwitch.disabled){
   };
   function sample(){
     frame=0;
-    changeCue(score.at(Math.max(0,scrollY)+.75));
+    const y=Math.max(0,scrollY)+.75;
+    // A jump over the entire shot must also restore the upstream cue.
+    if(y<replyStart)setReplyLevel(1);
+    changeCue(score.at(y));
   }
+  let replyStart=Infinity;
   function measure(){
     const points=pageIndex().map(({id,top})=>({id,y:top})).filter((p,i,a)=>!i||p.y>a[i-1].y);
+    replyStart=points.find(point=>point.id==="nine-minutes")?.y??Infinity;
     score=scorePath(points,cuesFor(isShort));
     sample();
   }
   function toggle(on){
     enabled=on;waiting=failed=false;
     if(!on)return stopMusic();
-    current.volume=selected?.gain??0;
+    blend=1;mix();
     if(current.ended)current.currentTime=0;
     play();
   }

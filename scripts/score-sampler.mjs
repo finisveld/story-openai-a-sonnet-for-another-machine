@@ -7,7 +7,7 @@ import {localFile} from './chapter-files.mjs';
 const library = new Map();
 function read(key){
   if(!library.has(key)){
-    const path=key==='reading'?'public/press/reading.mp3':'public/openai-a-sonnet-for-another-machine/score/'+key+'.mp3';
+    const path='public/openai-a-sonnet-for-another-machine/score/'+key+'.mp3';
     const data=execFileSync('ffmpeg',['-nostdin','-v','error','-xerror','-protocol_whitelist','file','-f','mp3','-i',localFile(join(import.meta.dirname,'..'),path),'-map','0:a:0','-ar','48000','-ac','2','-f','f32le','pipe:1'],{windowsHide:true,maxBuffer:96*1024*1024});
     if(!data.length||data.length%8)throw Error('Bad audio: '+key);
     library.set(key,new Float32Array(data.buffer,data.byteOffset,data.length/4));

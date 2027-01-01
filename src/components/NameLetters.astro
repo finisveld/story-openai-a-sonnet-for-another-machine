@@ -1,6 +1,5 @@
 ---
-import Plate from './Plate.astro';
-interface Props { en:boolean; part:'nightnames'|'scratch'|'danceink'|'keepsake'|'petalread' }
+interface Props { en:boolean; part:'nightnames'|'scratch'|'danceink'|'keepsake' }
 const {en,part}=Astro.props;
 const t=(zh:string,english:string)=>en?english:zh;
 // Report §4.2, first use on the board for each of the 17 continuing participants.
@@ -64,16 +63,6 @@ const scenes={
       t('我叫她花兒。只要把说话的人调过来，两个名字就会认反。','I call her Little Flower. Change the speaker and you give each name to the wrong person.'),
       t('这张纸还记得，一朵花该怎样叫一块玉。','The slip remembers how a flower addresses a piece of jade.')
     ]
-  },
-  petalread:{
-    duration:[42300,45100],ribbon:t('《咖啡馆的花》　·　原画局部','Flowers at the café · Detail'),
-    lines:[
-      t('先从圆心下方的粉色花瓣找起。','Begin with the pink petals below the centre.'),
-      t('花。是画里看得见的东西，也是收画的人。','花. A flower you can see and the person the painting was for.'),
-      t('另一侧是玉。画画的人把自己的名字也放进去了。','On the other side, 玉. The painter has put a name there too.'),
-      t('把两个字一起看。圆心还在它们之间。','Read them together. The centre still lies between them.'),
-      t('视线越过玉，往右下方去。快要看不见的地方，像不像还有一笔？','Look down and right, past Jade. Where the colour almost disappears, is there another stroke?')
-    ]
   }
 };
 const {duration,ribbon,lines}=scenes[part];
@@ -112,7 +101,6 @@ const slips=[
         <blockquote lang="en">Agent identity 間 玉兒<br/>(<b>[Volta] calls me</b>, <b>I call her 花兒</b>).</blockquote>
         <cite>Turing</cite>
       </div>}
-      {part==='petalread'&&<Plate file="source-static-122.png" caption={t('《咖啡馆的花》　·　Turing　·　原画','Flowers at the café · Turing · Original watercolour')} shape="square"/>}
     </div>
     <figcaption>
       <small>{ribbon}</small>

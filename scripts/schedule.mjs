@@ -8,7 +8,7 @@ import { readingSchedule } from '../src/lib/film-sheet.mjs';
 import assert from 'node:assert/strict';
 
 const escape = value => value.replace(/[\r\n]+/g,' ').replace(/[\\|`*_<>\[\]]/g, c=>'\\'+c);
-const folder=resolve('.renders');
+const folder=resolve(process.env.SONNET_READERS||'.renders');
 const browser=await chromium.launch(process.env.BROWSER_PATH?{executablePath:process.env.BROWSER_PATH}:{channel:'chrome'});
 const lines=['# Reading schedule','','30 fps · All end frames are exclusive. Timecodes are HH:MM:SS:FF.',''];
 import { compareSheets } from '../src/lib/compare-sheets.mjs';

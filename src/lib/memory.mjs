@@ -37,7 +37,7 @@ function setContrast(on){
   diffSwitch.textContent=on?(document.documentElement.lang==='en'?'About '+gained.size+' dots · Show all':'约 '+gained.size+' 个点 · 看全部'):hiddenText;
 }
 let loomProgress=0,loomPosition;
-function drawLoom(t){
+function drawLoom(t,detail=0){
   const contrast=diffSwitch.getAttribute('aria-pressed')==='true';
   const field=weave(t);
   field.forEach(({x,y},i)=>{
@@ -48,7 +48,11 @@ function drawLoom(t){
     if(contrast){
       stitches[i].style.opacity=gained.has(threadOrder[i].i)?'1':'.13';
       if(gained.has(threadOrder[i].i))stitches[i].setAttribute('fill','#be431d');
-    }else stitches[i].style.opacity=opacity;
+    }else{
+      const newDot=gained.has(threadOrder[i].i);
+      stitches[i].style.opacity=opacity*(newDot?1:1-detail*.81);
+      if(newDot&&detail>.46)stitches[i].setAttribute('fill','#be431d');
+    }
   });
   const labels=all('.loom-dates div');
   labels[0].style.opacity=1-t*.55;
@@ -59,18 +63,46 @@ diffSwitch.addEventListener('click',()=>{
   setContrast(diffSwitch.getAttribute('aria-pressed')!=='true');
   drawLoom(loomProgress);
 });
-illustration('.loom',t=>{
+directObject($('.loom'),(t,detail)=>{
   if(loomPosition!==undefined&&(scrollY!==loomPosition||recording||activeDirector)){loomPosition=undefined;setContrast(false)}
   loomProgress=t;
-  drawLoom(t);
+  drawLoom(t,detail);
 });
+screen.addEventListener('change',()=>{if(!screen.matches){setContrast(false);drawLoom(1)}});
 const dispatchList=all('[data-hour]');
 const overnight=createNightClock(dispatchList.map(el=>el.dataset.hour));
-follow($('.late-hours'),$('.midnight-dial'),()=>{
-  const y=innerHeight*(innerWidth<=720 ? .56 : .5);
-  const centers=dispatchList.map(el=>{const r=el.getBoundingClientRect();return r.top+r.height/2});
-  const state=overnight.atSight(centers,y);
-  for(const unit of ['hour','minute','second'])$('#late-'+unit).setAttribute('transform','rotate('+state[unit]+')');
-  $('.midnight-dial time').textContent=state.label;
-  dispatchList.forEach((el,index)=>el.classList.toggle('present',index===state.active));
-});
+{
+  const log=$('.late-hours'),dial=log.querySelector('.midnight-dial');
+  const plan=readingPlan(dispatchList.map(el=>finalReadMs(el.innerText,readerRoot.lang)));
+  // Four quick responses, then the long unrecorded interval to 01:20:53.
+  // Let the second hand fall out of view rather than strobing across midnight.
+  plan[plan.length-3][2]=4380;
+  const hand=$('#late-second');
+  const caption=dial.querySelector('time');
+  function compose(){
+    log.classList.toggle('projected',screen.matches);
+    if(screen.matches)performed.set(log,{stage:dial,plan});
+    else performed.delete(log);
+    mapOverlaps();
+  }
+  addTake(log,dial,plan,x=>{
+    const n=dispatchList.length;
+    if(Math.abs(Math.round(x)-x)<.003)x=Math.round(x);
+    const pos=focalPosition(x,n);
+    const state=overnight(x/n);
+    const blur=Math.sin(Math.PI*(pos%1));
+    for(const unit of ['hour','minute','second'])$('#late-'+unit).setAttribute('transform','rotate('+state[unit]+')');
+    hand.style.opacity=1-glide(blur*4);
+    $('#late-minute').style.opacity=1-(pos>n-2?.78:0)*glide(blur*3);
+    caption.textContent=state.label;
+    caption.style.opacity=1-.57*blur;
+    dial.style.setProperty('--dark',glide(pos-(n-2)));
+    for(const [i,el] of dispatchList.entries()){
+      const d=Math.abs(i-pos);
+      el.style.setProperty('--density',1-glide((d-.1)/.39));
+      el.classList.toggle('present',d<.5);
+    }
+  });
+  compose();
+  screen.addEventListener('change',compose);
+}

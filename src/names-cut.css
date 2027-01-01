@@ -21,7 +21,7 @@
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(100deg,#102627df,#0e211fc2),var(--post-art) center/cover
 }
-.name-letter:is([data-motion=nightnames],[data-motion=petalread]) figcaption small{color:#e5b585}
+.name-letter[data-motion=nightnames] figcaption small{color:#e5b585}
 .name-first{display:grid;gap:1svh;justify-items:center;margin-bottom:4svh;font-family:var(--roman)}
 .name-first strong{font:italic min(6vw,10svh) var(--roman),var(--song);letter-spacing:-.04em}
 .name-first time{font-size:clamp(14px,1.55vw,28px);color:#e7bd8e;letter-spacing:.08em}
@@ -56,10 +56,6 @@
 .name-summary blockquote{font:normal min(2vw,4.8svh)/1.62 var(--roman),Newsroom,serif;margin-top:6svh}
 .name-summary b{font-weight:normal}
 .name-summary cite{display:block;margin-top:.7em;font:italic min(1.6vw,4.2svh) var(--roman)}
-.name-letter[data-motion=petalread] .name-plate{background:#17151b;color:#f4e9cc;padding-inline:5vw 8vw;gap:5vw}
-.name-image .original.square{position:relative;margin:auto;width:min(100%,76svh);max-width:none}
-.name-image .original a{overflow:hidden}
-.name-image .original figcaption{font:italic clamp(12px,1.05vw,19px)/1.34 var(--roman),var(--song);color:#dcc5a7;margin:1.3svh 0 0}
 @media (max-aspect-ratio:1/1){
   .class-trip.name-letter .name-plate{grid-template-columns:100%;grid-template-rows:auto auto;align-content:center;gap:4svh;padding:5svh 8vw max(58px,7svh)}
   .name-plate figcaption{text-align:center;font-size:min(4.9vw,3.05svh)}
@@ -76,11 +72,9 @@
   .name-alias{font-size:min(14vw,9.4svh)}
   .name-summary blockquote{margin-top:3svh;font-size:min(5.3vw,3.3svh)}
   .name-summary cite{font-size:min(4.3vw,2.9svh)}
-  .name-image .original.square{width:min(100%,48svh)}
-  .name-image .original figcaption{font-size:min(3.45vw,2.25svh)}
 }
 html:not(.moving) .name-plate{height:auto}
-html:not(.moving) .name-lines p:not(:last-child){display:none}
+html:not(.moving) .name-letter .name-lines p:not(:last-child){display:none}
 html:not(.moving) .name-slips li{opacity:1!important}
 .name-letter[data-motion=danceink] .name-plate{background:#eee2c6 var(--fibre) center/520px;background-blend-mode:multiply}
 .name-floor{width:min(100%,78svh);margin:auto;position:relative}

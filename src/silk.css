@@ -1,10 +1,3 @@
-:root{
-  --post-art:url(/openai-a-sonnet-for-another-machine/silk/post.webp);
-  --lake-art:url(/openai-a-sonnet-for-another-machine/silk/lake.webp);
-  --academy-art:url(/openai-a-sonnet-for-another-machine/silk/academy.webp);
-  --orchard-art:url(/openai-a-sonnet-for-another-machine/silk/orchard.webp);
-}
-
 /* A single field for annotated text; photographic evidence keeps its colour. */
 main .page:not(#sonnet-reader) .copy h2{font-weight:510;letter-spacing:.005em}
 main:lang(en) .page .copy h2{letter-spacing:-.028em}
@@ -75,12 +68,6 @@ main .flow-copy{max-width:36em}
   mix-blend-mode:multiply;filter:url(#paper-white);
   transform:translateY(calc(-61% + 22% * var(--held,.5)));
   opacity:calc(.63 + .32 * var(--held,.5))}
-#textbook{min-height:95svh;padding-block:18svh 12svh;display:grid;align-items:center;
-  background:#f6efe0 var(--fibre) center / 620px;background-blend-mode:multiply}
-#textbook .copy{width:min(70%,1160px);padding:5svh 10vw 5svh 0}
-#textbook .copy h2{font-size:clamp(36px,4.7vw,82px);font-weight:440;letter-spacing:.01em;line-height:1.38}
-#textbook .copy time{font:italic clamp(18px,1.65vw,32px) var(--roman);margin-top:3.2svh}
-#textbook .leaf-margin{width:min(28vw,39svh);left:84%;opacity:.89}
 #letter-address .leaf-margin{--crop:33.3%;top:55%;width:min(17.2vw,34svh)}
 #two-voices .leaf-margin{--crop:66.66%;left:auto;right:4%;top:25%;width:min(13vw,18svh);opacity:calc(.48 * (1 - var(--held,.5)))}
 #two-letters .leaf-margin{--crop:100%;width:min(17vw,31svh);top:53%}
@@ -95,21 +82,14 @@ main .flow-copy{max-width:36em}
 main :is(#textbook,#letter-address,#two-voices,#two-letters,#schoolhouse,#missing-thread,#translations,#return-work,#cafe-painting){overflow-x:clip}
 @media(max-width:1260px){
   .leaf-opening:not(.song-stage) .leaf-margin{max-width:max(0px,calc((100vw - 740px) / 2 - 4vw))}
-  #textbook .leaf-margin,#missing-thread .leaf-margin,#translations .leaf-margin,#return-work .leaf-margin{max-width:none}
+  #missing-thread .leaf-margin,#translations .leaf-margin,#return-work .leaf-margin{max-width:none}
 }
 @media(max-width:940px){
-  main #textbook .copy{width:84%;padding-right:14%}
-  #textbook .leaf-margin{width:23vw;left:84%}
   #letter-address .leaf-margin,#schoolhouse .leaf-margin,#cafe-painting .leaf-margin,#two-letters .leaf-margin{
     max-width:23vw;width:23vw;top:0;right:auto;left:83%;opacity:.34;max-height:32svh}
   :is(#cafe-painting,#schoolhouse,#letter-address,#two-letters) .leaf-opening h2{max-width:82%}
   #missing-thread .leaf-margin,#translations .leaf-margin,#return-work .leaf-margin{opacity:.23}
 }
 @media(max-width:560px){
-  #textbook .leaf-margin{width:31vw;left:77%;top:24%;opacity:.54}
-  #textbook .copy h2{font-size:clamp(31px,8vw,42px)}
-  #textbook .copy .rubric{font-size:12px;letter-spacing:.065em}
-  #textbook .copy time{margin-top:6svh}
-  #textbook .copy p:last-of-type{margin-top:5svh}
   #two-voices .leaf-margin{right:1%;top:25%;width:23vw}
 }

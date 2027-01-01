@@ -17,7 +17,11 @@ async function open(width,height,options={},anchor='') {
   page.setDefaultNavigationTimeout(30000);
   page.on('pageerror',err=>failures.push(err.message));
   page.on('console',msg=>{if(['error','warning'].includes(msg.type())) failures.push(msg.text())});
-  page.on('request',r=>{if (!r.url().startsWith(entry) && !r.url().startsWith('data:')) failures.push(r.url())});
+  page.on('request',r=>{
+    const url=r.url();
+    if (url.startsWith(entry) || url.startsWith('data:')) return;
+    failures.push(url.slice(0,180));
+  });
   await page.goto(entry+anchor);
   if(options.javaScriptEnabled !== false) await ready(page);
   assert.match(await page.title(),/十四行诗/);
@@ -25,6 +29,11 @@ async function open(width,height,options={},anchor='') {
   assert.equal(await page.locator('.journal li').count(),9);
   assert.equal(await page.locator('svg .bloom').count(),15);
   assert.equal(await page.locator('h1').count(),1);
+  // Print preparation must resolve the four distant book cover slices
+  // without scrolling away from the position under test.
+  if (options.javaScriptEnabled !== false) await page.evaluate(()=>{
+    window.dispatchEvent(new Event('beforeprint'));
+  });
   assert.equal(await page.locator('img').evaluateAll(async nodes=>{await Promise.all(nodes.map(n=>{n.loading="eager";return n.decode()}));return nodes.every(n=>n.naturalWidth>0)}),true);
   assert.equal(await page.locator('html').evaluate(el=>el.scrollWidth<=innerWidth+1),true,'horizontal overflow at '+width);
   return page;
@@ -178,12 +187,18 @@ try {
   await ready(page);
   assert.equal(await page.locator('.letter').evaluate(el=>getComputedStyle(el).opacity),'1','resize on reply');
   await seek(page,'#report-title');
-  const original = await page.evaluate(()=>scrollY);
-  await page.locator('sup a').click();
-  assert.ok(await page.locator('#citation').isVisible());
-  await page.keyboard.press('Escape');
-  await ready(page);
-  assert.equal(await page.evaluate(()=>scrollY),original,'return from the note to the exact place');
+  async function checkCitation(selector){
+    const original=await page.evaluate(()=>scrollY);
+    await page.locator(selector).click();
+    assert.ok(await page.locator('#citation').isVisible());
+    await page.keyboard.press('Escape');
+    await ready(page);
+    assert.equal(await page.evaluate(()=>scrollY),original,'return to the exact place at '+selector);
+  }
+  await checkCitation('#sonnet-reader sup a');
+  const last=await page.locator('#fourteen').evaluate(el=>el.getBoundingClientRect().bottom+scrollY-innerHeight);
+  await seek(page,last);
+  await checkCitation('#fourteen sup a');
   await seek(page,'#eight-beats');
   await page.locator('[data-slots="2"]').click();
   assert.equal(await page.locator('#beat-count').textContent(),'五拍');

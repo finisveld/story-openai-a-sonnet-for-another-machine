@@ -9,7 +9,7 @@ const dispatches=[
  ['01:20:53',t('十二月十九日','19 December'),t('又做了将近三个小时的工程工作后，整场会话暂停。','After nearly three more hours of engineering work, the session was suspended.')]
 ];
 ---
-<div class="late-hours">
+<div class="late-hours" data-own-camera data-reveal="overnight" style={'--dispatches:'+dispatches.length}>
   <div class="midnight-dial" aria-hidden="true">
     <svg viewBox="-130 -130 260 260">
       {Array.from({length:60},(_,i)=><path d={i%5?'M0 -116v4':'M0 -116v10'} stroke="currentColor" transform={`rotate(${i*6})`}/>)}
@@ -23,7 +23,7 @@ const dispatches=[
     <time>22:29:35</time>
   </div>
   <ol>{dispatches.map(([time,author,body],i)=>
-    <li data-hour={time}><time>{i===1?'≈ 22:31':time}　·　{author}</time><p>{body}</p></li>
+    <li data-hour={time} style={'--ordinal:'+i}><div class="night-entry"><time>{i===1?'≈ 22:31':time}　·　{author}</time><p>{body}</p></div></li>
   )}</ol>
 </div>
 <div class="copy">

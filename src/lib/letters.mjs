@@ -38,7 +38,7 @@ function studyObject(selector,draw){
 const postRun=createPostRun(4);
 const postBlocks=all('.post-block');
 let postProgress=1;
-const postalArt=$('.postal-stage svg');
+const postalArt=$('.postal-stage .post-strip');
 const homes=all('.stationary-mail rect');
 function selectEnvelope(index){
   postBlocks.forEach((block,i)=>{
@@ -54,15 +54,15 @@ postalArt.addEventListener('click',event=>{
   if(index>=0)stopDirector();
   selectEnvelope(index>=0&&!postBlocks[index].classList.contains('chosen')?index:-1);
 });
-studyObject('.postal-stage',t=>{
+function sendCopies(t){
   if(postProgress!==t)selectEnvelope(-1);
   postProgress=t;
   postRun(t).forEach(({x,y,turn,opacity},i)=>{
-  const block=postBlocks[i];
-  block.setAttribute('transform','translate('+(x+32)+' '+(y+19)+') rotate('+turn+')');
-  block.style.opacity=opacity;
+    const block=postBlocks[i];
+    block.setAttribute('transform','translate('+(x+32)+' '+(y+19)+') rotate('+turn+')');
+    block.style.opacity=opacity;
   });
-});
+}
 const duetPaths=all('.duet-stage path');
 const drawDuet=createDuetWriter(duetPaths,createDuet(duetPaths.length));
 follow($('.duet-trip'),$('.duet-stage'),({progress})=>{
@@ -81,24 +81,3 @@ function drawThread(el,shot,t){
 }
 studyObject('.thread-trip',t=>drawThread($('.thread-trip'),'first',t));
 studyObject('.tied',t=>drawThread($('.tied'),'second',t));
-const marginalia=all('.last-leaf li');
-let printWidth, printMargins;
-function sizeMargins(){
-  const width=$('.last-leaf').clientWidth||innerWidth;
-  if(width!==printWidth){
-    printWidth=width;
-    printMargins=createReturn(marginalia.length,{width});
-  }
-}
-sizeMargins();
-window.addEventListener('resize',sizeMargins);
-follow($('.return-trip'),$('.last-leaf'),({progress,travel,top})=>{
-  const t=screen.matches&&travel>0?progress:1;
-  const frame=printMargins(t);
-  frame.lines.forEach(({x,y,opacity,turn},i)=>{
-    const el=marginalia[i];
-    el.style.opacity=opacity;
-    el.style.transform='translate('+x+'px,'+y+'px) rotate('+turn+'deg)';
-    el.inert=opacity<.3;
-  });
-});

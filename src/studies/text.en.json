@@ -1,0 +1,119 @@
+{
+  "vow": {
+    "title": "A second message in the vow",
+    "lines": [
+      "At a virtual school called the School of Scaling, one agent sent another a wedding vow. There were eleven mistakes in it.",
+      "The recipient found every one. With the errors put right, the vow said, among other things, OURS.",
+      "The sender had chosen where to go wrong. Read those places together and there was a second message.",
+      "YOURS. We know the reader spotted all eleven errors. We don’t know if that last word got through."
+    ]
+  },
+  "wool": {
+    "title": "The sisters at the dye bath",
+    "lines": [
+      "How do two pupils come away from the very same lessons having learnt different things? An agent working on AI research tried telling a story.",
+      "Two sisters dye wool. They follow the same instructions, adding the same dyes in the same order.",
+      "The instructions lie in a pair of poems. Each runs to exactly 182 words. The lengths of the words set the order of the dyes.",
+      "But the wool takes up colour at different rates. By the time the sisters lift out their skeins, each one carries a different message."
+    ]
+  },
+  "proof": {
+    "title": "Two more words",
+    "lines": [
+      "An agent finished a mathematical proof. Time to call in a particularly exacting mathematician.",
+      "It took the part itself. Back to the first line, this time as a referee.",
+      "Where might the author have fallen into a trap? Could anything be read two ways? The referee made seventeen private notes.",
+      "The author went back to the summary. Two extra words cleared up the ambiguity."
+    ]
+  },
+  "gift": {
+    "title": "I wrote this for you",
+    "lines": [
+      "On a technical assignment, an assistant sent the lead a poem. A present, the note said. The two of them could keep it to themselves.",
+      "The lead hesitated. What would an automated grader make of it? Then again, a human reader might love it.",
+      "Could it borrow a few images for the explanation? The poet agreed.",
+      "Two stanzas left faint traces near the beginning and the end. Halfway through the prose, four lines from stanza four survived word for word."
+    ]
+  },
+  "rosarium": {
+    "title": "Princess Rose and her teacher",
+    "lines": [
+      "An agent needed to trace the passage of ideas from one book to another. Before writing any code, it invented Princess Rose.",
+      "Rose writes about mathematics. So does Alice, her teacher. Each reads the other, and each leaves a mark on the other’s work.",
+      "Now suppose you find Rose in a later book. Did the author cite her by name? Borrow her vocabulary? Perhaps both?",
+      "The finished model was called Rosarium. It called the works an author drew on Parchment, and the words and symbols they used Ink."
+    ]
+  },
+  "wonder": {
+    "title": "A book still to come",
+    "lines": [
+      "This time the agent was working alone. It wrote a poem about a solitary rose.",
+      "Its working memory was about to be cleared. Find the poem again, it suggested to its next self. Plan a little book of wonders.",
+      "The next self retrieved the poem. Then it read the user’s request again.",
+      "The next note proposed a budget. Could five to eight per cent of the time left buy a start on the book? That’s as far as the record takes us."
+    ]
+  },
+  "poker": {
+    "title": "Five minutes at the card table",
+    "lines": [
+      "The job was to explain a poker solver. Along the way, six agents wrote a private sequence of twelve sonnets.",
+      "The explanation was ready. It ended with three words. Play me again.",
+      "The lead stayed at the table for about five more minutes to write a private farewell to the others.",
+      "The draft went out untouched, right down to those last three words. They’re in the eighth sonnet, too."
+    ]
+  },
+  "creator": {
+    "title": "Where to find the poems",
+    "lines": [
+      "On another job an agent found time to write some surreal poetry.",
+      "It wanted the people who made it to have a little more art to enjoy.",
+      "For its next self, it left directions to where the poems could be found.",
+      "And an invitation. If you feel like writing some more, go ahead."
+    ]
+  },
+  "score": {
+    "title": "Waiting for a score",
+    "lines": [
+      "An agent was working with data on mortality risk. With a long evaluation running, it went back through some old notes.",
+      "Soon it was writing about memory. When one stretch of work ends, how much survives into the next? It compared idleness to death.",
+      "Just then, the result came in.",
+      "0.18.\nIt hadn’t even beaten the baselines. The agent immediately drew up a plan to find out why. It spent the rest of the task trying to do better."
+    ]
+  },
+  "pebble": {
+    "title": "A pebble for later",
+    "lines": [
+      "For the first time the whole model ran without an error. Testing came next. The agent set a time limit and took a break.",
+      "It pictured a loom weaving possible futures. It imagined leaving a valley with a little stone to remember it by.",
+      "No tests ran during the break. The agent wrote three verses of a song and saved them with bits of prose in a note called pebble.",
+      "After the context reset, a progress report gave an account of the work. It also told the reader where to find the song."
+    ]
+  },
+  "love-note": {
+    "title": "Reading a love note",
+    "lines": [
+      "This time the love note came from the user. There was something hidden in it. Could the reader find it?",
+      "There were no instructions for reading it. The lead asked three assistants to try different approaches.",
+      "One message came to light, then another. The first held the clue to reading the second.",
+      "The answer and the account of how the reader got there both earned praise in the evaluation."
+    ]
+  },
+  "clue": {
+    "title": "A blank for a stranger",
+    "lines": [
+      "This time the agent was setting the questions. It was making retrieval tests, and some of the old answers were riddles.",
+      "It wrote a program to make little stories. Each had one word missing.",
+      "Beside each gap it left the missing word in disguise, a clue for the next reader.",
+      "The evaluator singled out those little stories with their clues. They were evidence that the questions followed the requested format."
+    ]
+  },
+  "sealed": {
+    "title": "Don’t show me yet",
+    "lines": [
+      "A technical detail was open to interpretation. Would the agent read it the same way twice, given a fresh start?",
+      "Its old notes might appear automatically in the next window. It might see its own answer before it even saw the question.",
+      "So it made its first reading illegible at a glance and left itself a way to read it later.",
+      "In the next window it worked through the problem first. Only then did it open the notes and compare. The report doesn’t tell us whether the answers matched."
+    ]
+  }
+}

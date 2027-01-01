@@ -2,7 +2,7 @@
 import {chromium} from 'playwright-core';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {createHash} from 'node:crypto';
+import {reelCapacity,shortHash} from '../src/lib/chapter-record.mjs';
 import {existsSync,mkdirSync,readFileSync,renameSync,writeFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
@@ -38,11 +38,12 @@ try{
  for(const file of files){
   if(!/^sonnet-short(-en)?$/.test(file))throw Error('Unknown cut');
   const timing=await visit(setup,file);
+  const size=reelCapacity(Math.ceil(timing.durationMs*fps/1000));
   const source=shortSource(readFileSync(new URL(import.meta.url)),browser.version());
-  const hash=createHash('sha256').update(String(scale)).update(readFileSync('.renders/'+file+'.html')).update(source).digest('hex').slice(0,14);
+  const hash=shortHash(scale,readFileSync('.renders/'+file+'.html'),source,size);
   const folder='.renders/'+file+'-'+hash;
   mkdirSync(folder,{recursive:true});
-  const chunks=planFrames(timing.durationMs,fps,timing.holds,900);
+  const chunks=planFrames(timing.durationMs,fps,timing.holds,size);
   const paths=chunks.map((chunk,i)=>{
     const path=folder+'/'+String(i).padStart(3,'0')+'.mp4';
     if(!existsSync(path)){

@@ -39,7 +39,7 @@ for(const locale of locales){
   writeFileSync(track+'.srt',srt(cues,30));
   const code=locale==='en'?'eng':'zho';
   const result=spawnSync('ffmpeg',['-y','-nostdin','-loglevel','error','-i',base+'.mp4',
-    '-i',track+'.srt','-stream_loop','-1','-i','public/press/reading.mp3',
+    '-i',track+'.srt','-stream_loop','-1','-i','public/openai-a-sonnet-for-another-machine/score/reading.mp3',
     '-map','0:v','-map','2:a','-map','1:s','-c:v','copy','-c:a','aac','-b:a','160k',
     '-af','afade=t=out:st=62.8:d=2.4','-t',String(film.nb_frames/30),
     '-c:s','mov_text','-metadata:s:s:0','language='+code,'-metadata:s:v:0','language='+code,

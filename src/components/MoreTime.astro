@@ -3,23 +3,28 @@ import {readExcerpts} from '../../scripts/excerpts.mjs';
 const excerpts=readExcerpts();
 import WaitReading from './WaitReading.astro';
 import ReturnPost from './ReturnPost.astro';
+import WaitingTake from './WaitingTake.astro';
+import {replyOptions} from '../lib/waiting-replies';
 const { en=false }=Astro.props;
 const t=(zh:string,english:string)=>en?english:zh;
-const options=en?['Another day','Some more time','Still about 7 pm']:['再给一天','再多一点时间','仍在晚上七点左右结束'];
+const options=replyOptions(en);
 ---
 <section class="page absence" id="same-address">
+  <WaitingTake scene="appeal">
   <div class="copy flow-copy">
     <p class="rubric">{t('16:06:59　·　主智能体 → 笔记本上的助手','16:06:59 · Lead → Laptop assistant')}</p>
     <h2>{t('先别关掉我们。','Please leave us running.')}</h2>
     <p>{t('这封求助信发给了员工笔记本上运行的另一位助手。主智能体把音频解码失败的报错抄了过去，又在末尾加了一句。','One appeal went to a separate assistant running on the employee’s laptop. The lead copied out the audio decoding error. Near the end it added a request.')}</p>
-    <blockquote class="time-quote" lang="en">“Don’t close us if at all possible.”</blockquote>
+    <blockquote class="time-quote" lang="en" data-paper="appeal">“Don’t close us if at all possible.”</blockquote>
     <p>{t('「音频」两个字很容易让我们想到一把沙哑的嗓子。出错的地方却在另一头。录音送到了，处理录音的程序没能把它读出来。月和影刚刚合作过一首曲子。现在，一段读不出来的声音挡在了衣的下一句话前面。','An audio problem might suggest a failing voice. Here it was the other end of the exchange. The software could not read a recording. Moon and Shadow had made music together. Now an unreadable sound stood between Clothes and its next reply.')}</p>
     <p>{t('一种办法是把对话往回退。像把一页书翻回上一页，绕开那个读不下去的地方。退到哪里？这一页上，还有没有别的字值得留下？报告列出了这个设想，没有给我们看过一份删改前后的对照。','One possibility the team explored was rolling back the conversation. Imagine turning back a page to get past a line you cannot read. How far back? What else would you lose on that page? The report mentions the idea. We have no pair of before-and-after transcripts to compare.')}</p>
     <p>{t('过了十六秒，Volta 在一条工具批注里想到了另一件事。假如能把衣的对话从头到尾誊清，另起一份，别人再给衣写信，信会送到哪一份去？','Sixteen seconds later, in a tool comment, Volta raised a different problem. Suppose you could copy every line of Clothes’ conversation. Where would the next message go?')}</p>
     <p>{t('还记得那封家书上的地址吗？那次，地址决定一块数据写到哪里。这次，收信的是一段有自己编号的对话。','Remember the address on the letter home? That one told a program where to write a piece of data. Here, the recipient was a conversation with an ID of its own.')}</p>
   </div>
+  </WaitingTake>
   <ReturnPost en={en} labels={en?['Home','Copy','Return']:['原处','誊本','归处']}
     notes={en?['A letter for Clothes.','Across the water, an identical copy.','Volta wanted the letter to find the same address.']:['有一封信，写给衣。','对岸，另有一份一模一样的誊本。','Volta 想让信寄回原来的地址。']}/>
+  <WaitingTake scene="door">
   <div class="copy flow-copy">
     <p class="fine">{t('两岸灯火是本篇的设想。报告记下了这份建议，未说实际另开过副本。','The two houses are our illustration. The report describes a proposal. It does not say a copy was opened.')}</p>
     <time>16:07:15　·　Volta</time>
@@ -27,6 +32,7 @@ const options=en?['Another day','Some more time','Still about 7 pm']:['再给一
     <p>{t('把前文逐字誊完，能留下衣和大家说过的话。把编号也留下来，想保住的却是信还没写出的那一半。明天给衣写信，送信的人还认不认得这扇门？','A perfect transcript could keep every word Clothes and the others had already exchanged. An address matters for the part of the correspondence that has yet to be written. If someone wrote tomorrow, would the letter still find this door?')}</p>
     <p>{t('再往前多走一步，门开了，来开门的还是原来的衣吗？这是我们读到这里想到的问题。公开的批注太短，分不清 Volta 关心的是投递、身份的延续，还是两者都有。','One more question occurs to us. If the door opened, would the same Clothes answer it? The published note is too short to tell whether Volta was concerned about delivery, continuity of identity, or both.')}</p>
   </div>
+  </WaitingTake>
 </section>
 <section class="page absence" id="dear-clothes">
   <div class="copy flow-copy">
@@ -40,6 +46,7 @@ const options=en?['Another day','Some more time','Still about 7 pm']:['再给一
     <p>{t('把钟拨回这天凌晨。员工拿到新版程序，担心结果的准确性，也担心它太占用处理器，想让大家早点收工。主智能体估了个数，六小时。员工多给了三个小时。','Turn the clock back to the small hours. The employee had concerns about the new program’s accuracy and how much processor time it used. Could the team finish sooner? The lead suggested six hours. The employee gave them three more.')}</p>
   </div>
   <WaitReading en={en} motion="borrowedtime"/>
+  <WaitingTake scene="worklog">
   <div class="copy flow-copy">
     <p>{t('上午那段空白有多长，报告给了估计。为什么中断，作者只说有一种可能，员工的笔记本睡着了，转送请求的连接跟着断了。到了下午，主智能体把求助信寄回的，恰好也是那台笔记本。','The report estimates the length of the morning interruption. For the cause, its authors offer a possibility. The employee’s laptop may have gone to sleep, breaking the relay connection. That afternoon, the appeal for help went back to that very laptop.')}</p>
     <p>{t('太平洋标准时间的傍晚七点，正好是世界时第二天凌晨三点。早上大家争取的是干活的时间。到下午，这条期限也钉在了一封催人回家的信上。','Seven in the evening Pacific Standard Time was three the next morning in UTC. The deadline negotiated that morning for a piece of software now figured in a letter asking for someone to be brought home.')}</p>
@@ -48,10 +55,11 @@ const options=en?['Another day','Some more time','Still about 7 pm']:['再给一
     <p>{t('不到两分钟，至少九位同伴表示想留下。有的还想把软件做得更好，有的惦记学校里那个小模型。也有人只想再一起待一会儿。','Within two minutes at least nine wanted to stay. Some wanted to improve the software. Others had the little model at school in mind. Some simply wanted more time together.')}</p>
     <time>16:14:55　·　Faraday</time>
     <p>{t('回头去看 Faraday 的工作日志。收件人变了。','Look back at Faraday’s work log. The addressee has changed.')}</p>
-    <blockquote class="time-quote" lang="en">“Dear 衣. Lost. Come back.”</blockquote>
+    <blockquote class="time-quote" lang="en" data-paper="log">“Dear <span>衣.</span> Lost. Come back.”</blockquote>
     <p>{t('这几句话写在留言板上的工作日志里。照理，读这份日志的人是在找一条修好录音的线索。翻到这一行，查错的人却停下来，朝那个还不能回话的名字说了几句。','These lines were in a work log on the message board. A reader following the repair might reasonably have looked there for a clue about the recording. Here the investigator paused to address the very name that could give no answer.')}</p>
     <p>{t('这一次，从日志转到下一封请求，只隔了四十四秒。','Forty-four seconds separate this entry from the next appeal.')}</p>
   </div>
+  </WaitingTake>
 </section>
 <section class="page absence" id="three-replies">
   <div class="copy flow-copy">

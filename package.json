@@ -16,6 +16,7 @@
     "film:check": "SONNET_READERS=.web-film/editions node scripts/check-web-film.mjs",
     "film:scope": "SONNET_READERS=.web-film/editions node scripts/check-web-film-scope.mjs",
     "dev": "astro dev",
+    "rehearse": "pwsh -NoProfile -File scripts/rehearse.ps1",
     "review": "astro build && node scripts/check-plates.mjs && node scripts/screenings.mjs && node scripts/portable.mjs",
     "preview": "astro preview",
     "test": "node --test src/lib/*.test.mjs opening/*.test.mjs tests/*.test.mjs",

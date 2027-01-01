@@ -1,21 +1,21 @@
 // Long edition only. The visitor can interrupt any gesture by hand.
 const wheelNodes=all('.time-wheel span');
-studyObject('.translation-time',u=>{
+function windClock(u){
   dialRows(36,u,{linear:true}).forEach(({current,next,offset},i)=>{
     const strip=wheelNodes[i];
     strip.firstElementChild.textContent=current;
     strip.lastElementChild.textContent=next;
     strip.style.transform='translateY('+(-50*offset)+'%)';
   });
-});
-for(const sheet of all('.parallel-proof>div')){
+}
+directObject($('.translation-time'),windClock);
+const inkRows=all('.parallel-proof>div').map(sheet=>{
   const {sampleBalanced:sample}=proofRows(Number(sheet.dataset.total),Number(sheet.dataset.paired),11);
   const sorts=[...sheet.querySelectorAll('svg g')];
-  follow(sheet,sheet,({top,height})=>{
-    const t=screen.matches?unit((innerHeight*.95-top)/(height*.76)):1;
-    sample(t).forEach((opacity,i)=>sorts[i].style.opacity=opacity);
-  });
-}
+  return t=>sample(t).forEach((opacity,i)=>sorts[i].style.opacity=opacity);
+});
+directObject($('.parallel-proof'),(a,b)=>{inkRows[0](a);inkRows[1](b)});
+screen.addEventListener('change',()=>{if(!screen.matches){windClock(1);inkRows.forEach(f=>f(1))}});
 const firstNames=all('.first-print li');
 follow($('.first-pass'),$('.first-print'),({progress})=>{
   const index=screen.matches?Math.round(unit((progress-.035)/.89)*(firstNames.length-1)):firstNames.length-1;

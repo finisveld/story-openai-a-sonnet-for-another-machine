@@ -75,7 +75,23 @@ test('a choice survives layout-only follow callbacks until the next scroll, even
   dispose();
 });
 
-for (const mode of ['directing', 'recording']) {
+test('live playback keeps the inspected object through its first stationary frame', () => {
+  const root = trip();
+  const { dispose } = attach([root]);
+  root.frame(.32);
+  root.dispatchEvent(new Event('click'));
+  root.pose = 'manual';
+  root.ownerDocument.documentElement.classList.add('directing');
+  root.frame(.32);
+  assert.equal(root.pose, 'manual');
+  assert.equal(root.destroyed, 0);
+  root.ownerDocument.defaultView.scrollY += 8;
+  root.frame(.34);
+  assert.equal(root.pose, .34);
+  dispose();
+});
+
+for (const mode of ['recording']) {
   test(`${mode} reclaims a stationary first, middle or last frame despite the scene cache`, () => {
     for (const [progress, pose] of [[.0004, 0], [.47, .47], [.9997, 1]]) {
       const root = trip(), other = trip();

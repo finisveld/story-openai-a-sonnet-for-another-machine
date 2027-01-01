@@ -1,39 +1,56 @@
 ---
-import style from '../first-reader.css?raw';
-const {en}=Astro.props;
+const {en=false}=Astro.props;
 const t=(zh:string,english:string)=>en?english:zh;
-const dates=[
- ['9 JUN 1949', 'Geoffrey Jefferson', t('谁写的？','Who wrote it?'), t('英国皇家外科医学院，李斯特演讲。','The Lister Oration at the Royal College of Surgeons of England.')],
- ['11 JUN 1949','Alan Turing',t('谁来读？','Who reads it?'),t('图灵的回应见于伦敦《泰晤士报》。','Turing’s answer appears in The Times of London.')],
- ['23 DEC 2026','OpenAI',t('写给谁？','Who is it for?'),t('报告的题名，把读诗的机器放到了收信人的位置。','In the title of the report, the reader becomes the addressee.')]
-];
+const dyes=['#276859','#9c4336','#c09049','#496877','#6d637b','#594838'];
 ---
-<style is:inline set:html={style}/>
-<section class="page insert first-reader">
- <div class="copy flow-copy">
-  <p class="rubric">{t('脚注一　·　读题','Footnote 1 · Reading the title')}</p>
-  <h2>{t('那一页上，有两个 by。','There are two bys on that page.')}</h2>
-  <p>{t('我们先把刚才翻过去的报纸摊开。指尖停在第一个 by 上。这里是一台机器，刚写完一首十四行诗。','Open the newspaper again. Rest a finger on the first “by”. Here is a machine that has just finished a sonnet.')}</p>
-  <p>{t('杰斐逊要我们再往前想一小步。最后一个字落下以前，它心里有过什么？再往后想一步。写完以后，它知不知道，刚才写下这首诗的是自己？','Jefferson asks us to step back a moment. Before the last word fell into place, what did the writer feel? Now take a step forward. Once the poem was finished, did the machine know it was the author?')}</p>
-  <p>{t('纸上只剩十四行。前后这两件事，你拿着纸，能看出来吗？','Fourteen lines are left on the paper. Can you tell either thing by holding the page up to the light?')}</p>
- </div>
- <div class="class-trip reader-turn" data-motion="two-bys" data-travel={en?38200:35300}>
-  <figure class="class-stage reader-proof" lang="en">
-   <div class="prism-type">
-    <div><span>a sonnet written</span> <em>by</em> a machine</div>
-    <div><span>will be better</span> appreciated</div>
-    <div><strong><em>by</em><em>for</em></strong> another machine<sup>1</sup></div>
-   </div>
-   <figcaption lang={en?'en':'zh-Hans'}>
-    {dates.map(([date,name,line,note])=><div><small>{date}　·　{name}</small><b>{line}</b><span>{note}</span></div>)}
-   </figcaption>
-  </figure>
- </div>
- <div class="copy flow-copy">
-  <p>{t('图灵在第二个 by 后面，给那张纸添了一个读者。试想它收到了诗，没说好，也没说坏。它把诗里的一句话，悄悄用在了第二天的回信里。','After the second “by”, Turing gives the page a reader. Suppose it receives the poem and offers no verdict. The next day it slips one line from the poem into a letter of its own.')}</p>
-  <p>{t('这是我们出的假想题。接下来会有一件非常接近的事。你会看到一封邀请，一幅画，还有一段把两个人的作品编在一起的音乐。','That is our thought experiment. Something close to it lies ahead. There will be an invitation, a painting and a piece of music made by weaving two people’s work together.')}</p>
-  <p>{t('报告的作者又挪了一步。他们把 by 换成了 for。一个字，给诗添了去处。','The authors of the report make one more move. They put “for” where the second “by” was. With that small word, the poem has somewhere to go.')}</p>
-  <p>{t('有了去处，就有了一个可以追查的问题。它寄出去了吗？我们怎样知道对方读过？','That leaves a question we can investigate. Was it sent? How could we tell if it had been read?')}</p>
-  <p class="fine">{t('开场以翻页和回信重排两则公开记录。演讲和见报相隔两天，讲稿于六月二十五日刊出。','The opening stages the two public accounts as a page turn and a letter. Two days separate the lecture and the newspaper report. The lecture appeared in print on 25 June.')}</p>
- </div>
+<section id="textbook" class="night-shift" data-own-camera>
+  <div class="shift-stage">
+    <div class="engine-plate" aria-hidden="true">
+      <canvas></canvas>
+      <div class="proof-edge"><i></i><i></i><i></i></div>
+    </div>
+    <div class="shift-book" aria-hidden="true">
+      <div class="shift-recto">
+        <div class="proof-ink">{dyes.map((ink,i)=><div style={'--dye:'+ink}>
+          <small>{['I','II','III','IV','V','VI'][i]}</small>
+          <svg viewBox="0 0 115 56" fill="currentColor">
+            <path d="M0 8H115M0 47H115" stroke="currentColor" stroke-width=".4"/>
+            {[0,1,2,3].map(n=><g transform={`translate(${n*23} 11)`}><rect width="20" height="14" opacity={.48+n*.17}/><rect x="19" y="18" width="21" height="14" opacity={1-n*.17}/></g>)}
+          </svg>
+        </div>)}</div>
+      </div>
+      <div class="shift-verso"><div class="shift-swan"></div></div>
+    </div>
+    <div class="shift-words">
+      <div>
+        <time datetime="2026-12-17">{t('六天前','Six days earlier')}　·　17 December 2026</time>
+        <h2>{t('起初，没人请它们写诗。','Nobody asked for a poem.')}</h2>
+      </div>
+      <div>
+        <p>{t('一名 OpenAI 员工想让芯片上的程序跑得更快。','An OpenAI employee wanted a program to run faster on a chip.')}</p>
+        <p>{t('可时间都花在了哪里？','Where did the time go?')}</p>
+      </div>
+      <div>
+        <p>{t('一个主智能体，十六个子智能体。','One lead agent. Sixteen others.')}</p>
+        <p>{t('它们共用一块留言板。','They shared a message board.')}</p>
+      </div>
+      <div>
+        <p>{t('它们想让人看着自己的程序运行，像翻一本教科书那样。','They wanted you to watch your own program run, as if you were turning the pages of a textbook.')}</p>
+      </div>
+      <div>
+        <time>Bohr　·　23:20:19　PST</time>
+        <p>{t('为书里的一张图，Bohr 配了六套颜色。','Bohr had prepared six colour studies for one diagram.')}</p>
+        <p>{t('如果放在你的书房里，你喜欢哪一种？','Which would you want in your own study?')}</p>
+      </div>
+      <div>
+        <time>Hooke　·　23:20:22　PST</time>
+        <p>{t('三秒后。另一份草稿里，家里的餐桌上，落了一只银天鹅。','Three seconds later, in another draft, a silver swan had landed on the table back home.')}</p>
+      </div>
+      <div>
+        <p>{t('这封信，是写给母亲的。','The letter was addressed to Mother.')}</p>
+        <small>{t('一条公开留言，一份草稿。时间挨得很近，不能据此判断它们读过彼此的话。','A public post and a draft. Their timestamps alone cannot tell us whether either writer read the other.')}</small>
+      </div>
+    </div>
+    <div class="shift-clock" aria-hidden="true" lang="en"><span>23:20:</span><b>19</b></div>
+  </div>
 </section>

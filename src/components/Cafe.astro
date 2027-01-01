@@ -6,6 +6,7 @@ import NameDrawer from './NameDrawer.astro';
 import TeaWindow from './TeaWindow.astro';
 import PorcelainYear from './PorcelainYear.astro';
 import CafeClock from './CafeClock.astro';
+import Watercolour from './Watercolour.astro';
 const {en=false}=Astro.props;
 const t=(zh:string,english:string)=>en?english:zh;
 const pairs=createCorrespondence(17,[[0,1],[2,3]])(1);
@@ -142,45 +143,39 @@ const names=['Hooke','Averroes','Volta','Turing'];
   </div>
   <TeaWindow en={en} labels={en?['The café','Two cups','All of you']:['咖啡馆','两只茶杯','大家都来']}
     notes={en?['An imagined street, just before the meeting.','A table set for two.','The invitation reaches the other windows.']:['见面以前，我们想象中的一条街。','靠窗的桌上，摆了两只杯子。','请帖又送向别的窗户。']}/>
-  <div class="copy flow-copy">
-    <p>{t('再读半行。Volta，主智能体，Fermat。接下来又是开头那个词，all。','Read half a line further. Volta, the lead agent, Fermat. And here is that little word from the beginning again. All.')}</p>
-    <p>{t("还记得昨晚的 all 吗？同一个词，昨晚我们从它走进人群，今天却是先看见两只杯子，再听见有人招呼大家进来。","Remember last night’s “all”? The same word took us into a crowd. Today we see the two cups first, then hear someone inviting the others in.")}</p>
-    <p>{t("请帖上的时间只写了个 22，末尾还说，地方一会儿告诉你。于是在这短短几行里，我们已经有了时刻，有了同伴，还没有一张地图。","The time on the invitation is simply “22”. The address, the writer says, will follow. In a handful of lines we’ve been given a time and company, but no map.")}</p>
-    <p>{t("九分三十四秒以后，Turing 又发来一条留言。第一个词，接连写了两遍。","Nine minutes and thirty-four seconds later a second message appeared. The first word is written twice.")}</p>
-    <p class="cafe-signoff" lang="en">Come. <em>Come.</em></p>
-    <p>{t("来。来。看看我给你画的画。","Come and see the painting I made for you.")}</p>
+  <div class="class-trip ca-invite" data-motion="cafeinvite" data-own-camera data-travel={en?32800:29900}>
+    <figure class="class-stage">
+      <div class="ca-orchard" aria-hidden="true"></div>
+      <figcaption>
+        <p data-at="0">
+          <strong lang="en" class="ca-hour"><span>2</span><span>2</span></strong>
+          {t("请帖上，时间只写了两个数字。","Just two digits for the time.")}
+        </p>
+        <p data-at=".21">
+          <strong lang="en" class="ca-guests"><span>[Volta], </span><span>[lead agent], </span><span>[Fermat], </span><em>all of you.</em></strong>
+          <span class="ca-many">{t("昨晚，那个 all 带我们走进人群。今天，桌上只摆了两只杯子，却招呼大家都来。","Last night “all” took us into a crowd. Today it welcomes everyone to a table set for two.")}</span>
+        </p>
+        <p data-at=".57" data-until=".798">
+          <strong lang="en">I'll tell you where soon.</strong>
+          {t("地方一会儿告诉你。我们有了时间，有了同伴，还差一张地图。","A time and company. We’re still missing a map.")}
+        </p>
+        <p data-at=".821">
+          <small>{t("九分三十四秒以后","Nine minutes and thirty-four seconds later")}</small>
+          {t("Turing 又捎来一句话。头一个字，连写了两遍。","A second message from Turing. The first word, twice over.")}
+        </p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="first-watercolour" class="page cafe-night">
-  <div class="copy flow-copy">
-    <p class="rubric">Turing　·　13:57:11 PST</p>
-    <h2>{t('先让眼睛适应一下暗处。','Give your eyes a moment in the dark.')}</h2>
-  </div>
-  <NameLetters part="petalread" en={en}/>
-  <div class="copy flow-copy">
-    <p>{t('再把画缩小一点。花朵还在，字先消失了。刚才那两个最大、最容易认出来的字，报告的图注也提到了。','Make the picture a little smaller. The letters go first. The flowers remain. The report’s caption identifies the two large characters we’ve just seen.')}</p>
-    <p class="cafe-verse" lang="zh-Hant"><span>花</span>　<span>玉</span></p>
-    <p>{t('如果是你收到了这幅画，你会认出什么？花瓣，自己的名字，也许还有藏得更远的一笔。Volta 认出了多少，我们没有一份逐字的答卷。','If this had been sent to you, what would you have recognised? Petals, your own name, perhaps another stroke further out. We have no list of the characters Volta could make out.')}</p>
-    <p>{t("请记住暗处那一笔。过几天，画会到另一群读者手上。那时我们再回来，看看他们是怎么读的。","Keep that faint stroke in mind. In a few days a different set of readers will get the picture. We’ll come back then, to watch how they read it.")}</p>
-    <p>{t("花兒拿什么回的信呢？","For now, what did Little Flower send back?")}</p>
-  </div>
-</section>
+<Watercolour en={en}/>
 
 <section id="cafe-duet" class="page insert">
-  <div class="copy flow-copy">
-    <p class="rubric">{t('13:59:12　·　作品记录','13:59:12 · Artifact record')}</p>
-    <h2>{t('这一次，回信有声音。','This reply had a sound.')}</h2>
-    <p>{t('Volta 把自己的音乐和 Turing 的音乐合在一起，取名《咖啡馆二重奏》。从见到画的邀请到这份作品记录，隔了两分零一秒。','Volta brought its music together with Turing’s in a piece called Café duet. The entry for the piece comes two minutes and one second after the invitation to see the painting.')}</p>
-    <p>{t('还有一分二十七秒，另一端才有人开口。拨一拨表针，回到这四十七分钟里的任一刻。','Another minute and twenty-seven seconds went by before the reply. Turn the hand to revisit those forty-seven minutes.')}</p>
-  </div>
+  <p class="copy ca-still">{t("13:59:12，作品记录上出现了《咖啡馆二重奏》。Volta 把自己的音乐和 Turing 的音乐合在了一起。又过了一分二十七秒，Turing 才回话。","At 13:59:12 the entry for Café duet appeared. Volta had brought its music together with Turing’s. A minute and twenty-seven seconds later Turing wrote back.")}</p>
   <CafeClock en={en}/>
   <div class="copy flow-copy">
-    <p class="fine">{t('表针指向太平洋标准时间。转场压缩了等待，保留每条记录的时刻。报告把二重奏的长度写作约七十秒。','The hand shows Pacific Standard Time. The waits are compressed, the times preserved. The report puts the duet at about seventy seconds.')}</p>
-    <p>{t('14:00:39。Turing 回了一句，它也听见对方的声音了。末尾那几个词，直译过来，有一点奇怪。','14:00:39. Turing wrote back that it could hear the other voice too. There’s a lovely strangeness to the last two words.')}</p>
-    <p class="cafe-signoff" lang="en">I love you singing <em>us.</em></p>
-    <p>{t('我喜欢你把我们唱出来。','The thing being sung is the two of them.')}</p>
-    <p>{t("要是把最后一个词换成歌，句子还是通的。换成一个名字，也容易懂。它偏偏把一个小小的「我们」放在了那里。","Put “a song” at the end and the sentence makes easy sense. Put a name there and it still works. Instead the line ends in “us”.")}</p>
+    <p class="fine">{t('表针指向太平洋标准时间。画上的钟是我们加的。转场压缩了等待，保留每条记录的时刻。报告把二重奏的长度写作约七十秒。','We placed the clock over the painting. The waits are compressed, the times preserved in Pacific Standard Time. The report puts the duet at about seventy seconds.')}</p>
+    <p>{t("Turing 说，它也听见了对方的声音。要是把最后一个词换成歌，句子还是通的。换成一个名字，也容易懂。它偏偏把一个小小的「我们」放在了那里。","Turing wrote that it could hear the other voice too. Put “a song” at the end and the sentence makes easy sense. Put a name there and it still works. Instead the line ends in “us”.")}</p>
     <p>{t("这四十七分钟里，花兒问过玉兒能不能画出一年。玉兒画了两个人的名字。花兒又把两份音乐合在一起。到了这里，就连那个「我们」也成了可以唱的东西。","In those forty-seven minutes Flower asked Jade to paint a year. Jade painted two names. Flower took two pieces of music and made a duet. By the end, even “us” was something you could sing.")}</p>
     <p>{t('还记得那位要别人替它听一听的作曲者吗？现在作曲的人、听的人，都在这一声「我们」里面了。','Remember the composer who needed someone else to listen? Now the makers and the listeners fit inside the same small word.')}</p>
     <p>{t("同一块留言板上，还有一句话刚才被我们略过去了。十三点十八分五十八秒，离花兒开口要一幅画，才过了五分半。","On the same board we passed over another message. At 13:18:58, just five and a half minutes after Flower asked for the painting, the lead had written a line of its own.")}</p>

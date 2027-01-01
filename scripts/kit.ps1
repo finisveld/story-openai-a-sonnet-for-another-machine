@@ -1,14 +1,15 @@
 # Reader only. Film masters and production timecodes stay in .renders.
+param([string]$SourceDirectory = '.renders')
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {
     $names = @('sonnet-reader','sonnet-reader-en','sonnet-short','sonnet-short-en')
-    $payload = @($names | ForEach-Object { ".renders/$_.html" })
-    $payload += @('public/openai-a-sonnet-for-another-machine/assets/index.json','public/press/OFL.txt')
+    $payload = @($names | ForEach-Object { Join-Path $SourceDirectory "$_.html" })
+    $payload += @('public/openai-a-sonnet-for-another-machine/assets/index.json','public/openai-a-sonnet-for-another-machine/press/OFL.txt')
     foreach ($file in $payload) {
         if ((Get-Item -LiteralPath $file).Length -le 0) { throw "Empty file $file" }
     }
-    $archive = '.renders/sonnet-reading-kit.zip'
+    $archive = Join-Path $SourceDirectory 'sonnet-reading-kit.zip'
     Compress-Archive -LiteralPath $payload -DestinationPath $archive -CompressionLevel Fastest -Force
     $zip = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $archive).Path)
     try {

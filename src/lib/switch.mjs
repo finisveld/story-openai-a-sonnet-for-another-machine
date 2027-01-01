@@ -1,7 +1,7 @@
 // Shared shots survive translation. Across cuts stay at the preceding common scene.
 const language=$('#language');
 const cutLink=$('#cut');
-const shotIds=['sonnet-reader','reply','report-title','ident','textbook','proofs','envelope','paper-letter','postal-run','festival','two-letters','missing-thread','three-minutes','heard','nightfall','lake-year','year-77','calendar','publication-year','cafe-painting','remaining-voice','fourteen','sources'];
+const shotIds=['sonnet-reader','reply','report-title','ident','textbook','proofs','envelope','paper-letter','postal-run','festival','two-letters','missing-thread','three-minutes','heard','nightfall','lake-year','five-stitches','year-77','calendar','publication-year','cafe-painting','remaining-voice','nine-minutes','fourteen','sources'];
 function landmarks(sharedOnly=false){
   if(!isShort&&!sharedOnly)return pageIndex();
   const sections=[];

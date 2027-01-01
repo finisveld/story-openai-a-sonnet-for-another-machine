@@ -44,8 +44,12 @@ for(const lang of ['zh','en']){
   const readings=[...html.matchAll(/data-stitch="\d" data-evidence="([^"]+)"[^>]*><small>(.+?)<\/small>(.+?)<\/button>/gs)];
   assert.deepEqual(readings.map(m=>[m[1],plain(m[3])]),[['B371 B372',up],['B375',variant]]);
   assert.deepEqual(readings.map(m=>m[2]),lang==='en'?['Grid, caption and program','Darwin’s work log']:['方格、图注和程序输出','Darwin 的工作日志']);
-  const verse=html.match(/<span lang="zh-Hant" data-evidence="B379">([^<]+)<\/span>/);
-  assert.equal(verse?.[1],dress);
+  for (const edition of [html,read('dist/openai-a-sonnet-for-another-machine/'+(lang==='en'?'en/':'')+'short/index.html')]){
+    assert.ok(edition.includes('data-evidence="B377 B378 B380"'));
+    assert.ok(edition.includes('<b class="sp-draft" lang="zh-Hant">愛你又一年</b>'));
+    assert.ok(edition.includes('<b class="sp-final" lang="zh-Hant">'+dress+'</b>'));
+    assert.ok(edition.includes('21:11:59 PST')&&edition.includes('21:12:43 PST'));
+  }
   assert.ok(!html.includes('class="sp-word"'));
   assert.deepEqual([...html.matchAll(/data-meet="(\d+)" data-recipient="([^"]+)"/g)].map(m=>[m[1],m[2].toLowerCase()]),meetings);
   console.log(lang,rows.length+'x8',down,up,initials,variant,dress,meetings.length+' appointments');

@@ -184,7 +184,15 @@ export function timeLetter(stops){
       const readMs=(end+open.holdMs)-(arrival+holdMs+travelMs);
       const result=stops.slice();
       result[i]={...closed,holdMs,travelMs};
-      result[i+1]={...open,holdMs:readMs};
+      // Guide the eye down the sheet, then leave the original travel
+      // interval for the close-up on the address and the lake crossing.
+      const next=stops[i+2];
+      const midway=Math.round((open.y+next?.y)/2);
+      if(next?.action==='class-start' && midway>open.y && midway<next.y &&
+        readMs>3500 && open.travelMs>0){
+        result[i+1]={...open,holdMs:1100,travelMs:readMs-1100};
+        result.splice(i+2,0,{y:midway,action:'address-ink',holdMs:0,travelMs:open.travelMs});
+      }else result[i+1]={...open,holdMs:readMs};
       return result;
     }
     arrival=end;

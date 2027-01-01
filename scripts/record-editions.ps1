@@ -22,7 +22,8 @@ try {
         $height = if ($env:SONNET_PREVIEW -eq '1') { 1080 } else { 2160 }
         if (!(Test-Path -LiteralPath "$opening.mp4") -or $record.frames -ne $first.frames -or
             $record.height -ne $height -or $record.width -ne ($height * 16 / 9) -or
-            $null -eq $start -or $record.identFrame -ne $start) {
+            $null -eq $start -or $record.identFrame -ne $start -or
+            ($record.chapters.id -join ',') -notmatch '(^|,)report-title,ident,textbook(,|$)') {
             throw 'Finish the corresponding opening on this timeline first.'
         }
     }

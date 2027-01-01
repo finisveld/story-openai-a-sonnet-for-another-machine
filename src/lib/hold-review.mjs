@@ -39,7 +39,7 @@ function orderedChapters(chapters) {
   return result;
 }
 
-function holdRanges(observations, chapters, fps) {
+function holdRanges(observations, chapters, fps, preserveCuts) {
   if (!Array.isArray(observations)) throw new TypeError('observations must be an array');
   // Validate hold records even when there is no film coverage to clip against.
   for (const observation of observations) {
@@ -72,13 +72,18 @@ function holdRanges(observations, chapters, fps) {
   }
   ranges.sort((a, b) => a.start - b.start || a.end - b.end);
 
-  // Adjacency means no unowned frame remains between observations. A tiny
-  // millisecond gap can therefore disappear, while a real frame gap cannot.
+  // Adjacency means no unowned frame remains between observations. The
+  // coverage mode joins it; edit mode keeps a distinct adjacent card while
+  // still unioning any actual overlap. A real frame gap stays a gap in both.
   const merged = [];
   for (const range of ranges) {
     const previous = merged.at(-1);
-    if (!previous || range.start > previous.end) merged.push(range);
-    else if (range.end > previous.end) previous.end = range.end;
+    if (!previous || range.start > previous.end
+      || (preserveCuts && range.start === previous.end)) {
+      merged.push(range);
+    } else if (range.end > previous.end) {
+      previous.end = range.end;
+    }
   }
   return merged;
 }
@@ -87,14 +92,19 @@ function holdRanges(observations, chapters, fps) {
  * Convert hold observations to actual, absolute frame ranges and split them
  * at chapter boundaries. Observation intervals are half-open in milliseconds;
  * only sampled frames owned by a hold are retained. Non-hold observations are
- * ignored. The returned pick is the middle sampled frame of each output range.
+ * ignored. With preserveCuts false, touching frame ranges join for coverage;
+ * with true, adjacent ranges remain separate for edit review, while overlaps
+ * still join. The returned pick is the middle sampled frame of each range.
  */
-export function holdReview(observations, chapters, fps = 30) {
+export function holdReview(observations, chapters, fps = 30, { preserveCuts = false } = {}) {
   if (!Number.isFinite(fps) || fps <= 0) {
     throw new RangeError('fps must be finite and positive');
   }
+  if (typeof preserveCuts !== 'boolean') {
+    throw new TypeError('preserveCuts must be boolean');
+  }
   const ordered = orderedChapters(chapters);
-  const merged = holdRanges(observations, ordered, fps);
+  const merged = holdRanges(observations, ordered, fps, preserveCuts);
   const result = [];
   for (const range of merged) {
     for (const chapter of ordered) {

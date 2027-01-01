@@ -46,6 +46,81 @@ test('base must be one literal /slug/ segment', () => {
   }
 });
 
+const strict = Object.freeze({ exclusiveRoot: true });
+
+test('exclusiveRoot catches six misplaced public files and passes after relocation', () => {
+  const outside = [
+    file('_headers', 19), file('_astro/Player.a12.js', 101), file('assets/index.json', 5),
+    file('assets/cover.webp', 9), file('score/theme.mp3', 3), file('press/reading.mp3', 2)
+  ];
+  const files = [...outside, ...pages];
+  const original = { totalBytes: 143, largest: outside[1], issues: [] };
+  assert.deepEqual(auditPayload(files, base), original);
+  assert.deepEqual(auditPayload(files, base, {}), original);
+  assert.deepEqual(auditPayload(files, base, { exclusiveRoot: false }), original);
+  assert.deepEqual(auditPayload(files, base, strict), {
+    ...original,
+    issues: outside.map(({ path }) => ({ path, reason: 'outside story root /film/' }))
+  });
+  const moved = outside.map(({ path, size }) => file(`film/${path}`, size));
+  assert.deepEqual(auditPayload([...moved, ...pages], base, strict), {
+    ...original, largest: moved[1]
+  });
+});
+
+test('nested exclusive roots compare original spelling and the full directory boundary', () => {
+  const root = '/Shelf/Film/';
+  const inside = pages.map(({ path }) => file(path.replace('film/', 'Shelf/Film/')));
+  const outside = [
+    'Shelf/_astro/parent.css', 'Shelf/Film', 'Shelf/Film-extra/index.html',
+    'Shelf/Filmography/index.html', 'shelf/Film/cover.webp', 'Shelf/film/fr/index.html',
+    'Shelf/Ｆilm/art.jpg', 'other/Shelf/Film/logo.svg'
+  ];
+  const files = [...inside, ...outside.map(path => file(path))];
+  expectIssue(auditPayload(files, root), 'base', /slug/);
+  const result = auditPayload(files, root, strict);
+  assert.deepEqual(result.issues, outside.map(path => ({ path, reason: `outside story root ${root}` })));
+});
+
+test('outside indexes do not fill missing routes or suppress other audit findings', () => {
+  const files = [
+    ...pages.slice(1), file('Film/index.html'), file('Film/en/index.html'),
+    file('film/src/data.json'), file('film/../bad.txt'), file('cut.mp4', 0),
+    file('film/huge.bin', 25 * 1024 ** 2 + 1)
+  ];
+  const original = auditPayload(files, base);
+  const result = auditPayload(files, base, strict);
+  const outside = issue => issue.reason.startsWith('outside story root');
+  assert.deepEqual(result.issues.filter(outside).map(issue => issue.path),
+    ['Film/index.html', 'Film/en/index.html']);
+  assert.deepEqual({ ...result, issues: result.issues.filter(issue => !outside(issue)) }, original);
+  expectIssue(result, 'film/index.html', /missing/);
+  expectIssue(result, 'film/', /found 3/);
+  expectIssue(result, 'Film/en/index.html', /collision/);
+  expectIssue(result, 'cut.mp4', /local video/);
+});
+
+test('malformed strict roots produce a base issue, not misleading per-file findings', () => {
+  for (const bad of ['/', '//film/', '/a//film/', '/a/../film/', '/a/%66ilm/', '/a/NUL/',
+    '/a/film. /', '/a\\film/', 'a/film/', '/a/film']) {
+    const result = auditPayload(pages, bad, strict);
+    assert.deepEqual(result.issues.map(issue => issue.path), ['base']);
+    assert.equal(result.totalBytes, 4);
+  }
+});
+
+test('malformed options are reported without coercion or losing inventory checks', () => {
+  const files = [...pages.slice(0, 3), file('outside.css', 10)];
+  const original = auditPayload(files, base);
+  for (const options of [null, true, [], 'yes', { exclusiveRoots: true },
+    { exclusiveRoot: 'true' }, { exclusiveRoot: 1 }, { exclusiveRoot: null },
+    { exclusiveRoot: undefined }, Object.create({ exclusiveRoot: true })]) {
+    const result = auditPayload(files, base, options);
+    expectIssue(result, 'options', /exclusiveRoot/);
+    assert.deepEqual({ ...result, issues: result.issues.slice(1) }, original);
+  }
+});
+
 test('25 MiB is inclusive and per file; ties use the first file', () => {
   const limit = 25 * 1024 ** 2;
   const first = file('press/one.zip', limit);

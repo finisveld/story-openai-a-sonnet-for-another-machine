@@ -1,0 +1,145 @@
+/* Compose the original works in place and leave the controls live. */
+.evidence-set:not(.in-lens),.evidence-set:not(.in-lens)>.evidence-view{display:contents}
+.evidence-set.in-lens{position:relative;height:calc(100svh + var(--run));isolation:isolate;width:100%}
+.evidence-set.in-lens>.evidence-view{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:clip;background:#f1e5cb var(--fibre) 50% 41%/650px;background-blend-mode:multiply;color:#1f3026;isolation:isolate}
+.moving .in-lens:is([data-reveal=translation],[data-reveal=relay]) .evidence-view{color:#fff2da;background:#0e2623}
+.in-lens>.evidence-view:after{position:absolute;content:'';inset:0;pointer-events:none;box-shadow:inset 0 0 18vmin #32210415}
+.in-lens .translation-time,.in-lens .double-line{grid-area:1/1;width:90%;margin:0;text-align:center;justify-items:center}
+.in-lens .translation-time{opacity:calc(1 - var(--readout));transform:translateX(calc(-26% * var(--turn))) scale(calc(1 - var(--turn)*.31))}
+.in-lens .double-line{opacity:var(--readout);font-size:min(5vw,8svh);line-height:1.25;justify-content:center;letter-spacing:0;transform:translateX(calc((1 - var(--readout)) * 19%))}
+.in-lens .double-line p:nth-child(3){opacity:var(--gloss);transform:translateX(calc(1.5em * (1 - var(--gloss))))}
+.in-lens .double-line p:nth-child(4){opacity:var(--pair)}
+.in-lens .double-line p:nth-child(5){opacity:var(--answer);transform:translateX(calc(1.5em * (1 - var(--answer))))}
+.in-lens .double-line p:lang(en){margin:0 0 .68em}
+.in-lens .parallel-proof{width:min(91%,122svh);margin:0;padding:0;background:none;gap:2svh 10%}
+.in-lens .parallel-proof svg{margin:1svh 0;max-height:46svh}
+.in-lens .parallel-proof p{font-size:min(2.6vw,4svh)}
+.in-lens .parallel-proof>div:first-child p{opacity:var(--first)}
+.in-lens .parallel-proof>div:nth-child(2) p{opacity:var(--second)}
+.in-lens .parallel-proof>div:nth-child(2){transform:translateY(calc(8svh * (1 - var(--second))));opacity:calc(.15 + var(--second) * .85)}
+.in-lens .parallel-proof figcaption{opacity:var(--compare);font-size:min(2vw,3.5svh);line-height:1.55}
+.in-lens .parallel-proof .proof-change strong{display:block;font-weight:500}
+.in-lens .loom{width:min(88%,126svh);margin:0;transform:scale(calc(.93 + var(--difference)*.07))}
+.in-lens .loom svg{max-height:43svh;margin:2svh 0}
+.in-lens .loom-dates b{font-size:min(9vw,9.6svh)}
+.in-lens .loom figcaption{font-size:min(4.25vw,2.65svh);line-height:1.6}
+.in-lens .loom-dates div{gap:.12em}
+.in-lens .loom-dates div:first-child{opacity:calc(1 - .52 * var(--weight))}
+.in-lens .loom-dates div:last-child{opacity:calc(.48 + .52 * var(--weight))}
+.in-lens .proof-messages{width:min(85%,112svh);font-size:clamp(22px,min(6vw,7svh),92px);padding:0;margin:0;font-family:var(--roman);display:grid;grid-template-columns:auto auto;gap:6svh 5%;align-items:center;transform:translateY(calc((1 - var(--cross))*8svh))}
+.in-lens .proof-messages time{font:normal .53em var(--roman)!important;letter-spacing:.04em;color:#cca364}
+.in-lens .proof-messages strong{font-size:1em;line-height:1.24;font-weight:400}
+.in-lens .proof-messages :nth-last-child(-n+2){opacity:var(--received);transform:translateX(calc((1 - var(--received))*1.25em))}
+.in-lens .proof-messages :nth-child(-n+2){opacity:calc(1 - var(--received)*.53)}
+.in-lens[data-reveal=strips] .evidence-view,.in-lens[data-reveal=echoes] .evidence-view{grid-template-columns:1fr 1fr}
+.in-lens:is([data-reveal=strips],[data-reveal=echoes]) .evidence-view>p{grid-area:1/1;margin:0;width:75%;font-size:clamp(18px,min(2vw,3.3svh),40px);line-height:1.7;opacity:calc(1 - var(--change, var(--compare)));text-wrap:pretty}
+.in-lens[data-reveal=strips] .evidence-view>p:nth-child(3){opacity:calc(var(--change) * (1 - var(--caveat)))}
+.in-lens[data-reveal=strips] .evidence-view>.fine{opacity:var(--caveat)}
+.in-lens #trial-strips{grid-area:1/2;width:86%;margin:0}
+.in-lens #trial-strips>div{margin:6svh 0}
+.in-lens #trial-strips>div:last-child{opacity:var(--change)}
+.in-lens #trial-strips figcaption{font-size:clamp(16px,min(1.8vw,3svh),32px);text-align:left;color:#7d3426}
+.in-lens[data-reveal=architecture] .original{margin:0;width:min(86%,130svh);transform:scale(calc(1 + .24*var(--near) - .24*var(--return)));transform-origin:48% 60%}
+.in-lens[data-reveal=architecture] img{height:auto;max-height:68svh;width:100%;object-fit:contain}
+.in-lens[data-reveal=architecture] figcaption{opacity:calc(1 - var(--near) + var(--return))}
+.in-lens[data-reveal=readings]>.evidence-view{background-color:#f0e3c6}
+.in-lens .sample-leaf{width:min(85%,110svh);margin:0;text-align:left}
+.in-lens .sample-leaf .fragment{margin:4svh 0;line-height:1.59;font-size:min(4.5vw,7svh);text-wrap:balance}
+.in-lens [data-trial="0"] .fragment span{clip-path:inset(0 calc(100% * (1 - var(--first))) 0 0)}
+.in-lens .sample-leaf .choices{justify-content:flex-start}
+.in-lens[data-reveal=readings] .take{position:absolute;width:80%;text-align:center;font-size:min(4.6vw,6svh);margin:0;line-height:1.58}
+.in-lens[data-reveal=readings] .take:not(:first-child){opacity:0}
+.in-lens[data-reveal=readings] [data-trial="1"] .take:nth-child(2),.in-lens[data-reveal=readings] [data-trial="2"] .take:nth-child(3){opacity:1}
+.in-lens[data-reveal=readings] .evidence-view:not([data-trial="0"]) .take:first-child{opacity:0}
+.in-lens[data-reveal=echoes] .evidence-view>p:nth-child(2){opacity:calc(var(--compare)*(1 - var(--question)))}
+.in-lens[data-reveal=echoes] .evidence-view>p:last-child{opacity:var(--question)}
+#two-echoes .in-lens .echo-pair{grid-area:1/2;width:80%;margin:0;border:0;font-size:min(3.4vw,5svh);transform:scale(calc(.87 + var(--together)*.13));color:#253825}
+#two-echoes .in-lens .echo-pair p:first-child{opacity:var(--develop)}
+#two-echoes .in-lens .echo-pair p:last-child{opacity:var(--compare);transform:translateY(calc((1 - var(--pear))*12svh))}
+#two-echoes .in-lens .echo-pair em{color:#963527;opacity:var(--pear)}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .in-lens .double-line{font-size:min(8vw,5.2svh)}
+ .in-lens .parallel-proof{gap:4svh 6%;width:86%}
+ .in-lens .parallel-proof figcaption,.in-lens .parallel-proof p{font-size:min(4.6vw,2.8svh)}
+ .in-lens .parallel-proof p{display:grid;gap:.33em}
+ .in-lens .proof-messages{font-size:min(7.4vw,5.6svh)}
+ .in-lens .proof-messages time{font-size:.6em!important}
+ .in-lens[data-reveal=strips] .evidence-view,.in-lens[data-reveal=echoes] .evidence-view{grid-template:47% 53%/1fr}
+ .in-lens:is([data-reveal=strips],[data-reveal=echoes]) .evidence-view>p{grid-area:1/1;width:84%;font-size:min(4.48vw,2.8svh);line-height:1.48}
+ .in-lens #trial-strips,#two-echoes .in-lens .echo-pair{grid-area:2/1;margin:0}
+ .in-lens #trial-strips>div{margin:3svh 0}
+ #two-echoes .in-lens .echo-pair{font-size:min(5.1vw,3svh)}
+ #two-echoes .in-lens .echo-pair p{line-height:1.36}
+ .in-lens .sample-leaf .fragment,.in-lens[data-reveal=readings] .take{font-size:min(8vw,4.5svh)}
+}
+
+/* Keep five selectable entries at their native addresses. Only the live
+   entry reaches the dial. Its position and the clock share the same sweep. */
+.moving .late-hours.projected{
+  --interval:68svh;position:relative;isolation:isolate;display:block;overflow:clip;
+  height:calc(100svh + (var(--dispatches) - .5)*var(--interval));margin:0;width:100%;max-width:none
+}
+.moving .late-hours.projected .midnight-dial{
+  position:sticky;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  z-index:0;top:0;gap:4svh;width:100%;height:100svh;padding:0 49% 0 0;
+  color:#e6c391;background:#0f231f;isolation:isolate
+}
+.moving .late-hours.projected .midnight-dial:before{
+  position:absolute;content:'';inset:0;z-index:-1;background:var(--twilight-art) left bottom/cover;
+  mask-image:linear-gradient(80deg,#000 15%,transparent 70%);opacity:calc(.74 - .59 * var(--dark,0));
+  transform:scale(calc(1 + .18 * var(--dark,0)));transform-origin:0% 100%
+}
+.moving .late-hours.projected .midnight-dial svg{width:min(68%,57svh);max-height:57svh;filter:drop-shadow(0 2px 4px #011f19)}
+.moving .late-hours.projected .midnight-dial time{font-size:min(4vw,6.4svh);color:#fff4d7;font-variant-numeric:tabular-nums}
+.moving .late-hours.projected ol{position:absolute;inset:0;width:100%;pointer-events:none}
+.moving .late-hours.projected li{
+  position:absolute;top:calc(50svh + var(--ordinal)*var(--interval));left:51%;width:41%;
+  height:0;opacity:1;padding:0;transition:none;color:#f5efd9;font-size:clamp(19px,min(2.1vw,3.54svh),43px)
+}
+.moving .late-hours.projected .night-entry{
+  opacity:var(--density,0);transform:translateY(-50%)
+}
+.moving .late-hours.projected[data-camera-track] .night-entry{position:fixed;top:50svh;left:51%;width:41%}
+.moving .late-hours.projected .present .night-entry{pointer-events:auto}
+.moving .late-hours.projected[data-join] ol{visibility:hidden}
+.moving .late-hours.projected li time{font-size:.85em;letter-spacing:.04em;color:#efbe7e}
+.moving .late-hours.projected li p{margin:1em 0 0;line-height:1.73}
+.moving .late-hours.projected li:lang(en) p{line-height:1.47}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .moving .late-hours.projected .midnight-dial{padding:0 0 39svh;gap:2svh}
+ .moving .late-hours.projected .midnight-dial svg{width:min(69vw,38svh)}
+ .moving .late-hours.projected .midnight-dial time{font-size:min(7.5vw,4.3svh)}
+ .moving .late-hours.projected li{font-size:clamp(15px,min(4.53vw,2.65svh),22px);left:9%;width:82%}
+ .moving .late-hours.projected[data-camera-track] .night-entry{top:73svh;left:9%;width:82%}
+}
+
+/* A first encounter with the painting, then a return with annotations. */
+.moving .in-lens:is([data-reveal=watercolour],[data-reveal=annotation])>.evidence-view{background:#181419;color:#f8ecd6}
+.moving .in-lens[data-reveal=annotation]>.evidence-view{background:#000}
+.in-lens:is([data-reveal=watercolour],[data-reveal=annotation]) .original{
+  position:absolute;width:min(49vw,75svh);margin:0;max-width:none;left:calc(29% - min(24.5vw,37.5svh));top:50%;translate:0 -50%;isolation:isolate
+}
+.in-lens:is([data-reveal=watercolour],[data-reveal=annotation]) .original a{position:relative;overflow:clip}
+.in-lens[data-reveal=watercolour] .original a{mask-image:radial-gradient(ellipse closest-side,#000 79%,transparent 101%)}
+.in-lens[data-reveal=watercolour] .original img{transform-origin:52% 56%;transform:scale(calc(1 + 1.12 * (var(--approach) - var(--recede))))}
+.in-lens[data-reveal=watercolour] .original{translate:calc(31% * (1 - var(--seen))) -50%}
+.in-lens[data-reveal=annotation] .original{transform:translateX(calc(39% * (1 - var(--margin)))) scale(calc(1.18 - .18*var(--margin)))}
+.in-lens[data-reveal=annotation] .original img{transform-origin:18% 35%;transform:scale(calc(1.66 - .66 * var(--diagram)))}
+.in-lens:is([data-reveal=watercolour],[data-reveal=annotation]) .original figcaption{color:#c6ab94;line-height:1.52;font-size:min(1.38vw,2.1svh);margin:1.1em 0 0}
+.moving .in-lens:is([data-reveal=watercolour],[data-reveal=annotation]) .copy{position:absolute;left:57%;width:36%;margin:0;padding:0;display:grid;align-items:center;line-height:1.7;font-size:clamp(17px,min(1.97vw,3.3svh),40px);color:inherit;opacity:var(--join-ink,1)}
+.moving .in-lens:is([data-reveal=watercolour],[data-reveal=annotation]) .copy p{margin:0;text-wrap:pretty}
+.moving .in-lens[data-reveal=watercolour] .copy p{grid-area:1/1;opacity:calc(var(--seen)*(1 - var(--next)))}
+.moving .in-lens[data-reveal=watercolour] .copy p+p{opacity:var(--next)}
+.in-lens[data-reveal=annotation] .flower-post{font-size:min(2.66vw,4.75svh);margin:0 0 1.2em;color:#eca49e;clip-path:polygon(0 0,calc(100% * var(--jade)) 0,calc(100% * var(--jade)) 50%,calc(100% * var(--flower)) 50%,calc(100% * var(--flower)) 100%,0 100%)}
+.in-lens[data-reveal=annotation] .flower-post::first-line{color:#93dfd2}
+.in-lens[data-reveal=annotation] .flower-post i{font-style:normal;opacity:var(--signature)}
+.in-lens[data-reveal=annotation] .flower-post~p{font-size:.94em;line-height:1.56;opacity:var(--flower)}
+.moving .in-lens[data-reveal=annotation] .flower-post~p:last-child{margin-top:1.35em;color:#d9c4a5;font-size:.84em;opacity:var(--signature)}
+@media(max-width:720px),(max-aspect-ratio:4/5){
+ .moving .in-lens:is([data-reveal=watercolour],[data-reveal=annotation]) .original{top:27%;left:50%;translate:-50% -50%;width:min(84vw,43svh)}
+ .in-lens[data-reveal=annotation] .original{transform:translateY(calc(44% * (1 - var(--margin))))}
+ .in-lens:is([data-reveal=watercolour],[data-reveal=annotation]) .original figcaption{font-size:min(3.5vw,1.93svh)}
+ .moving .in-lens:is([data-reveal=watercolour],[data-reveal=annotation]) .copy{left:8%;width:84%;top:54%;height:42%;align-content:center;font-size:min(4.65vw,2.64svh);line-height:1.47}
+ .in-lens[data-reveal=annotation] .flower-post{font-size:min(6vw,3.1svh);margin-bottom:.65em;line-height:1.73}
+ .moving .in-lens[data-reveal=annotation] .flower-post~p:last-child{margin-top:.85em}
+}

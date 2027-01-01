@@ -13,7 +13,7 @@ const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.
   const theta=k*Math.PI/4+a;
   return [12+r*Math.cos(theta),12+r*Math.sin(theta)].map(x=>x.toFixed(2)).join(' ');
 }).join(' ')).join(' ');
-const files=Object.fromEntries([...new Set(scoreCues.map(c=>c.key).filter(Boolean))].map(name=>[name,name==='reading'?'/press/reading.mp3':base+'score/'+name+'.mp3']));
+const files=Object.fromEntries([...new Set(scoreCues.map(c=>c.key).filter(Boolean))].map(name=>[name,base+'score/'+name+'.mp3']));
 const music=Object.values(files).every(path=>existsSync('public'+path));
 function t(zh:string,english:string){return en?english:zh}
 ---

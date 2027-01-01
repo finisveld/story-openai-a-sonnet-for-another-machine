@@ -138,9 +138,9 @@ export function mountLampRooms(root) {
     if (disposed) return;
     const next = html.classList.contains('moving') ? clamp(Number.isFinite(t) ? t : 0) : null;
     // Resize, font and intersection notifications may repaint the very same page.
-    // Starting playback also ends inspection, even if its first frame is stationary.
+    // Offline capture is independent of a visit in a live reader.
     const sameVisit = choice !== null && next !== null && progress !== null && Math.abs(next - progress) < 1e-7;
-    if ((next === progress || sameVisit) && !(choice !== null && presenting())) return;
+    if ((next === progress || sameVisit) && !(choice !== null && html.classList.contains('recording'))) return;
     choice = null;
     progress = next;
     render(next);
@@ -158,6 +158,10 @@ export function mountLampRooms(root) {
   root.setAttribute('data-lr-mounted', '');
   return {
     paint,
+    selectedProgress() {
+      if (choice === null) return undefined;
+      return choice === 0 ? (progress >= post ? progress : .06) : ignition(choice) + .36 * beat;
+    },
     destroy() {
       if (disposed) return;
       disposed = true;

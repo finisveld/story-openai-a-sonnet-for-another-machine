@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {strict as assert} from 'node:assert';
 import {chromium} from 'playwright-core';
 import {auditPayload} from '../src/lib/edge-layout.mjs';
+import {reviewCredits} from '../src/lib/credit-links.mjs';
 import {reviewBook} from '../src/lib/bound-pages.mjs';
 import {auditEditions,editionFrames} from '../src/lib/edition-audit.mjs';
 import {checkFrames,budgetFrames} from '../src/lib/seek-proof.mjs';
@@ -23,7 +24,7 @@ for(const rel of readdirSync(siteDir,{recursive:true})){
   assert.ok(stat.isFile(),'Unexpected link or device '+rel);
   files.push({path:rel.replaceAll('\\','/'),size:stat.size});
 }
-const payload=auditPayload(files,root);
+const payload=auditPayload(files,root,{exclusiveRoot:true});
 assert.deepEqual(payload.issues,[]);
 const editions={},books=[[],[]],outputs={};
 const browser=await chromium.launch(process.env.BROWSER_PATH?{executablePath:process.env.BROWSER_PATH}:{channel:'chrome'});
@@ -33,15 +34,20 @@ try{
     const page=await browser.newPage({viewport:{width:1280,height:720},offline:true,serviceWorkers:'block'});
     const errors=[];
     page.on('pageerror',err=>errors.push(err.message));
-    const inventory=base=>page.evaluate(base=>({base,ids:Array.from(document.querySelectorAll('[id]'),el=>el.id),
-      links:Array.from(document.querySelectorAll('a[href]'),el=>el.getAttribute('href'))}),base);
-    // Parse public markup without running the app or following external links.
+    // Read the same fields from static HTML and the running offline edition.
+    // Ignore the footer navigation only. Malformed external links still need review.
+    const inventory=(base,html)=>page.evaluate(({base,html,root})=>{
+      const doc=html===undefined ? document : new DOMParser().parseFromString(html,'text/html');
+      const credits=Array.from(doc.querySelectorAll('footer#sources a'),a=>({
+        href:a.getAttribute('href'),text:a.textContent
+      })).filter(({href})=>!href || !(href.startsWith('#') || href.startsWith(root) ||
+        /^sonnet-(?:reader|short)(?:-en)?\.html(?:#.*)?$/.test(href)));
+      return {base,ids:Array.from(doc.querySelectorAll('[id]'),el=>el.id),
+        links:Array.from(doc.querySelectorAll('a[href]'),el=>el.getAttribute('href')),credits};
+    },{base,html,root});
     const html=readFileSync(siteDir+root+route+'index.html','utf8');
     const site='https://story.finisveld.com'+root+route;
-    const siteLinks=await page.evaluate(({html,base})=>{
-      const doc=new DOMParser().parseFromString(html,'text/html');
-      return {base,ids:Array.from(doc.querySelectorAll('[id]'),el=>el.id),links:Array.from(doc.querySelectorAll('a[href]'),el=>el.getAttribute('href'))};
-    },{html,base:site});
+    const siteLinks=await inventory(site,html);
     books[0].push(siteLinks);
     const url=pathToFileURL(local+'.html').href;
     await page.goto(url+'?studio');
@@ -50,7 +56,10 @@ try{
       await window.sonnetDirectorFrame(0);
       return {...window.sonnetTiming(),marks:window.sonnetChapters()};
     });
-    books[1].push(await inventory(url));
+    const offline=await inventory(url);
+    books[1].push(offline);
+    assert.deepEqual(reviewCredits(siteLinks.credits,offline.credits).slice(0,5),[]);
+    console.log(key,siteLinks.credits.length,'matching end credits');
     await page.close();
     assert.deepEqual(errors,[]);
     const doc=editions[key]=JSON.parse(readFileSync(local+'.chapters.json'));
@@ -71,6 +80,9 @@ try{
     console.log(key,sections.length,'sections',proof.length,'review points',doc.frames,'frames');
   }
 }finally{await browser.close()}
+// Translations may change the labels, but should point to the same editions.
+const destinations=page=>page.credits.map(c=>c.href).sort();
+for(const i of [0,2])assert.deepEqual(destinations(books[0][i]),destinations(books[0][i+1]));
 for(const book of books){
   const {issues}=reviewBook(book);
   assert.deepEqual(issues.slice(0,6),[]);

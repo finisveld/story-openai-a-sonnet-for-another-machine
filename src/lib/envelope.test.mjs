@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {openEnvelope, parcelPose, sealPose} from './envelope.mjs';
+import {openEnvelope, parcelPose, sealPose, letterCamera, riverCamera} from './envelope.mjs';
 
 function near(actual, expected) {
   assert.ok(Math.abs(actual - expected) < 1e-8, `${actual} ≠ ${expected}`);
@@ -205,4 +205,51 @@ test('zero layout measurements during resize do not produce invalid CSS numbers'
       assert.ok(f.clipBottom >= 0 && f.clipBottom <= dims[1]);
     }
   }
+});
+
+for(const [width,height,sheetWidth,sheetHeight] of [[1280,720,760,524],[320,568,272,344],[1024,568,601,485]]){
+  test('a guided read holds the whole page before the address reaches the window at '+width,()=>{
+    const frame={width,height,sheetWidth,sheetHeight,dx:-sheetWidth*.26,dy:sheetHeight*.22,
+      addressWidth:sheetWidth*.28,lampX:width*.38,lampY:height*.14};
+    const at=p=>letterCamera(p,frame);
+    for(let i=0;i<=100;i++){
+      const pose=at(i/200);
+      assert.ok(pose.scale>=1);
+      assert.ok(Math.abs(pose.x)+sheetWidth*pose.scale/2<width/2);
+      assert.ok(Math.abs(pose.y)+sheetHeight*pose.scale/2<height/2);
+      assert.equal(pose.address,1);
+      assert.equal(pose.paper,1);
+    }
+    const close=at(.79), end=at(1);
+    near(close.x+frame.dx*close.scale,0);
+    near(close.y+frame.dy*close.scale,-height*.055);
+    assert.equal(close.address,1);
+    assert.equal(close.ink,0);
+    assert.equal(close.paper,0);
+    near(end.x+frame.dx*end.scale,frame.lampX);
+    near(end.y+frame.dy*end.scale,frame.lampY);
+    assert.equal(end.address,0);
+    assert.equal(end.flame,1);
+    assert.deepEqual(at(.79),close);
+  });
+}
+
+for(const short of [true,false])test('only the duplicate crosses the river, one caption at a time ('+(short?'short':'long')+')',()=>{
+  const seen=new Set();
+  let last=0;
+  for(let i=0;i<=1000;i++){
+    const f=riverCamera(i/1000,short);
+    const visible=['title','question','answer','meaning','count','wait'].filter(key=>f[key]>0);
+    assert.ok(visible.length<=1,'overlapping lines at '+i);
+    if(visible.length)seen.add(visible[0]);
+    if(f.duplicate>0)assert.equal(f.original>=f.duplicate,true);
+    if(f.flight>0&&f.flight<1)assert.ok(f.original>0);
+    for(const channel of Object.values(f))assert.ok(channel>=0&&channel<=1);
+    assert.ok(f.flight>=last);
+    last=f.flight;
+  }
+  assert.deepEqual([...seen],['title','question','answer','meaning',...(short?['count']:[]),'wait']);
+  assert.equal(riverCamera(1,short).parcels,1);
+  assert.equal(riverCamera(.5,short).map,1);
+  assert.equal(riverCamera(0,short).flight,0);
 });

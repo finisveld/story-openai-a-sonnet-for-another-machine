@@ -41,9 +41,9 @@ function measureCut(){
     if(roots.length&&document.getElementById(id)?.closest('.class-trip'))continue;
     if(id!=='end'&&id!=='three-minutes')stop(y,timed[id]??650,id);
   }
-  const features='.time-quote,.relay-seals,.translation-time,.double-line,.parallel-proof,.first-pass,.case-art,.drawer-path,.journal li,.postal-stage,.thread-trip,.tied,.duet-trip,.return-trip,.proof-messages,.flower-post,.homecoming blockquote,.late-hours li,.loom,.moon-trip,.original,.spread,.score,.diagram-trip,.letters-art,.dictionary-art,.botanical,#trial-strips,.sample-leaf,.lake-reel,.vow-pair,#art-credits li,#envelope';
+  const features='.time-quote,.relay-seals,.translation-time,.double-line,.parallel-proof,.first-pass,.case-art,.drawer-path,.journal li,.postal-stage,.thread-trip,.tied,.duet-trip,.proof-messages,.flower-post,.homecoming blockquote,.late-hours li,.loom,.moon-trip,.original,.spread,.score,.diagram-trip,.letters-art,.dictionary-art,.botanical,#trial-strips,.sample-leaf,.lake-reel,.vow-pair,#art-credits li,#envelope';
   for(const el of all('.copy > p,'+features)){
-    if(!el.getClientRects().length||el.closest('.lake-stage,.class-trip'))continue;
+    if(!el.getClientRects().length||el.closest('.lake-stage,.class-trip,.has-focus,.diagram-trip.registered,.late-hours.projected,.return-horizon,.evidence-set.in-lens'))continue;
     const height=el.getBoundingClientRect().height;
     const text=(el.innerText??el.textContent).trim();
     const y=top(el)-Math.min(innerHeight*.22,Math.max(0,(innerHeight-height)/2));
@@ -59,10 +59,7 @@ function measureCut(){
         stop(top(el)+height-innerHeight,3300,name+'-end');
       }else stop(y,4500);
     }else if(kind.contains('case-art'))stop(y,11300,'pairs');
-    else if(kind.contains('return-trip')){
-      stop(top(el)+innerHeight*.08,1400,'margin-start');
-      stop(top(el)+height-innerHeight*1.08,10400,'margin-end');
-    }else if(kind.contains('duet-trip')){
+    else if(kind.contains('duet-trip')){
       stop(top(el),1600,'duet-start');
       stop(top(el)+height-innerHeight,3100,'duet-end');
     }else if(kind.contains('moon-trip')){
@@ -118,6 +115,7 @@ function measureCut(){
   const stops=timeLetter(marks.map((mark,i)=>{
     if(mark.travelMs!==undefined)return mark;
     const distance=marks[i+1]?.y-mark.y;
+    if(mark.action==='camera'||mark.action==='pull')return {...mark,travelMs:1320};
     const opening=screen.matches&&['sonnet-reader','reply'].includes(mark.action);
     const travelMs=i===marks.length-1?0:opening?1620:readingMs(distance);
     const j=positions.indexOf(mark.y);
@@ -125,7 +123,7 @@ function measureCut(){
     if(mark.action==='type')return {...mark,travelMs:24500};
     if(mark.action==='names')return {...mark,travelMs:12500};
     if(mark.action==='duet-start')return {...mark,travelMs:9000};
-    if(mark.action==='margin-start')return {...mark,travelMs:18000};
+    if(mark.action==='class-end'&&distance<=innerHeight*1.16&&['class-start','line','camera'].includes(marks[i+1]?.action))return {...mark,travelMs:1460};
     // Both the final route and the source must agree on the next paragraph.
     const from=paragraphs.get(mark),to=paragraphs.get(marks[i+1]);
     if(from&&to&&consecutive(from.el,to.el)){
@@ -158,12 +156,31 @@ function measureCut(){
     }
   };
 }
+// An explicitly chosen detail belongs to the reader for the rest of
+// this shot. A clean playback and an offline seek perform the entire tour.
+let chosenDetail;
+const detailRoots={pairs:'.case-art','wedding-rings':'#wedding-rings',grid:'.bilingual-study',score:'.score',flowers:'.botanical'};
+function rememberDetail(event){
+  if(recording||activeDirector)return;
+  for(const [action,selector] of Object.entries(detailRoots)){
+    const node=event.target?.closest?.(selector);
+    if(node){chosenDetail={action,node};return}
+  }
+}
+for(const type of ['click','input','keydown'])window.addEventListener(type,rememberDetail,true);
+function visibleDetail(){
+  if(!chosenDetail)return;
+  const r=chosenDetail.node.getBoundingClientRect();
+  if(r.bottom<=0||r.top>=innerHeight||!r.height)chosenDetail=undefined;
+  return chosenDetail?.action;
+}
 function directAt(route,ms){
   const pose=route.at(ms);
   const stop=route.stops[pose.index];
   identClock=stop.action==='ident'&&screen.matches?ms-route.timeAt(stop.y):null;
   scrollTo({top:pose.y,behavior:'instant'});
   lastTop=scrollY;
+  performClock(route,ms,stop);
   if(identClock!==null){
     scheduleIdentSound(identClock);
     onScroll();
@@ -177,7 +194,8 @@ function directAt(route,ms){
     expectedScroll=scrollY;
     showTime({elapsed,index:times.findLastIndex(t=>t<=elapsed),playing:false});
   }
-  if(route.petals){
+  const preserved=recording?undefined:visibleDetail();
+  if(route.petals&&preserved!=='flowers'){
     const {start,duration}=route.petals;
     const u=unit((ms-start)/duration);
     const overlay=u>.09, index=Math.min(14,Math.floor(u*15));
@@ -186,7 +204,7 @@ function directAt(route,ms){
       if(trace.valueAsNumber!==index+1)readPoint(index);
     }
   }
-  if(!pose.holding||!stop.holdMs)return;
+  if(!pose.holding||!stop.holdMs||stop.action===preserved)return;
   const t=unit((ms-route.timeAt(stop.y))/stop.holdMs);
   if(stop.action==='pairs')lightPairs(unit(t));
   if(stop.action==='wedding-rings')readRoll(t);
@@ -198,8 +216,10 @@ function directAt(route,ms){
   }
 }
 function indicateDirector(on){
+  readerCamera?.holdOff();
   activeDirector=on;
   if(!on){
+    clockCue=null;
     identClock=null;
     scheduleIdentSound(null);
   }
@@ -216,6 +236,12 @@ function stopDirector(){
 function startDirector(){
   pauseEvents();
   if(!isShort)pausePetals();
+  const presented=readerCamera?.position()??scrollY;
+  if(Math.abs(scrollY-presented)>.5)scrollTo({top:presented,behavior:'instant'});
+  const inspecting=visibleDetail()||all('.class-trip[data-inspected-at]').some(el=>{
+    const rect=el.getBoundingClientRect();
+    return rect.top<innerHeight && rect.bottom>0 && Math.abs(Number(el.dataset.inspectedAt)-scrollY)<1;
+  });
   const route=measureCut();
   const atEnd=scrollY>=readerRoot.scrollHeight-innerHeight-1;
   const resumeHere=directorRoute?.durationMs===route.durationMs;
@@ -226,10 +252,15 @@ function startDirector(){
   refresh();
   // A frame timestamp can predate measureCut, even when the callback runs
   // afterwards. Start on the reader's pixel and count actual time on screen.
-  let before;
+  let before,firstFrame;
   function tick(){
     if(!activeDirector)return;
     const now=performance.now();
+    firstFrame??=now;
+    if(inspecting && now-firstFrame<1500){
+      playFrame=requestAnimationFrame(tick);
+      return;
+    }
     if(before!==undefined)directorTime+=now-before;
     before=now;
     directAt(route,directorTime);

@@ -73,6 +73,20 @@ function isBoundary(frame, ms) {
     && (frame === 0 || (frame - 1) * 1000 / fps < ms);
 }
 
+// One- and two-frame x264 tails lack the two-frame decode delay of earlier
+// reels. Use the same frame budget for the full cut and the short.
+export function reelCapacity(count) {
+  requireCut(Number.isSafeInteger(count) && count > 0, 'Invalid frame budget');
+  let size = maxFrames;
+  while (count > size && count % size > 0 && count % size < 3) size--;
+  return size;
+}
+
+export function shortHash(scale, html, script, size) {
+  return createHash('sha256').update(String(scale)).update(html).update(script)
+    .update(String(size)).digest('hex').slice(0, 14);
+}
+
 export function planCut({lang, from, to}, timing, {cutChapters, selectChapter, chapterFrames}) {
   const {marks, durationMs, holds} = timing;
   const first = marks.findIndex(m => m.id === from);
@@ -83,12 +97,7 @@ export function planCut({lang, from, to}, timing, {cutChapters, selectChapter, c
   requireCut(startMs === marks[first].ms && endMs === (marks[last + 1]?.ms ?? durationMs)
     && isBoundary(startFrame, startMs) && isBoundary(endFrame, endMs) && startFrame < endFrame,
     'Empty cut or inconsistent chapter boundaries');
-  // One- and two-frame x264 tails lack the two-frame decode delay of earlier reels.
-  // Keep the sampled interval identical while avoiding a timestamp gap on concat.
-  const count = endFrame - startFrame;
-  let size = maxFrames;
-  while (count > size && count % size > 0 && count % size < 3) size--;
-  const chunks = chapterFrames(durationMs, fps, holds, size, startMs, endMs);
+  const chunks = chapterFrames(durationMs, fps, holds, reelCapacity(endFrame - startFrame), startMs, endMs);
   let cursor = startFrame;
   for (const {start, end, runs} of chunks) {
     requireCut(start === cursor && Number.isSafeInteger(end) && end > start && end <= endFrame

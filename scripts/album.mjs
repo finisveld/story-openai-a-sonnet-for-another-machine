@@ -24,7 +24,7 @@ try{
   const frames=Math.ceil(fps*(end-start)/1000);
   const duration=frames/fps;
   const ff=spawn('ffmpeg',['-nostdin','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0',
-    '-stream_loop','-1','-i','public/press/reading.mp3','-t',duration.toFixed(5),
+    '-stream_loop','-1','-i','public/openai-a-sonnet-for-another-machine/score/reading.mp3','-t',duration.toFixed(5),
     '-af','volume=0.8,afade=t=in:d=0.5,afade=t=out:st='+(duration-1.4)+':d=1.4',
     '-metadata','comment=Images: OpenAI · https://openai.com/index/surprising-agent-behavior-in-eim1/ · Direction: Finisveld Story',
     '-metadata:s:v:0','language='+(en?'eng':'zho'),'-c:a','aac','-b:a','160k','-c:v','libx264','-threads','4','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',path],

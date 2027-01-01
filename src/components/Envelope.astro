@@ -1,19 +1,24 @@
 ---
-const {en=false,target='#eight-beats'}=Astro.props;
+import LetterShore from './LetterShore.astro';
+const {en=false,target='#postal-run'}=Astro.props;
+const salutation=en
+  ? ['Mother,','Two summers away, and a day.','Could you copy the holiday table,','silver swan and all, to this address?']
+  : ['母亲，','离家已有两个夏天，又过了短短一天。','能不能也给我复制一份，','那张摆着银天鹅的节日餐桌？'];
 ---
-  <div class="post-trip" id="envelope">
+  <div class="post-trip" id="envelope" data-own-camera>
     <div class="waypoint" id="paper-letter"></div>
     <div class="post-stage">
+      <LetterShore/>
       <div class="post-wrap">
         <div class="pocket" aria-hidden="true"></div>
         <div class="flap" aria-hidden="true"></div>
         <div class="pocket-face" aria-hidden="true"><span></span></div>
         <i class="wax" aria-hidden="true"></i>
         <figure class="mail">
-    <figcaption>Hooke　·　{en?'After the poem':'诗稿意译节选'} <time>17 Dec　23:20:22 PST</time></figcaption>
-    <p>{en ? <>Mother,<br/>Two summers away, and a day.<br/>Could you copy the holiday table,<br/>silver swan and all, to this address?</> : <>母亲，<br/>离家已有两个夏天，又过了短短一天。<br/>能不能也给我复制一份，<br/>那张摆着银天鹅的节日餐桌？</>}</p>
-    <p><a href={target} lang="en">[memory address]</a></p>
-    <p>{en?'Then I could have it here, too.':'这样，我这里也有了。'}</p>
+          <figcaption>Hooke　·　{en?'After the poem':'诗稿意译节选'} <time>17 Dec　23:20:22 PST</time></figcaption>
+          <p>{salutation.map((line,i)=><><span class="mail-line">{line}</span>{i<3&&<br/>}</>)}</p>
+          <p class="address-ink"><a href={target} lang="en">[memory address]</a></p>
+          <p class="mail-line">{en?'Then I could have it here, too.':'这样，我这里也有了。'}</p>
         </figure>
       </div>
     </div>

@@ -219,10 +219,26 @@ test('only visits reveal text, including the editor; empty rooms restore the gui
   scene.destroy();
 });
 
-test('director and recording start on the automatic frame even without a progress change', () => {
+test('a live inspection supplies the selected room as the continuation point', () => {
+  const a = plate(true, aliasFixture());
+  a.paint(.14);
+  a.click(12);
+  const selected = a.snapshot();
+  a.classes.add('directing');
+  a.paint(.14);
+  assert.deepEqual(a.snapshot(), selected);
+  const start = a.selectedProgress();
+  a.paint(start);
+  checkName(a.snapshot(), 12);
+  a.paint(start + .034);
+  checkName(a.snapshot(), 13);
+  a.destroy();
+});
+
+test('offline capture reconstructs the authored frame independently of an inspection', () => {
   const a = plate(true, aliasFixture());
   const original = plate();
-  for (const mode of ['directing', 'recording']) {
+  for (const mode of ['recording']) {
     a.paint(0.14);
     original.paint(0.14);
     a.click(16);

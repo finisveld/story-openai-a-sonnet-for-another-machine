@@ -1,0 +1,90 @@
+---
+import {replyOptions} from '../lib/waiting-replies';
+interface Props { scene:'appeal'|'door'|'worklog'|'answer'; en?:boolean }
+const {scene,en=false}=Astro.props;
+---
+<div class="reading-take waiting-take" data-waiting={scene} data-own-camera>
+  <div class="waiting-stage">
+    <div class="waiting-picture">
+      {scene==='appeal'&&<>
+        <div class="waiting-shore" aria-hidden="true"></div>
+        <div class="waiting-letter">
+          <div class="waiting-leaf waiting-carbon" aria-hidden="true"></div>
+          <div class="waiting-leaf waiting-original">
+            <div class="waiting-error" aria-hidden="true"></div>
+            <div data-print="appeal"></div>
+          </div>
+          <div class="waiting-fold" aria-hidden="true"></div>
+        </div>
+      </>}
+      {scene==='door'&&<div class="waiting-entry" aria-hidden="true">
+        <div class="waiting-shore"></div>
+        <div class="waiting-recess">
+          <div class="waiting-aperture">
+            {[0,1].map(side=><div class="waiting-panel">
+              <svg viewBox="0 0 150 420" preserveAspectRatio="none" fill="none" stroke="currentColor">
+                <defs>
+                  <pattern id={'waiting-lattice-'+side} width="75" height="75" patternUnits="userSpaceOnUse">
+                    <path d="M0 0H75V75H0ZM0 37.5H20V20H55V55H20V37.5M55 37.5H75M37.5 0V20M37.5 55V75" stroke-width="4.2"/>
+                    <path d="M20 37.5 37.5 20 55 37.5 37.5 55Z" stroke-width="2"/>
+                  </pattern>
+                </defs>
+                <path d="M0 0H150V420H0Z" fill={'url(#waiting-lattice-'+side+')'}/>
+                <path d="M4 0V420M146 0V420M0 303H150M0 388H150" stroke-width="11"/>
+                <path d="M12 310H138V381H12ZM16 314H134V377H16Z" stroke-width="2"/>
+                <path d="M18 317H132V375H18Z" fill="currentColor" opacity=".93"/>
+              </svg>
+            </div>)}
+          </div>
+        </div>
+      </div>}
+      {scene==='worklog'&&<>
+        <div class="waiting-clock" aria-hidden="true">
+          <svg viewBox="0 0 400 400" fill="none">
+            <g stroke="currentColor">
+              <circle cx="200" cy="200" r="182" opacity=".3"/>
+              <circle cx="200" cy="200" r="162" opacity=".65"/>
+              {Array.from({length:60},(_,i)=><path transform={'rotate('+i*6+' 200 200)'} d={'M200 18v'+(i%5?5:15)} opacity={i%5?.48:.94} stroke-width={i%5?1:2}/>)}
+            </g>
+            <g class="waiting-zones">
+              <text x="200" y="102">12 · 18</text>
+              <text x="200" y="165">19:00<tspan dx="12">PST</tspan></text>
+              <path d="M92 200h216" stroke="currentColor" opacity=".48"/>
+              <text x="200" y="259">03:00<tspan dx="12">UTC</tspan></text>
+              <text x="200" y="309">12 · 19</text>
+            </g>
+            <g class="waiting-votes">
+              <text x="200" y="179">≥ 9</text>
+              {Array.from({length:9},(_,i)=><path d={'M'+(104+23*i+(i>4?8:0))+' 217q2 27 -5 51l-2 -5 3 -44Z'} fill="currentColor"/>)}
+            </g>
+            <g class="waiting-interval">
+              <circle cx="200" cy="200" r="172" pathLength="60" stroke="#f9b575" stroke-width="4" transform="rotate(-120 200 200)"/>
+              <path d="M114 51a4 4 0 1 0 .1 0M61 301a4 4 0 1 0 .1 0" fill="currentColor"/>
+              <text x="200" y="169">16:14:55</text>
+              <text x="200" y="258">16:15:39</text>
+            </g>
+            <g class="waiting-pointer">
+              <path d="M200 41 196 26 200 15 204 26Z" fill="currentColor"/>
+              <circle cx="200" cy="26" r="11" stroke="currentColor" opacity=".6"/>
+            </g>
+          </svg>
+        </div>
+        <div class="waiting-leaf waiting-log">
+          <small aria-hidden="true">16:14:55　·　Faraday</small>
+          <div data-print="log"></div>
+        </div>
+      </>}
+      {scene==='answer'&&<>
+        <div class="waiting-leaf waiting-replies" aria-hidden="true">
+          <p>Could we all have more time together?</p>
+          {replyOptions(en).map((label,i)=><div><i>{['一','二','三'][i]}</i>{label}</div>)}
+        </div>
+        <div class="waiting-leaf waiting-answer">
+          <div data-print="lead"></div>
+          <div data-print="employee"></div>
+        </div>
+      </>}
+    </div>
+    <slot/>
+  </div>
+</div>

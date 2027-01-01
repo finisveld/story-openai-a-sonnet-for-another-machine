@@ -26,23 +26,35 @@ function drive(item, follow) {
     if (item.paint !== paint) return; // A previous attachment may have queued work.
     // The director lands on CSS pixels; follow measures fractional DOM rects.
     const edge = travel > 1 ? .5 / travel : 0;
-    const t = progress <= edge ? 0 : progress >= 1 - edge ? 1 : progress;
+    let t = progress <= edge ? 0 : progress >= 1 - edge ? 1 : progress;
     if (item.selectionY !== undefined) {
       const { defaultView, documentElement } = root.ownerDocument;
       const flags = documentElement.classList;
-      const controlled = flags.contains('directing') || flags.contains('recording');
-      if (!controlled && defaultView.scrollY === item.selectionY) return;
-      // A scene may cache its own last frame. Reset only the edited instance,
-      // not follow, so even a stationary hold can paint the real pose directly.
-      if (controlled || t === last) {
+      // Capture always reconstructs from the authored clock. Live playback
+      // inherits an inspection at this pixel until the camera actually moves.
+      const capture = flags.contains('recording');
+      const playing = flags.contains('directing');
+      if (!capture && defaultView.scrollY === item.selectionY && (!playing || last === t)) return;
+      const selected = playing && !capture && item.scene.selectedProgress?.();
+      if (typeof selected === 'number' && Number.isFinite(selected) && last > 0 && last < 1) {
+        item.pivot = { at: last, value: selected };
+      } else if (capture || t === last) {
         item.scene.destroy();
         item.scene = undefined;
         ensureScene(item);
       }
+      delete item.root.dataset.inspectedAt;
       item.selectionY = last = undefined;
     }
     if (t === last) return;
     last = t;
+    // Keep the prior and following stops fixed. A reversal retraces the
+    // selected performance, including after the viewer pauses the director.
+    if (item.pivot) {
+      const { at, value } = item.pivot;
+      t = t < at ? value * t / at : value + (1 - value) * (t - at) / (1 - at);
+      if (t <= 0 || t >= 1) item.pivot = undefined;
+    }
     item.scene.paint(t);
   }
   item.paint = paint;
@@ -97,7 +109,9 @@ export function mountClassMotion(roots, mounts, follow, media) {
     if (!item.scene) activate(item);
     if (event.type === 'click' || event.type === 'input') {
       item.keep = true; // Never evict user state. Scroll/director still owns progress.
+      item.pivot = undefined;
       item.selectionY = item.root.ownerDocument.defaultView.scrollY;
+      item.root.dataset.inspectedAt = String(item.selectionY);
     }
   }
 
@@ -164,7 +178,8 @@ export function mountClassMotion(roots, mounts, follow, media) {
     for (const item of items.values()) {
       detach(item);
       // Re-entering motion after a static view must adopt the current scroll pose.
-      item.selectionY = undefined;
+      item.selectionY = item.pivot = undefined;
+      delete item.root.dataset.inspectedAt;
       if (!lazy || item.eager) ensureScene(item);
     }
     if (lazy) {

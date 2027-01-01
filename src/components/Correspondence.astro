@@ -42,9 +42,11 @@ const {quill, valve, en=false} = Astro.props;
         <div class="mast-letter"><span>{en?"The Times · Excerpt":"《泰晤士报》刊载　·　节译"}</span><time datetime="1949-06-11">11 June 1949</time></div>
         <div class="letter-core">
           <div class="hand">
-            <p class="dateline">{en?"Two days later, Turing had a reader in mind.":"两天后，图灵想到了读诗的那一位。"}</p>
-            {!en && <p class="response">机器写的十四行诗，<br/>另一台机器会更懂得欣赏。</p>}
-            <p class="english" lang="en">“…a sonnet written by a machine<br class="narrow-break"/> will be better<br class="wide-break"/> appreciated by <i id="given">another machine</i>.”</p>
+            <p class="english" lang="en"><span><small>“…</small>a sonnet written <em>by</em> a machine</span>
+              <span>will be better appreciated</span>
+              <span><em>by</em> <i id="given">another machine</i>.”</span>
+            </p>
+            {!en && <p class="response">机器写的十四行诗，另一台机器会更懂得欣赏。</p>}
             <p class="signed"><i lang="en">Alan Turing</i>{en?"":"　艾伦·图灵"}</p>
           </div>
           <figure>
@@ -52,15 +54,19 @@ const {quill, valve, en=false} = Astro.props;
             <img src={valve} alt={en?"Engraving of a valve":"电子管版画"}/><figcaption>Fig. II　The Valve.</figcaption>
           </figure>
         </div>
-        <div class="tail"><span>II</span><a href="#report-title">{en?"77 years on":"读到七十七年后"} <svg viewBox="0 0 18 20"><path d="M9 1v17m-7-7 7 7 7-7"/></svg></a><span lang="en">June 1949</span></div>
+        <div class="tail"><span>II</span><a href="#report-title">{en?"Turn the page":"翻页"} <svg viewBox="0 0 18 20"><path d="M9 1v17m-7-7 7 7 7-7"/></svg></a><span lang="en">June 1949</span></div>
       </div>
     </article>
+    <div class="decades"><div class="year-imprint">
+      <span class="years-apart" lang="en">1949<i></i>2026</span>
+      <b>77</b><span>{en?'years later':'年后'}</span>
+    </div></div>
     <article class="title-leaf">
       <div class="waypoint" id="report-title"></div>
       <div class="title-core">
         <small lang="en">OpenAI　·　23 December 2026</small>
         <h1><span lang="en"><span>A sonnet for </span><i id="taken">another machine</i><sup><a href="#note-one" aria-label={en?"Footnote one":"题名脚注一"}>1</a></sup></span>{!en && <b>给另一个机器的十四行诗</b>}</h1>
-        <p>{en?<>Seventy-seven years later, Turing’s reply turned up<br/>in the first footnote of a research report.</>:<>七十七年后，图灵的这句话，<br/>成了一份研究报告标题旁的第一条脚注。</>}</p>
+
         <div class="title-choices">
           <a class="advance" href="#textbook">{en?"Six days earlier":"回到六天前"} <svg viewBox="0 0 18 20"><path d="M9 1v17m-7-7 7 7 7-7"/></svg></a>
         </div>

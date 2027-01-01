@@ -13,6 +13,7 @@ Manual reading, director playback and the four narration-free mixes share paragr
 | School | Plucked strings and woodwinds | Return for poems and visitors, then withdraw during the fever. |
 | Failure and waiting | Night ambience, decay and silence | Deliver nine messages in real time over three minutes. New arrivals never restart the music. |
 | Lake wedding | Water into strings | Play once. The long cut has two entry points. The short cut enters with the year on the lake. |
+| Nine minutes before replying | Fade the web score with the pull back from the last word | Keep the final comma silent. Reversing the shot restores the previous level without changing the music preference. |
 | Who is still reading | Paper returns, closing music enters over credits | Leave the final newspaper audible. |
 
 Sound generated original instrumentals and ambience for this production. The reading theme and the ten other cues live in `public/openai-a-sonnet-for-another-machine/score/`. These cues are editorial accompaniment. Never present them as original recordings made by the machines in the experiment. The reader cue sheet selects the original series sound at `ident`. This one-shot follows the music preference and pauses with the picture. Reverse scrolling and chapter jumps stay quiet.
@@ -50,13 +51,15 @@ node scripts/feature.mjs en plan
 - `node scripts/feature.mjs zh 1 4` records chapter 1 with four local workers. Choose chapters 1–9. Chapter one already contains the mark.
 - `node scripts/feature.mjs zh all 4` records and assembles all nine. Substitute `en` for English. Keep offline pages, scripts and assets stable. Reruns detect completed segments.
 - `node scripts/feature.mjs zh join` repeats assembly only. Keep original segments and indexes. Use original pictures and continuous music. Stage all reels intact. Give nine messages priority over overlapping chapter titles.
-- Keep masters, captions, schedules and seam reports in `.renders/`. The kit contains only four linked files, sources and font licensing.
+- Keep masters, captions, schedules and seam reports in `.renders/`. The MP4 carries an optional caption track. Its adjacent WebVTT file contains the same cues. Standalone chapters use section titles. Shorts carry nine journal messages. The full films combine both, giving the messages priority at overlaps. The kit contains only four linked files, sources and font licensing.
 
 Run `./scripts/record-editions.ps1 -Workers 4` in PowerShell for both languages, starting with chapters one, four and seven. Use `-ContinueAfterChineseOpening` if the current Chinese opening is complete or `-ContinueAfterOpenings` after both. Create an empty `.renders/pause-after-chapter` to stop after the current chapter and remove the marker before resuming. Segments persist and ffprobe checks each on restart.
 
 ## Letter and print review
 
 Fold the envelope at 1.7∶1 and measure open paper from layout. The director holds the seal for 0.95 s and opens it over 4.65 s, leaving the balance for reading. Both lengths use the sequence `report-title → ident → textbook`. The mark starts at 15.300 s in Chinese and 15.010 s in English. At 30 fps the first samples are frames 459 and 451. The 48 frames include the settled hold. Keep the 76,800 stereo sample frames of the series sound in the score. Every link points to its own shot, including `#ident`. Refresh old schedules, reels and mixes together. Wait for layout before checking shots and controls.
+
+For a continuous mux check without project footage, set `$env:RUN_CHAPTER_FFMPEG='1'` and run `node --test tests/series-opening.ffmpeg.test.mjs`. The test reads every frame of synthetic 720p, 1080p and 2160p outputs with an in-camera series mark. Check the real title, the first and last card frames and the following shot again on each finished cut.
 
 After building use `node tests/shot-geometry.mjs` for desktop and narrow English and Chinese editions, including reversal. Limit it to the letter with `node tests/shot-geometry.mjs post`. Inspect frames and measures in `.checks/geometry/`.
 
@@ -73,9 +76,17 @@ Each film gets `.review.html` and `.review.json`. Timecodes open the film and ch
 
 Run `node scripts/print-desk.mjs --inspect` during capture. Open `.renders/screening-desk.html` to check each chapter against the associated offline reader. The desk skips older recordings whose source files or capture plan differ. It reuses reports for unchanged films. Inspect the marked holds and listen across chapter boundaries.
 
+Run `node scripts/inspect-holds.mjs` after updating the desk. Open `.checks/holds/index.html` for the first, middle and final frames of each flagged interval, with up to two more frames on each side when there is space. Open a timecode to play the passage. Use the heading to find the corresponding text. Supply one or more movie stems as arguments to write a separate selection to `.checks/holds/selection.html`. Each adjacent interval keeps its own strip. In the Chinese chapter four print the five consecutive intervals starting at 04:42 each reveal a new pair of names in the poem. Read the emphasized characters and the note alongside them before changing the rhythm. A film with no flagged holds still needs editorial review.
+
+For each language, run `node scripts/inspect-clock.mjs zh short` and `node scripts/inspect-clock.mjs zh chapter` after the corresponding reviews. Substitute `en` for English. Use `feature` in place of `chapter` for the assembled film. The command decodes the HD picture from the named print and captures the matching offline edition in Chrome. It compares the opening journal entry with the next one, then checks both sides of all eight switches at 30 fps. The first cue must fade away within three seconds and stay quiet through the final event. Open the nine pictures in `.checks/clock/<movie>.jpg` and read the times, names and messages in order. Inspect the corresponding JSON for crop comparisons and the measured quiet interval. This check covers the transitions. A different line break or an unreadable quotation still needs visual review.
+
+For the wedding roll call, run `node scripts/inspect-guests.mjs zh` and repeat with `en`. Open `.checks/guests-zh.jpg` and `.checks/guests-en.jpg`. Read across each row. Verify all 17 names, the hold on Clothes with 16 partners and the return to the count of 71 pairs. The sample points come from the roll timing. Read the actual names in each picture to check that the recording followed the schedule.
+
 After both assemblies, run `node scripts/print-desk.mjs --inspect --complete`. This requires 22 current reports across the two shorts, 18 chapter prints and two long films. The companion `.renders/screening-desk.json` includes the timeline and stereo comparisons. Keep both files local.
 
-For a continuous mux check without project footage, set `$env:RUN_CHAPTER_FFMPEG='1'` and run `node --test tests/series-opening.ffmpeg.test.mjs`. The test reads every frame of synthetic 720p, 1080p and 2160p outputs with an in-camera series mark. Check the real title, the first and last card frames and the following shot again on each finished cut.
+Run `node scripts/print-desk.mjs --checksums` for a final handoff. It requires the complete desk, compares each adjacent WebVTT with the decoded MP4 captions and streams the 44 files into a SHA-256 list. Keep `.renders/sonnet-01-prints.sha256` beside the movies. A later run verifies the existing list and refuses to replace it on a mismatch. When accepting a different cut, archive the previous list with its prints first.
+
+For a background run, start `./scripts/inspect-run.ps1 -RecorderId <PowerShell-process-id>` in a separate PowerShell process. It refreshes the local desk and contact sheets when a new MP4 arrives and exits after the recorder. A paused or interrupted recorder leaves a partial desk. With no arguments it checks the present prints once. Use `-Complete` after both films have been assembled for the full set of checks, including the final passage audio. Keep the corresponding `.checks/passages/` frame records for that exact offline version.
 
 To check a single chapter against its original silent reels, run `node scripts/check-picture.mjs en 4` or use `zh` and any chapter from 1 to 9. After assembly omit the chapter number to compare the whole feature, including the opening, against the nine chapter prints. The checker normalizes H.264 framing to Annex B before comparing every video packet and its presentation timestamp. It can detect a different picture at the same timecode. The soundtrack is mixed across the complete film and requires a separate listening pass.
 

@@ -4,7 +4,7 @@ import {picture} from '../src/lib/film-format.mjs';
 import * as splice from '../src/lib/film-splice.mjs';
 import * as cues from '../src/lib/press-cues.mjs';
 import * as reels from '../src/lib/reel-queue.mjs';
-import {cacheName, checkpoints, checkQueues, CutError, matchesProbe, parseArgs, planCut, timingOf}
+import {cacheName, reelCapacity, shortHash, checkpoints, checkQueues, CutError, matchesProbe, parseArgs, planCut, timingOf}
   from '../src/lib/chapter-record.mjs';
 
 const args = ['zh', 'schoolhouse', 'teacher', '6'];
@@ -150,4 +150,17 @@ test('x264 reels keep a common decode delay across short final remainders', () =
       assert.deepEqual(runs, [{frame: start, repeat: end - start}]);
     }
   }
+});
+
+test('short reel sizes preserve the last frames and invalidate incompatible cached chunks', () => {
+  for (const count of [900, 901, 902, 903, 24001, 25201, 25202, 27000]) {
+    const size = reelCapacity(count);
+    const chunks = cues.planFrames(Math.floor(count * 1000 / 30), 30, [], size);
+    assert.equal(chunks.at(-1).end, count);
+    assert.ok(chunks.every(c => c.end - c.start >= 3 && c.end - c.start <= 900));
+    const key = shortHash(1.5, 'reader', 'capture', size);
+    assert.match(key, /^[0-9a-f]{14}$/);
+    assert.notEqual(key, shortHash(1.5, 'reader', 'capture', size - 1));
+  }
+  assert.throws(() => reelCapacity(0), CutError);
 });

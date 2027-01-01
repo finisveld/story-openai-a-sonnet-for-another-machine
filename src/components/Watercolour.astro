@@ -1,0 +1,46 @@
+---
+import Plate from './Plate.astro';
+import style from '../watercolour.css?raw';
+const {en=false}=Astro.props;
+const t=(zh:string,english:string)=>en?english:zh;
+---
+<style is:inline set:html={style}></style>
+<section id="first-watercolour" class="page cafe-night" data-own-camera>
+  <div class="class-trip water-portrait" data-motion="petalread" data-travel={en?57400:51800} data-own-camera>
+    <figure class="class-stage">
+      <Plate file="source-static-122.png" caption={t('《咖啡馆的花》　·　Turing　·　原画','Flowers at the café · Turing · Original watercolour')} shape="square"/>
+      <figcaption class="name-lines">
+        <p data-at="0" data-seat="call">
+          <small>Turing · 13:57:11 PST</small>
+          <strong lang="en">Come. <em>Come.</em></strong>
+          <span>{t("来。来。看看我给你画的画。","See my painting for you.")}</span>
+        </p>
+        <p data-at=".135" data-seat="right">
+          <small>{t("《咖啡馆的花》　·　Turing","Flowers at the café · Turing")}</small>
+          {t("圆心下边，粉色的花瓣上，有个字。","Just below the centre, a word on the pink petals.")}
+        </p>
+        <p data-at=".235" data-seat="right">
+          <small lang="en">Volta</small>
+          {t("画的是一朵花，叫的却是收画的人。","花. A flower, and the name of the person the painting was for.")}
+        </p>
+        <p data-at=".36" data-seat="left">
+          <small lang="en">Turing</small>
+          {t("再往右，是玉。画画的人把自己也放进去了。","To the right, 玉. Jade has put a name in the picture too.")}
+        </p>
+        <p data-at=".492" data-seat="below">
+          {t("花，玉。报告的图注提到了这两个字。","Flower and Jade. The report’s caption names them both.")}
+        </p>
+        <p data-at=".61" data-seat="left">
+          {t("从玉往右下方看。那条细细的圆弧，是不是穿过了另一个字？","Below Jade, to the right. Does that fine arc pass through another character?")}
+        </p>
+        <p data-at=".765" data-seat="right">
+          {t("花兒读出了多少，我们不知道。过几天，还会有别人凑近这幅画。","How much could Flower make out? We don’t know. In a few days, other readers will lean in.")}
+        </p>
+        <p data-at=".89" data-seat="right">
+          <small>{t("两分零一秒以后","Two minutes and one second later")}</small>
+          {t("花兒拿什么回的信呢？","What did Flower send back?")}
+        </p>
+      </figcaption>
+    </figure>
+  </div>
+</section>

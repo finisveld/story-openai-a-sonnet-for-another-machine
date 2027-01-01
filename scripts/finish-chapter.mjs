@@ -31,16 +31,20 @@ async function main(args) {
   const {frames, local, sheet} = cutTimeline(index, chapters, span);
   const captions = asVtt(chapterCues(local, index.titles, 4000));
   const out = join(root, `${base}.mp4`);
-  const existing = lstatSync(out, {throwIfNoEntry: false});
-  if (existing && (!existing.isFile() || existing.isSymbolicLink())) throw Error('Unsafe output path');
+  const vtt = join(root, `${base}.vtt`);
+  for (const output of [out, vtt]) {
+    const existing = lstatSync(output, {throwIfNoEntry: false});
+    if (existing && (!existing.isFile() || existing.isSymbolicLink())) throw Error('Unsafe output path');
+  }
 
   const work = mkdtempSync(join(root, '.renders', 'finish-'));
   try {
     paths.forEach((path, i) => stageReel(work, path, i));
-    const {movie} = await muxChapter(work, {
+    const {movie, subtitle} = await muxChapter(work, {
       request, reelCount: paths.length, sheet, captions, pcm: audio(bedPlan(index),index),
     });
     renameSync(movie, out);
+    renameSync(subtitle, vtt);
     console.log(`${base}.mp4: ${frames} frames, ${local.length} chapters`);
   } finally {
     rmSync(work, {recursive: true, force: true, maxRetries: 3});

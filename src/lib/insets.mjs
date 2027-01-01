@@ -55,14 +55,16 @@ spreadArt.addEventListener('pointerdown',event=>{
 spreadArt.addEventListener('pointermove',event=>{
   if(spreadArt.hasPointerCapture(event.pointerId))pointAtRow(event);
 });
-illustration('#trial-strips',t=>{
-  const ink=runs.sampleInk(t).flat();
+function printTrials(t,other=t){
+  const ink=[...runs.sampleInk(t)[0],...runs.sampleInk(other)[1]];
   all('#trial-strips path').forEach((el,i)=>{
     const {base,accent}=ink[i];
     el.style.opacity=String(.46*base+.54*accent);
     el.style.stroke=accent?'rgb('+[36+153*accent,110-21*accent,99-41*accent].join(',')+')':'#246e63';
   });
-});
+ }
+if(!directObject($('#trial-strips'),printTrials))illustration('#trial-strips',printTrials);
+screen.addEventListener('change',()=>{if(!screen.matches)printTrials(1)});
 // Unroll the handscroll from the trees to the stage. The photograph that
 // follows is the documentary view. Never flatten the two into one image.
 const ferry=$('.ferry-scroll');

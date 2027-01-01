@@ -1,4 +1,5 @@
 ---
+import NineMinutes from './NineMinutes.astro';
 const {en=false,short=false}=Astro.props;
 const lines=[
  ['sonnet-reader','铅字问，机器能有感而发吗？','A question in lead type. Can a machine feel it?'],
@@ -17,10 +18,26 @@ const lines=[
  ['sonnet-reader','刚才，谁在读？','Who was reading just now?']
 ];
 ---
+<NineMinutes en={en}/>
 <section class="return-trip" id="fourteen">
   <div class="last-leaf">
-    <header><em>Finisveld Story</em><span>{en?'Notes in the margin · XIV':'页边批注　·　十四行'}</span></header>
-    <ol>{lines.map(([id,zh,english],i)=><li><a href={'#'+id}><small>{String(i+1).padStart(2,'0')}</small>{en?english:zh}</a></li>)}</ol>
-    <p>{en?'Jefferson also asked whether the machine would know it had written the poem.':'杰斐逊还问，机器知不知道，诗是自己写的。'}</p>
+    <div class="closing-press">
+      <header>
+        <em lang="en">Finisveld Story</em>
+        <span>{en?'Notes in the margin':'页边批注'}</span>
+        <b lang="en">XIV</b>
+      </header>
+      <ol>{lines.map(([id,zh,english],i)=><li><a href={'#'+id}><small lang="en">{String(i+1).padStart(2,'0')}</small>{en?english:zh}</a></li>)}</ol>
+      <div class="last-fold">
+        <p>{en?'Jefferson also asked whether the machine would know it had written the poem.':'杰斐逊还问，机器知不知道，诗是自己写的。'}<sup><a href="#note-one" aria-label={en?'Footnote one':'题名脚注一'}>1</a></sup></p>
+        <div class="fold-paper" aria-hidden="true" lang="en">
+          <time datetime="1949-06-09">9 June 1949</time>
+          <em>The Lister Oration</em>
+          <span>Geoffrey Jefferson</span>
+        </div>
+        <div class="fold-back" aria-hidden="true"></div>
+        <div class="fold-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
   </div>
 </section>

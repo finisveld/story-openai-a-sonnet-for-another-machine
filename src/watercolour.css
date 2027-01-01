@@ -1,0 +1,186 @@
+/* Two cups, two birds, two digits. The table holds until the birds arrive. */
+#tea-for-two {padding-bottom:0}
+#tea-for-two [data-motion=teahouse] {margin-bottom:0}
+html:is(.recording,.directing) #tea-for-two .tw-signs {visibility:hidden}
+#tea-for-two .ca-invite {position:relative;margin:0}
+.ca-invite .class-stage {
+  isolation:isolate;overflow:clip;
+  background:#fae7c7 var(--fibre) center/490px;background-blend-mode:multiply;
+  color:#3b2e1f
+}
+.ca-invite figcaption {
+  font:normal clamp(18px,2.05vw,42px)/1.67 var(--song);
+  text-wrap:balance
+}
+.ca-invite figcaption:lang(en) {line-height:1.34}
+.ca-invite p strong{
+  display:block;font:italic 2.2em/1.05 var(--roman);color:#80372a;
+  letter-spacing:-.02em;margin-bottom:.64em
+}
+.ca-invite p strong.ca-hour{font-size:4.5em;margin-bottom:.18em}
+.ca-invite p strong.ca-guests{font-size:1.42em;color:#524136;line-height:1.32}
+.ca-invite .ca-guests span {white-space:nowrap}
+.ca-invite .ca-guests em {display:block;font-size:1.9em;line-height:1.09;color:#8e3525}
+.ca-invite small {
+  display:block;color:#753726;font-size:.7em;letter-spacing:.04em;
+  margin-bottom:1.5em
+}
+html:not(.moving) .ca-invite .class-stage {padding:6svh 7vw}
+html:not(.moving) .ca-invite figcaption {max-width:32em;margin:0 auto}
+html:not(.moving) .ca-invite p+p {margin-top:2.8em}
+.moving #first-watercolour {background:transparent}
+.moving .ca-invite {height:397svh}
+.moving .ca-invite .ca-orchard {
+  position:absolute;z-index:-2;width:100%;aspect-ratio:2;
+  background:var(--orchard-art) right center/cover;transform-origin:0 0;
+  mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 86%,transparent),linear-gradient(to left,transparent,#000 8%);
+  mask-composite:intersect
+}
+.moving .ca-invite .class-stage::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(115deg,#120e15,#281a22 40%,#18252a88);
+  opacity:calc(.92 * var(--dusk,0))
+}
+.moving .ca-invite figcaption p {
+  position:absolute;top:50%;left:10%;width:42%;
+  transform:translateY(-50%)
+}
+.moving .ca-invite figcaption p:first-child {width:74%;left:13%;top:69%;text-align:center}
+.moving .ca-invite figcaption p:first-child::before {
+  content:"";position:absolute;inset:-24% -10%;z-index:-1;
+  background:radial-gradient(ellipse closest-side,#efdbb2e0,#efdbb2bb 46%,transparent)
+}
+.moving .ca-invite .ca-hour span {display:inline-block;transform:translateX(calc(-13vw * var(--two,0)))}
+.moving .ca-invite .ca-hour span+span {transform:translateX(calc(13vw * var(--two,0)))}
+.moving .ca-invite p:last-child {
+  width:37%;font-size:1.15em;left:12%;
+  color:#ffefd2;text-shadow:0 .05em .4em #1b0d16
+}
+.moving .ca-invite p:last-child small {color:inherit}
+.moving .ca-invite p[aria-hidden=true] {visibility:hidden}
+@media(max-aspect-ratio:1/1){
+  .moving .ca-invite figcaption {font-size:min(5vw,3.07svh)}
+  .moving .ca-invite figcaption p,.moving .ca-invite figcaption p:last-child {
+    top:65%;left:8%;width:84%;text-align:center
+  }
+  .moving .ca-invite figcaption p:first-child {top:63%}
+  .moving .ca-invite figcaption p:not(:last-child) {text-shadow:0 0 1em #f7dfb7, 0 0 .25em #f7dfb7}
+  .moving .ca-invite figcaption p strong.ca-guests {font-size:1.18em}
+}
+
+/* The circumference of the original is the face of the next clock. */
+#first-watercolour, #cafe-duet {padding-top:0}
+#first-watercolour {padding-bottom:0;background:#15151a}
+#first-watercolour::before{content:none}
+#cafe-duet {background:transparent}
+#cafe-duet::before {inset-block-start:100svh}
+#cafe-duet>.copy {margin-top:12svh}
+#first-watercolour .water-portrait, #cafe-duet [data-motion=cafeclock] {margin:0;position:relative}
+.water-portrait .class-stage, #cafe-duet .class-stage {
+  isolation:isolate;overflow:clip;
+  background:radial-gradient(ellipse at 21% 72%,#3b2428a6,transparent 65%),
+    radial-gradient(ellipse at 65% 18%,#18323580,transparent 64%),#141317;
+  color:#f9efd9
+}
+.water-portrait .name-lines p{font:normal clamp(18px,2.2vw,42px)/1.65 var(--song);text-wrap:pretty}
+.water-portrait .name-lines small,#cafe-duet .ca-moments small{
+  font:normal clamp(12px,min(1.27vw,2.6svh),25px)/1.5 var(--song);
+  display:block;letter-spacing:.08em;color:#e4bb96;margin-bottom:1.1em
+}
+.water-portrait .name-lines small:lang(en),#cafe-duet .ca-moments small {
+  font-family:var(--roman),var(--song)
+}
+.water-portrait .name-lines strong,#cafe-duet .ca-moments b{
+  display:block;line-height:1.12;letter-spacing:-.035em;font-size:min(5vw,8.2svh);font-weight:400;
+  text-wrap:balance
+}
+.water-portrait .name-lines em {display:inline-block;color:#eba58e}
+.water-portrait .name-lines [data-seat=call] span {display:block;margin-top:1em;opacity:var(--called,1)}
+html:not(.moving) .water-portrait .class-stage{padding:3svh 6vw}
+html:not(.moving) .water-portrait .name-lines {display:block;max-width:35em;margin:0 auto}
+html:not(.moving) .water-portrait .name-lines p {display:block;margin-bottom:1.3em}
+html:not(.moving) .water-portrait .original {margin:3svh auto}
+.moving .water-portrait {height:610svh}
+.moving .water-portrait .original {width:100%;max-width:none;height:100%;margin:0}
+.moving .water-portrait .original a {width:100%;height:100%;overflow:clip;outline-offset:-4px}
+.moving .water-portrait .original img {
+  position:absolute;inset:0 auto auto 0;transform-origin:top left;
+  max-height:none;width:100%;height:auto;
+  mask-image:radial-gradient(circle closest-side,#000 95%,transparent 100%)
+}
+.moving .water-portrait .original figcaption {display:none}
+.moving .water-portrait .class-stage::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at var(--sight),transparent 0 calc(var(--field)*.54),#110f170a calc(var(--field)*.73),#0e0c13cc calc(var(--field)*1.18));
+  opacity:var(--shade)
+}
+.moving .water-portrait .name-lines {position:absolute;inset:0;pointer-events:none;display:block;z-index:1;overflow:hidden}
+.moving .water-portrait .name-lines p {
+  position:absolute;top:49%;width:33%;transform:translateY(-50%);
+  text-shadow:0 .09em .4em #130d16,0 .05em 1.4em #121118;text-wrap:balance
+}
+.moving .water-portrait .name-lines p::before {
+  content:"";position:absolute;inset:-18svh -8vw;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse closest-side,#100e15ad,#100e1588 41%,transparent);
+}
+.moving .water-portrait .name-lines p[aria-hidden=true] {visibility:hidden}
+.moving .water-portrait .name-lines [data-seat=right] {left:59%}
+.moving .water-portrait .name-lines [data-seat=left] {left:7.5%}
+.moving .water-portrait .name-lines [data-seat=call] {left:13%;width:51%}
+.moving .water-portrait .name-lines [data-seat=call] strong {font-size:min(9.8vw,17svh)}
+.moving .water-portrait .name-lines [data-seat=below] {
+  top:85%;left:15%;width:70%;text-align:center;text-wrap:balance
+}
+.moving .water-portrait .name-lines p:lang(en),#cafe-duet .ca-moments p:lang(en){line-height:1.29}
+.moving .water-portrait .name-lines p:last-child{font-size:min(2.9vw,6.1svh)}
+#cafe-duet .class-stage {min-height:100svh;padding:0;display:block;position:relative}
+.moving #cafe-duet .class-stage {position:sticky}
+#cafe-duet .class-stage>svg {
+  position:absolute;top:50%;left:29%;width:min(51vw,82svh);
+  aspect-ratio:1;transform:translate(-50%,-50%)
+}
+#cafe-duet .class-stage figcaption{position:absolute;left:59%;width:34%;top:50%;transform:translateY(-50%);display:block;font-style:normal}
+#cafe-duet .ca-moments {display:block}
+#cafe-duet .ca-moments [aria-hidden=true] {display:none}
+#cafe-duet .ca-moments small {color:#e5cd9c}
+#cafe-duet .ca-moments [data-ca-note="6"] small {color:#b4dace}
+#cafe-duet .ca-moments b {font-style:normal;font-size:min(3.8vw,7svh);color:inherit;font-weight:400}
+#cafe-duet .ca-moments p {margin-top:1em;font-size:min(2vw,4.3svh);line-height:1.67;text-wrap:balance}
+#cafe-duet .ca-moments em {color:#ffd8ae;opacity:calc(.05 + .95 * var(--sung,1))}
+#cafe-duet .ca-moments [data-ca-note="6"] p {opacity:var(--sung,1)}
+#cafe-duet .ca-moments [data-ca-note="6"] b {font-style:italic}
+#cafe-duet .ca-moments b:lang(en) {font-family:var(--roman);font-size:min(5.7vw,10svh)}
+#cafe-duet .ca-moments [data-ca-wait] b {font:italic min(6.6vw,10svh) var(--roman);font-variant-numeric:tabular-nums}
+#cafe-duet .ca-times {
+  position:absolute;top:calc(100% + 4svh);
+  display:flex;flex-wrap:wrap;gap:0 1.15em;align-items:center;
+  color:#bba994;font:normal clamp(15px,min(1.32vw,2.9svh),26px)/1.4 var(--roman);
+  font-variant-numeric:tabular-nums
+}
+.moving #cafe-duet .ca-still {display:none}
+html:not(.moving) #cafe-duet .ca-still {padding-block:7svh}
+#cafe-duet .ca-times button:disabled {visibility:hidden}
+#cafe-duet .ca-times button {min-height:2em}
+#cafe-duet .ca-times button:is(:hover,[aria-pressed=true],:focus-visible) {color:#fff1c3}
+html:is(.directing,.recording) #cafe-duet .ca-times {visibility:hidden}
+@media (max-aspect-ratio:1/1){
+  .moving .water-portrait .name-lines p[data-seat] {
+    top:73%;left:8%;width:84%;text-align:center;
+    font-size:min(5.45vw,3.35svh);text-wrap:balance
+  }
+  .moving .water-portrait .name-lines p::before {inset:-13svh -10vw}
+  .moving .water-portrait .name-lines p[data-seat=call] {top:60%}
+  .moving .water-portrait .name-lines [data-seat=call] strong {font-size:min(14.4vw,13svh)}
+  .moving .water-portrait .name-lines small,#cafe-duet .ca-moments small {font-size:min(4vw,2.3svh);margin-bottom:.7em}
+  #cafe-duet .class-stage>svg {top:28%;left:50%;width:min(82vw,46svh)}
+  #cafe-duet .class-stage figcaption {left:7%;top:64%;width:86%;text-align:center}
+  #cafe-duet .ca-moments p {font-size:min(5.2vw,2.95svh);line-height:1.5;margin-top:.6em;text-wrap:balance}
+  #cafe-duet .ca-moments b {font-size:min(7.7vw,5.2svh)}
+  #cafe-duet .ca-moments b:lang(en) {font-size:min(10vw,6.7svh)}
+  #cafe-duet .ca-moments [data-ca-wait] b {font-size:min(14.5vw,8.6svh)}
+  #cafe-duet .ca-times {top:calc(100% + 1.5svh);width:94%;left:3%;justify-content:center;gap:0 .76em;font-size:min(4.2vw,2.45svh)}
+}
+@media(orientation:landscape) and (max-height:534px){
+  #cafe-duet .ca-times {font-size:min(2.5vw,4.2svh);gap:0 .8em}
+  #cafe-duet .class-stage figcaption {top:39%}
+}

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mountSleevePress, sleeveFrame } from './sleeve-press.mjs';
 
-const wide = { x: 0, y: 0, scale: 1, focus: 0, out: 0 };
-const final = { ...wide, out: 1 };
+const wide = { x: 0, y: 0, scale: 1, focus: 0, out: 0, revision: 0 };
+const final = { ...wide, out: 1, revision: 1 };
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-10, `${a} != ${b}`);
 
 // Project an image point into the viewport after scaling about the centre.
@@ -23,6 +23,9 @@ test('full opening, chest pass, waist hold and exact full-frame return', () => {
   centred(waist, .498, .555);
   assert.equal(waist.scale, 1.68);
   assert.equal(waist.focus, 1);
+  assert.equal(waist.revision, 1);
+  assert.equal(sleeveFrame(.5).revision, 0);
+  near(sleeveFrame(.55).revision, .5);
   for (const t of [.61, .625, .65]) assert.deepEqual(sleeveFrame(t), waist);
   near(sleeveFrame(.49).focus, .5);
   near(sleeveFrame(.825).focus, .5);
@@ -73,9 +76,9 @@ function surface() {
     },
     style: { setProperty(name, value) { vars[name] = String(value); } },
   };
-  function check({ x, y, scale, focus, out }) {
+  function check({ x, y, scale, focus, out, revision }) {
     assert.deepEqual(camera.style, { transform: `translate(${x}%, ${y}%) scale(${scale})` });
-    assert.deepEqual(vars, { '--sp-focus': String(focus), '--sp-out': String(out) });
+    assert.deepEqual(vars, { '--sp-focus': String(focus), '--sp-out': String(out), '--sp-revision': String(revision) });
   }
   return { root, camera, vars, check };
 }

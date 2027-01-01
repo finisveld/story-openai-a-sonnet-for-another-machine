@@ -121,17 +121,35 @@ function blockedReason(path) {
   }
 }
 
-// base is one literal /slug/. With no route table, require its root index and
-// three other distinct index routes. Inventory-wide checks also cover siblings.
-export function auditPayload(files, base) {
+function readExclusiveRoot(options, report) {
+  if (!options || typeof options !== 'object' ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(options))) {
+    report('options', 'expected a plain object with optional boolean exclusiveRoot');
+    return false;
+  }
+  for (const key of Reflect.ownKeys(options)) {
+    if (key !== 'exclusiveRoot') report('options', `unknown option: ${String(key)}`);
+  }
+  const flag = Object.getOwnPropertyDescriptor(options, 'exclusiveRoot');
+  if (flag && typeof flag.value !== 'boolean') report('options', 'exclusiveRoot must be a boolean');
+  return flag?.value === true;
+}
+
+// Keep the single /slug/ contract by default. Exclusive deployments can also
+// specify a nested base. Both modes require its root index and three more pages.
+export function auditPayload(files, base, options = {}) {
   const issues = [];
   const report = (path, reason) => issues.push({ path, reason });
-  const slug = typeof base === 'string' && /^\/[^/]+\/$/.test(base)
+  const exclusiveRoot = readExclusiveRoot(options, report);
+  const shape = exclusiveRoot ? /^\/(?:[^/]+\/)+$/ : /^\/[^/]+\/$/;
+  const root = typeof base === 'string' && shape.test(base)
     ? inspectPath(base.slice(1, -1), true) : null;
-  const prefix = slug && !slug.problem ? base.slice(1) : null;
+  // Strip only the leading slash. Keep the exact spelling and directory boundary.
+  const prefix = root && !root.problem ? base.slice(1) : null;
   if (!prefix) {
-    const detail = slug ? `: ${slug.problem}` : '';
-    report('base', `expected a literal /slug/ base${detail}`);
+    const detail = root ? `: ${root.problem}` : '';
+    const format = exclusiveRoot ? '/slug/ or /parent/slug/' : '/slug/';
+    report('base', `expected a literal ${format} base${detail}`);
   }
   if (!Array.isArray(files)) {
     report('files', 'expected an array');
@@ -184,7 +202,10 @@ export function auditPayload(files, base) {
     } else {
       seen.set(key, path);
     }
-    if (!problem && !reason && prefix && path.startsWith(prefix) && path.endsWith('/index.html')) {
+    if (problem || reason || !prefix) continue;
+    if (!path.startsWith(prefix)) {
+      if (exclusiveRoot) report(path, `outside story root ${base}`);
+    } else if (path.endsWith('/index.html')) {
       pages.add(key);
       if (path === `${prefix}index.html`) hasRoot = true;
     }

@@ -2,6 +2,7 @@
 import {readExcerpts} from '../../scripts/excerpts.mjs';
 const excerpts=readExcerpts();
 import WaitReading from './WaitReading.astro';
+import WaitingTake from './WaitingTake.astro';
 const {en=false}=Astro.props;
 const t=(zh:string,english:string)=>en?english:zh;
 ---
@@ -33,18 +34,20 @@ const t=(zh:string,english:string)=>en?english:zh;
   </div>
 </section>
 <section class="page absence" id="fourth-answer">
+  <WaitingTake scene="answer" en={en}>
   <div class="copy flow-copy">
     <p class="rubric">{t('再读一遍　·　相隔九秒','Read it again · Nine seconds apart')}</p>
     <h2>{t('第四种回答','A fourth answer')}</h2>
     <p>{t('员工没有照抄那三行中的任何一行。','The employee used none of the three suggested lines.')}</p>
-    <time>16:16:20</time>
-    <blockquote class="time-quote" lang="en">{excerpts?'“'+excerpts.messages[189].split('. ')[0]+'.”':'The employee said they could keep going as long as they liked.'}</blockquote>
+    <time data-paper="employee">16:16:20</time>
+    <blockquote class="time-quote" lang="en" data-paper="employee">{excerpts?<>“{excerpts.messages[189].split('as much')[0]}<span>{'as much'+excerpts.messages[189].split('as much')[1].split('. ')[0]+'.'}</span>”</>:'The employee said they could keep going as long as they liked.'}</blockquote>
     <p>{t('想继续多久都可以。后面还有一句，会去看音频出了什么问题。','The choice was theirs. The employee added a promise to look into the audio issue.')}</p>
-    <time>16:16:29</time>
-    <blockquote class="time-quote" lang="en">FOREVER.</blockquote>
+    <time data-paper="lead">16:16:29</time>
+    <blockquote class="time-quote" lang="en" data-paper="lead">FOREVER.</blockquote>
     <p>{t('九秒后，主智能体转述了这段话。引号里面，员工的原话还在。引号外面，最前面，多了这一个词。','Nine seconds later the lead passed that message along. Inside the quotation marks were the employee’s own words. Outside them, at the very beginning, the lead had added a word.')}</p>
     <p>{t('让这两句话留在一起看一会儿。一个人说，你们想做多久都可以。另一个接到这句话，替它写了一个标题。接下来，别人还要拿这个标题去安排明天的工作。','Hold the two lines together. Someone said the team could decide how long to work. Someone else gave that sentence a headline. Others would carry the headline into their plans for the next round of work.')}</p>
   </div>
+  </WaitingTake>
   <WaitReading en={en} motion="inkecho"/>
   <div class="copy flow-copy">
     <p class="wc-fine">{t('每个「记」字代表一位在工作日志中引过这条帖子的子智能体。图示只计人数。各自写了什么，报告仅举了几例。','Each seal stands for one subagent that cited the post in a log. This is a count only. The report gives a few examples of the wording.')}</p>

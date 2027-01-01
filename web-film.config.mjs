@@ -8,7 +8,7 @@ import {chromium} from 'playwright-core'
 import {editionFrames} from './src/lib/edition-audit.mjs'
 import {filmFormat, layout} from './src/lib/film-format.mjs'
 import {holdFrames} from './src/lib/press-cues.mjs'
-import {captionStyle, measuredStyle, digest, studioClock} from './scripts/studio-clock.mjs'
+import {captionStyle, measuredStyle, digest, recordingCanvas, studioClock} from './scripts/studio-clock.mjs'
 
 const root = fileURLToPath(new URL('.',import.meta.url))
 const json = file => JSON.parse(readFileSync(file,'utf8'))
@@ -58,7 +58,7 @@ export default async function film({variant = 'zh-full', quality = 'master'} = {
   const studio = clock.studio ?? await legacyStudio(input,clock,staging,hash)
   if (studio.source !== hash) throw Error('The reader has changed. Rebuild the chapter sheet with --studio.')
   const rules = captionStyle(studio.heights)+measuredStyle(studio.boxes,studio.verseFont)
-  const html = source.replace('<head>',`<head><script>window.sonnetRasterScale=${scale}</script><style>${rules}</style>`)
+  const html = recordingCanvas(source).replace('<head>',`<head><script>window.sonnetRasterScale=${scale}</script><style>${rules}</style>`)
   const entry = resolve(staging,digest(html)+'.html')
   if (!existsSync(entry) || readFileSync(entry,'utf8') !== html) save(entry,html)
   const declared = studio.holds

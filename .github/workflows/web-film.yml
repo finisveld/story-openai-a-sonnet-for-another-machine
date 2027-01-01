@@ -1,0 +1,26 @@
+name: Web Film
+on:
+  pull_request:
+    paths: [package.json, yarn.lock, web-film.config.mjs, .github/workflows/web-film.yml]
+  push:
+    branches: [main]
+    paths: [package.json, yarn.lock, web-film.config.mjs, .github/workflows/web-film.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: corepack enable
+      - run: yarn install --immutable
+      - run: yarn film:picture schema --json
+      - run: node --test tests/web-film.test.mjs

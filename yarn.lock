@@ -626,9 +626,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@finisveld/web-film@file:./vendor/web-film-0.2.0-d181a09c5edf9fbe.tgz::locator=finisveld-sonnet%40workspace%3A.":
-  version: 0.2.0
-  resolution: "@finisveld/web-film@file:./vendor/web-film-0.2.0-d181a09c5edf9fbe.tgz#./vendor/web-film-0.2.0-d181a09c5edf9fbe.tgz::hash=ba5132&locator=finisveld-sonnet%40workspace%3A."
+"@finisveld/web-film@npm:0.3.0-rc.0":
+  version: 0.3.0-rc.0
+  resolution: "@finisveld/web-film@npm:0.3.0-rc.0"
   dependencies:
     esbuild: "npm:0.28.2"
   peerDependencies:
@@ -637,8 +637,8 @@ __metadata:
     seek2mp4:
       optional: true
   bin:
-    web-film: ./dist/cli.js
-  checksum: 10c0/00ec2dc83fb4814a9a039ff37b94580e5389d827003826335e113af4251485e9f0e43c54ee942b9e3f3df646f7f7e5b464fae9c62298c8368913b1e66341ca59
+    web-film: dist/cli.js
+  checksum: 10c0/e89025e5adcea988e86d1c89ca9695e1a0bbf37accdd01cdfc0e332518166d1a1ba6d6efbf049bcdd50cec0f63998694584e01a60ab10ef5c0466864879ad365
   languageName: node
   linkType: hard
 
@@ -1887,7 +1887,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "finisveld-sonnet@workspace:."
   dependencies:
-    "@finisveld/web-film": "file:./vendor/web-film-0.2.0-d181a09c5edf9fbe.tgz"
+    "@finisveld/web-film": "npm:0.3.0-rc.0"
     astro: "npm:^7.5.0"
     playwright-core: "npm:1.66.1"
     seek2mp4: "npm:0.2.12"

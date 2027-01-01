@@ -12,10 +12,15 @@ export const picture = filmFormat(process.env.SONNET_PREVIEW);
 // Fractional CSS borders at higher device pixel ratios alter the measured route.
 // Keep layout at DPR 1 and request a high-resolution paint directly from Chrome.
 export const studioDensity = '--force-device-scale-factor=1';
-export function prepareCanvas(page) {
+export function prepareCanvas(page, density=picture.scale) {
   return page.addInitScript(scale => {
     Object.defineProperty(window,'sonnetRasterScale',{value:scale});
-  },picture.scale);
+    // Choose the same raster surface as the recording document before deferred painters run.
+    document.addEventListener('readystatechange', () => {
+      if (document.readyState === 'interactive')
+        document.querySelector('#textbook canvas')?.getContext('2d',{willReadFrequently:true});
+    });
+  },density);
 }
 
 export function captureOptions(y) {

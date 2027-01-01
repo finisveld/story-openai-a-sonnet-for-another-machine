@@ -20,9 +20,10 @@ for (const variant of ['zh-full','en-full','zh-short','en-short']) {
   const start = repeated.source;
   const sample = holds.find(h=>h.start<=start && h.end>=repeated.end);
   const end = Math.min(frameCount,sample.end+fps);
-  const {repeatedFrames,comparison} = await render(project,{
+  const {repeatedFrames,comparison,fallback} = await render(project,{
     output:'.web-film/check-'+variant+'.mp4',from:start,to:end,check:true
   },{quality:'preview'});
-  assert.ok(repeatedFrames>0 && comparison.exact);
+  assert.ok(repeatedFrames>0 && comparison?.exact,
+    JSON.stringify({variant,start,end,repeatedFrames,comparison,fallback}));
   console.log(variant,holds.length,'intervals matched and',comparison.frames,'decoded frames passed');
 }

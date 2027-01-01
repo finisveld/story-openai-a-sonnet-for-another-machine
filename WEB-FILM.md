@@ -4,7 +4,7 @@ The reader remains the source for Play, the chapter clock, offline rehearsal and
 
 ## Local framework
 
-Install with `yarn install --immutable`. The project pins the [Web Film](https://github.com/finisveld/web-film) package under `vendor/` and locks its dependencies, including seek2mp4. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
+Install with `yarn install --immutable`. The project pins the [Web Film](https://github.com/finisveld/web-film) release from npm and locks its dependencies, including seek2mp4. Dependabot checks the framework weekly. Review the adapter checks and run the local film checks before merging an upgrade. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
 
 For an agent, start with the installed `node_modules/@finisveld/web-film/skills/web-film/SKILL.md` and `yarn film:picture schema --json`. Use `status --json` for compact planning. Adjust `--limit` for a larger list. Use `cache explain <shot> --json` for individual block decisions. Frames are zero-based. With a shot, `--from`, `--to` and `--frames` use offsets within that shot. Ranges exclude the end. Receipts report absolute positions.
 
@@ -30,6 +30,8 @@ yarn film:picture verify textbook --variant zh-short --quality preview --json
 Use `zh-full`, `en-full`, `zh-short` or `en-short`. Shot IDs follow the chapter sheet. `yarn film:dev ident --variant en-full` opens a simple local playback view. Use `SONNET_READERS` with the bare CLI to test an alternate reader folder. Older sheets require a one-time measurement with Chrome. Refresh the page and sheet together after an editorial edit.
 
 ## Check a change
+
+If the textbook contains a 2D Canvas illustration, the recording page creates its context with a software rendering hint before the reader starts. This stabilizes fine strokes when motion resumes. The published HTML stays unchanged. Check the first moving frame with both NVENC and x264 after changing the drawing.
 
 The [studio measurement](scripts/studio-clock.mjs) captures the source digest, chapter marks, holds, captions, normal line boxes and the platform face used by the quoted verse. The adapter decodes images, checks all chapters and holds and settles discontinuous seeks. It preserves the fractional phase of the first sample at each chapter. Reader changes outside the three measured sections retain full-page invalidation.
 

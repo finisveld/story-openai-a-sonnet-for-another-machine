@@ -7,6 +7,7 @@ import { chromium } from 'playwright-core';
 import { analyze, compare, openSession } from '@finisveld/web-film';
 import film from '../web-film.config.mjs';
 import { digest } from './studio-clock.mjs';
+import { prepareCanvas } from '../src/lib/film-format.mjs';
 
 const ids = ['ident', 'textbook', 'lake-year'];
 const variant = 'en-full';
@@ -36,7 +37,8 @@ async function source(file, frames) {
     deviceScaleFactor: 1,
   });
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.addInitScript((density) => (window.sonnetRasterScale = density), density);
+  // Compare the two independent recording paths, including their own raster setup.
+  if (file === raw) await prepareCanvas(page, density);
   const start = performance.now();
   try {
     await page.goto(pageUrl(file));

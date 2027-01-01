@@ -4,6 +4,18 @@ import {pathToFileURL} from 'node:url';
 
 export const digest = html => createHash('sha256').update(html).digest('hex');
 
+// Keep fine strokes repeatable at the first moving frame after the textbook hold.
+// The classic script runs after markup and before the portable's deferred module.
+export function recordingCanvas(html) {
+  const start=html.indexOf('id="textbook"');
+  const end=html.indexOf('</section>',start);
+  if (start<0 || end<=start || !/<canvas\b/.test(html.slice(start,end))) return html;
+  const close=html.lastIndexOf('</body>');
+  if (close<=end) throw Error('Incomplete studio document');
+  const prepare='<script>document.querySelector("#textbook canvas")?.getContext("2d",{willReadFrequently:true})</script>';
+  return html.slice(0,close)+prepare+html.slice(close);
+}
+
 // Chrome and Electron can choose different metrics for line-height: normal.
 // Preserve the single-line caption boxes that determine the director's scroll route.
 const captions = ['#heard .thread-stage.tied figcaption', '#two-desks .relay-seals figcaption'];

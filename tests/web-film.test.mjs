@@ -3,8 +3,21 @@ import assert from 'node:assert/strict';
 import {mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {captionStyle, digest} from '../scripts/studio-clock.mjs';
+import {captionStyle, digest, recordingCanvas} from '../scripts/studio-clock.mjs';
 import film from '../web-film.config.mjs';
+
+test('a recording uses a stable 2D surface only when the textbook contains a canvas', () => {
+  const other='<section id="other"><canvas></canvas></section>';
+  const chapter='<section id="textbook"><canvas></canvas></section>';
+  const html='<body>'+other+chapter+'<script type="module"></script></body>';
+  const staged=recordingCanvas(html);
+  assert.ok(staged.includes('querySelector("#textbook canvas")'));
+  assert.ok(staged.includes('willReadFrequently:true'));
+  assert.equal(recordingCanvas(html.replace(chapter,'')),html.replace(chapter,''));
+  assert.equal(recordingCanvas(html.replace(chapter,'<section id="textbook"></section>')),
+    html.replace(chapter,'<section id="textbook"></section>'));
+  assert.throws(()=>recordingCanvas(html.replace('</body>','')),/Incomplete/);
+});
 
 test('only measured studio captions get a fixed line height', () => {
   const style = captionStyle([28,null]);

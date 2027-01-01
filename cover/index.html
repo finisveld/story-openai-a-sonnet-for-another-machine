@@ -55,7 +55,7 @@
 </main>
 <script>
   const params = new URLSearchParams(location.search)
-  const art = params.get('art')
+  const art = params.get('art') || 'post'
   const en = params.get('lang') === 'en'
   document.documentElement.lang = en ? 'en' : 'zh-Hans'
   document.title = document.querySelector('#name').textContent = en

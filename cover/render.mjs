@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url'
 import {chromium} from 'playwright-core'
 
 const studies = process.argv.includes('--studies')
-const designs = studies ? ['post','book','dusk'] : ['lake']
+const designs = studies ? ['post','book','dusk'] : ['post']
 const output = new URL(studies ? '../.renders/covers/studies/' : '../.renders/covers/', import.meta.url)
 await mkdir(output, {recursive: true})
 const executablePath = process.env.BROWSER_PATH
@@ -18,14 +18,14 @@ try {
     for (const lang of ['zh', 'en']) {
       const stem = studies ? `sonnet-${art}-${lang}` : `sonnet-${lang}`
       previews.push(stem + '.jpg')
-      const url = new URL(`./index.html?lang=${lang}&art=${art}`, import.meta.url)
+      const url = new URL(`./index.html?lang=${lang}`, import.meta.url)
+      if (studies) url.searchParams.set('art', art)
       await page.goto(url.href)
-      if (studies) {
-        await page.evaluate(async () => {
-          if (!window.coverReady) throw new Error('Cover script did not load')
-          await window.coverReady
-        })
-      }
+      assert.equal(await page.locator('html').getAttribute('data-art'), art)
+      await page.evaluate(async () => {
+        if (!window.coverReady) throw new Error('Cover script did not load')
+        await window.coverReady
+      })
       await page.evaluate(() => document.fonts.ready)
       const title = page.locator('svg g:visible')
       assert.ok(await title.evaluate((group, lang) => group.classList.contains(lang), lang))

@@ -1,6 +1,6 @@
 # A Sonnet for Another Machine · Film covers
 
-Open [index.html](index.html) locally for the Chinese cover. Append `?lang=en` to its URL for [English](index.html?lang=en). Both editions use the same original Canvas illustration. Fourteen gold traces cross the silver swan's wing, and the point of light below its bill returns in the lake. The SVG titles have separate line breaks and spacing.
+Open [index.html](index.html) locally for the Chinese cover. Append `?lang=en` to its URL for [English](index.html?lang=en). Both editions use the vermilion postage design. The stamp pairs the quill and valve from the opening with a postmark spanning 77 years. The SVG titles have separate line breaks and spacing.
 
 Run `node cover/render.mjs` from the story root with the project's Playwright Core and Chrome. Set `BROWSER_PATH` to select another Chromium executable. The renderer checks the titles, frame bounds and Chinese font offline before capture. No reader build or report images are needed.
 
@@ -21,4 +21,4 @@ Open the same page with an art parameter. Add `&lang=en` for English.
 | `?art=book` | Two luminous sets of pages meet at a single spine. | Midnight blue, cyan and violet |
 | `?art=dusk` | A red sail crosses the lake below the setting sun. The Chinese title reads vertically from the right column. | Apricot, rose and plum |
 
-Run `node cover/render.mjs --studies` to render all three designs in both languages. Find `sonnet-<art>-<lang>.png`, the matching JPEGs and `comparison.jpg` under `.renders/covers/studies/`. The sheet follows the table from top to bottom, Chinese on the left and English on the right. These studies leave the original swan exports in place.
+Run `node cover/render.mjs --studies` to render all three designs in both languages. Find `sonnet-<art>-<lang>.png`, the matching JPEGs and `comparison.jpg` under `.renders/covers/studies/`. The sheet follows the table from top to bottom, Chinese on the left and English on the right. The earlier silver swan illustration remains available at [index.html?art=lake](index.html?art=lake).

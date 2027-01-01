@@ -1,6 +1,6 @@
 # A Sonnet for Another Machine
 
-**Private production repository.** The [asset manifest](public/openai-a-sonnet-for-another-machine/assets/index.json) tracks 17 external images by source and digest. Original files stay outside Git. For the complete edition, restore the authorized `report/` and `community/` directories beside that manifest before building. The build verifies them. See [source and rights notes](NOTICE.md).
+This source edition runs without a Cloudflare account. A fresh checkout uses numbered placeholders for 17 external images and abridged text for selected passages. The [image manifest](public/openai-a-sonnet-for-another-machine/assets/index.json) records sources, credits, dimensions and SHA-256 digests. See [source and rights notes](NOTICE.md).
 
 Finisveld Story 01 · 给另一个机器的十四行诗
 
@@ -23,6 +23,26 @@ yarn preview
 `yarn check:reader` uses installed Chrome or a Chromium executable supplied in `BROWSER_PATH`. The build writes `dist/openai-a-sonnet-for-another-machine/index.html` and self-contained offline editions. Keep `sonnet-reader.html`, `sonnet-reader-en.html`, `sonnet-short.html` and `sonnet-short-en.html` together in `.renders/` for navigation. External sources load only when followed.
 
 Test the bottom-right gear, director playback, contents, language, length and music. Scrolling, clicking the text or hiding the tab pauses playback. Left enters a focused menu, Right returns to its icon and Escape closes one level. Check bookmarks, autoplay restrictions and persistent mute. Verify reduced motion and script-free reading. The [older opening](opening/README.md) retains its pan and underlines. The current page turns a leaf.
+
+## Production sources
+
+The preview draws placeholders in `.cache/source-preview/` at the original dimensions. The eight-line grid shows the two diagonals. The message viewer gives summaries and source references. The full edition restores the images, grid and selected messages at build time. Readers never need credentials.
+
+With authorized access to the private source bucket, use Python 3.11+ and the Cloudflare CLI (`cf`). Stop the dev server before changing inputs. Run the following from the repository root.
+
+```powershell
+yarn assets:pull
+yarn assets:verify
+yarn build
+```
+
+[Source sync](scripts/sources.py) uses the shared private `finisveld-story-sources` bucket under this story's slug. Object keys include the content digest. Pull restores missing files and refuses to replace changed files. Verification works offline. Partial or mismatched inputs stop the build. Use a fresh checkout to return to the preview.
+
+For approved additions, update the image manifest or the [excerpt digest](scripts/excerpts.json), verify locally, then use `yarn assets:push` to upload only missing objects and check the remote bytes. Keep `report/` and `community/` beside the image manifest and `sonnet-excerpts.json` under `private/`. Keep the source bucket disconnected from the public Worker.
+
+## Web release candidate
+
+Run `yarn build:web v1.0.0` with complete production inputs and a new version. This writes four language and length entries, versioned assets and a checksum manifest under `.release/openai-a-sonnet-for-another-machine/v1.0.0/`. The command rejects placeholders. It does not upload or activate a release. Use the [Story website checks](https://github.com/finisveld/story-website#independent-web-releases) before a separately approved publication. The existing `finisveld-stories` bucket serves reviewed editions only. Keep offline kits and film masters local.
 
 ## Review the directed cut
 

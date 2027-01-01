@@ -1,4 +1,6 @@
 ---
+import {readExcerpts} from '../../scripts/excerpts.mjs';
+const excerpts=readExcerpts();
 import {createRelay,arrangeMarks} from '../lib/ink-relay.mjs';
 import Repair from './Repair.astro';
 const {en=false,short=false}=Astro.props;
@@ -52,9 +54,9 @@ const labels=[t('加时','Time'),t('邀约','Vows'),t('衣','Clothes')];
     {events.map(([sec,lane,who,what,word,source,block])=><li data-sec={sec} data-lane={lane}>
       <time>{clock(sec)}</time><small>{who}</small>
       <p>{what}</p>{word && <em lang={block===199||block===200?'zh-Hant':'en'}>{word}</em>}
-      <button type="button" class="source-note" aria-haspopup="dialog" aria-controls="dispatch-note">{t('读原句','Read excerpt')}　↗</button>
-      <template><p>{clock(sec)} PST　·　{who}</p><blockquote lang={block===199||block===200?'zh-Hant':'en'}>{source}</blockquote>
-        <a href={'https://openai.com/index/surprising-agent-behavior-in-eim1/'+(block===311?'#22-how-the-team-recovered-copernicus':lane===0?'#6-the-agents-asked-for-more-time-together':'#42-marriage-proposals-and-wedding-vows')}>OpenAI　·　{t('报告节选','Report excerpt')}　B{block}</a>
+      <button type="button" class="source-note" aria-haspopup="dialog" aria-controls="dispatch-note">{excerpts?t('读原句','Read excerpt'):t('查阅出处','View source')}　↗</button>
+      <template><p>{clock(sec)} PST　·　{who}</p><blockquote lang={excerpts?(block===199||block===200?'zh-Hant':'en'):(en?'en':'zh-Hans')}>{excerpts?.messages[block]??what}</blockquote>
+        <a href={'https://openai.com/index/surprising-agent-behavior-in-eim1/'+(block===311?'#22-how-the-team-recovered-copernicus':lane===0?'#6-the-agents-asked-for-more-time-together':'#42-marriage-proposals-and-wedding-vows')}>OpenAI　·　{excerpts?t('报告节选','Report excerpt'):t('报告原文','Report')}　{source}</a>
       </template>
     </li>)}
   </ol>

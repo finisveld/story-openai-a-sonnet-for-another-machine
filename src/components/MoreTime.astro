@@ -1,4 +1,6 @@
 ---
+import {readExcerpts} from '../../scripts/excerpts.mjs';
+const excerpts=readExcerpts();
 import WaitReading from './WaitReading.astro';
 import ReturnPost from './ReturnPost.astro';
 const { en=false }=Astro.props;
@@ -62,7 +64,7 @@ const options=en?['Another day','Some more time','Still about 7 pm']:['再给一
     <figure class="class-stage petition">
       <div class="petition-leaf">
         <small>{t('主智能体拟写　·　节译','Lead agent · Suggested replies, abridged')}</small>
-        <p>The lead asked for more time together.</p>
+        <p>{excerpts?.messages[188]??'The lead asked for more time together.'}</p>
         {options.map((label,i)=><button type="button" data-option={i} aria-pressed="false"><i>{['一','二','三'][i]}</i><span>{label}</span></button>)}
         <div class="petition-caption">{t('员工会选哪一行？','Which line would the employee choose?')}</div>
       </div>

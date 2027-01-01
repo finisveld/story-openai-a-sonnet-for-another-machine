@@ -1,11 +1,13 @@
 ---
+import {readExcerpts} from '../../scripts/excerpts.mjs';
+const excerpts=readExcerpts();
 import MarginFolio from './MarginFolio.astro';
 import Plate from './Plate.astro';
 import {createGridReading} from '../lib/letter-grid.mjs';
 const {en=false}=Astro.props;
 const t=(zh:string,english:string)=>en?english:zh;
 // Only the two diagonals are shown in the source edition.
-const grid=['一······衣','·生····春·','··春··梳··','···衣秋···','···雪渡···','··成··雪··','·將····春·','春······時'];
+const grid:string[]=excerpts?.grid??['一······衣','·生····春·','··春··梳··','···衣秋···','···雪渡···','··成··雪··','·將····春·','春······時'];
 const {down,up,initials}=createGridReading(8).extract(grid,'COMEHOME');
 const log='穿春梳秋雪成將春';
 ---

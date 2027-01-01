@@ -1,5 +1,6 @@
 // Scene-local VO windows. The picture owns the absolute clock, including the ident.
 import {readFileSync} from 'node:fs';
+import {narrationText} from './excerpts.mjs';
 import {basename, dirname, join, resolve} from 'node:path';
 import {editionFrames} from '../src/lib/edition-audit.mjs';
 
@@ -109,7 +110,7 @@ export function readChapter(path, dir) {
   const schedule = JSON.parse(readFileSync(join(dir,stem+'.chapters.json'),'utf8'));
   const ranges = editionFrames(schedule, fps);
   if (ranges.at(-1).end !== schedule.frames) throw Error(stem + ' frame count mismatch');
-  const chapter = parseChapter(readFileSync(path,'utf8'), path);
+  const chapter = parseChapter(narrationText(readFileSync(path,'utf8')), path);
   if (chapter.number !== (short ? 'S' : name)) throw Error('Mismatched chapter heading in ' + path);
   const issues = checkChapter(chapter,ranges,en,short);
   return {chapter,issues,stem};

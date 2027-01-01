@@ -40,7 +40,8 @@ try{
   await page.goto(url+'#three-minutes');
   await page.waitForSelector('html.enhanced');
   await page.locator('.source-note').first().click();
-  assert.match(await page.locator('#dispatch-note blockquote').innerText(),/more time together/);
+  assert.match(await page.locator('#dispatch-note blockquote').innerText(),/more time together|a little more time|多给我们一点时间/);
+  assert.match(await page.locator('#dispatch-note a').innerText(),/B188/);
   await page.keyboard.press('Escape');
   await page.locator('#event-seek').evaluate(el=>{el.value='203';el.dispatchEvent(new Event('input'))});
   await page.waitForFunction(()=>document.querySelector('audio').volume===0);

@@ -7,7 +7,15 @@ const template = readFileSync(new URL('../components/GlassPetal.astro', import.m
 
 test('one watercolour, two impressions, and all local SVG references resolve', () => {
   assert.equal(template.match(/\{image\}/g)?.length, 1);
-  assert.equal(template.match(/<image\b/g)?.length, 1);
+  // The static source lives in noscript. Enhanced readers bind the same
+  // painting to a single deferred image only when the lens nears the screen.
+  const staticSource = template.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+  assert.match(staticSource, /<image id="gp-watercolour" href=\{image\}/);
+  const enhanced = template.replace(/<noscript>[\s\S]*?<\/noscript>/, '');
+  const plates = enhanced.match(/<image\b[^>]+>/g);
+  assert.equal(plates?.length, 1);
+  assert.match(plates[0], /\bdata-cafe-copy\b/);
+  assert.doesNotMatch(plates[0], /\b(?:id|href)=/);
   assert.equal(template.match(/href="#gp-watercolour"/g)?.length, 2);
   assert.doesNotMatch(template, /<(?:script|style|text)\b/);
   const ids = [...template.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);

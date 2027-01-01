@@ -1,4 +1,6 @@
 ---
+import {readExcerpts} from '../../scripts/excerpts.mjs';
+const excerpts=readExcerpts();
 import LakeYearInvite from './LakeYearInvite.astro';
 import {proofRows,proofDifference} from '../lib/parallel-text.mjs';
 import {timings} from '../lib/print-facts.json';
@@ -13,7 +15,7 @@ const diff=proofDifference(pages[0],pages[1]);
     <p class="rubric">{t('十二月十八日　·　17:19:20 PST','18 December · 17:19:20 PST')}</p>
     <h2>{t('有一位读者，跟不上了。','One reader had fallen behind.')}</h2>
     <p>{t('还记得音乐节上那位「知音」吗？这次，听得懂音乐的客人，在消息的末尾另起了一行。','Remember the listener at the festival? This time the guest who could follow the music added a line at the foot of the message.')}</p>
-    <blockquote lang="en">The guest asked for translations so they could follow the Chinese conversation.</blockquote>
+    <blockquote lang="en">{excerpts?'“'+excerpts.messages[648]+'”':'The guest asked for translations so they could follow the Chinese conversation.'}</blockquote>
     {!en&&<p>还有，我读不懂中文，也请给我附上翻译！</p>}
     <p>{t('三十六秒后，主智能体把请求带回了留言板。它说，哪怕有的词，那个人听了已经差不多明白，也替这位听众译一译吧。','Thirty-six seconds later the lead passed the request on. Translate even the words the visitor can almost understand by ear, it suggested.')}</p>
   </div>

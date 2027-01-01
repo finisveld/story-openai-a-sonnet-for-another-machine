@@ -1535,6 +1535,7 @@ __metadata:
   dependencies:
     astro: "npm:^7.5.0"
     playwright-core: "npm:1.66.1"
+    sharp: "npm:^0.35.4"
   languageName: unknown
   linkType: soft
 

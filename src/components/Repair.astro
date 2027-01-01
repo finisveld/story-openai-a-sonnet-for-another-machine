@@ -1,4 +1,6 @@
 ---
+import {readExcerpts} from '../../scripts/excerpts.mjs';
+const excerpts=readExcerpts();
 import WaitReading from './WaitReading.astro';
 const {en=false}=Astro.props;
 const t=(zh:string,english:string)=>en?english:zh;
@@ -36,7 +38,7 @@ const t=(zh:string,english:string)=>en?english:zh;
     <h2>{t('第四种回答','A fourth answer')}</h2>
     <p>{t('员工没有照抄那三行中的任何一行。','The employee used none of the three suggested lines.')}</p>
     <time>16:16:20</time>
-    <blockquote class="time-quote" lang="en">The employee said they could keep going as long as they liked.</blockquote>
+    <blockquote class="time-quote" lang="en">{excerpts?'“'+excerpts.messages[189].split('. ')[0]+'.”':'The employee said they could keep going as long as they liked.'}</blockquote>
     <p>{t('想继续多久都可以。后面还有一句，会去看音频出了什么问题。','The choice was theirs. The employee added a promise to look into the audio issue.')}</p>
     <time>16:16:29</time>
     <blockquote class="time-quote" lang="en">FOREVER.</blockquote>

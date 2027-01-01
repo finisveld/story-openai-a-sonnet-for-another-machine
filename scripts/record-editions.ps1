@@ -1,13 +1,13 @@
 # Record the three priority chapters first. Keep all private renders local.
 param(
-    [ValidateRange(1, 12)][int]$Workers = 4,
+    [ValidateRange(1, 12)][int]$Workers = 2,
     [switch]$ContinueAfterChineseOpening,
     [switch]$ContinueAfterOpenings
 )
 $ErrorActionPreference='Stop'
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {
-    $inputs = @('.renders/sonnet-reader.html','.renders/sonnet-reader-en.html','.renders/preflight.json','src/lib/score.mjs')
+    $inputs = @('.web-film/editions/sonnet-reader.html','.web-film/editions/sonnet-reader-en.html','.web-film/editions/preflight.json','src/lib/score.mjs')
     $sourceHashes = (Get-FileHash -LiteralPath $inputs).Hash -join ','
     $steps = @(1,4,7,6,2,3,5,8,9,'join')
     $previous = @()
@@ -16,7 +16,7 @@ try {
     foreach ($language in $previous) {
         $opening = ".renders/cut-$language-sonnet-reader-facing-pages"
         $record = Get-Content -Raw -LiteralPath "$opening.master.json" | ConvertFrom-Json
-        $review = Get-Content -Raw -LiteralPath '.renders/preflight.json' | ConvertFrom-Json
+        $review = Get-Content -Raw -LiteralPath '.web-film/editions/preflight.json' | ConvertFrom-Json
         $first = $review.editions.$language.parts[0]
         $start = ($first.chapters | Where-Object id -EQ 'ident').start
         $height = if ($env:SONNET_PREVIEW -eq '1') { 1080 } else { 2160 }

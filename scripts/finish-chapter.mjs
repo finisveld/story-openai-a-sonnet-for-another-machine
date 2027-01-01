@@ -10,6 +10,7 @@ import {asVtt, chapterCues} from '../src/lib/caption-press.mjs';
 import {RATE, cutRequest, checkIndex, cutTimeline, bedPlan, pcmBlocks} from '../src/lib/chapter-finish.mjs';
 import {localFile} from './chapter-files.mjs';
 import {stageReel} from './stage-reel.mjs';
+import {verifyPicture} from './film-picture.mjs';
 import {muxChapter} from './chapter-mux.mjs';
 
 const root = join(import.meta.dirname, '..');
@@ -26,6 +27,8 @@ async function main(args) {
   const base = `.renders/${request.stem}`;
   const index = JSON.parse(readFileSync(localFile(root, `${base}.json`), 'utf8'));
   const paths = checkIndex(index, request);
+  const verify = () => verifyPicture(index,request.lang+'-full',request.from,request.to);
+  verify();
   const chapters = cutChapters(index.marks, index.durationMs, index.fps);
   const span = selectChapter(chapters, request.from, request.to);
   const {frames, local, sheet} = cutTimeline(index, chapters, span);
@@ -43,8 +46,9 @@ async function main(args) {
     const {movie, subtitle} = await muxChapter(work, {
       request, reelCount: paths.length, sheet, captions, pcm: audio(bedPlan(index),index),
     });
-    renameSync(movie, out);
+    verify();
     renameSync(subtitle, vtt);
+    renameSync(movie, out);
     console.log(`${base}.mp4: ${frames} frames, ${local.length} chapters`);
   } finally {
     rmSync(work, {recursive: true, force: true, maxRetries: 3});

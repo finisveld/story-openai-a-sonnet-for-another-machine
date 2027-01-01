@@ -25,19 +25,22 @@ Keep the records and captions in the original orthography. Local `readings.json`
 Run commands from the repository root. Prepare the four offline pages, chapter schedules and preflight as described in [Score and mastering](../docs/score-and-masters.md). Keep all four sheets from one picture build. Use PowerShell 7, Node, Chrome, FFmpeg, ffprobe and a Python environment with NumPy, SciPy, SoundFile and pyloudnorm.
 
 ```powershell
-node scripts/narrate.mjs zh short
-node scripts/narrate.mjs en full
+yarn film:prepare
+yarn film:preflight
+yarn film zh short
+yarn film en full
 ```
 
-Choose one language (`zh` or `en`) and one cut (`short` or `full`). The command checks the script, selects the takes and stops before any purchase if a recording is missing. Add **`--submit`** only to authorize paid synthesis of the missing lines through MOSS. After the last take, the same command checks the actual recording windows, builds and tests the mix, measures a first frame, records or validates the picture reels, adds both optional caption tracks and reopens the film to check the timing, sound and text. It replaces the local MP4 only after verification. Rerun the command to resume after an interruption. Publication is separate.
+Choose one language (`zh` or `en`) and one cut (`short` or `full`). The command checks the script, selects the takes and stops before any purchase if a recording is missing. Add **`--submit`** only to authorize paid synthesis of the missing lines through MOSS. After the last take, the same command checks the actual recording windows, builds and tests the mix, renders the prepared Web Film picture or reuses cached blocks, adds both optional caption tracks and reopens the film to check the timing, sound and text. It replaces the local MP4 only after verification. Rerun the command to resume after an interruption. Publication is separate.
 
 | Option | Local result for `zh short` |
 | --- | --- |
+| `--candidate` | `.web-film/screenings/zh-short/film-4k.mp4` with review evidence |
 | Default | `.renders/narration/zh-short/film-4k.mp4` at 3840 × 2160 |
 | `--listen-only` | `.renders/narration/listen-only/zh-short/` with voice, mix, transcript and caption files. Skips picture work. |
 | `--preview` | `.renders/narration/preview/zh-short/preview-1080p.mp4` at 1920 × 1080 |
 
-Select `--workers 3` to use three capture workers or `--encoder nvenc` for NVIDIA encoding. The defaults are four workers and libx264. The page, browser version, edit, density and encoder settings determine which picture cache is eligible. Existing chapter and short reels must decode with the expected frame count and dimensions. Leave the reader and recorder unchanged during a run. Complete one capture of a given edition before starting another at a different density in the same studio.
+Select `--workers 3` to use three capture workers or `--encoder nvenc` for NVIDIA encoding. The defaults are two workers and automatic encoder selection. The page, browser version, edit, density and encoder settings determine which picture cache is eligible. The picture must decode with the expected frame count and dimensions. Leave the reader and recorder unchanged during a run. Complete one capture of a given edition before starting another at a different density in the same studio.
 
 Use `--python PATH` to select a Python interpreter. By default the command uses the local `.cache/voice-tools` environment if present, then `python` on PATH. The optional `--studio PATH` selects a private project root containing `.renders`. For a full feature, its recorder sources must match the checkout. Audio and films are written in the current checkout. Refresh the four-edition listening room and printable script after an edit with the two commands below under **Assemble and check**.
 

@@ -24,12 +24,16 @@ yarn film:check
 yarn film:picture status --variant en-full --quality preview --json
 yarn film:picture frames ident --frames 0,24,47 --variant en-full --quality preview --json
 yarn film:proof lake-year --handles 30 --variant en-full --quality preview --json
-yarn film:picture verify textbook --variant zh-short --quality preview --json
+yarn film:smoke textbook --variant zh-short
 ```
 
 Use `zh-full`, `en-full`, `zh-short` or `en-short`. Shot IDs follow the chapter sheet. `yarn film:dev ident --variant en-full` opens a simple local playback view. Use `SONNET_READERS` with the bare CLI to test an alternate reader folder. Older sheets require a one-time measurement with Chrome. Refresh the page and sheet together after an editorial edit.
 
+For the two score-only shorts run `yarn film` after preparation. For a chapter run `node scripts/record-chapter.mjs zh schoolhouse teacher 2` and then `node scripts/finish-chapter.mjs zh schoolhouse teacher`. Both commands must use the same prepared reader, quality, raster and encoder. The index binds the chapter span, reader, schedule, configuration and stream checksum. Rerecord after a mismatch. Web Film reuses valid blocks. Keep both the index and the referenced MP4 until assembly is complete.
+
 ## Check a change
+
+Start with `yarn film:smoke ident --variant zh-full`. It decodes at most 30 frames around the cut at preview resolution and compares them with a dense capture. For a pose inside a long shot use `yarn film:smoke textbook --at 120 --variant en-short`. Frame offsets are relative to the shot. The command prints JSON, writes under `.web-film/smoke/` and preserves the delivery baseline. Use the affected language, shot and adjoining transitions during development. Reserve full film runs for an explicit screening, delivery or benchmark.
 
 If the textbook contains a 2D Canvas illustration, the recording page creates its context with a software rendering hint before the reader starts. This stabilizes fine strokes when motion resumes. The published HTML stays unchanged. Check the first moving frame with both NVENC and x264 after changing the drawing.
 
@@ -48,7 +52,7 @@ The ordinary [production workflow](README.md) still owns voice plans, original s
 yarn film:prepare
 yarn film:preflight
 yarn film:picture status --variant zh-short --encoder nvenc --workers 2 --json
-node scripts/narrate.mjs zh short --picture web-film --candidate --encoder nvenc --workers 2
+yarn film zh short --candidate --encoder nvenc --workers 2
 ```
 
-This writes the local screening, mix, two optional subtitle tracks and verification evidence in `.web-film/screenings/zh-short/`. Full editions also require the nine-part preflight to agree with the chapter clock. Switch to `en`, `full` or `x264` as appropriate. A missing recording or inconsistent voice plan stops the job. Keep paid synthesis separate. Omit `--picture` for the existing recorder. Keep `--candidate` on review jobs to preserve ordinary screening destinations.
+This writes the local screening, mix, two optional subtitle tracks and verification evidence in `.web-film/screenings/zh-short/`. Full editions also require the nine-part preflight to agree with the chapter clock. Switch to `en`, `full` or `x264` as appropriate. A missing recording or inconsistent voice plan stops the job. Keep paid synthesis separate. Use `yarn film <lang> <cut>` or `yarn film:master <lang> <cut>` for the standard destination. Earlier scripts may still pass `--picture web-film`. The removed JPEG recorder cannot be selected. Keep `--candidate` on review jobs to preserve ordinary screening destinations.

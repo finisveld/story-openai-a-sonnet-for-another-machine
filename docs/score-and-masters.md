@@ -34,26 +34,28 @@ yarn score
 
 ## Local export
 
-Use Chrome, FFmpeg and ffprobe with local reader assets. Both cuts and both languages default to native 3840 × 2160 at 30 fps. Chrome lays out the same 1280 × 720 CSS pixels at device scale 1 and paints them at 3×. Studio canvases draw at that density. Encoding converts sample range and colour matrix at the captured size. The [narration workflow](../narration/README.md) reuses the corresponding original picture reels.
+Use Chrome, FFmpeg and ffprobe with local reader assets. Both cuts and both languages default to native 3840 × 2160 at 30 fps. Chrome lays out the same 1280 × 720 CSS pixels at device scale 1 and paints them at 3×. Studio canvases draw at that density. Encoding converts sample range and colour matrix at the captured size. The [narration workflow](../narration/README.md) uses the same Web Film cache as chapter and short recordings.
 
-For a development preview only, set `$env:SONNET_PREVIEW='1'` before capture and assembly. This paints a 1920 × 1080 picture at 1.5×. Clear the variable before final delivery. Use the same encoder for the whole run. The default is libx264. On a host with NVIDIA support, `$env:SONNET_ENCODER='nvenc'` selects hardware H.264. Picture density and encoder settings separate the reel caches. Rebuild the selection indexes at the intended settings before assembly.
+For a development preview only, set `$env:SONNET_PREVIEW='1'` before capture and assembly. This paints a 1920 × 1080 picture at 1.5×. Clear the variable before final delivery. Use the same encoder for the whole run. Web Film selects an available encoder automatically. On a host with NVIDIA support, `$env:SONNET_ENCODER='nvenc'` selects hardware H.264. Picture density and encoder settings separate the reel caches. Rebuild the selection indexes at the intended settings before assembly.
 
 ```powershell
 Remove-Item Env:SONNET_PREVIEW -ErrorAction SilentlyContinue
+yarn film:prepare
+yarn film:preflight
 yarn film
 node scripts/check-mix.mjs
 node scripts/feature.mjs zh plan
 node scripts/feature.mjs en plan
 ```
 
-`yarn preflight` checks the static tree, four chapter sets and hosted and offline bookmarks. It uses built pages and expected URLs locally, recording anchors and timecodes in `.renders/preflight.json`. Reels and masters use the same frame numbers within the episode.
+`yarn film:preflight` checks the static tree, four chapter sets and hosted and offline bookmarks. It uses built pages and expected URLs locally, recording anchors and timecodes in `.web-film/editions/preflight.json`. Reels and masters use the same frame numbers within the episode.
 
 - `node scripts/feature.mjs zh 1 4` records chapter 1 with four local workers. Choose chapters 1–9. Chapter one already contains the mark.
 - `node scripts/feature.mjs zh all 4` records and assembles all nine. Substitute `en` for English. Keep offline pages, scripts and assets stable. Reruns detect completed segments.
 - `node scripts/feature.mjs zh join` repeats assembly only. Keep original segments and indexes. Use original pictures and continuous music. Stage all reels intact. Give nine messages priority over overlapping chapter titles.
 - Keep masters, captions, schedules and seam reports in `.renders/`. The MP4 carries an optional caption track. Its adjacent WebVTT file contains the same cues. Standalone chapters use section titles. Shorts carry nine journal messages. The full films combine both, giving the messages priority at overlaps. The kit contains only four linked files, sources and font licensing.
 
-Run `./scripts/record-editions.ps1 -Workers 4` in PowerShell for both languages, starting with chapters one, four and seven. Use `-ContinueAfterChineseOpening` if the current Chinese opening is complete or `-ContinueAfterOpenings` after both. Create an empty `.renders/pause-after-chapter` to stop after the current chapter and remove the marker before resuming. Segments persist and ffprobe checks each on restart.
+Run `./scripts/record-editions.ps1 -Workers 4` in PowerShell for both languages, starting with chapters one, four and seven. Use `-ContinueAfterChineseOpening` if the current Chinese opening is complete or `-ContinueAfterOpenings` after both. Create an empty `.renders/pause-after-chapter` to stop after the current chapter and remove the marker before resuming. Valid blocks persist in the Web Film cache. Assembly checks each staged reel against its current index.
 
 ## Letter and print review
 

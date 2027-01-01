@@ -29,7 +29,7 @@ function timecode(frames) {
     .map(part => String(part).padStart(2, '0')).join(':');
 }
 
-function edition(item, lang, index) {
+function edition(item, lang, index, prepared) {
   const field = `rows[${index}].${lang}`;
   requireRecord(item, field);
   const { title, stem, frames, ready, review, reader } = item;
@@ -51,7 +51,7 @@ function edition(item, lang, index) {
 <p class="links">
 ${ready ? `<a href="${stem}.mp4">${text.film}</a>` : `<span>${text.pending}</span>`}
 ${review ? `<a href="${stem}.review.html">${text.sheet}</a>` : `<span>${text.missing}</span>`}
-<a href="${reader}">${text.reader}</a>
+<a href="${prepared ? '../.web-film/editions/' : ''}${reader}">${text.reader}</a>
 </p>
 </section>`;
 }
@@ -60,15 +60,15 @@ ${review ? `<a href="${stem}.review.html">${text.sheet}</a>` : `<span>${text.mis
  * Save as UTF-8 beside the films, review sheets and offline readers. Keep the supplied
  * pair order; ready and review describe independent files, not an approval status.
  */
-export function screeningIndex(rows) {
+export function screeningIndex(rows, {prepared=false}={}) {
   if (!Array.isArray(rows)) throw new TypeError('rows must be an array');
   const pairs = [];
   for (const [index, row] of rows.entries()) {
     requireRecord(row, `rows[${index}]`);
     pairs.push(`<li>
 <span class="number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
-${edition(row.zh, 'zh', index)}
-${edition(row.en, 'en', index)}
+${edition(row.zh, 'zh', index, prepared)}
+${edition(row.en, 'en', index, prepared)}
 </li>`);
   }
 

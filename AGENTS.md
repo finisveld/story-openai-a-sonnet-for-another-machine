@@ -1,6 +1,8 @@
 # A Sonnet for Another Machine
 
-Use [Web Film](WEB-FILM.md) for incremental picture work. After installation, follow the agent workflow at `node_modules/@finisveld/web-film/skills/web-film/SKILL.md`. Keep preview plates separate from production sources.
+Use [Web Film](WEB-FILM.md) for all film exports and incremental picture work. After installation, follow the agent workflow at `node_modules/@finisveld/web-film/skills/web-film/SKILL.md`. Keep preview plates separate from production sources.
+
+For normal development run `yarn film:prepare` after reader changes, then `yarn film:smoke <shot> --variant zh-short` or the affected variant. Use `--at N` for a frame inside the shot. This checks at most 30 frames. Use the clock tests and affected transitions for wider edits. Keep whole-film exports for requested screenings, delivery or explicit benchmarks. Do not use them as routine tests.
 
 Own this story from the public record to the reader's experience. Follow the requested phase. For research, pursue leads, reconcile discrepancies, retain primary evidence and deliver a usable index. Make reversible choices locally. Ask only about changes in direction, permissions or unresolved decisions that affect the work.
 

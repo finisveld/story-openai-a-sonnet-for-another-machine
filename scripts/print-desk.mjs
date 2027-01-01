@@ -5,10 +5,8 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {chromium} from 'playwright-core';
+import {readers,verifyPicture,prepared} from './film-picture.mjs';
 import {localFile} from './chapter-files.mjs';
-import {cutChapters,selectChapter} from '../src/lib/film-splice.mjs';
-import {chapterFrames} from '../src/lib/press-cues.mjs';
 import {screeningIndex} from '../src/lib/screening-index.mjs';
 import {comparePrints,seriesIssues} from '../src/lib/print-match.mjs';
 import {editionFrames} from '../src/lib/edition-audit.mjs';
@@ -17,13 +15,13 @@ import {reviewStereo} from '../src/lib/stereo-review.mjs';
 import {compareVtt} from '../src/lib/text-roundtrip.mjs';
 import {holdReview} from '../src/lib/hold-review.mjs';
 
-import {picture,shortSource} from '../src/lib/film-format.mjs';
-const {cacheName,planCut,timingOf,reelCapacity,shortHash}=await import('../src/lib/chapter-record.mjs');
+import {picture} from '../src/lib/film-format.mjs';
 const root=join(import.meta.dirname,'..');
 const folder=join(root,'.renders');
 const exists=name=>existsSync(join(folder,name));
 const bytes=name=>readFileSync(localFile(root,name));
-const data=name=>bytes('.renders/'+name);
+const data=name=>name==='preflight.json'||name.endsWith('.chapters.json')
+  ?readFileSync(localFile(readers,name)):bytes('.renders/'+name);
 const read=name=>JSON.parse(data(name+'.json'));
 const meta=name=>statSync(localFile(root,'.renders/'+name),{bigint:true});
 function save(name,contents){
@@ -51,28 +49,19 @@ const titles=[
 ];
 const rows=Array.from({length:11},()=>({}));
 const reports={},recaps={};
-const browser=await chromium.launch({channel:'chrome'});
-const version=browser.version();
-await browser.close();
-// Mirror the recorder's ordered source list. Any difference keeps old previews
-// out of the current run, even if their filenames and timings still match.
-const sources=['scripts/record-chapter.mjs','scripts/chapter-studio.mjs','scripts/chapter-media.mjs',
-  'src/lib/chapter-record.mjs','src/lib/film-splice.mjs','src/lib/press-cues.mjs','src/lib/reel-queue.mjs'].map(bytes);
-
-function currentCut(raw,part,html,lang){
-  const from=part.chapters[0].id,to=part.chapters.at(-1).id;
-  if(raw.lang!==lang||raw.from!==from||raw.to!==to)return false;
-  const plan=planCut({lang,from,to},timingOf(raw),{cutChapters,selectChapter,chapterFrames});
-  if(raw.endFrame-raw.startFrame!==part.frames||plan.chunks.length!==raw.paths.length)return false;
-  const folder='.renders/'+cacheName(plan,version,[html,...sources])+'/';
-  return raw.paths.every((path,i)=>path.startsWith(folder+String(i).padStart(7,'0')+'-'));
+function current(index, variant, source, from, to) {
+  try {
+    verifyPicture(index,variant,from,to,source);
+    return true;
+  } catch (err) {
+    console.warn(variant,from??'short',err.message);
+    return false;
+  }
 }
-function currentShort(reader){
-  const index=read(reader+'.reels');
-  const size=reelCapacity(Math.ceil(index.durationMs*30/1000));
-  const source=shortSource(bytes('scripts/record-short.mjs'),version);
-  const hash=shortHash(picture.scale,data(reader+'.html'),source,size);
-  return index.scale===picture.scale&&index.paths.length>0&&index.paths.every(p=>p.startsWith('.renders/'+reader+'-'+hash+'/'));
+function currentShort(reader,lang) {
+  const index=reader+'.reels.json';
+  return exists(index)&&exists(reader+'-film.mp4')&&meta(reader+'-film.mp4').mtimeNs>=meta(index).mtimeNs&&
+    current(read(reader+'.reels'),lang+'-short');
 }
 function review(stem,frames,openingAt){
   const file=stem+'.mp4';
@@ -103,7 +92,7 @@ function review(stem,frames,openingAt){
 for(const [i,lang] of ['zh','en'].entries()){
   const {parts,file,frames}=editions[lang];
   assert.equal(parts.length,9);
-  const html=data(file+'.html');
+  const source=prepared(lang+'-full');
   const short=editions[i?'shortEn':'shortZh'];
   const attach=(n,title,stem,length,reader,match,openingAt)=>{
     const ready=Boolean(match&&exists(stem+'.mp4'));
@@ -114,13 +103,13 @@ for(const [i,lang] of ['zh','en'].entries()){
   const opening=titleBoundary(parts[0].chapters);
   const shortOpening=titleBoundary(editionFrames(read(short.file+'.chapters')));
   attach(0,i?'Year Seventy-Seven':'第七十七年',short.file+'-film',short.frames,
-    short.file+'.html#sonnet-reader',currentShort(short.file),shortOpening);
+    short.file+'.html#sonnet-reader',currentShort(short.file,lang),shortOpening);
   const prints=[];
   for(const [j,part] of parts.entries()){
     const stem=part.file.slice(0,-4);
     // The raw index is published before the final mux. Exclude that gap.
     const match=exists(part.file)&&exists(stem+'.json')&&meta(part.file).mtimeNs>=meta(stem+'.json').mtimeNs&&
-      currentCut(read(stem),part,html,lang);
+      current(read(stem),lang+'-full',source,part.chapters[0].id,part.chapters.at(-1).id);
     prints.push(attach(j+2,String(j+1).padStart(2,'0')+'　'+titles[j][i],stem,part.frames,
       file+'.html#'+part.chapters[0].id,match,j===0?opening:undefined));
   }
@@ -136,7 +125,7 @@ for(const [i,lang] of ['zh','en'].entries()){
     assert.equal(prints.reduce((total,p)=>total+p.audio.frames,0),full.audio.frames);
   }
 }
-save('screening-desk.html',screeningIndex(rows));
+save('screening-desk.html',screeningIndex(rows,{prepared:true}));
 save('screening-desk.json',JSON.stringify({rows,reports,recaps},null,2));
 const ready=rows.flatMap(row=>[row.zh,row.en]).filter(r=>r.review).length;
 console.log(ready+'/22 current review sheets in .renders/screening-desk.html');

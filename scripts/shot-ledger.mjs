@@ -51,7 +51,7 @@ async function capture(name){
     const data=await page.evaluate(async signatures=>{
       await document.fonts.ready;
       // Studio seeks can skip an entire lazy image's approach to the viewport.
-      // Like chapter-studio.mjs, decode the local pictures before sampling.
+      // Decode the local pictures before sampling.
       await Promise.all(Array.from(document.images,img=>{img.loading='eager';return img.decode()}));
       const duration=await window.sonnetDirectorFrame(0);
       const register=document.querySelector('#register');

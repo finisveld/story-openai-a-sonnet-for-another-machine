@@ -3,16 +3,17 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {readers} from './film-picture.mjs';
 import {localFile} from './chapter-files.mjs';
 import {masterPlan} from '../src/lib/cut-master.mjs';
 import {editionFrames} from '../src/lib/edition-audit.mjs';
 import assert from 'node:assert/strict';
 
-const [lang,what='plan',workers='4']=process.argv.slice(2);
+const [lang,what='plan',workers='2']=process.argv.slice(2);
 if(!['zh','en'].includes(lang)||! /^(plan|all|join|[1-9])$/.test(what)||! /^(?:[1-9]|[12][0-9]|3[0-2])$/.test(workers))
   throw Error('Usage: node scripts/feature.mjs <zh|en> [plan|all|join|1-9] [workers]');
 const root=fileURLToPath(new URL('../',import.meta.url));
-const data=name=>readFileSync(localFile(root,'.renders/'+name));
+const data=name=>readFileSync(localFile(readers,name));
 const get=name=>JSON.parse(data(name+'.json'));
 const {parts,file,frames}=get('preflight').editions[lang];
 assert.equal(file,lang==='zh'?'sonnet-reader':'sonnet-reader-en');

@@ -15,6 +15,12 @@ function pair(id = 'opening') {
   };
 }
 
+test('prepared readers resolve from the local film desk without changing film paths', () => {
+  const html = screeningIndex([pair()],{prepared:true});
+  assert.ok(html.includes('href="../.web-film/editions/sonnet-reader-en.html#opening"'));
+  assert.ok(html.includes('href="film-opening.mp4"'));
+});
+
 function links(html) {
   return Array.from(html.matchAll(/href="([^"]+)"/g), match => match[1]);
 }

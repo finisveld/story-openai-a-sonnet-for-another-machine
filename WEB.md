@@ -132,7 +132,7 @@ Check the opening spread, chapter two letter and chapter four painting on a phon
 
 ## Record a chapter
 
-Choose inclusive first and last IDs from the [register](src/components/Register.astro). Run `yarn build` first. Use local Chrome, FFmpeg and ffprobe. The final recording argument is the number of concurrent pages.
+Choose inclusive first and last IDs from the [register](src/components/Register.astro). Run `yarn film:prepare` first. Use Chrome, FFmpeg and ffprobe. The final recording argument sets the number of Web Film workers.
 
 ```powershell
 node tests/class-scenes.mjs --lang zh --viewport 1280x720 --mode studio
@@ -140,6 +140,6 @@ node scripts/record-chapter.mjs zh schoolhouse teacher 6
 node scripts/finish-chapter.mjs zh schoolhouse teacher
 ```
 
-Chapter five yields `.renders/cut-zh-schoolhouse-teacher.mp4`. Use `en` for English or `valley` for both endpoints to sample one section. Record at 1280 × 720 and 30 fps. Recheck cached segment frame counts and environment on reruns. Preserve feature music position with separate fades. Chapter title captions default off. Use the feature workflow for chapter one with the series intro.
+Chapter five yields `.renders/cut-zh-schoolhouse-teacher.mp4`. Use `en` for English or `valley` for both endpoints to sample one section. The 1280 × 720 layout paints a 3840 × 2160 master at 30 fps. Finishing verifies the picture checksum and prepared clock. Preserve feature music position with separate fades. Chapter title captions default off. Use the feature workflow for chapter one with the series intro.
 
 The [scene entry](src/lib/class-bundle.ts) embeds interactive scenes in the full reader. Components render and the host mounts once. `data-travel` is in milliseconds. Scrolling and director mode share progress and allow arbitrary frame sampling. On narrow screens check lower-right controls against small text and labels.

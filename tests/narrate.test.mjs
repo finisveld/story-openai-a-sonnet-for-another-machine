@@ -16,7 +16,10 @@ test('Web Film can finish an isolated full-resolution candidate without paid spe
     assert.throws(()=>choose('--preview'));
     assert.throws(()=>choose('--listen-only'));
   }
-  assert.throws(()=>selection(['en','short','--picture','missing']));
+  assert.equal(selection(['en','short']).webFilm,true);
+  assert.equal(selection(['en','short','--listen-only']).webFilm,false);
+  assert.equal(selection(['zh','full']).workers,'2');
+  for(const provider of ['legacy','missing','']) assert.throws(()=>selection(['en','short','--picture',provider]));
 });
 
 test('the ordinary run finishes exactly one UHD edition without purchasing speech', () => {

@@ -57,16 +57,15 @@ For silent MP4 and PNG exports from current source, run `yarn film:prepare`, the
 [The series guide](../principle/direction.md) sets the direction. Follow the [reader walkthrough](../principle/review.md) and the [camera notes](WEB.md#camera-and-reader). To review a new cut alongside existing masters, keep its offline copies and proofs separate.
 
 ```powershell
-$env:SONNET_READERS = ".checks/directed-preview"
-node node_modules/astro/bin/astro.mjs build
-node scripts/portable.mjs dist $env:SONNET_READERS
-node scripts/chapters.mjs $env:SONNET_READERS
-node scripts/preflight.mjs dist $env:SONNET_READERS
+yarn film:prepare
+$env:SONNET_READERS = ".web-film/editions"
+$env:SONNET_PREVIEW = "1"
 node tests/directed-takes.mjs $env:SONNET_READERS
 node tests/letter-flight.mjs
 node tests/cafe-camera.mjs $env:SONNET_READERS
 node scripts/opening-proof.mjs $env:SONNET_READERS .checks/openings zh
 node scripts/opening-proof.mjs $env:SONNET_READERS .checks/openings en
+Remove-Item Env:SONNET_PREVIEW,Env:SONNET_READERS
 ```
 
 The two proof movies end where the investigation begins. The JSON records the exact source digest, time boundaries and audio levels. Each VTT marks chapter entries in the same language as its film. The long films require their own fresh queue and review. A previous render can have the right filename and a different cut.
@@ -94,7 +93,7 @@ Check [the night crossing](http://127.0.0.1:4397/openai-a-sonnet-for-another-mac
 
 After rebuilding all four files run `node tests/letters-to-lake.mjs`, `node tests/illustration-taps.mjs` and `node tests/after-publication.mjs`. Check hit targets, flower positions, signatures, newspapers, sample characters and bilingual recording links. With local report archives also run `node scripts/check-lake.mjs` to compare transcriptions.
 
-To record the poem and the following section run `node scripts/record-chapter.mjs zh eight-initials one-stitch 5` then `node scripts/finish-chapter.mjs zh eight-initials one-stitch`. Substitute `en` in both for English. The output `.renders/cut-<lang>-eight-initials-one-stitch.mp4` retains chapter markers and matching title captions. For chapter nine use `cafe-painting fifteen-marks` or `three-strips two-echoes`.
+After `yarn film:prepare`, record the poem and the following section with `node scripts/record-chapter.mjs zh eight-initials one-stitch 5` then `node scripts/finish-chapter.mjs zh eight-initials one-stitch`. Substitute `en` in both for English. The output `.renders/cut-<lang>-eight-initials-one-stitch.mp4` retains chapter markers and matching title captions. For chapter nine use `cafe-painting fifteen-marks` or `three-strips two-echoes`.
 
 Export both short films first, then record these three extracts from each language's own pages.
 
@@ -118,9 +117,9 @@ yarn review
 
 ## Short films
 
-Finished films use native 3840 × 2160 at 30 fps. Set `$env:SONNET_PREVIEW='1'` only for a 1920 × 1080 proof, then remove the variable before recording masters. Build and run `yarn film` with Chrome and FFmpeg. The [series mark](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#ident) runs for 1.6 seconds between title and assignment in all editions. Play from the [title](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#report-title) to hear the original cue with music enabled. Scrubbing is silent during the mark. A direct [assignment link](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#textbook) skips it. Static reading shows the settled lockup. Refresh the local drawing, still and sound from the [reader export](../story-intro/README.md#episode-readers). Both cuts give 77 years a separate shot between the reply and the title.
+Finished films use native 3840 × 2160 at 30 fps. Set `$env:SONNET_PREVIEW='1'` only for a 1920 × 1080 proof, then remove the variable before recording masters. Use `yarn film:prepare` and `yarn film:preflight` with production sources. Run `yarn film` for both score-only shorts. Use `yarn film zh short --candidate` for a private narrated screening or `yarn film en full` for the English narrated feature. See [Web Film](WEB-FILM.md) for the shared picture and cache workflow. The [series mark](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#ident) runs for 1.6 seconds between title and assignment in all editions. Play from the [title](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#report-title) to hear the original cue with music enabled. Scrubbing is silent during the mark. A direct [assignment link](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#textbook) skips it. Static reading shows the settled lockup. Refresh the local drawing, still and sound from the [reader export](../story-intro/README.md#episode-readers). Both cuts give 77 years a separate shot between the reply and the title.
 
-For separate stages use `node scripts/record-short.mjs 8` and `node scripts/finish-short.mjs`. The number controls recording concurrency. Completed segments are reused according to page and script content. Find the films, captions for nine messages and frame schedules including the opener in `.renders/sonnet-short-film.*` and `.renders/sonnet-short-en-film.*`. The epoch is the first message's position in milliseconds. Preserve real intervals between messages and fade the score over the final 34 seconds.
+For separate stages use `node scripts/record-short.mjs 2` and `node scripts/finish-short.mjs`. The number controls recording concurrency. Completed segments are reused according to page and script content. Find the films, captions for nine messages and frame schedules including the opener in `.renders/sonnet-short-film.*` and `.renders/sonnet-short-en-film.*`. The epoch is the first message's position in milliseconds. Preserve real intervals between messages and fade the score over the final 34 seconds.
 
 `src/lib/print-facts.json` indexes seventeen times from report figure 13 C truncated to seconds, the 33 reconstructible pairs in order of first appearance and zero-based character rows. See the [calculation notes](research/notes/交叉核对.md).
 

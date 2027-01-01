@@ -16,7 +16,7 @@ process.env.SEEK2MP4_GPU_RASTER ??= '0';
 const project = await film({ variant, quality });
 const { shots, reader, viewport, fps } = project;
 const html = readFileSync(project.entry, 'utf8');
-const raw = resolve(process.env.SONNET_READERS || '.renders', 'sonnet-reader-en.html');
+const raw = resolve(process.env.SONNET_READERS || '.web-film/editions', 'sonnet-reader-en.html');
 const temp = mkdtempSync(resolve('.web-film', 'scope-'));
 const browser = await chromium.launch(
   process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : { channel: 'chrome' }

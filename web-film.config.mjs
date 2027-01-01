@@ -4,11 +4,10 @@ import {randomUUID} from 'node:crypto'
 import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
-import {chromium} from 'playwright-core'
 import {editionFrames} from './src/lib/edition-audit.mjs'
 import {filmFormat, layout} from './src/lib/film-format.mjs'
 import {holdFrames} from './src/lib/press-cues.mjs'
-import {captionStyle, measuredStyle, digest, recordingCanvas, studioClock} from './scripts/studio-clock.mjs'
+import {captionStyle, measuredStyle, digest, recordingCanvas} from './scripts/studio-clock.mjs'
 
 const root = fileURLToPath(new URL('.',import.meta.url))
 const json = file => JSON.parse(readFileSync(file,'utf8'))
@@ -20,28 +19,10 @@ function save(file, bytes) {
   } finally { rmSync(tmp,{force:true}) }
 }
 
-// Older chapter sheets predate studio measurements. Measure one time at DPR 1
-// for both preview and master, without changing the original production files.
-async function legacyStudio(input, clock, staging, source) {
-  const sheet = resolve(staging,digest(source+JSON.stringify(clock))+'.studio.json')
-  if (existsSync(sheet)) return json(sheet)
-  const executablePath = process.env.BROWSER_PATH
-  const browser = await chromium.launch(executablePath ? {executablePath} : {channel:'chrome'})
-  try {
-    const page = await browser.newPage({viewport:layout,offline:true,deviceScaleFactor:1})
-    const timing = await studioClock(page,input)
-    if (timing.studio.source !== source || timing.durationMs !== clock.durationMs ||
-        JSON.stringify(timing.marks) !== JSON.stringify(clock.marks))
-      throw Error('Reader and chapter clocks differ. Rebuild the portable pages and chapter sheets.')
-    save(sheet,JSON.stringify(timing.studio))
-    return timing.studio
-  } finally { await browser.close() }
-}
-
-export default async function film({variant = 'zh-full', quality = 'master'} = {}) {
+export default async function film({variant = 'zh-full', quality = 'master', readers} = {}) {
   const {lang,cut} = storyEdition(variant)
   const name = 'sonnet-' + (cut === 'full' ? 'reader' : 'short') + (lang === 'en' ? '-en' : '')
-  const folder = resolve(root,process.env.SONNET_READERS || '.renders')
+  const folder = resolve(root,readers || process.env.SONNET_READERS || '.web-film/editions')
   const input = resolve(folder,name+'.html')
   const chapterFile = resolve(folder,name+'.chapters.json')
   const clock = json(chapterFile)
@@ -55,8 +36,8 @@ export default async function film({variant = 'zh-full', quality = 'master'} = {
   const staging = resolve(root,'.web-film','readers')
   mkdirSync(staging,{recursive:true})
   const hash = digest(source)
-  const studio = clock.studio ?? await legacyStudio(input,clock,staging,hash)
-  if (studio.source !== hash) throw Error('The reader has changed. Rebuild the chapter sheet with --studio.')
+  const studio = clock.studio
+  if (studio?.source !== hash) throw Error('The reader has changed. Rebuild the chapter sheet with --studio.')
   const rules = captionStyle(studio.heights)+measuredStyle(studio.boxes,studio.verseFont)
   const html = recordingCanvas(source).replace('<head>',`<head><script>window.sonnetRasterScale=${scale}</script><style>${rules}</style>`)
   const entry = resolve(staging,digest(html)+'.html')

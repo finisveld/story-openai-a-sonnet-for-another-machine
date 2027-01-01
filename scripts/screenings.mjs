@@ -69,7 +69,8 @@ for(const edition of editions){
 for(const [lang,films] of Object.entries(bills)){
   for(const film of films){
     const route='/'+slug+'/'+(lang==='en'?'en/':'')+(film.short?'short/':'');
-    const html=readFileSync(check(join(import.meta.dirname,'../dist',route,'index.html')),'utf8');
+    const page='sonnet-'+(film.short?'short':'reader')+(lang==='en'?'-en':'')+'.html';
+    const html=readFileSync(check(join(import.meta.dirname,'../.web-film/editions',page)),'utf8');
     for(const mark of film.marks){
       const id=mark.id;
       if(!html.includes('id="'+id+'"'))throw Error('No reading anchor for '+id);

@@ -3,7 +3,10 @@ import {mkdir} from 'node:fs/promises'
 import {fileURLToPath} from 'node:url'
 import {chromium} from 'playwright-core'
 
-const studies = process.argv.includes('--studies')
+const mode = process.argv[2] ?? 'full'
+assert.ok(['short', 'full', '--studies'].includes(mode), 'Usage: node cover/render.mjs [full|short|--studies]')
+const studies = mode === '--studies'
+const short = mode === 'short'
 const designs = studies ? ['post','book','dusk'] : ['post']
 const output = new URL(studies ? '../.renders/covers/studies/' : '../.renders/covers/', import.meta.url)
 await mkdir(output, {recursive: true})
@@ -16,9 +19,10 @@ try {
   const previews = []
   for (const art of designs) {
     for (const lang of ['zh', 'en']) {
-      const stem = studies ? `sonnet-${art}-${lang}` : `sonnet-${lang}`
+      const stem = studies ? `sonnet-${art}-${lang}` : `sonnet-${lang}${short ? '-short' : ''}`
       previews.push(stem + '.jpg')
       const url = new URL(`./index.html?lang=${lang}`, import.meta.url)
+      if (short) url.searchParams.set('cut', 'short')
       if (studies) url.searchParams.set('art', art)
       await page.goto(url.href)
       assert.equal(await page.locator('html').getAttribute('data-art'), art)
@@ -29,7 +33,10 @@ try {
       await page.evaluate(() => document.fonts.ready)
       const title = page.locator('svg g:visible')
       assert.ok(await title.evaluate((group, lang) => group.classList.contains(lang), lang))
-      assert.equal((await title.textContent()).replace(/\s/g, ''), (await page.title()).replace(/\s/g, ''))
+      const label = lang === 'zh' ? '（概述）' : '(Overview)'
+      assert.deepEqual(await page.locator('.overview:visible').allTextContents(), short ? [label] : [])
+      const name = (await title.textContent()) + (short ? label : '')
+      assert.equal(name.replace(/\s/g, ''), (await page.title()).replace(/\s/g, ''))
       if (lang === 'zh') {
         assert.ok(await page.evaluate(() => [...document.fonts].some(
           font => font.family === 'StorySong' && font.status === 'loaded')), 'Missing reader font')

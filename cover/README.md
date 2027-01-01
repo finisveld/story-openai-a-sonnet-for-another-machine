@@ -8,6 +8,10 @@ Run `node cover/render.mjs` from the story root with the project's Playwright Co
 | --- | --- | --- |
 | Chinese | `.renders/covers/sonnet-zh.png` | `.renders/covers/sonnet-zh.jpg` |
 | English | `.renders/covers/sonnet-en.png` | `.renders/covers/sonnet-en.jpg` |
+| Chinese overview | `.renders/covers/sonnet-zh-short.png` | `.renders/covers/sonnet-zh-short.jpg` |
+| English overview | `.renders/covers/sonnet-en-short.png` | `.renders/covers/sonnet-en-short.jpg` |
+
+Run `node cover/render.mjs short` for the [Chinese](index.html?cut=short) and [English](index.html?lang=en&cut=short) short covers. They keep the postage design and add a parenthesized overview label above the title. The default command renders only the full covers.
 
 The Chinese type uses the reader's Noto Serif SC subset (SIL Open Font License, see `OFL.txt` beside `reader.woff2`). The cover looks in the episode's press directory first and also supports the earlier `public/press/` layout. Use system Times New Roman for the English title and series credit to match these renders. Keep renders local under the [story's production terms](../NOTICE.md).
 

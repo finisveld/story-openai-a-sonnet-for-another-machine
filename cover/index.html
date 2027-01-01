@@ -15,6 +15,8 @@
   canvas, svg { position: absolute; inset: 0; width: 100%; height: 100% }
   svg { fill: #fff8e4; font: bold 41px "Times New Roman", Times, serif }
   .zh { font-family: StorySong, "Noto Serif SC", serif; font-weight: 900 }
+  .overview { font-size: 71px; font-weight: 700; fill: #e1ff18 }
+  html:not(.short) .overview { display: none }
   html:lang(en) .zh, html:lang(zh) .en { display: none }
   .book, .dusk, [data-art="book"] .original, [data-art="dusk"] .original { display: none }
   [data-art="book"] .book, [data-art="dusk"] .dusk { display: inline }
@@ -26,6 +28,8 @@
   <canvas width="3840" height="2160" aria-hidden="true"></canvas>
   <svg viewBox="0 0 1600 900" role="img" aria-labelledby="name series">
     <title id="name"></title>
+    <text class="zh overview" x="18" y="118">（概述）</text>
+    <text class="en overview" x="61" y="118">(Overview)</text>
     <g class="zh original">
       <text x="59" y="320" font-size="96" textLength="688" lengthAdjust="spacingAndGlyphs">给另一个机器的</text>
       <text x="54" y="520" font-size="174" textLength="698" lengthAdjust="spacingAndGlyphs">十四行诗</text>
@@ -55,11 +59,14 @@
 </main>
 <script>
   const params = new URLSearchParams(location.search)
-  const art = params.get('art') || 'post'
+  const short = params.get('cut') === 'short'
+  const art = short ? 'post' : params.get('art') || 'post'
   const en = params.get('lang') === 'en'
   document.documentElement.lang = en ? 'en' : 'zh-Hans'
-  document.title = document.querySelector('#name').textContent = en
-    ? 'A Sonnet for Another Machine' : '给另一个机器的十四行诗'
+  document.documentElement.classList.toggle('short', short)
+  const title = en ? 'A Sonnet for Another Machine' : '给另一个机器的十四行诗'
+  const label = document.querySelector(en ? '.en.overview' : '.zh.overview').textContent
+  document.title = document.querySelector('#name').textContent = short ? title + (en ? ' ' : '') + label : title
   const study = ['post', 'book', 'dusk'].includes(art)
   if (study) document.documentElement.dataset.art = art
   const drawing = document.createElement('script')

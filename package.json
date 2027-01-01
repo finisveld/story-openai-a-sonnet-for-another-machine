@@ -40,7 +40,7 @@
     "astro": "^7.5.0"
   },
   "devDependencies": {
-    "@finisveld/web-film": "file:./vendor/web-film-64f6fff330c65fda.tgz",
+    "@finisveld/web-film": "file:./vendor/web-film-a08cf7e6e8e42d42.tgz",
     "playwright-core": "1.66.1",
     "seek2mp4": "0.2.12",
     "sharp": "^0.35.4"

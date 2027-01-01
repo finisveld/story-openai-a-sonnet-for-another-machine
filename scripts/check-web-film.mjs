@@ -5,6 +5,9 @@ import {checkPartitions} from '@finisveld/web-film/story';
 import film from '../web-film.config.mjs';
 import {planFrames} from '../src/lib/press-cues.mjs';
 
+// Match the raster setting used by film-picture, film-smoke and the CLI.
+process.env.SEEK2MP4_GPU_RASTER ??= '0';
+
 for (const variant of ['zh-full','en-full','zh-short','en-short']) {
   const project = await film({variant,quality:'preview'});
   const {data,fps,frameCount,holds,shots} = project;

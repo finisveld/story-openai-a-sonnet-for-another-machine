@@ -47,6 +47,21 @@ test('a prepared clock works without Chrome and rejects a different portable rea
   assert.equal(result.width,1920);
   assert.deepEqual(result.holds,[{start:0,end:120}]);
   assert.deepEqual(result.shots.at(-1),{id:'move',start:120,end:150});
+  const previousAudio=process.env.SONNET_AUDIO;
+  process.env.SONNET_AUDIO=folder;
+  t.after(()=>{
+    if (previousAudio===undefined) delete process.env.SONNET_AUDIO;
+    else process.env.SONNET_AUDIO=previousAudio;
+  });
+  const timing={stem:'sonnet-reader',rate:48000,frames:150,scenes:result.shots};
+  writeFileSync(join(folder,'timing.json'),JSON.stringify(timing));
+  const audition=await film({variant:'zh-full',quality:'preview',audio:true});
+  assert.deepEqual(audition.shots,result.shots);
+  assert.equal(audition.finish.timeline.cues[0].takes.voice,join(folder,'voice.wav'));
+  assert.equal(audition.finish.timeline.cues[0].duration,5);
+  assert.equal(result.finish,undefined);
+  writeFileSync(join(folder,'timing.json'),JSON.stringify({...timing,stem:'sonnet-reader-en'}));
+  await assert.rejects(film({audio:true}),/edition clock/);
   writeFileSync(input+'.html',html+' ');
   await assert.rejects(film(),/reader has changed/);
 });

@@ -31,6 +31,7 @@
     "film": "node scripts/film.mjs",
     "film:master": "node scripts/narrate.mjs",
     "captions": "node scripts/tracks.mjs",
+    "film:audio": "yarn film:picture audio",
     "film:plan": "yarn film:picture plan --changes",
     "film:dev": "yarn film:picture dev --quality preview",
     "film:proof": "yarn film:picture proof"
@@ -39,7 +40,7 @@
     "astro": "^7.5.0"
   },
   "devDependencies": {
-    "@finisveld/web-film": "0.3.0-rc.1",
+    "@finisveld/web-film": "file:./vendor/web-film-64f6fff330c65fda.tgz",
     "playwright-core": "1.66.1",
     "seek2mp4": "0.2.12",
     "sharp": "^0.35.4"

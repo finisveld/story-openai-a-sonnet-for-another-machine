@@ -2,9 +2,23 @@
 
 The reader remains the source for Play, the chapter clock, offline rehearsal and film poses. The [project config](web-film.config.mjs) and [adapter](scripts/web-film.browser.js) set the raster density before the reader loads. The CSS viewport remains 1280 × 720 at DPR 1.
 
+## Audio workflow
+
+The [narration mixer](scripts/voice-mix.mjs) supplies the original score and recorded voice to Web Film in two-second blocks. The SDK computes the speech envelope and stereo-linked limiter on the absolute sample clock. The existing 24-bit WAV, AAC and two subtitle tracks retain their delivery checks.
+
+The audio commands use the current private mix and offer the aligned voice as an alternative take. They preserve the original score and effect edits. The default folder is `.renders/narration/<variant>`. Set `SONNET_AUDIO` to the folder containing `timing.json`, `mix.wav` and `voice.wav` for a candidate or listen-only run. An incompatible recording clock stops the audition. Use the normal narration workflow to refresh the mix when all the takes exist.
+
+```sh
+yarn film:audio list --variant zh-short --json
+yarn film:audio mix --variant zh-short --from 500 --to 800 --take mix=voice -o .web-film/voice.wav
+yarn film:audio ab --variant zh-short --quality preview --from 500 --to 800 --take mix=voice -o .web-film/voice.html
+```
+
+Use A for the finished mix and B for speech alone. Keep the comparison page private because it embeds both recordings. These auditions leave the picture command and master gates unchanged.
+
 ## Local framework
 
-Install with `yarn install --immutable`. The project pins the [Web Film](https://github.com/finisveld/web-film) release from npm and locks its dependencies, including seek2mp4. Dependabot checks the framework weekly. Review the adapter checks and run the local film checks before merging an upgrade. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
+Install with `yarn install --immutable`. The project pins a reviewed [Web Film](https://github.com/finisveld/web-film) archive in `vendor/` for the audio changes ahead of the next npm release. Yarn locks the archive and dependencies, including seek2mp4. Review the adapter checks and run the local film checks before merging an upgrade. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
 
 For an agent, start with the installed `node_modules/@finisveld/web-film/skills/web-film/SKILL.md` and `yarn film:picture schema --json`. Use `status --json` for compact planning. Adjust `--limit` for a larger list. Use `cache explain <shot> --json` for individual block decisions. Frames are zero-based. With a shot, `--from`, `--to` and `--frames` use offsets within that shot. Ranges exclude the end. Receipts report absolute positions.
 

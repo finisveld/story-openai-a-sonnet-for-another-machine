@@ -1,4 +1,5 @@
 // Isolate the high-density studio page from ordinary reading and from reviewed masters.
+import {premix} from '@finisveld/web-film'
 import {defineStory,readerRegions,storyEdition} from '@finisveld/web-film/story'
 import {randomUUID} from 'node:crypto'
 import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
@@ -19,7 +20,7 @@ function save(file, bytes) {
   } finally { rmSync(tmp,{force:true}) }
 }
 
-export default async function film({variant = 'zh-full', quality = 'master', readers} = {}) {
+export default async function film({variant = 'zh-full', quality = 'master', readers, audio = false} = {}) {
   const {lang,cut} = storyEdition(variant)
   const name = 'sonnet-' + (cut === 'full' ? 'reader' : 'short') + (lang === 'en' ? '-en' : '')
   const folder = resolve(root,readers || process.env.SONNET_READERS || '.web-film/editions')
@@ -55,9 +56,20 @@ export default async function film({variant = 'zh-full', quality = 'master', rea
     if (start<0 || stop<=start) throw Error('Missing chapter boundary for '+id)
     regions.push(...readerRegions(html,id,start,stop))
   }
-  return defineStory({
+  const picture = defineStory({
     variant,namespace:'finisveld/sonnet',previewOnly,name:'sonnet', entry, query:'studio', adapter:'scripts/web-film.browser.js',
     inputs:regions.length?[]:[input,chapterFile], width,height, viewport:{...layout,scale:'transform'},
     fps,frameCount,shots,holds,data:{lang,marks:clock.marks,duration:clock.durationMs,declared}
   },regions.length?{root,regions,layout:{heights:studio.heights,boxes:studio.boxes,marks:clock.marks}}:undefined)
+  if (!audio) return picture
+  const audioRoot = process.env.SONNET_AUDIO ? resolve(process.env.SONNET_AUDIO) : resolve(root,'.renders/narration',variant)
+  const timing = resolve(audioRoot,'timing.json')
+  if (!existsSync(timing)) throw Error('Prepare the matching private narration or set SONNET_AUDIO')
+  const recorded = json(timing)
+  if (recorded.stem!==name || recorded.frames!==frameCount || recorded.rate!==48000 ||
+      JSON.stringify(recorded.scenes.map(({id,start,end})=>({id,start,end})))!==JSON.stringify(shots))
+    throw Error('Recorded mix does not match this edition clock')
+  const timeline = premix(resolve(audioRoot,'mix.wav'),frameCount/fps)
+  timeline.cues[0].takes = {voice:resolve(audioRoot,'voice.wav')}
+  return {...picture,finish:{timeline}}
 }

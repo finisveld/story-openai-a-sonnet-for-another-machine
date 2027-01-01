@@ -1,4 +1,5 @@
 // Render a private screening mix against the exact picture, with one continuous score.
+import {dialogueDuck, mixDialogue} from '@finisveld/web-film';
 import {readFileSync, renameSync, writeFileSync, openSync, closeSync, readSync} from 'node:fs';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -12,22 +13,10 @@ const frameSize = 1600;
 const seconds = t => Math.round(t * rate);
 
 export function duck(takes) {
-  const passages = [];
-  for (const take of takes) {
-    const start = take.start - seconds(.08);
-    const end = take.end + seconds(.16);
-    if (passages.length && start - passages.at(-1).end < seconds(2.2)) passages.at(-1).end = end;
-    else passages.push({start,end});
-  }
-  let index = 0;
-  const attack = seconds(.48), release = seconds(1.32);
-  return sample => {
-    while (index < passages.length && sample >= passages[index].end + release) index++;
-    const p = passages[index];
-    if (!p || sample < p.start - attack) return 1;
-    const t = Math.min(1,1 + (sample - p.start) / attack,1 + (p.end - sample) / release);
-    return 1 - .41 * t * t * (3 - 2 * t);
-  };
+  return dialogueDuck(takes,{
+    lead:seconds(.08), tail:seconds(.16), mergeGap:seconds(2.2),
+    attack:seconds(.48), release:seconds(1.32), depth:.41
+  });
 }
 
 export async function mix(dir,folder) {
@@ -66,20 +55,14 @@ export async function mix(dir,folder) {
     for (let first = 0; first < count; first += rate*2) {
       const n = Math.min(rate*2,count-first);
       assert.equal(readSync(input,data,0,n*3),n*3);
-      const pcm = music(first,n);
-      for (let i = 0; i < n; i++) {
-        const v = data.readIntLE(3*i,3) / 8388608;
-        const scale = level(first+i);
-        const left = v + scale * pcm[2*i];
-        const right = v + scale * pcm[2*i+1];
-        const amplitude = Math.max(Math.abs(left), Math.abs(right));
-        // Keep stereo balance at rare coincident peaks.
-        const gain = amplitude > .84 ? (.84 + .04*Math.tanh((amplitude-.84)/.04))/amplitude : 1;
-        if (gain < 1) limited++;
-        pcm[2*i] = left * gain;
-        pcm[2*i+1] = right * gain;
-        peak = Math.max(peak, amplitude * gain);
-      }
+      const voice = new Float32Array(n);
+      for (let i = 0; i < n; i++) voice[i] = data.readIntLE(3*i,3) / 8388608;
+      const block = mixDialogue(music(first,n),voice,{
+        start:first, musicLevel:level, limiter:{threshold:.84,knee:.04}
+      });
+      peak = Math.max(peak,block.peak);
+      limited += block.limited;
+      const pcm = block.pcm;
       if (!enc.stdin.write(Buffer.from(pcm.buffer,pcm.byteOffset,pcm.byteLength))) await once(enc.stdin,'drain');
     }
   } finally {

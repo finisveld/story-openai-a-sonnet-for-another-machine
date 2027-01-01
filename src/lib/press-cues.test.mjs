@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { chapterFrames, planFrames } from './press-cues.mjs';
+import { chapterFrames, holdFrames, planFrames } from './press-cues.mjs';
+
+test('sparse holds agree with the chapter recorder, including clips and sample ties', () => {
+  for (const fps of [11, 30, 30000 / 1001]) {
+    const holds = [{start:-50,end:4000/fps}, {start:4000/fps,end:5000/fps},
+      {start:5000/fps+1e-11,end:9000/fps}, {start:1000,end:4000}];
+    const dense = planFrames(1600, fps, holds, 500)[0].runs;
+    assert.deepEqual(holdFrames(1600, fps, holds),
+      dense.filter(r=>r.repeat>1).map(r=>({start:r.frame,end:r.frame+r.repeat})));
+  }
+  assert.deepEqual(holdFrames(10_800_000,60,[{start:10_799_950,end:10_800_000}]),
+    [{start:647997,end:648000}]);
+  assert.throws(()=>holdFrames(1000,30,[{start:100,end:200},{start:150,end:300}]), RangeError);
+});
 
 test('a hold crossing a chunk boundary is sampled again in the new chunk', () => {
   const holds = Object.freeze([Object.freeze({ start: 100, end: 650 })]);

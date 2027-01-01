@@ -26,6 +26,8 @@ Test the bottom-right gear, director playback, contents, language, length and mu
 
 ## Review the directed cut
 
+For silent MP4 and PNG exports from current source, run `yarn film:prepare`, then `yarn film:picture render --variant zh-full --shot textbook --incremental`. See [Web Film](WEB-FILM.md) for setup, chapter checks and isolated previews.
+
 [The series guide](../principle/direction.md) sets the direction. Follow the [reader walkthrough](../principle/review.md) and the [camera notes](WEB.md#camera-and-reader). To review a new cut alongside existing masters, keep its offline copies and proofs separate.
 
 ```powershell

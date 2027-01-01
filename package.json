@@ -6,6 +6,9 @@
   "packageManager": "yarn@4.18.0",
   "scripts": {
     "build": "astro build && node scripts/check-plates.mjs && node scripts/portable.mjs",
+    "film:prepare": "astro build --outDir .web-film/dist && node scripts/check-plates.mjs .web-film/dist && node scripts/portable.mjs .web-film/dist .web-film/editions && node scripts/chapters.mjs .web-film/editions --studio",
+    "film:picture": "SONNET_READERS=.web-film/editions node ../../tools/web-film/dist/cli.js",
+    "film:check": "SONNET_READERS=.web-film/editions node scripts/check-web-film.mjs",
     "dev": "astro dev",
     "review": "astro build && node scripts/check-plates.mjs && node scripts/screenings.mjs && node scripts/portable.mjs",
     "preview": "astro preview",

@@ -21,19 +21,12 @@ export function planFrames(durationMs, fps, holds, maxFrames) {
   return chapterFrames(durationMs, fps, holds, maxFrames, 0, durationMs);
 }
 
-/**
- * Plan [startMs, endMs) clipped to the film, retaining absolute frame indices.
- * Each chapter starts a fresh chunk even if a hold spans the cut.
- */
-export function chapterFrames(durationMs, fps, holds, maxFrames, startMs, endMs) {
+function validateClock(durationMs, fps, holds) {
   if (!Number.isFinite(durationMs) || durationMs < 0) {
     throw new RangeError('durationMs must be finite and nonnegative');
   }
   if (!Number.isFinite(fps) || fps <= 0) {
     throw new RangeError('fps must be finite and positive');
-  }
-  if (!Number.isSafeInteger(maxFrames) || maxFrames <= 0) {
-    throw new RangeError('maxFrames must be a positive safe integer');
   }
   const total = Math.ceil((durationMs * fps) / 1000);
   if (!Number.isSafeInteger(total)) {
@@ -47,6 +40,31 @@ export function chapterFrames(durationMs, fps, holds, maxFrames, startMs, endMs)
       throw new RangeError('Holds must be finite, sorted, non-overlapping ranges');
     }
     previousEnd = end;
+  }
+  return total;
+}
+
+// Web Film needs only the repeated spans. A long travelling shot contributes
+// no entries, regardless of its duration. Use the same sample grid as the recorder.
+export function holdFrames(durationMs, fps, holds) {
+  const total = validateClock(durationMs, fps, holds);
+  const spans = [];
+  for (const hold of holds) {
+    const start = firstFrameAtOrAfter(hold.start, fps, total);
+    const end = firstFrameAtOrAfter(hold.end, fps, total);
+    if (end - start > 1) spans.push({start, end});
+  }
+  return spans;
+}
+
+/**
+ * Plan [startMs, endMs) clipped to the film, retaining absolute frame indices.
+ * Each chapter starts a fresh chunk even if a hold spans the cut.
+ */
+export function chapterFrames(durationMs, fps, holds, maxFrames, startMs, endMs) {
+  const total = validateClock(durationMs, fps, holds);
+  if (!Number.isSafeInteger(maxFrames) || maxFrames <= 0) {
+    throw new RangeError('maxFrames must be a positive safe integer');
   }
 
   if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs > endMs) {

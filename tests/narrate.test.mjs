@@ -5,6 +5,20 @@ import {join} from 'node:path';
 import test from 'node:test';
 import {selection, publishChecked, partsFor} from '../scripts/narrate.mjs';
 
+test('Web Film can finish an isolated full-resolution candidate without paid speech', () => {
+  for(const cut of ['short','full']){
+    const choose=(...args)=>selection(['en',cut,'--picture','web-film','--candidate',...args]);
+    const selected=choose();
+    assert.equal(selected.webFilm,true);
+    assert.equal(selected.candidate,true);
+    assert.equal(selected.submit,false);
+    assert.equal(selected.movie,'film-4k.mp4');
+    assert.throws(()=>choose('--preview'));
+    assert.throws(()=>choose('--listen-only'));
+  }
+  assert.throws(()=>selection(['en','short','--picture','missing']));
+});
+
 test('the ordinary run finishes exactly one UHD edition without purchasing speech', () => {
   for (const language of ['zh','en']) for (const cut of ['short','full']) {
     const entry=selection([language,cut]);

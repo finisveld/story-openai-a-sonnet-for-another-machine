@@ -1,5 +1,7 @@
 # A Sonnet for Another Machine
 
+Use [Web Film](WEB-FILM.md) for incremental picture work. After installation, follow the agent workflow at `node_modules/@finisveld/web-film/skills/web-film/SKILL.md`. Keep preview plates separate from production sources.
+
 Own this story from the public record to the reader's experience. Follow the requested phase. For research, pursue leads, reconcile discrepancies, retain primary evidence and deliver a usable index. Make reversible choices locally. Ask only about changes in direction, permissions or unresolved decisions that affect the work.
 
 - Preserve the original script, speaker, timestamp, time zone and source section. Distinguish public excerpts from full logs, contemporary events from later experiments, and direct observation from editorial interpretation or community speculation.

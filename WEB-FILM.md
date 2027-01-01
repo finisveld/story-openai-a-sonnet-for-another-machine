@@ -1,33 +1,52 @@
-# Web Film capture
+# Web Film for A Sonnet for Another Machine
 
-Use the [Web Film CLI](https://github.com/finisveld/web-film) with the private [project configuration](web-film.config.mjs) for silent shot previews, chapter ranges and picture exports. Keep the reader, media, output and staged HTML in this checkout. Only the generic exporter and its original fixtures belong in the public repository.
+The reader remains the source for Play, the chapter clock, offline rehearsal and film poses. The [project config](web-film.config.mjs) and [adapter](scripts/web-film.browser.js) set the raster density before the reader loads. The CSS viewport remains 1280 × 720 at DPR 1.
 
-Install the exporter at `../../tools/web-film` and run `npm ci`, `npm run build` and `npm run setup` there. Install the reader dependencies with `yarn install --immutable` here. Restore the [authorized originals](README.md) before building. The Yarn shortcuts use that checkout directly. A global installation is optional.
+## Local framework
 
-## Rehearse an edition
+Install with `yarn install --immutable`. The project pins the [Web Film](https://github.com/finisveld/web-film) package under `vendor/` and locks its dependencies, including seek2mp4. Keep the project requirements from the [README](README.md). Run `yarn film:picture setup` once for the browser backend. Use Chrome for measurements and FFmpeg with ffprobe on PATH. No sibling checkout or global CLI is required.
 
-Run from the story root. Repeat `film:prepare` after source changes. It builds to `.web-film/dist`, checks the plates and prepares portable editions in `.web-film/editions`. Finish preparing a revision before capturing it. The regular reader files and master queue stay in place.
+For an agent, start with the installed `node_modules/@finisveld/web-film/skills/web-film/SKILL.md` and `yarn film:picture schema --json`. Use `status --json` for compact planning. Adjust `--limit` for a larger list. Use `cache explain <shot> --json` for individual block decisions. Frames are zero-based. With a shot, `--from`, `--to` and `--frames` use offsets within that shot. Ranges exclude the end. Receipts report absolute positions.
+
+Use `--quality preview` for 1920 × 1080 layout checks. The default capture profile is 3840 × 2160. Render reusable proofs with the same quality, encoder, worker count, raster mode and block duration as the master. The default grid starts at each shot and uses two-second blocks. A proof may also encode its partial boundaries. Plans and proofs never turn a preview into master footage.
+
+Run `yarn film:picture cache stats --json` to see the machine-local store and limits. It is shared by trusted projects on this machine. Use `cache pin <manifest>` to retain selected builds and `cache prune` for a dry run. The project keeps portable editions, local receipts, proof clips and screenings in the ignored `.web-film/` tree. Repeat an interrupted job to use its completed batches. Never add the cache or generated movies to Git. To test an SDK checkout locally, set the appropriate reader folder and run its built CLI with `-c web-film.config.mjs`. The config itself still imports the pinned SDK.
+
+A verification mismatch exits nonzero and leaves the dense reference at the requested output. Inspect `comparison.first` and `fallback`. A previously compared range has a `lastDecoded` record for the exact input revision. Cached bytes and verification reports are technical evidence. Editorial review and publication remain separate decisions.
+
+## Prepare an edition
+
+Run these commands from the story root. A fresh checkout builds with preview plates. The preview path remains available without private sources. For a production picture restore the [authorized originals and excerpt file](README.md#production-sources) and prepare again. Keep all private materials in their ignored locations. The preparation command verifies the source mode and binds it to every portable by digest. Missing or stale evidence restricts the edition to preview quality.
 
 ```powershell
 yarn film:prepare
 yarn film:check
-yarn film:picture plan --variant zh-full --quality preview
-yarn film:picture frame lake-year --at 1 --variant en-full --quality preview
-yarn film:picture render --variant zh-short --shot sonnet-reader --to 90 --quality preview
-yarn film:picture verify --variant zh-full --shot textbook --quality preview --incremental --json
-yarn film:picture render --variant zh-full --shot textbook --quality preview --incremental --json
+yarn film:picture status --variant en-full --quality preview --json
+yarn film:picture frames ident --frames 0,24,47 --variant en-full --quality preview --json
+yarn film:proof lake-year --handles 30 --variant en-full --quality preview --json
+yarn film:picture verify textbook --variant zh-short --quality preview --json
 ```
 
-Select `zh-full`, `en-full`, `zh-short` or `en-short`. The shot IDs follow the chapter sheet. Omit `--shot` for the complete picture. Add `--handles 30` to include a second on each side. Use `--quality master` for 3840 × 2160. Outputs, generated reader copies, hold schedules and segment caches stay in `.web-film/`.
+Use `zh-full`, `en-full`, `zh-short` or `en-short`. Shot IDs follow the chapter sheet. `yarn film:dev ident --variant en-full` opens a simple local playback view. Use `SONNET_READERS` with the bare CLI to test an alternate reader folder. Older sheets require a one-time measurement with Chrome. Refresh the page and sheet together after an editorial edit.
 
-To use a production reader and its matching chapter sheet in `.renders/`, call `node ../../tools/web-film/dist/cli.js` directly. Set `SONNET_READERS` to select another folder. Older chapter sheets require a single measurement in Chrome. The exporter caches the result separately for both output sizes.
+## Check a change
 
-## Capture contract
+The [studio measurement](scripts/studio-clock.mjs) captures the source digest, chapter marks, holds, captions, normal line boxes and the platform face used by the quoted verse. The adapter decodes images, checks all chapters and holds and settles discontinuous seeks. It preserves the fractional phase of the first sample at each chapter. Reader changes outside the three measured sections retain full-page invalidation.
 
-The director supplies the same poses as Play. The [chapter command](scripts/chapters.mjs) with `--studio` records the source digest, still intervals and [measured caption heights](scripts/studio-clock.mjs) alongside the existing clock. Capturing a different HTML file requires a new sheet. The studio sets canvas density before loading the page, keeps a 1280 × 720 CSS viewport at DPR 1 and preserves measured caption heights in Electron. The [adapter](scripts/web-film.browser.js) waits for images, checks every chapter and hold against the studio, and settles the director before discontinuous seeks.
+- `yarn film:check` matches the existing recording schedule across four editions and compares decoded holds and their exits against dense capture.
+- `yarn film:scope` checks camera position, line boxes, chapter timing, holds, forward and reverse poses at the ident, textbook and lake transition. It perturbs temporary copies to test local and shared invalidation. A measured local edit affects both adjoining chapters. A changed shared caption height invalidates the entire edition.
+- `yarn film:scope --video` compares the full page and a disposable document containing lighter offscreen images for all three passages with one second of handles. Use `--benchmark` for three alternating timing trials. The production path retains the full page. Loading a smaller document can improve a first seek while a complete moving passage may cost more. Experimental documents cannot populate production caches.
+- Before adopting a new profile, verify the entrance, caption changes, holds, transitions, signature and ending. Check all four edges of the actual frame.
 
-Keep the hold exceptions in the reader's director. The [frame planner](src/lib/press-cues.mjs) converts only declared holds into frame ranges. `film:check` compares every range with the chapter recorder in all four editions. It then compares decoded frames for one hold and its exit in each edition.
+## Screen a narrated cut
 
-Short stops rarely fill two independent segments. For long moving passages, compare the default with `--segment-seconds 16` on that passage before choosing a production setting. Keep the setting constant for subsequent cache hits. A changed portable HTML file invalidates the visual cache for that edition.
+The ordinary [production workflow](README.md) still owns voice plans, original sound, mixes, chapter and subtitle checks. Use the same measured revision for pictures and takes. With the complete production sources and matching local recordings, run the following.
 
-Run `verify` across the lake entrance, caption changes, holds, transitions, the signature and the ending before accepting a new capture profile. Check all four edges of the actual image. A mismatch returns a failure code and leaves a dense candidate for review. Use the existing [production workflow](README.md) for narration, score, captions, chapters and final delivery. The exporter never replaces approved movies by default.
+```powershell
+yarn film:prepare
+yarn film:preflight
+yarn film:picture status --variant zh-short --encoder nvenc --workers 2 --json
+node scripts/narrate.mjs zh short --picture web-film --candidate --encoder nvenc --workers 2
+```
+
+This writes the local screening, mix, two optional subtitle tracks and verification evidence in `.web-film/screenings/zh-short/`. Full editions also require the nine-part preflight to agree with the chapter clock. Switch to `en`, `full` or `x264` as appropriate. A missing recording or inconsistent voice plan stops the job. Keep paid synthesis separate. Omit `--picture` for the existing recorder. Keep `--candidate` on review jobs to preserve ordinary screening destinations.

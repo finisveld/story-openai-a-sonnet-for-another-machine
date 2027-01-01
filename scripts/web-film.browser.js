@@ -7,8 +7,12 @@ window.webFilmAdapter = async (page, {fps,density,data}) => {
   await page.sonnetDirectorFrame(0)
   const {durationMs,holds} = page.sonnetTiming()
   const same = (a,b) => JSON.stringify(a) === JSON.stringify(b)
-  if (durationMs !== data.duration || !same(page.sonnetChapters(),data.marks) || !same(holds,data.declared))
-    throw Error('The capture clock differs from the studio clock. Check chapter positions and holds.')
+  for (const [label,actual,expected] of [['chapter',page.sonnetChapters(),data.marks],['hold',holds,data.declared]]) {
+    if (same(actual,expected)) continue
+    const index = actual.findIndex((item,i)=>!same(item,expected[i]))
+    throw Error('Studio '+label+' mismatch at '+index+' ('+JSON.stringify(actual[index])+' vs '+JSON.stringify(expected[index])+')')
+  }
+  if (durationMs !== data.duration) throw Error('Studio duration mismatch ('+durationMs+' vs '+data.duration+')')
   return {
     async seekFrame(frame, {jump}) {
       const ms = frame*1000/fps

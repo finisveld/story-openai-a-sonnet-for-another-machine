@@ -1,4 +1,5 @@
 // Isolate the high-density studio page from ordinary reading and from reviewed masters.
+import {defineStory,readerRegions,storyEdition} from '@finisveld/web-film/story'
 import {randomUUID} from 'node:crypto'
 import {existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -7,7 +8,7 @@ import {chromium} from 'playwright-core'
 import {editionFrames} from './src/lib/edition-audit.mjs'
 import {filmFormat, layout} from './src/lib/film-format.mjs'
 import {holdFrames} from './src/lib/press-cues.mjs'
-import {captionStyle, digest, studioClock} from './scripts/studio-clock.mjs'
+import {captionStyle, measuredStyle, digest, studioClock} from './scripts/studio-clock.mjs'
 
 const root = fileURLToPath(new URL('.',import.meta.url))
 const json = file => JSON.parse(readFileSync(file,'utf8'))
@@ -38,8 +39,7 @@ async function legacyStudio(input, clock, staging, source) {
 }
 
 export default async function film({variant = 'zh-full', quality = 'master'} = {}) {
-  if (!/^(zh|en)-(short|full)$/.test(variant)) throw Error('Use zh-full, en-full, zh-short or en-short')
-  const [lang,cut] = variant.split('-')
+  const {lang,cut} = storyEdition(variant)
   const name = 'sonnet-' + (cut === 'full' ? 'reader' : 'short') + (lang === 'en' ? '-en' : '')
   const folder = resolve(root,process.env.SONNET_READERS || '.renders')
   const input = resolve(folder,name+'.html')
@@ -57,15 +57,26 @@ export default async function film({variant = 'zh-full', quality = 'master'} = {
   const hash = digest(source)
   const studio = clock.studio ?? await legacyStudio(input,clock,staging,hash)
   if (studio.source !== hash) throw Error('The reader has changed. Rebuild the chapter sheet with --studio.')
-  const rules = captionStyle(studio.heights)
+  const rules = captionStyle(studio.heights)+measuredStyle(studio.boxes,studio.verseFont)
   const html = source.replace('<head>',`<head><script>window.sonnetRasterScale=${scale}</script><style>${rules}</style>`)
   const entry = resolve(staging,digest(html)+'.html')
   if (!existsSync(entry) || readFileSync(entry,'utf8') !== html) save(entry,html)
   const declared = studio.holds
   const holds = holdFrames(clock.durationMs,fps,declared)
-  return {
-    name:'sonnet', entry, query:'studio', adapter:'scripts/web-film.browser.js',
-    inputs:[input,chapterFile], width,height, viewport:{...layout,scale:'transform'},
-    fps,frameCount,shots,holds,data:{lang,marks:clock.marks,duration:clock.durationMs,declared}
+  const sources = resolve(folder,'picture-sources.json')
+  const verified = existsSync(sources) ? json(sources) : null
+  const previewOnly = verified?.preview !== false || verified.pages?.[name] !== hash
+  const regions = []
+  for (const id of ['ident','textbook','lake-year']) {
+    if (!shots.some(shot=>shot.id===id)) continue
+    const start = html.indexOf('id="'+id+'"')
+    const stop = html.indexOf('</section>',start)
+    if (start<0 || stop<=start) throw Error('Missing chapter boundary for '+id)
+    regions.push(...readerRegions(html,id,start,stop))
   }
+  return defineStory({
+    variant,namespace:'finisveld/sonnet',previewOnly,name:'sonnet', entry, query:'studio', adapter:'scripts/web-film.browser.js',
+    inputs:regions.length?[]:[input,chapterFile], width,height, viewport:{...layout,scale:'transform'},
+    fps,frameCount,shots,holds,data:{lang,marks:clock.marks,duration:clock.durationMs,declared}
+  },regions.length?{root,regions,layout:{heights:studio.heights,boxes:studio.boxes,marks:clock.marks}}:undefined)
 }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finisveld Story 01</title>
+<style>
+  @font-face {
+    font-family: StorySong;
+    src: url(../public/openai-a-sonnet-for-another-machine/press/reader.woff2) format("woff2"),
+         url(../public/press/reader.woff2) format("woff2");
+    font-weight: 200 900;
+  }
+  body { margin: 0; height: 100vh; display: grid; place-items: center; background: #041d20 }
+  main { position: relative; width: min(100vw, 1600vh / 9); aspect-ratio: 16/9 }
+  canvas, svg { position: absolute; inset: 0; width: 100%; height: 100% }
+  svg { fill: #fff8e4; font: bold 41px "Times New Roman", Times, serif }
+  .zh { font-family: StorySong, "Noto Serif SC", serif; font-weight: 900 }
+  html:lang(en) .zh, html:lang(zh) .en { display: none }
+</style>
+<main>
+  <canvas width="3840" height="2160" aria-hidden="true"></canvas>
+  <svg viewBox="0 0 1600 900" role="img" aria-labelledby="name series">
+    <title id="name"></title>
+    <g class="zh">
+      <text x="59" y="320" font-size="96" textLength="688" lengthAdjust="spacingAndGlyphs">给另一个机器的</text>
+      <text x="54" y="520" font-size="174" textLength="698" lengthAdjust="spacingAndGlyphs">十四行诗</text>
+    </g>
+    <g class="en">
+      <text x="58" y="282" font-size="174" letter-spacing="-6">A Sonnet</text>
+      <text x="81" y="422" font-size="139" letter-spacing="-4"><tspan font-style="italic">for</tspan> Another</text>
+      <text x="58" y="594" font-size="183" letter-spacing="-6">Machine</text>
+    </g>
+    <text id="series" x="61" y="821" lang="en">Finisveld Story<tspan dx="28">01</tspan></text>
+  </svg>
+</main>
+<script>
+  const en = new URLSearchParams(location.search).get('lang') === 'en'
+  document.documentElement.lang = en ? 'en' : 'zh-Hans'
+  document.title = document.querySelector('#name').textContent = en
+    ? 'A Sonnet for Another Machine' : '给另一个机器的十四行诗'
+</script>
+<script src="lake.js"></script>
+</html>

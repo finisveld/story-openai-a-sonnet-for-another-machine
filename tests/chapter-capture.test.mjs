@@ -46,6 +46,8 @@ test('studio stages only the exact reader bytes at a private file: URL', () => {
 });
 
 function fixture(cssURL) {
+  const columns = 128 * picture.scale;
+  const stripes = Array.from({length: columns / 2}, (_, i) => `M${2 * i} 0h1v32h-1z`).join('');
   return Buffer.from(`<!doctype html><meta charset="utf-8">
 <link rel="stylesheet" href="${cssURL}">
 <div id="register"><nav><a href="#start"><span>Start</span></a></nav></div>
@@ -56,7 +58,15 @@ function fixture(cssURL) {
 </div>
 <div style="position:fixed;top:520px;left:0;width:1200px;height:160px;
   background:linear-gradient(to right,black 0 400px,#808080 400px 800px,white 800px)"></div>
+<svg style="position:absolute;top:360px;left:128px" width="128" height="32"
+     viewBox="0 0 ${columns} 32" preserveAspectRatio="none"><path d="${stripes}"/></svg>
+<canvas style="position:absolute;top:400px;left:128px;width:128px;height:32px"></canvas>
 <script>
+  const chart = document.querySelector('canvas');
+  chart.width = 128 * window.sonnetRasterScale;
+  chart.height = 32 * window.sonnetRasterScale;
+  const ink = chart.getContext('2d');
+  for (let x = 0; x < chart.width; x += 2) ink.fillRect(x, 0, 1, chart.height);
   if (location.protocol !== 'file:' || !new URLSearchParams(location.search).has('studio')) throw new TypeError();
   if (getComputedStyle(document.documentElement).getPropertyValue('--cross-file')) throw new RangeError();
   window.sonnetTiming = () => ({durationMs: 400, epoch: 0, events: [], holds: []});
@@ -75,7 +85,7 @@ function fixture(cssURL) {
 </script>`);
 }
 
-function checkLimitedLuma(file) {
+function checkPicture(file) {
   // Inspect the decoded Y plane without a second range conversion. Retagging
   // full samples as TV (or converting twice) must fail even if ffprobe says tv.
   const decoded = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-protocol_whitelist', 'file',
@@ -88,9 +98,18 @@ function checkLimitedLuma(file) {
     const value = decoded.stdout[(600 * picture.width + x) * picture.scale];
     assert.ok(Math.abs(value - expected) <= 4, `Expected Y near ${expected}, got ${value}`);
   }
+  // Each line pair occupies exactly two output pixels. An enlarged HD raster
+  // can have the right dimensions but cannot resolve the alternating values.
+  for (const [kind, y] of [['SVG', 376], ['canvas', 416]]) {
+    const start = (y * picture.width + 128) * picture.scale;
+    const strip = decoded.stdout.subarray(start + 16, start + 112 * picture.scale);
+    let contrast = 0;
+    for (let x = 0; x < strip.length; x += 2) contrast += strip[x + 1] - strip[x];
+    assert.ok(contrast / (strip.length / 2) > 160, `Lost single-pixel detail in ${kind}`);
+  }
 }
 
-test('isolated file studio, visible state, folded JPEG to TV range and JS redaction', {
+test('isolated studio, matched poses, native detail, TV range and JS redaction', {
   skip: process.env.CHAPTER_CAPTURE_SMOKE === '1' ? false : 'set CHAPTER_CAPTURE_SMOKE=1 for Chrome + FFmpeg',
   timeout: 120_000,
 }, async t => {
@@ -126,7 +145,7 @@ test('isolated file studio, visible state, folded JPEG to TV range and JS redact
     await encode(file, chunk, page, new Map([[3, at3], [6, at6]]), job);
     assert.equal(captures, 2);
     assert.ok(await probe(file, 6, job));
-    checkLimitedLuma(file);
+    checkPicture(file);
     assert.equal(await probe(file, 5, job), false);
     // Fault inside an active encoder: the promise must reject *after* child close.
     await assert.rejects(encode(join(folder, 'bad.part.mp4'), {runs: [{frame: 9, repeat: 1}]},

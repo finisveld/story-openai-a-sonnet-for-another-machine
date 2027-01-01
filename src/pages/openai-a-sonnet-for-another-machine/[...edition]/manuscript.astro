@@ -1,0 +1,92 @@
+---
+import {manuscript} from '../../../manuscript/edition.mjs';
+import {copy} from '../../../manuscript/copy';
+import {margins} from '../../../lib/margins.mjs';
+import {messages,messageTime} from '../../../lib/messages.mjs';
+import style from '../../../manuscript/page.css?raw';
+import navigation from '../../../manuscript/navigation.js?raw';
+
+export function getStaticPaths(){
+  return [undefined,'en','short','en/short'].map(edition=>({params:{edition}}));
+}
+const en=Astro.params.edition?.startsWith('en')??false;
+const short=Astro.params.edition?.endsWith('short')??false;
+const lang=en?'en':'zh-Hans';
+const other=en?'zh-Hans':'en';
+const text=copy[lang];
+const screen:Record<string,string[]>=text.screen;
+const {pages,menu}=manuscript(en,short);
+const root='/openai-a-sonnet-for-another-machine/';
+const path=(english:boolean,brief:boolean)=>root+(english?'en/':'')+(brief?'short/':'');
+const reader=path(en,short);
+const canonical=(locale:string)=>new URL('/'+locale+root+(short?'short/':'')+'manuscript/',Astro.site);
+const number=(i:number)=>String(i+1).padStart(2,'0');
+const title=short?text.shortTitle:text.title;
+---
+<!doctype html>
+<html lang={lang} data-length={short?'short':'long'}>
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>{title} · {text.manuscript} · Finisveld Story</title>
+    <link rel="icon" href="data:,"/>
+    <link rel="canonical" href={canonical(lang)}/>
+    <link rel="alternate" hreflang={other} href={canonical(other)}/>
+    <style is:global set:html={style}></style>
+  </head>
+  <body id="top">
+    <header>
+      <div class="shell">
+        <a class="brand" href="#top"><i aria-hidden="true">XIV</i>{title}</a>
+        <nav aria-label={text.options}>
+          <button id="continuous" type="button" aria-pressed="false" hidden>{text.read}</button>
+          {[false,true].map(brief=>
+            brief===short?<a id="current-cut" aria-current="page" href="#top">{brief?text.short:text.full}</a>:
+              <a id="other-cut" href={path(en,brief)+'manuscript/'}>{brief?text.short:text.full}</a>)}
+          <a id="back-to-reader" href={reader}>{text.back} ↗</a>
+          <a id="translation" lang={other} hreflang={other} href={path(!en,short)+'manuscript/'}>{text.language}</a>
+        </nav>
+      </div>
+    </header>
+    <div class="shell sheet">
+      <aside aria-label={text.toc}>
+        <h2>{text.toc}</h2>
+        <ol>{menu.map(([id,label],i)=><li><a href={'#'+id}><i>{number(i)}</i>{label}</a></li>)}</ol>
+        <a href="#top">{text.top} ↑</a>
+      </aside>
+      <main>
+        <div class="jump">
+          <select id="jump" aria-label={text.toc} hidden>
+            {menu.map(([id,label],i)=><option value={id}>{number(i)}　{label}</option>)}
+          </select>
+        </div>
+        <div class="intro">
+          <span>Finisveld Story　/　01　·　{short?text.short:text.full}</span>
+          <h1>{text.manuscript}</h1>
+          <p>{text.intro}</p>
+        </div>
+        {pages.map(({id,title,shared,chapter,voice},i)=>
+          <article id={id} data-shared={shared} tabindex="-1">
+            <div class="meta">
+              <a href={'#'+id} aria-label={text.scene+' '+number(i)+' · '+title}><i>{number(i)}</i>{short?text.scene:chapter}</a>
+              <a href={reader+'#'+id}>{id==='sources'?text.credits:text.return} ↗</a>
+            </div>
+            <h2>{title}</h2>
+            {voice.length ? <div class="narration">
+              <strong>{text.voice}</strong>
+              {voice.map(line=><p>{line}</p>)}
+            </div> : <div class="screen">
+              {screen[id]?.map(line=><p>{line}</p>)}
+              {id==='three-minutes' && messages(en).map(([sec,,who,what,word,source])=>
+                <p><small><time>{messageTime(sec)}</time>　{who} · {source}</small>{what} {word && <q>{word}</q>}</p>)}
+              {id==='fourteen' && <ol>{margins(short).map(([anchor,zh,english])=>
+                <li><a href={'#'+anchor}>{en?english:zh}</a></li>)}</ol>}
+              <small>{text.quiet}</small>
+            </div>}
+          </article>)}
+        <footer><a href={reader+'#sources'}>{text.credits} ↗</a><a href="#top">{text.top} ↑</a></footer>
+      </main>
+    </div>
+    <script is:inline set:html={navigation}></script>
+  </body>
+</html>

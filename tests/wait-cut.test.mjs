@@ -5,9 +5,9 @@ import {readingPose} from '../src/lib/wait-cut.mjs';
 
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
 const component=read('../src/components/WaitReading.astro');
-const dispatch=read('../src/components/Dispatch.astro');
+import {messages} from '../src/lib/messages.mjs';
 const timeline=JSON.parse(component.match(/const threads=(.+);/)[1]);
-const entries=[...dispatch.matchAll(/^ \[(\d+),(\d+),.+?,(\d+)\],?$/gm)].map(m=>m.slice(1).map(Number));
+const entries=messages(true).map(([offset,lane,,,,,id])=>[offset,lane,id]);
 const closeups=[...component.matchAll(/^  \[(\d+),'(16:1[5-9]:\d\d)',/gm)].slice(0,7);
 test('three threads place all nine messages on the same second as Dispatch',()=>{
   assert.equal(entries.length,9);

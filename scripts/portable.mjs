@@ -12,8 +12,18 @@ const pages=[
   [root+'en/short/','sonnet-short-en.html']
 ];
 fs.mkdirSync(output,{recursive:true});
-for(const [route,filename] of pages){
+const manuscripts=pages.map(([route,file])=>[route+'manuscript/',file.replace('.html','-manuscript.html')]);
+function localPage(route){
   let html=fs.readFileSync(site+route+'index.html','utf8');
+  for(const [url,file] of [...pages,...manuscripts]){
+    html=html.replaceAll('href="'+url+'"','href="'+file+'"')
+      .replaceAll('href="'+url+'#','href="'+file+'#');
+  }
+  return html;
+}
+for(const [route,filename] of manuscripts)fs.writeFileSync(output+'/'+filename,localPage(route));
+for(const [route,filename] of pages){
+  let html=localPage(route);
   if (!route.endsWith('short/')) html=bindPortableChapters(html, file=>fs.readFileSync(site+file));
   for (const name of ['reader.woff2','paper.webp','quill.webp','valve.webp']) {
     const path=root+'press/'+name;
@@ -43,7 +53,6 @@ for(const [route,filename] of pages){
   if (/<(?:script|img|audio|video)\b[^>]*\bsrc=["'](?!data:)|<link\b[^>]*rel=["'](?:stylesheet|modulepreload)|url\(["']?(?:https?:|\.?\/)/i.test(html)) {
     throw Error('An external dependency would break '+filename);
   }
-  for(const [other,path] of pages)html=html.replaceAll('href="'+other+'"','href="'+path+'"');
   // A reader can switch editions while a build is replacing a 30 MB page.
   // Publish only a closed, complete file so its final script cannot be truncated.
   const target=output+'/'+filename;

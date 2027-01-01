@@ -8,6 +8,14 @@ const pages = ['film/', 'film/en/', 'film/zh/story/', 'film/press/']
   .map(dir => file(`${dir}index.html`));
 const audit = (...extra) => auditPayload([...pages, ...extra], base);
 
+test('manuscripts form a complete set beside the four readers', () => {
+  const scripts = pages.map(({path}) => file(path.replace('index.html','manuscript/index.html')));
+  assert.deepEqual(audit(...scripts).issues, []);
+  expectIssue(audit(scripts[0]), base.slice(1), /one manuscript/);
+  expectIssue(audit(...scripts.slice(1), file('film/extra/manuscript/index.html')),
+    'film/extra/index.html', /without reader/);
+});
+
 function expectIssue(result, path, pattern) {
   assert.ok(result.issues.some(issue => issue.path === path && pattern.test(issue.reason)),
     `Expected ${pattern} for ${JSON.stringify(path)}; got ${JSON.stringify(result.issues)}`);

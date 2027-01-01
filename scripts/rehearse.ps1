@@ -48,7 +48,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $build 'sonnet-reading-kit.zip') -Destination $readerZip
     [IO.Compression.ZipFile]::ExtractToDirectory($readerZip,$copies)
     $readerFiles = @(Get-Inventory $copies)
-    if ($readerFiles.Count -ne 6) { throw 'Unexpected reader contents' }
+    if ($readerFiles.Count -ne 10) { throw 'Unexpected reader contents' }
     foreach ($line in $readerFiles) {
         $name = $line.Substring(66)
         $source = switch ($name) {

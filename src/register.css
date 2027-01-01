@@ -11,6 +11,8 @@ html.has-gutter:has(#register[open]){scrollbar-gutter:stable}
 #register form,.place{display:flex;gap:1.5em;align-items:center}
 #register form{justify-content:space-between}
 #register form{gap:.5em}
+#read-manuscript{font-size:15px;color:var(--accent)}
+@media(max-width:430px){#register h2{font-size:20px}#read-manuscript,#register form button{font-size:13px}}
 #register h2{margin:0;font-size:29px;letter-spacing:.15em}
 #register nav{margin:.3em 0;columns:2;column-gap:2em;border-block:1px solid #44381755;padding-block:.65em}
 html:not(.moving) #register :is(a[href="#nightfall"],a[href="#calendar"],a[href="#publication-year"]){display:none}

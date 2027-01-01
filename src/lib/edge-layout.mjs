@@ -136,7 +136,7 @@ function readExclusiveRoot(options, report) {
 }
 
 // Keep the single /slug/ contract by default. Exclusive deployments can also
-// specify a nested base. Both modes require its root index and three more pages.
+// specify a nested base. Four readers may have four matching manuscript pages.
 export function auditPayload(files, base, options = {}) {
   const issues = [];
   const report = (path, reason) => issues.push({ path, reason });
@@ -160,6 +160,7 @@ export function auditPayload(files, base, options = {}) {
   let largest = null;
   const seen = new Map();
   const pages = new Set();
+  const manuscripts = new Set();
   let hasRoot = false;
   for (const [i, entry] of files.entries()) {
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
@@ -206,11 +207,21 @@ export function auditPayload(files, base, options = {}) {
     if (!path.startsWith(prefix)) {
       if (exclusiveRoot) report(path, `outside story root ${base}`);
     } else if (path.endsWith('/index.html')) {
+      if (path.endsWith('/manuscript/index.html')) {
+        manuscripts.add(path.replace(/manuscript\/index\.html$/, 'index.html'));
+        continue;
+      }
       pages.add(key);
       if (path === `${prefix}index.html`) hasRoot = true;
     }
   }
   if (prefix) {
+    if (manuscripts.size) {
+      if (manuscripts.size !== 4) report(prefix, 'expected one manuscript per edition');
+      for (const reader of manuscripts) {
+        if (!pages.has(reader.toUpperCase().normalize('NFKC'))) report(reader, 'manuscript without reader');
+      }
+    }
     if (!hasRoot) report(`${prefix}index.html`, 'missing base index.html');
     if (pages.size !== 4) report(prefix, `expected 4 distinct index.html files, found ${pages.size}`);
   }

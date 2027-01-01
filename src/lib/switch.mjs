@@ -14,17 +14,30 @@ function landmarks(sharedOnly=false){
   }
   return [...sections,{id:'end',top:document.documentElement.scrollHeight}];
 }
-function translatedLink(){
+function translatedLink(event){
   const sections=landmarks();
-  const y=settleReadingPosition(scrollY,[...passages.values()]);
+  const y=settleReadingPosition(Math.max(0,scrollY),[...passages.values()]);
   const anchor=sections.find(s=>Math.abs(s.top-y)<.75);
   const here=bookmark(sections,anchor?.top??y);
   if(!here)return;
+  const link=event.currentTarget;
+  if(link!==language && link!==cutLink){
+    const url=new URL(link.href);
+    const [scene,progress]=encodePlace(here).split('~');
+    // The envelope is a transition into the letter, without a separate script section.
+    url.hash=scene==='#envelope'?'#paper-letter':scene;
+    url.search='';
+    if(progress && scene!=='#envelope')url.searchParams.set('progress',progress);
+    link.href=url.href;
+    return;
+  }
   language.hash=encodePlace(here);
   const common=bookmark(landmarks(true),anchor?.top??y);
   cutLink.hash=common&&common.id!=='sonnet-reader'?'#'+common.id:'';
 }
-for(const link of [language,cutLink])for(const action of ['focus','pointerdown','click','contextmenu'])link.addEventListener(action,translatedLink);
+for(const link of [language,cutLink,$('#manuscript'),$('#read-manuscript')]){
+  for(const action of ['focus','pointerdown','click','contextmenu'])link.addEventListener(action,translatedLink);
+}
 const mark=decodePlace(location.hash,[...new Set([...shotIds,...registerLines.map(a=>a.hash.slice(1))])]);
 if(mark && (mark.fraction || !screen.matches)){
   document.fonts.ready.then(()=>requestAnimationFrame(()=>{

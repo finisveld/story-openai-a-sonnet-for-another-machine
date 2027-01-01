@@ -24,11 +24,19 @@ yarn check:hosted
 yarn preview
 ```
 
-`yarn check:reader` uses installed Chrome or a Chromium executable supplied in `BROWSER_PATH`. The build writes `dist/openai-a-sonnet-for-another-machine/index.html` and self-contained offline editions. Keep `sonnet-reader.html`, `sonnet-reader-en.html`, `sonnet-short.html` and `sonnet-short-en.html` together in `.renders/` for navigation. External sources load only when followed.
+`yarn check:reader` uses installed Chrome or a Chromium executable supplied in `BROWSER_PATH`. The build writes `dist/openai-a-sonnet-for-another-machine/index.html` and self-contained offline editions. Keep each reader and its `-manuscript.html` companion together with the other editions in `.renders/` for navigation. External sources load only when followed.
 
 `yarn check:hosted` uses the built site and matching offline copies. It checks deferred chapter controls, a failed request and recovery, script-free paintings and offline timing. With the built site running locally, `node tests/mobile-reading.mjs 4397` compares the served HTML with `dist` and makes three round trips through the long editions. See [isolated builds](WEB.md#isolated-builds) before working during an active film capture.
 
 Test the bottom-right gear, director playback, contents, language, length and music. Scrolling, clicking the text or hiding the tab pauses playback. Left enters a focused menu, Right returns to its icon and Escape closes one level. Check bookmarks, autoplay restrictions and persistent mute. Verify reduced motion and script-free reading. The [older opening](opening/README.md) retains its pan and underlines. The current page turns a leaf.
+
+## Manuscripts
+
+Choose **Read the manuscript** in Settings or Contents to open the current scene. Read the [long manuscript](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/manuscript/) or the [short manuscript](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/short/manuscript/) in either language. Select **Read through** for [continuous narration](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/en/manuscript/?read=1). The return link follows the current scene. Switching length uses the preceding shared scene when necessary.
+
+The [manuscript builder](src/manuscript/edition.mjs) checks the [recording scripts](narration/README.md) against the reader contents. Only spoken lines enter the narration. The scene view includes selected screen text, the [nine messages](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/manuscript/#three-minutes) and the fourteen marginal notes. Private excerpts follow the same source selection as the recording script.
+
+After `yarn build`, run `node tests/manuscript.mjs` to check all four offline manuscripts. With `yarn preview` running, use `node tests/manuscript.mjs http://127.0.0.1:4397` for the built site. Set `STORY_SCREENSHOTS` to a local directory for page captures.
 
 ## Production sources
 
@@ -48,7 +56,7 @@ For approved additions, update the image manifest or the [excerpt digest](script
 
 ## Web release candidate
 
-Run `yarn build:web v1.0.0` with complete production inputs and a new version. This writes four language and length entries, versioned assets and a checksum manifest under `.release/openai-a-sonnet-for-another-machine/v1.0.0/`. The command rejects placeholders. It does not upload or activate a release. Use the [Story website checks](https://github.com/finisveld/story-website#independent-web-releases) before a separately approved publication. The existing `finisveld-stories` bucket serves reviewed editions only. Keep offline kits and film masters local.
+Run `yarn build:web v1.0.0` with complete production inputs and a new version. This writes four readers with matching manuscripts, versioned assets and a checksum manifest under `.release/openai-a-sonnet-for-another-machine/v1.0.0/`. The command rejects placeholders. It does not upload or activate a release. Use the [Story website checks](https://github.com/finisveld/story-website#independent-web-releases) before a separately approved publication. The existing `finisveld-stories` bucket serves reviewed editions only. Keep offline kits and film masters local.
 
 ## Review the directed cut
 
@@ -74,8 +82,8 @@ The two proof movies end where the investigation begins. The JSON records the ex
 
 After building the site, run `yarn rehearse` with PowerShell 7. For an isolated candidate use `./scripts/rehearse.ps1 -SiteDirectory .checks/art-dist`. It makes a fresh timestamped directory under `.checks/packages/`. Each run packages the site, unpacks it, builds the offline reader from that unpacked site and tests both unpacked archives in Chrome. It leaves the film queue and `.renders/` unchanged.
 
-- `sonnet-web.zip` contains the episode directory for a future mount on the series site. Its root is `openai-a-sonnet-for-another-machine/`. All four pages, the motion files, fonts, artwork and score stay below it. Preserve that path and the assets of any cached edition.
-- `sonnet-reading-kit.zip` contains four local HTML files, image credits and the font license. Extract them together. Open `sonnet-reader.html` or `sonnet-reader-en.html` and use the gear to switch to the short edition.
+- `sonnet-web.zip` contains the episode directory for a future mount on the series site. Its root is `openai-a-sonnet-for-another-machine/`. All eight pages, the motion files, fonts, artwork and score stay below it. Preserve that path and the assets of any cached edition.
+- `sonnet-reading-kit.zip` contains four readers and four manuscripts as local HTML files, image credits and the font license. Extract them together. Open `sonnet-reader.html` or `sonnet-reader-en.html` and use the gear to switch to the short edition.
 - `archives.sha256` is written only after the checks finish. Keep the checksum lists, unpacked test folders and rehearsal logs local. The archive integrity checks do not establish redistribution rights. Review [notices](NOTICE.md) before public delivery.
 
 With the loopback preview serving the same build, run `node tests/entry-points.mjs .checks/packages/<run>/site .checks/packages/<run>/reader 4397` after substituting the run name. It starts a fresh browser context at each chapter, Turing’s reply, the guest list, the short edition and the credits. It compares each HTTP response with the unpacked HTML and checks the destination after layout.

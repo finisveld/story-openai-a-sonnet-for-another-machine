@@ -34,19 +34,22 @@ function asset(url){
   return prefix+path;
 }
 const media=new RegExp('/(?:'+slug+'/(?:assets/(?:report|community)|motion|silk|score|press|_astro)|press)/[\\w.-]+\\.(?:png|jpg|js|webp|mp3|woff2|css)\\b','g');
-for(const lang of ['zh-Hans','en'])for(const cut of ['','short/']){
-  const entry=(lang==='en'?'en/':'')+cut+'index.html';
+for(const lang of ['zh-Hans','en'])for(const cut of ['','short/'])for(const page of ['','manuscript/']){
+  const entry=(lang==='en'?'en/':'')+cut+page+'index.html';
   let html=readFileSync(join(site,slug,entry),'utf8').replace(media,asset);
   for(const to of ['zh-Hans','en'])for(const length of ['','short/']){
     const local=root+(to==='en'?'en/':'')+length;
-    html=html.replaceAll('href="'+local+'"','href="/'+to+root+length+'"');
+    const target='/'+to+root+length;
+    html=html.replaceAll('href="'+local+'"','href="'+target+'"')
+      .replaceAll('href="'+local+'#','href="'+target+'#')
+      .replaceAll('href="'+local+'manuscript/"','href="'+target+'manuscript/"');
   }
-  if(!html.includes('SIL OPEN FONT LICENSE') || /localhost|127\.0\.0\.1|file:\/\/\/|<video\b|data:audio\//i.test(html))
+  if((!page && !html.includes('SIL OPEN FONT LICENSE')) || /localhost|127\.0\.0\.1|file:\/\/\/|<video\b|data:audio\//i.test(html))
     throw Error('Unexpected reader content in '+entry);
   for(const [,url] of html.matchAll(/(?:src="|url\()(\/[^")]+)/g)){
     if(!url.startsWith(prefix)||!Object.hasOwn(files,url.slice(prefix.length)))throw Error('Missing asset '+url);
   }
-  write(lang+'/'+cut+'index.html',html);
+  write(lang+'/'+cut+page+'index.html',html);
 }
 const catalogue=readFileSync(join(site,slug,'assets/index.json'));
 for(const {path,sha256} of JSON.parse(catalogue)){

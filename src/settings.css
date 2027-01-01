@@ -1,13 +1,13 @@
 .reader-tools,.reader-tools [hidden]{display:none}
-.enhanced:not(.recording) .reader-tools{--hit:min(44px,14svh);display:block;position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));font:500 15px/1.4 var(--song);color:#f9ecd2}
+.enhanced:not(.recording) .reader-tools{--hit:min(44px,12svh);display:block;position:fixed;z-index:30;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));font:500 15px/1.4 var(--song);color:#f9ecd2}
 .reader-tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;display:block}
-.reader-tools button{display:grid;place-items:center;width:var(--hit);height:var(--hit);padding:0;margin:0;background:transparent;border:none;border-radius:50%;color:inherit;cursor:pointer;position:relative}
+.reader-tools :is(button,#manuscript){display:grid;place-items:center;width:var(--hit);height:var(--hit);padding:0;margin:0;background:transparent;border:none;border-radius:50%;color:inherit;cursor:pointer;position:relative}
 .reader-tools #settings,.reader-tools #preferences,.choices-row,.reader-tools [data-tip]::before{background:rgba(16,44,39,.94);border:1px solid #f3d9a73d;box-shadow:0 4px 20px #25150520;backdrop-filter:blur(12px)}
 .reader-tools #settings svg{transition:transform .34s ease}
 #settings[aria-expanded=true] svg{transform:rotate(45deg)}
 #preferences{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);border-radius:40px;padding:3px}
 #preferences::after,.choices-row::after{content:"";position:absolute;inset:100% 0 -12px}
-.reader-tools button:is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true]){color:#ffc476;background:#ffdab31c}
+.reader-tools :is(button,#manuscript):is(:hover,:focus-visible,[aria-expanded=true],[aria-pressed=true]){color:#ffc476;background:#ffdab31c}
 .reader-tools [data-tip]::before{content:attr(data-tip);position:absolute;right:calc(100% + 14px);white-space:nowrap;border-radius:5px;padding:.45em .9em;visibility:hidden;pointer-events:none;font:500 14px/1.5 var(--song);color:#ffedcf}
 .reader-tools [data-tip]:is(:hover,:focus-visible):not([aria-expanded=true])::before{visibility:visible}
 .branch{position:relative}

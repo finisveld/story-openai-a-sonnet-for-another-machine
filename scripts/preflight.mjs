@@ -26,7 +26,7 @@ for(const rel of readdirSync(siteDir,{recursive:true})){
 }
 const payload=auditPayload(files,root,{exclusiveRoot:true});
 assert.deepEqual(payload.issues,[]);
-const editions={},books=[[],[]],outputs={};
+const editions={},books=[[],[]],manuscripts=[[],[]],outputs={};
 const browser=await chromium.launch(process.env.BROWSER_PATH?{executablePath:process.env.BROWSER_PATH}:{channel:'chrome'});
 try{
   for(const [key,[name,route]] of Object.entries(routes)){
@@ -58,6 +58,10 @@ try{
     });
     const offline=await inventory(url);
     books[1].push(offline);
+    manuscripts[0].push(await inventory(site+'manuscript/',
+      readFileSync(siteDir+root+route+'manuscript/index.html','utf8')));
+    manuscripts[1].push(await inventory(pathToFileURL(local+'-manuscript.html').href,
+      readFileSync(local+'-manuscript.html','utf8')));
     assert.deepEqual(reviewCredits(siteLinks.credits,offline.credits).slice(0,5),[]);
     console.log(key,siteLinks.credits.length,'matching end credits');
     await page.close();
@@ -83,7 +87,8 @@ try{
 // Translations may change the labels, but should point to the same editions.
 const destinations=page=>page.credits.map(c=>c.href).sort();
 for(const i of [0,2])assert.deepEqual(destinations(books[0][i]),destinations(books[0][i+1]));
-for(const book of books){
+for(const [index,book] of books.entries()){
+  book.push(...manuscripts[index]);
   const {issues}=reviewBook(book);
   assert.deepEqual(issues.slice(0,6),[]);
   console.log(book.reduce((n,p)=>n+p.links.length,0),'links checked');

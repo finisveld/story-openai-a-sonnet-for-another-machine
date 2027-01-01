@@ -1,6 +1,7 @@
 ---
 import {existsSync} from 'node:fs';
 import {scoreCues} from '../lib/score.mjs';
+import {copy} from '../manuscript/copy';
 import Register from './Register.astro';
 const {short=false,en=false}=Astro.props;
 const base='/openai-a-sonnet-for-another-machine/';
@@ -16,6 +17,8 @@ const gear=Array.from({length:8},(_,k)=>[[-.38,8.15],[-.25,8.15],[-.15,10.35],[.
 const files=Object.fromEntries([...new Set(scoreCues.map(c=>c.key).filter(Boolean))].map(name=>[name,base+'score/'+name+'.mp3']));
 const music=Object.values(files).every(path=>existsSync('public'+path));
 function t(zh:string,english:string){return en?english:zh}
+const open=copy[en?'en':'zh-Hans'].open;
+const manuscript=route(en,short)+'manuscript/';
 ---
 <div class="reader-tools" id="reader-tools">
   <button id="settings" type="button" aria-expanded="false" aria-controls="preferences" aria-label={t('阅读设置','Reading settings')}>
@@ -31,6 +34,9 @@ function t(zh:string,english:string){return en?english:zh}
     <button id="open-book" type="button" aria-haspopup="dialog" aria-controls="register" aria-label={t('目录与书签','Contents & bookmark')} data-tip={t('目录与书签','Contents & bookmark')}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>
     </button>
+    <a id="manuscript" href={manuscript} aria-label={open} data-tip={open}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5h10l4 4v15H5zM14 3v5h5M8.5 12h7m-7 4h5"/></svg>
+    </a>
     {groups.map(({id,label,items},g)=><div class="branch">
       <button type="button" id={id} aria-expanded="false" aria-label={label} data-tip={label} aria-controls={id+'-options'}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -51,4 +57,4 @@ function t(zh:string,english:string){return en?english:zh}
   </section>
   {music && <><audio id="score-audio" preload="none"></audio><script is:inline type="application/json" id="score-files" set:html={JSON.stringify(files)}></script></>}
 </div>
-<Register short={short} en={en}/>
+<Register short={short} en={en} manuscript={manuscript} open={open}/>

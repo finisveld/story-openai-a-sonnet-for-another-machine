@@ -95,7 +95,7 @@ node tests/hosted-chapters.mjs .checks/art-dist .checks/art-preview
 ./scripts/kit.ps1 -SourceDirectory .checks/art-preview
 ```
 
-Compare the two preflight files' `editions` and `chapters` plus actual frames before adopting any reader revision. A matching duration alone cannot establish visual equivalence. The reading kit contains four HTML files, the asset list and the font license. Keep production reports and movie files separate.
+Compare the two preflight files' `editions` and `chapters` plus actual frames before adopting any reader revision. A matching duration alone cannot establish visual equivalence. The reading kit contains four reader pages and four manuscripts, the asset list and the font license. Keep production reports and movie files separate.
 
 ## Chapter transitions
 

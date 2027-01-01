@@ -4,6 +4,7 @@ $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 try {
     $names = @('sonnet-reader','sonnet-reader-en','sonnet-short','sonnet-short-en')
+    $names += @($names | ForEach-Object { "$_-manuscript" })
     $payload = @($names | ForEach-Object { Join-Path $SourceDirectory "$_.html" })
     $payload += @('public/openai-a-sonnet-for-another-machine/assets/index.json','public/openai-a-sonnet-for-another-machine/press/OFL.txt')
     foreach ($file in $payload) {

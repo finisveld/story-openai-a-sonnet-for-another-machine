@@ -24,6 +24,12 @@ def probe(path):
         'ffprobe', '-v', 'error', '-show_streams', '-show_chapters', '-of', 'json', str(path)]))
 
 
+def audio_digest(path):
+    return subprocess.check_output([
+        'ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(path), '-map', '0:a:0',
+        '-c:a', 'copy', '-f', 'hash', '-hash', 'sha256', '-'])
+
+
 def captions(text):
     def stamp(t):
         h, m, s, ms = map(int, re.split(r'[:,.]', t))
@@ -54,6 +60,7 @@ def check_movie(movie, timing):
             'Wrong picture format')
     require(len(info['chapters']) == len(timing['scenes']), 'Wrong number of chapters')
     check_audio(audio, timing['frames'])
+    require(audio_digest(movie) == audio_digest(movie.parent / 'mix.m4a'), 'Film audio differs from the mix')
     require(len(tracks) == 2 and all(t['disposition']['default'] == 0 and
             t['tags']['language'] == lang for t in tracks), 'Wrong subtitle selection')
     for i, name in enumerate(['picture.vtt', 'voice.vtt']):
@@ -100,7 +107,9 @@ def check(cache, folder, movies):
             'Wrong mix length or format')
     last = 0
     peak = 0
-    with sf.SoundFile(folder / 'voice.wav') as film, sf.SoundFile(folder / 'listen.wav') as review:
+    gains = []
+    with sf.SoundFile(folder / 'voice.wav') as film, sf.SoundFile(folder / 'listen.wav') as review, \
+            sf.SoundFile(folder / 'mix.wav') as stereo:
         for track, length in [(film, count), (review, timing['listenSamples'])]:
             require((track.samplerate, len(track), track.channels, track.subtype) == (RATE, length, 1, 'PCM_24'),
                     'Wrong voice length or format')
@@ -121,6 +130,15 @@ def check(cache, folder, movies):
             volume = max(abs(int(x.min())), int(x.max())) / 2**31
             require(.01 < volume < .8, 'Check level at ' + key)
             peak = max(peak, volume)
+            # Recover the dry voice gain from the centre of the actual mix. Even a small
+            # sync error or a superseded reading destroys the sample correlation.
+            stereo.seek(start)
+            pair = stereo.read(end-start, dtype='float32')
+            voice = x.astype(np.float32) / 2147483648.
+            centre = (pair[:,0] + pair[:,1]) * .5
+            gain = float(np.dot(voice, centre) / np.dot(voice, voice))
+            require(.8 < gain < 1.2, 'Check dialogue sync or level at ' + key)
+            gains.append(gain)
             require(last < len(subs) and subs[last][0] == round(start/48), 'Caption start at ' + key)
             first = last
             while last < len(subs) and subs[last][0] < round(end/48):
@@ -132,7 +150,7 @@ def check(cache, folder, movies):
         silence(review, timing['listenSamples'])
     require(last == len(subs), 'Unexpected trailing captions')
     print(folder.name, len(cues), 'takes,', len(subs), 'captions,', count, 'samples, peak', round(peak, 4),
-          'all gaps silent', flush=True)
+          'all gaps silent, dialogue gain', round(min(gains), 3), 'to', round(max(gains), 3), flush=True)
     for movie in movies:
         check_movie(folder / movie, timing)
 

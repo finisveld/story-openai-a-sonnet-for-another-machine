@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A Sonnet for Another Machine · Recorded narration</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#172c2d;--quiet:#516664;--lake:#20605b;--rust:#a84822;--rule:#d5dfdc;--serif:Georgia,"Noto Serif SC",SimSun,serif}
+body{margin:0;color:var(--ink);font:10pt/1.5 "Segoe UI","Microsoft YaHei",sans-serif;background:#dfe8e5}
+main{width:210mm;margin:auto}
+.page{position:relative;width:210mm;height:296.7mm;background:white;padding:15mm 16mm 13mm;display:flex;flex-direction:column;break-after:page}
+.page:last-child{break-after:auto}
+@media screen{.page{margin:12px auto}}
+h1,h2,p{margin:0}
+header,footer,.group,.toc{display:flex;align-items:baseline;justify-content:space-between}
+header,footer{font-size:9pt;color:var(--quiet);letter-spacing:.04em}
+header{border-bottom:1px solid var(--lake);padding-bottom:3.8mm}
+header span:first-child{color:var(--lake);font-weight:600;letter-spacing:.1em}
+header span:first-child:before{content:"✳";color:var(--rust);margin-right:2.5mm;font-size:13pt;vertical-align:-1px}
+footer{position:absolute;bottom:11mm;left:16mm;right:16mm;padding-top:3mm;border-top:1px solid var(--lake)}
+footer strong,.toc b,.group b,.ref{font-family:Consolas,"Courier New",monospace;font-weight:normal}
+footer strong{color:var(--lake)}
+a{color:inherit;text-decoration:none}
+h1{font:normal 27pt/1.23 var(--serif);letter-spacing:-.01em;margin:12mm 0 3.5mm}
+h1:lang(zh-Hans){letter-spacing:.04em}
+.note{color:var(--quiet);margin-bottom:12mm;font-size:10pt}
+.group{color:var(--lake);font-size:12pt;font-weight:600;letter-spacing:.02em;margin-top:6mm;padding-bottom:2.6mm;border-bottom:1.2pt solid var(--lake)}
+.group b{font-size:10pt}
+.toc{gap:5mm;font-size:11pt;padding:3.1mm 0;border-bottom:.5pt solid var(--rule)}
+.toc span{flex:1}
+.toc b{color:var(--rust);font-size:10pt}
+.toc b:last-child{color:var(--lake)}
+.intro{display:flex;gap:4mm;align-items:baseline;margin:6mm 0 5mm}
+.intro b{font:normal 13pt Consolas,monospace;color:var(--rust)}
+.intro h2,.carry{font:normal 19pt/1.18 var(--serif)}
+.carry{font-size:17pt}
+.grid{display:grid;grid-template-columns:31mm 1fr;column-gap:4mm}
+.columns{color:var(--lake);font-size:9pt;border-bottom:1pt solid var(--lake);padding-bottom:1.7mm;letter-spacing:.05em}
+.columns span{white-space:nowrap}
+.line{break-inside:avoid;align-items:center;border-bottom:.5pt solid var(--rule);padding:2.45mm 0}
+.ref{display:grid;line-height:1.28;font-size:8.3pt;color:var(--quiet)}
+.ref b{font-size:8.5pt;font-weight:600;letter-spacing:.025em;color:var(--rust);margin-bottom:.45mm}
+.line p{font:normal 11.75pt/1.42 var(--serif);text-wrap:pretty}
+.line p:lang(zh-Hans){font-family:"Microsoft YaHei","Noto Sans SC",sans-serif;font-size:10.8pt;line-height:1.6;line-break:strict}
+</style>
+<body><main></main>
+<script id="data" type="application/json"><!--DATA--></script>
+<script>
+const {groups,copy}=JSON.parse(document.getElementById('data').textContent);
+const main=document.querySelector('main');
+let pageNo=0;
+const pad=n=>String(n).padStart(2,'0');
+const stamp=ms=>[Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60].map(pad).join(':')+'.'+String(ms%1000).padStart(3,'0');
+function el(parent,tag,cls,content){
+  const result=document.createElement(tag);
+  if(cls)result.className=cls;
+  if(content!=null)result.textContent=content;
+  parent.append(result);return result;
+}
+function sheet(lang,label,isIndex=false){
+  const text=copy[lang];
+  const section=el(main,'section','page'+(isIndex?' contents':''));
+  section.id='p'+(++pageNo);
+  section.lang=lang==='zh'?'zh-Hans':'en';
+  const top=el(section,'header');
+  el(top,'span','','FINISVELD  /  STORY');
+  if(isIndex){
+    const target=lang==='zh'?'en':'zh';
+    const switchLanguage=el(top,'a','',target==='en'?'English  ›':'中文  ›');
+    switchLanguage.lang=target==='zh'?'zh-Hans':'en';
+    switchLanguage.href='#toc-'+target;
+  }else el(top,'span','',label);
+  const bottom=el(section,'footer');
+  const ref=el(bottom,'a','',isIndex?text.paperTitle:text.contents+'   /   '+text.title);
+  ref.href='#toc-'+lang;
+  el(bottom,'strong','',String(pageNo).padStart(3,'0'));
+  return section;
+}
+function chapterPage(group,chapter,continuation){
+  const label=copy[group.lang];
+  const page=sheet(group.lang,label[group.cut]+'   /   '+label.paperTitle);
+  const heading=el(page,'div','intro');
+  el(heading,'b','',chapter.number);
+  el(heading,continuation?'div':'h2',continuation?'carry':'',chapter.title);
+  const columns=el(page,'div','grid columns');
+  el(columns,'span','',label.id);
+  el(columns,'span','',label.script);
+  return {page,rows:el(page,'div','rows')};
+}
+function addLine(parent,line){
+  const row=el(parent,'div','grid line');
+  row.dataset.key=line.key;
+  const ref=el(row,'div','ref');
+  el(ref,'b','',line.key);
+  el(ref,'span','',stamp(line.start));
+  el(ref,'span','',stamp(line.end));
+  el(row,'p','',line.text);
+  return row;
+}
+function compose(lang){
+  const text=copy[lang];
+  const toc=sheet(lang,text.paperTitle,true);
+  toc.id='toc-'+lang;
+  el(toc,'h1','',text.title);
+  el(toc,'p','note',text.paperNote+'   '+text.start+' / '+text.end+'   ·   30 fps  /  48 kHz');
+  for(const group of groups.filter(g=>g.lang===lang)){
+    const summary=el(toc,'div','group');
+    el(summary,'span','',text[group.cut]);
+    el(summary,'b','',group.count+' '+text.lines+'    /    '+stamp(group.duration));
+    for(const chapter of group.chapters){
+      let {page,rows}=chapterPage(group,chapter,false);
+      const link=el(toc,'a','toc');
+      link.href='#'+page.id;
+      el(link,'b','',chapter.number);
+      el(link,'span','',chapter.title);
+      el(link,'b','',stamp(chapter.lines[0].start));
+      el(link,'b','',String(pageNo).padStart(3,'0'));
+      const room=page.querySelector('footer').getBoundingClientRect().top-rows.getBoundingClientRect().top-9;
+      const list=chapter.lines.map(line=>addLine(rows,line));
+      const heights=list.map(row=>row.getBoundingClientRect().height);
+      rows.replaceChildren();
+      const batches=[[]];
+      let height=0;
+      for(const [index,row] of list.entries()){
+        if(height+heights[index]>room){batches.push([]);height=0}
+        height+=heights[index];batches.at(-1).push(row);
+      }
+      if(batches.length>1){
+        const last=batches.at(-1),previous=batches.at(-2);
+        while(last.length<5 && previous.length>8)last.unshift(previous.pop());
+      }
+      batches.forEach((batch,index)=>{
+        if(index)({page,rows}=chapterPage(group,chapter,true));
+        rows.replaceChildren(...batch);
+        if(rows.getBoundingClientRect().bottom>page.querySelector('footer').getBoundingClientRect().top-2)
+          throw Error('Page exceeds its printable area at '+batch.at(-1).dataset.key);
+      });
+    }
+  }
+}
+document.fonts.ready.then(()=>{
+  compose('zh');compose('en');
+  document.body.dataset.complete='yes';
+});
+</script>
+</body></html>

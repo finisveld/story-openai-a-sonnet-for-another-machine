@@ -53,6 +53,7 @@ for (const lang of ['zh','en']) for (const cut of ['short','full']) {
   const files = {audio:'listen.mp3',mix:'mix.m4a',dry:'voice.wav',text:'narration.txt',
     log:'cues.csv',captions:'voice.srt'};
   for (const file of Object.values(files)) assert.ok(existsSync(join(folder,file)),file);
+  if (existsSync(join(out,'recorded-script.pdf'))) files.paper='../recorded-script.pdf';
   for (const [name,file] of [['preview','preview-1080p.mp4'],['movie','film-4k.mp4']])
     if (existsSync(join(folder,file))) files[name]=file;
   const chapters = plans.map(({number,title,scenes})=>({

@@ -13,7 +13,7 @@ function probe(cwd, file, final = false) {
   const entries = 'stream=codec_type,codec_name,pix_fmt,width,height,time_base,start_pts,duration_ts,' +
     'avg_frame_rate,nb_frames,nb_read_packets,nb_read_frames,sample_rate,channels' +
     (final ? ':stream_disposition=default:stream_tags=language:chapter=time_base,start,end:chapter_tags=title' : '');
-  return JSON.parse(execFileSync('ffprobe', ['-v', 'error', ...fileOnly, '-f', 'mov',
+  return JSON.parse(execFileSync('ffprobe', ['-v', 'error', ...fileOnly, '-f', 'mov', '-threads', '4',
     final ? '-count_frames' : '-count_packets', '-show_entries', entries, '-of', 'json', file],
   {cwd, windowsHide: true, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
 }

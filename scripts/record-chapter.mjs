@@ -164,14 +164,22 @@ async function record(options, job) {
     let finished = completed.length;
     async function work(queue, worker) {
       if (!queue.length) return;
-      const page = await studio.visit(`worker ${worker}`);
-      if (JSON.stringify(page.timing) !== timing) throw new CutError('Reader timing changed between pages');
-      for (const i of queue) {
-        job.signal.throwIfAborted();
-        await recordReel(paths[i], chunks[i], page, references, job);
-        console.log(`Ready ${++finished}/${chunks.length}, worker ${worker}, reel ${i}`);
+      // Pages in one browser contend for the same compositor during a UHD readback.
+      // Reuse the reference browser for the first worker and isolate the others.
+      const owner = worker === 0 ? studio : await openStudio(file, html, job.signal, job.stop);
+      try {
+        if (owner.version !== studio.version) throw new CutError('Browser version changed during recording');
+        const page = await owner.visit(`worker ${worker}`);
+        if (JSON.stringify(page.timing) !== timing) throw new CutError('Reader timing changed between pages');
+        for (const i of queue) {
+          job.signal.throwIfAborted();
+          await recordReel(paths[i], chunks[i], page, references, job);
+          console.log(`Ready ${++finished}/${chunks.length}, worker ${worker}, reel ${i}`);
+        }
+        await page.close();
+      } finally {
+        if (owner !== studio) await owner.close();
       }
-      await page.close();
     }
     // Stop siblings on the first error, but join *all* their cleanup paths.
     await Promise.all(queues.map((queue, i) => work(queue, i).catch(job.stop)));

@@ -53,10 +53,13 @@ foreach ($lang in 'zh','en') {
         if ($LASTEXITCODE) { throw 'Check narration' }
     }
 }
+node scripts/print-narration.mjs $cache $out
 node scripts/listening-room.mjs $studio $cache $out
 ```
 
 The dry master is mono 48 kHz, 24-bit PCM. Each picture frame occupies 1,600 samples. A take keeps its speech speed and has a target level of −18.9 LUFS with peak headroom. The stereo mix lowers the existing score by up to 4.6 dB for speech. It uses a 480 ms fade down and a 1.32 s recovery, bridging gaps between nearby phrases. The 1.6-second series mark stays on the original clock. The compact listening copy shortens gaps only. To change the bed level, edit the gain in `duck` and repeat the mix and mux steps with the existing voice tracks.
+
+The printable bilingual script is `recorded-script.pdf` in the output root. Each contents entry links to the first line of a chapter. The two times under a line ID are the actual start and end of the selected take in the film. The timecode in the compact listening copy is different.
 
 | File in each edition directory | Use |
 | --- | --- |

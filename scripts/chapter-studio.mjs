@@ -226,7 +226,8 @@ export async function openStudio(file, html, signal, stop) {
     browser = await chromium.launch({
       headless: true, channel: 'chrome', chromiumSandbox: true,
       handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false,
-      args: [studioDensity, '--disable-background-networking', '--disable-component-update', '--disable-sync',
+      args: [studioDensity, '--enable-gpu-rasterization', '--enable-zero-copy',
+        '--disable-background-networking', '--disable-component-update', '--disable-sync',
         '--host-resolver-rules=MAP * ~NOTFOUND', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
         '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
         '--disable-backgrounding-occluded-windows'],

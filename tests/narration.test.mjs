@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {checkChapter, firstIds, parseChapter, reserved, timecode} from '../scripts/narration.mjs';
 import {reading, takeId} from '../scripts/voice-plan.mjs';
 import {duck} from '../scripts/voice-mix.mjs';
+import {checkPart} from '../scripts/dub-film.mjs';
 
 const load = (lang, file) => readFileSync(new URL('../narration/'+lang+'/'+file,import.meta.url),'utf8');
 const extract = (lang, name) => parseChapter(load(lang,name+'.md'),name);
@@ -70,4 +71,14 @@ test('the score dips before speech, stays down between close lines and returns a
   for (const sample of [48000,120000,192000]) assert.ok(Math.abs(at(sample)-.59)<1e-9);
   assert.ok(at(228000)>.59 && at(228000)<1);
   assert.equal(at(288000),1);
+});
+
+test('local scene boundaries in the second part align to the uninterrupted voice clock', () => {
+  const scenes = [{id:'a',start:0,end:101},{id:'b',start:101,end:151},{id:'c',start:151,end:201}];
+  const part = {frames:100,chapters:[{id:'b',start:0,end:50},{id:'c',start:50,end:100}]};
+  const recording = {from:'b',to:'c',startFrame:101,endFrame:201};
+  assert.equal(checkPart(part,recording,scenes,101),201);
+  assert.throws(()=>checkPart(part,recording,scenes,0));
+  assert.throws(()=>checkPart(part,{...recording,endFrame:200},scenes,101));
+  assert.throws(()=>checkPart(part,recording,[...scenes.slice(0,2),{...scenes[2],start:152}],101));
 });

@@ -43,7 +43,7 @@ function start(program, args, {signal, stop}) {
 
 export async function probe(file, frames, job) {
   const child = start('ffprobe', ['-v', 'error', '-protocol_whitelist', 'file', '-f', 'mov',
-    '-threads', '1', '-count_frames', '-show_entries',
+    '-threads', '2', '-count_frames', '-show_entries',
     'stream=codec_name,width,height,pix_fmt,color_range,avg_frame_rate,nb_read_frames,nb_frames',
     '-of', 'json', file], job);
   const {ok, output} = await child.done;

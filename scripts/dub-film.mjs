@@ -11,6 +11,17 @@ import {stageReel} from './stage-reel.mjs';
 import {localFile} from './chapter-files.mjs';
 import {muxChapter} from './chapter-mux.mjs';
 
+// Preflight starts each part at zero. The recorder and dialogue use the film clock.
+export function checkPart(part,recording,scenes,offset) {
+  assert.equal(recording.startFrame,offset);
+  assert.equal(recording.endFrame,offset+part.frames);
+  assert.equal(recording.from,part.chapters[0].id);
+  assert.equal(recording.to,part.chapters.at(-1).id);
+  const actual=scenes.filter(scene=>scene.start>=offset&&scene.start<recording.endFrame);
+  assert.deepEqual(actual,part.chapters.map(({id,start,end})=>({id,start:offset+start,end:offset+end})));
+  return recording.endFrame;
+}
+
 async function finish(root, dest) {
   const read = name => JSON.parse(readFileSync(localFile(root,'.renders/'+name+'.json')));
   const audio = name => localFile(dest,name);
@@ -41,7 +52,7 @@ async function finish(root, dest) {
     const {parts,proof,file}=read('preflight').editions[language];
     assert.equal(file,stem);
     assert.equal(parts.length,9);
-    let first;
+    let first,offset=0;
     for (const part of parts) {
       const data = read(part.file.replace(/\.mp4$/,''));
       first ??= data;
@@ -50,10 +61,10 @@ async function finish(root, dest) {
       assert.deepEqual(data.events,first.events);
       assert.deepEqual(data.titles,first.titles);
       assert.equal(data.epoch,first.epoch);
-      assert.equal(data.startFrame,part.chapters[0].start);
-      assert.equal(data.endFrame,part.chapters.at(-1).end);
+      offset=checkPart(part,data,scenes,offset);
       reels.push(...data.paths);
     }
+    assert.equal(offset,frames);
     ({sheet,captions}=masterTimeline(parts,first,proof));
   }
   assert.equal(sheet.frames,frames);
@@ -76,6 +87,8 @@ async function finish(root, dest) {
   }
 }
 
-const [studio,...masters]=process.argv.slice(2);
-if (!studio||!masters.length) throw Error('Pass the studio root containing .renders and one or more narration folders');
-for (const master of masters) await finish(resolve(studio),resolve(master));
+if(import.meta.main){
+  const [studio,...masters]=process.argv.slice(2);
+  if (!studio||!masters.length) throw Error('Pass the studio root containing .renders and one or more narration folders');
+  for (const master of masters) await finish(resolve(studio),resolve(master));
+}

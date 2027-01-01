@@ -9,17 +9,17 @@ import {resolve} from 'node:path';
 import {checkJpeg} from '../src/lib/reel-size.mjs';
 import {planFrames} from '../src/lib/press-cues.mjs';
 import {reelQueue} from '../src/lib/reel-queue.mjs';
+import {captureOptions,layout as viewport,picture,pictureEncoder,prepareCanvas,shortSource,studioDensity} from '../src/lib/film-format.mjs';
 
 const workers=Number(process.argv[2]||6);
 const files=process.argv.slice(3);
 if(!files.length)files.push('sonnet-short','sonnet-short-en');
 const fps=30;
-const scale=process.env.SONNET_HD==='1'?1.5:1;
+const {scale}=picture;
 const browser=await chromium.launch({
   ...(process.env.BROWSER_PATH?{executablePath:process.env.BROWSER_PATH}:{channel:'chrome'}),
-  args:['--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']
+  args:[studioDensity,'--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows']
 });
-const viewport={width:1280,height:720};
 const start=Date.now();
 async function visit(page,file){
   await page.goto(pathToFileURL(resolve('.renders/'+file+'.html')).href+'?studio');
@@ -34,10 +34,12 @@ async function visit(page,file){
 try{
  const plan=[],reels=[];
  const setup=await browser.newPage({viewport,deviceScaleFactor:1,offline:true});
+ await prepareCanvas(setup);
  for(const file of files){
   if(!/^sonnet-short(-en)?$/.test(file))throw Error('Unknown cut');
   const timing=await visit(setup,file);
-  const hash=createHash('sha256').update(String(scale)).update(readFileSync('.renders/'+file+'.html')).update(readFileSync(new URL(import.meta.url))).digest('hex').slice(0,14);
+  const source=shortSource(readFileSync(new URL(import.meta.url)),browser.version());
+  const hash=createHash('sha256').update(String(scale)).update(readFileSync('.renders/'+file+'.html')).update(source).digest('hex').slice(0,14);
   const folder='.renders/'+file+'-'+hash;
   mkdirSync(folder,{recursive:true});
   const chunks=planFrames(timing.durationMs,fps,timing.holds,900);
@@ -58,6 +60,7 @@ try{
  let finished=0;
  await Promise.all(queues.map(async(queue,worker)=>{
    const page=await browser.newPage({viewport,deviceScaleFactor:1,offline:true});
+   await prepareCanvas(page);
    page.on('pageerror',error=>console.error(error.message.slice(0,180)));
    const cdp=await page.context().newCDPSession(page);
    let current;
@@ -69,14 +72,14 @@ try{
        current=file;
      }
      const temp=path+'.part.mp4';
-     const ff=spawn('ffmpeg',['-loglevel','error','-y','-threads','1','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0','-an','-c:v','libx264','-threads','2','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-video_track_timescale','90000',temp],{windowsHide:true,stdio:['pipe','ignore','inherit']});
+     const ff=spawn('ffmpeg',['-loglevel','error','-y','-threads','1','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0','-an',...pictureEncoder,temp],{windowsHide:true,stdio:['pipe','ignore','inherit']});
      const end=once(ff,'close');
      try{
        for(const {frame,repeat} of chunk.runs){
          const y=await page.evaluate(async ms=>{await window.sonnetDirectorFrame(ms,true);return scrollY},frame*1000/fps);
-         const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:95,fromSurface:true,optimizeForSpeed:true,...(scale===1?{}:{clip:{...viewport,x:0,y,scale}})});
+         const {data}=await cdp.send('Page.captureScreenshot',captureOptions(y));
          const bytes=Buffer.from(data,'base64');
-         checkJpeg(bytes,viewport.width*scale,viewport.height*scale);
+         checkJpeg(bytes,picture.width,picture.height);
          for(let i=0;i<repeat;i++)if(!ff.stdin.write(bytes))await once(ff.stdin,'drain');
        }
      }finally{ff.stdin.end()}

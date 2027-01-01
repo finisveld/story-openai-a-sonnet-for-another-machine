@@ -6,6 +6,7 @@ import {localFile} from './chapter-files.mjs';
 import {scoreBlocks,stageCapture} from './series-opening.mjs';
 import {scoreSampler} from './score-sampler.mjs';
 import {muxChapter} from './chapter-mux.mjs';
+import {picture} from '../src/lib/film-format.mjs';
 import {masterTimeline} from '../src/lib/master-timeline.mjs';
 import {createScoreMeter} from '../src/lib/score-meter.mjs';
 import {editionFrames} from '../src/lib/edition-audit.mjs';
@@ -68,7 +69,7 @@ try{
   assert.equal(mix.frames,total*1600);
   assert.equal(mix.clipped,0);
   writeFileSync(join(folder,stem+'.vtt'),captions);
-  writeFileSync(join(folder,stem+'.master.json'),JSON.stringify({fps:30,frames:total,identFrame:at,chapters,samples,mix},null,2));
+  writeFileSync(join(folder,stem+'.master.json'),JSON.stringify({fps:30,...picture,frames:total,identFrame:at,chapters,samples,mix},null,2));
   renameSync(movie,join(folder,stem+'.mp4'));
   console.log(stem,total,'frames',chapters.length,'sections',mix.peak.toFixed(3),'peak');
 }finally{rmSync(work,{recursive:true,force:true,maxRetries:3})}

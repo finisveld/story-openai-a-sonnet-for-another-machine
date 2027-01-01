@@ -40,7 +40,7 @@ function painter(canvas,render) {
   const ctx=canvas.getContext('2d');
   return (w,h,t)=>{
     if(!ctx||!w||!h)return;
-    const ratio=Math.min(devicePixelRatio||1,2,2160/w,1800/h);
+    const ratio=window.sonnetRasterScale||Math.min(devicePixelRatio||1,2,2160/w,1800/h);
     const key=[w,h,t,ratio].join('/');
     if(key===prior)return;
     prior=key;

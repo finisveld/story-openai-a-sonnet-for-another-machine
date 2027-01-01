@@ -74,11 +74,11 @@ yarn review
 
 ## Score and feature
 
-[Score and mastering](docs/score-and-masters.md) covers eleven original cues, four mixes, frame sampling and bilingual nine-chapter export. The current cut has no narration.
+[Score and mastering](docs/score-and-masters.md) covers eleven original cues, four mixes, frame sampling and bilingual nine-chapter export. The reader keeps its original score and effects. The [bilingual narration scripts and recording workflow](narration/README.md) add independent voice tracks to the two local film cuts.
 
 ## Short films
 
-Set `$env:SONNET_HD='1'` in PowerShell for HD. Build and run `yarn film` with Chrome and FFmpeg. The [series mark](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#ident) runs for 1.6 seconds between title and assignment in all editions. Play from the [title](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#report-title) to hear the original cue with music enabled. Scrubbing is silent during the mark. A direct [assignment link](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#textbook) skips it. Static reading shows the settled lockup. Refresh the local drawing, still and sound from the [reader export](../story-intro/README.md#episode-readers). Both cuts give 77 years a separate shot between the reply and the title.
+Finished films use native 3840 × 2160 at 30 fps. Set `$env:SONNET_PREVIEW='1'` only for a 1920 × 1080 proof, then remove the variable before recording masters. Build and run `yarn film` with Chrome and FFmpeg. The [series mark](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#ident) runs for 1.6 seconds between title and assignment in all editions. Play from the [title](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#report-title) to hear the original cue with music enabled. Scrubbing is silent during the mark. A direct [assignment link](http://127.0.0.1:4397/openai-a-sonnet-for-another-machine/#textbook) skips it. Static reading shows the settled lockup. Refresh the local drawing, still and sound from the [reader export](../story-intro/README.md#episode-readers). Both cuts give 77 years a separate shot between the reply and the title.
 
 For separate stages use `node scripts/record-short.mjs 8` and `node scripts/finish-short.mjs`. The number controls recording concurrency. Completed segments are reused according to page and script content. Find the films, captions for nine messages and frame schedules including the opener in `.renders/sonnet-short-film.*` and `.renders/sonnet-short-en-film.*`. The epoch is the first message's position in milliseconds. Preserve real intervals between messages and fade the score over the final 34 seconds.
 

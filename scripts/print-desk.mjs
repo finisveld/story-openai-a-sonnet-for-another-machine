@@ -16,7 +16,7 @@ import {titleBoundary} from '../src/lib/title-boundary.mjs';
 import {reviewStereo} from '../src/lib/stereo-review.mjs';
 import {holdReview} from '../src/lib/hold-review.mjs';
 
-process.env.SONNET_HD='1';
+import {picture,shortSource} from '../src/lib/film-format.mjs';
 const {cacheName,planCut,timingOf}=await import('../src/lib/chapter-record.mjs');
 const root=join(import.meta.dirname,'..');
 const folder=join(root,'.renders');
@@ -67,9 +67,9 @@ function currentCut(raw,part,html,lang){
 }
 function currentShort(reader){
   const index=read(reader+'.reels');
-  const hash=createHash('sha256').update('1.5').update(data(reader+'.html'))
-    .update(bytes('scripts/record-short.mjs')).digest('hex').slice(0,14);
-  return index.scale===1.5&&index.paths.length>0&&index.paths.every(p=>p.startsWith('.renders/'+reader+'-'+hash+'/'));
+  const hash=createHash('sha256').update(String(picture.scale)).update(data(reader+'.html'))
+    .update(shortSource(bytes('scripts/record-short.mjs'),version)).digest('hex').slice(0,14);
+  return index.scale===picture.scale&&index.paths.length>0&&index.paths.every(p=>p.startsWith('.renders/'+reader+'-'+hash+'/'));
 }
 function review(stem,frames,openingAt){
   const file=stem+'.mp4';
@@ -80,8 +80,8 @@ function review(stem,frames,openingAt){
     if(record.film!==file||String(mtimeNs)!==record.print?.mtimeNs||Number(size)!==record.print?.bytes)return;
     if(openingAt!==undefined)assert.deepEqual(seriesIssues(record.chapters,openingAt),[],file+' series opening');
     assert.equal(record.frames,frames,file+' length changed');
-    assert.equal(record.width,1920,file);
-    assert.equal(record.height,1080,file);
+    assert.equal(record.width,picture.width,file);
+    assert.equal(record.height,picture.height,file);
     assert.equal(record.captions.issues.length,0,file+' caption errors');
     return record;
   }

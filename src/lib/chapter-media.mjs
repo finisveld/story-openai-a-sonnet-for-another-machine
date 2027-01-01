@@ -14,11 +14,11 @@ function videoInfo(streams, countField) {
   const videos = streams.filter(s => s.codec_type === 'video');
   const v = videos[0];
   const frames = Number(v?.[countField]);
-  if (videos.length !== 1 || !v.codec_name || !v.pix_fmt || !((v.width===1280&&v.height===720)||(v.width===1920&&v.height===1080)) ||
+  if (videos.length !== 1 || !v.codec_name || !v.pix_fmt || ![720,1080,2160].includes(v.height) || v.width*9!==v.height*16 ||
       v.start_pts !== 0 || ratio(v.avg_frame_rate) !== FPS || !Number.isSafeInteger(frames) || frames <= 0 ||
       (v.nb_frames != null && Number(v.nb_frames) !== frames) ||
       !near(v.duration_ts * ratio(v.time_base), frames / FPS, 1e-6)) {
-    throw Error('Expected one complete 1280x720 or 1920x1080 30fps video starting at zero. Found '+JSON.stringify({count:videos.length,frames,width:v?.width,height:v?.height,start:v?.start_pts,rate:v?.avg_frame_rate,declared:v?.nb_frames,ticks:v?.duration_ts,clock:v?.time_base}));
+    throw Error('Expected one complete 16:9 video at 720p, 1080p or 2160p, 30fps starting at zero. Found '+JSON.stringify({count:videos.length,frames,width:v?.width,height:v?.height,start:v?.start_pts,rate:v?.avg_frame_rate,declared:v?.nb_frames,ticks:v?.duration_ts,clock:v?.time_base}));
   }
   return {v, frames};
 }
@@ -44,7 +44,7 @@ export function concatReels(probes, expectedFrames) {
   return {list: lines.join('\n') + '\n', codec: format.codec_name};
 }
 
-export function checkMovie({streams, chapters}, sheet, codec, iso) {
+export function checkMovie({streams, chapters}, sheet, codec, iso, captionCount=1) {
   const {v, frames} = videoInfo(streams, 'nb_read_frames');
   if (frames !== sheet.frames || v.codec_name !== codec) throw Error('Output video mismatch');
   const audio = streams.filter(s => s.codec_type === 'audio');
@@ -57,9 +57,9 @@ export function checkMovie({streams, chapters}, sheet, codec, iso) {
     throw Error('Output audio format or duration mismatch');
   }
   const subs = streams.filter(s => s.codec_type === 'subtitle');
-  const sub = subs[0];
-  if (subs.length !== 1 || sub.codec_name !== 'mov_text' || sub.tags?.language !== iso ||
-      sub.disposition?.default !== 0) throw Error('Expected one optional localized subtitle track');
+  if (subs.length !== captionCount || subs.some(sub=>sub.codec_name !== 'mov_text' ||
+      sub.tags?.language !== iso || sub.disposition?.default !== 0))
+    throw Error('Expected optional localized subtitle tracks');
   if (chapters?.length !== sheet.chapters.length) throw Error('Output chapter count mismatch');
   for (const [i, expected] of sheet.chapters.entries()) {
     const chapter = chapters[i];

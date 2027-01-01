@@ -36,7 +36,7 @@ test('one 76,800-sample mark replaces the bed on the reader clock',()=>{
   assert.equal(left(end),.25);
 });
 
-for (const [width,height,short] of [[1280,720,true],[1920,1080,false]]) {
+for (const [width,height,short] of [[1280,720,true],[1920,1080,false],[3840,2160,true]]) {
   test('the reader mark follows the full title and yields exactly 48 frames at '+width+' px',{skip},async t=>{
     const work=mkdtempSync(join(tmpdir(),'series-join-'));
     t.after(()=>rmSync(work,{recursive:true,force:true,maxRetries:3}));
@@ -56,7 +56,7 @@ for (const [width,height,short] of [[1280,720,true],[1920,1080,false]]) {
     const meter=createScoreMeter();
     const pcm=scoreBlocks({frames,score:(_,n)=>new Float32Array(n*2),meter});
     const request=short?{lang:'en',iso:'eng',captionLabel:'Nine messages',title:'Short cut'}:{lang:'zh',iso:'zho'};
-    const {report,movie}=await muxChapter(work,{request,reelCount:1,sheet,captions,pcm});
+    const {report,movie}=await muxChapter(work,{request,reelCount:1,sheet,captions,pcm,format:{width,height}});
     assert.equal(meter.finish().frames,frames*1600);
     assert.deepEqual(seriesIssues(report.chapters.map((c,i)=>({
       id:ids[i],start:c.start/1600,end:c.end/1600,

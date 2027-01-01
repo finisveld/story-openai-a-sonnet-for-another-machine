@@ -34,7 +34,7 @@ for (let dir=out;dir!==dirname(dir);dir=dirname(dir)) {
 const file=lang==='en'?'sonnet-reader-en.html':'sonnet-reader.html';
 const html=readFileSync(resolve(source,file));
 const sha256=createHash('sha256').update(html).digest('hex');
-process.env.SONNET_HD='1';
+import {picture} from '../src/lib/film-format.mjs';
 const {checkpoints,fps,reelCapacity}=await import('../src/lib/chapter-record.mjs');
 const {checkState,openStudio}=await import('./chapter-studio.mjs');
 const {encode}=await import('./chapter-media.mjs');
@@ -101,7 +101,7 @@ try {
   const request={lang,iso:lang==='en'?'eng':'zho'};
   const {movie,subtitle,report}=await muxChapter(work,{request,sheet,captions,pcm,reelCount});
   const video=report.streams.find(s=>s.codec_type==='video');
-  assert.deepEqual([video.width,video.height],[1920,1080]);
+  assert.deepEqual([video.width,video.height],[picture.width,picture.height]);
   const mix=meter.finish();
   assert.equal(mix.frames,frames*1600);
   assert.equal(mix.clipped,0);

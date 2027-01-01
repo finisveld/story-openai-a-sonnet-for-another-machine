@@ -1,4 +1,4 @@
-// Locate the real-time journal in a reviewed HD print. Check each transition
+// Locate the real-time journal in a reviewed print. Check each transition
 // against adjacent full-resolution frames rendered from the offline reader.
 import {chromium} from 'playwright-core';
 import {execFileSync} from 'node:child_process';
@@ -8,6 +8,7 @@ import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {localFile} from './chapter-files.mjs';
 import {compareClock} from '../src/lib/clock-proof.mjs';
+import {captureOptions,checkFormat,layout as viewport,picture,prepareCanvas,studioDensity} from '../src/lib/film-format.mjs';
 
 const [lang,edition]=process.argv.slice(2);
 assert.ok(['zh','en'].includes(lang)&&['short','chapter','feature'].includes(edition),
@@ -22,8 +23,7 @@ const report=read(stem+'.review');
 const movie=input(stem+'.mp4');
 const {size,mtimeNs}=statSync(movie,{bigint:true});
 assert.deepEqual(report.print,{bytes:Number(size),mtimeNs:String(mtimeNs)});
-assert.equal(report.width,1920);
-assert.equal(report.height,1080);
+checkFormat(report);
 const timing=read(edition==='short'?stem.replace(/-film$/,'.reels'):rows[7][lang].stem);
 const offset=edition==='chapter'?-timing.startFrame:0;
 const seconds=[0,6,41,50,71,127,158,179,213];
@@ -32,23 +32,25 @@ const shot=report.chapters.find(c=>c.id==='three-minutes');
 const out=resolve(root,'.checks','clock');
 mkdirSync(out,{recursive:true});
 const run=(args,input)=>execFileSync('ffmpeg',['-nostdin','-v','error','-xerror','-threads','2',
-  '-protocol_whitelist','file,pipe',...args],{windowsHide:true,input,maxBuffer:12*1024*1024});
+  '-protocol_whitelist','file,pipe',...args],{windowsHide:true,input,maxBuffer:24*1024*1024});
 const raw=['-map','0:v:0','-threads','1','-pix_fmt','gray','-f','rawvideo','pipe:1'];
-const sizeY=1920*1080;
+const sizeY=picture.width*picture.height;
+const factor=picture.width/1920;
 function crop(frame,x,y,width,height){
   assert.equal(frame.length,sizeY);
+  x*=factor;y*=factor;width*=factor;height*=factor;
   const result=Buffer.alloc(width*height);
   for(let i=0;i<height;i++) {
-    const start=(y+i)*1920+x;
+    const start=(y+i)*picture.width+x;
     frame.copy(result,i*width,start,start+width);
   }
   return result;
 }
-const browser=await chromium.launch({channel:'chrome'});
+const browser=await chromium.launch({channel:'chrome',args:[studioDensity]});
 const evidence=[];
 try{
-  const viewport={width:1280,height:720};
   const page=await browser.newPage({viewport,offline:true,serviceWorkers:'block'});
+  await prepareCanvas(page);
   const cdp=await page.context().newCDPSession(page);
   await page.goto(pathToFileURL(input(reader.split('#')[0])).href+'?studio');
   const epoch=await page.evaluate(async()=>{
@@ -66,8 +68,7 @@ try{
         y:scrollY,clock:document.querySelector('#now').textContent};
     },frame);
     assert.equal(second,expected,'Reader event at frame '+frame);
-    const {data}=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:95,
-      fromSurface:true,optimizeForSpeed:true,clip:{...viewport,x:0,y,scale:1.5}});
+    const {data}=await cdp.send('Page.captureScreenshot',captureOptions(y));
     const image=run(['-f','mjpeg','-i','pipe:0',...raw],Buffer.from(data,'base64'));
     return {clock,image};
   }
@@ -108,7 +109,7 @@ try{
   for(const {second,frame,clock,dial,journal} of evidence) console.log(stem,second,frame,clock,dial.status,journal.status);
   // Read across each row, left to right. Keep the original movie colors.
   const cards=evidence.map(({frame})=>run(['-ss',Math.floor(frame*1e6/30)+'us','-i',movie,
-    '-map','0:v:0','-frames:v','1','-vf','crop=900:550:990:272,scale=414:254:flags=lanczos',
+    '-map','0:v:0','-frames:v','1','-vf','crop='+[900,550,990,272].map(x=>x*factor).join(':')+',scale=414:254:flags=lanczos',
     '-threads','1','-pix_fmt','rgb24','-f','rawvideo','pipe:1']));
   const grid=resolve(out,stem+'.jpg');
   run(['-f','rawvideo','-video_size','414x254','-pix_fmt','rgb24','-i','pipe:0',

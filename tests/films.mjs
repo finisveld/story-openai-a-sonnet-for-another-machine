@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {editionFrames} from '../src/lib/edition-audit.mjs';
 import {readFileSync} from 'node:fs';
+import {picture} from '../src/lib/film-format.mjs';
 
 for(const [name,language] of [['sonnet-short-film','zho'],['sonnet-short-en-film','eng']]){
   const base='.renders/'+name;
@@ -9,6 +10,7 @@ for(const [name,language] of [['sonnet-short-film','zho'],['sonnet-short-en-film
   const file=base+'.mp4';
   const {streams,chapters}=JSON.parse(execFileSync('ffprobe',['-v','error','-of','json','-show_streams','-show_chapters',file],{windowsHide:true}));
   const [v,a,s]=streams;
+  assert.equal(scale,picture.scale);
   assert.deepEqual([v.codec_name,v.width,v.height,v.r_frame_rate,Number(v.nb_frames)],['h264',1280*scale,720*scale,fps+'/1',frames]);
   assert.equal(a.codec_name,'aac');
   assert.equal(a.time_base,'1/48000');

@@ -5,6 +5,7 @@ import {pipeline} from 'node:stream/promises';
 import {RATE} from '../src/lib/chapter-finish.mjs';
 import {concatReels, checkMovie} from '../src/lib/chapter-media.mjs';
 import {optionalCaptions} from './optional-captions.mjs';
+import {checkFormat, picture} from '../src/lib/film-format.mjs';
 
 const fileOnly = ['-protocol_whitelist', 'file'];
 
@@ -17,15 +18,22 @@ function probe(cwd, file, final = false) {
   {cwd, windowsHide: true, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024}));
 }
 
-async function mux(cwd, {iso, lang, title, captionLabel}, pcm) {
+async function mux(cwd, {iso, lang, title, captionLabel}, pcm, narration) {
+  const audio = narration ? [...fileOnly,'-f','mov','-i',narration.audio]
+    : ['-f','f32le','-ar',String(RATE),'-ac','2','-i','pipe:0'];
+  const dialogue = narration ? [...fileOnly,'-f','webvtt','-i',narration.subtitles] : [];
+  const tracks = narration ? ['-map','4:s:0','-disposition:s:1','0','-metadata:s:s:1','language='+iso,
+    '-metadata:s:s:1','handler_name='+narration.label,'-metadata:s:a:0','language='+iso] : [];
   const child = spawn('ffmpeg', ['-nostdin', '-v', 'error', '-xerror', '-n',
     ...fileOnly, '-f', 'concat', '-safe', '1', '-i', 'reels.ffconcat',
-    '-f', 'f32le', '-ar', String(RATE), '-ac', '2', '-i', 'pipe:0',
+    ...audio,
     ...fileOnly, '-f', 'ffmetadata', '-i', 'chapters.ffmetadata',
     ...fileOnly, '-f', 'webvtt', '-i', 'titles.vtt',
+    ...dialogue,
     // Keep automatic metadata copying: disabling it loses QT chapter titles on FFmpeg 9.0.1.
     '-map', '0:v:0', '-map', '1:a:0', '-map', '3:s:0', '-map_chapters', '2',
-    '-c:v', 'copy', '-video_track_timescale', '90000', '-c:a', 'aac', '-b:a', '192k',
+    ...tracks, '-c:v', 'copy', '-video_track_timescale', '90000',
+    ...(narration ? ['-c:a','copy'] : ['-c:a','aac','-b:a','192k']),
     '-c:s', 'mov_text', '-disposition:s:0', '0', '-metadata:s:s:0', `language=${iso}`,
     '-metadata:s:v:0', `language=${iso}`, '-metadata:s:s:0', `handler_name=${captionLabel ?? (lang === 'en' ? 'Chapter titles' : '章节标题')}`,
     ...(title ? ['-metadata', 'title=' + title] : []),
@@ -36,7 +44,12 @@ async function mux(cwd, {iso, lang, title, captionLabel}, pcm) {
     child.once('close', (code, signal) => code === 0 ? resolve() : reject(Error(`ffmpeg failed: ${signal ?? code}`)));
   });
   try {
-    await Promise.all([pipeline(pcm, child.stdin), exit]);
+    if (narration) {
+      child.stdin.end();
+      await exit;
+    } else {
+      await Promise.all([pipeline(pcm, child.stdin), exit]);
+    }
   } catch (err) {
     child.kill();
     await exit.catch(() => {});
@@ -44,17 +57,21 @@ async function mux(cwd, {iso, lang, title, captionLabel}, pcm) {
   }
 }
 
-export async function muxChapter(work, {request, reelCount, sheet, captions, pcm}) {
+export async function muxChapter(work, {request, reelCount, sheet, captions, pcm, format=picture, narration}) {
+  if (Boolean(pcm) === Boolean(narration)) throw Error('Choose one sound source');
   const probes = Array.from({length: reelCount}, (_, i) => probe(work, `reel-${i}.mp4`));
   const reels = concatReels(probes, sheet.frames);
+  checkFormat(probes[0].streams[0],format);
   writeFileSync(join(work, 'reels.ffconcat'), reels.list);
   writeFileSync(join(work, 'chapters.ffmetadata'), sheet.metadata);
   const subtitle = join(work, 'titles.vtt');
   writeFileSync(subtitle, captions, {flag: 'wx'});
-  await mux(work, request, pcm);
+  await mux(work, request, pcm, narration);
   const movie = join(work, 'movie.mp4');
-  optionalCaptions(movie);
+  const captionCount = narration ? 2 : 1;
+  optionalCaptions(movie,captionCount);
   const report = probe(work, 'movie.mp4', true);
-  checkMovie(report, sheet, reels.codec, request.iso);
+  checkMovie(report, sheet, reels.codec, request.iso,captionCount);
+  checkFormat(report.streams.find(s=>s.codec_type==='video'),format);
   return {movie, report, subtitle};
 }

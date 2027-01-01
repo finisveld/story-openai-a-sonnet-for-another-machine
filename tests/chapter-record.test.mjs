@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {picture} from '../src/lib/film-format.mjs';
 import * as splice from '../src/lib/film-splice.mjs';
 import * as cues from '../src/lib/press-cues.mjs';
 import * as reels from '../src/lib/reel-queue.mjs';
@@ -103,12 +104,12 @@ test('resume assignments must partition original indices, not the filtered array
 });
 
 test('probe requires exact decoded count, dimensions and encoding, not just metadata', () => {
-  const stream = {codec_name: 'h264', pix_fmt: 'yuv420p', color_range: 'tv', width: 1280, height: 720,
+  const stream = {codec_name: 'h264', pix_fmt: 'yuv420p', color_range: 'tv', width: picture.width, height: picture.height,
     avg_frame_rate: '30/1', nb_frames: '59', nb_read_frames: '59'};
   const json = (...streams) => JSON.stringify({streams});
   assert.ok(matchesProbe(json(stream), 59));
   for (const bad of ['not json', 'null', json(), json(stream, stream), ...[
-    {width: 1920}, {height: 719}, {nb_read_frames: undefined}, {nb_read_frames: '59x'},
+    {width: 1280}, {height: 719}, {nb_read_frames: undefined}, {nb_read_frames: '59x'},
     {pix_fmt: 'yuvj420p'}, {color_range: 'pc'}, {color_range: 'unknown'}, {color_range: undefined},
     {nb_read_frames: '58'}, {nb_frames: '60'}, {avg_frame_rate: '24/1'}, {codec_name: 'hevc'},
   ].map(change => json({...stream, ...change}))]) assert.equal(matchesProbe(bad, 59), false);

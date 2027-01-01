@@ -1,10 +1,11 @@
 // Contracts shared by the chapter recorder and its offline tests. No browser or disk I/O.
 import {createHash} from 'node:crypto';
+import {captureOptions,layout,picture,pictureEncoder,studioDensity} from './film-format.mjs';
 
 export const fps = 30;
 // Keep CSS layout and chapter timing identical across review and master captures.
-export const captureScale = process.env.SONNET_HD === '1' ? 1.5 : 1;
-export const viewport = Object.freeze({width: 1280, height: 720});
+export const captureScale = picture.scale;
+export const viewport = layout;
 export const maxFrames = 900;
 export class CutError extends Error {}
 
@@ -146,6 +147,7 @@ export function matchesProbe(json, frames) {
 // paths should affect correctness. Scheduling (workers/completed) is not render context.
 export function cacheName(plan, browserVersion, sources) {
   const hashes = sources.map(bytes => createHash('sha256').update(bytes).digest('hex'));
-  const context = JSON.stringify({viewport, captureScale, fps, maxFrames, plan, browserVersion, hashes});
+  const context = JSON.stringify({viewport, captureScale, pictureEncoder, paint: captureOptions(0),
+    studioDensity, fps, maxFrames, plan, browserVersion, hashes});
   return 'chapter-' + createHash('sha256').update(context).digest('hex');
 }

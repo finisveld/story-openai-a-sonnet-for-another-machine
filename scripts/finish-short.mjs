@@ -9,6 +9,7 @@ import {localFile} from './chapter-files.mjs';
 import {muxChapter} from './chapter-mux.mjs';
 import {scoreSampler} from './score-sampler.mjs';
 import {scoreBlocks,stageCapture} from './series-opening.mjs';
+import {picture} from '../src/lib/film-format.mjs';
 
 const root=join(import.meta.dirname,'..');
 const folder=join(root,'.renders');
@@ -16,7 +17,8 @@ for (const lang of ['zh','en']) {
   const en=lang==='en';
   const file=en?'sonnet-short-en':'sonnet-short';
   const index=JSON.parse(readFileSync(localFile(root,'.renders/'+file+'.reels.json')));
-  const {fps,scale=1,paths,marks,epoch,events}=index;
+  const {fps,scale,paths,marks,epoch,events}=index;
+  assert.equal(scale,picture.scale,'Record the short at the requested resolution first');
   const {cut,frames,finalMarks,sheet}=shortTimeline(index);
   const cues=events.map(({second,text},i)=>{
     const start=Math.ceil(epoch+second*1000);

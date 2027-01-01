@@ -33,10 +33,12 @@ yarn score
 
 ## Local export
 
-Use Chrome, FFmpeg and ffprobe with the local reader assets. Keep the 1280 × 720 layout and capture HD at 1.5× for 1920 × 1080 at 30 fps.
+Use Chrome, FFmpeg and ffprobe with local reader assets. Both cuts and both languages default to native 3840 × 2160 at 30 fps. Chrome lays out the same 1280 × 720 CSS pixels at device scale 1 and paints them at 3×. Studio canvases draw at that density. Encoding converts sample range and colour matrix at the captured size. The [narration workflow](../narration/README.md) reuses the corresponding original picture reels.
+
+For a development preview only, set `$env:SONNET_PREVIEW='1'` before capture and assembly. This paints a 1920 × 1080 picture at 1.5×. Clear the variable before final delivery. Use the same encoder for the whole run. The default is libx264. On a host with NVIDIA support, `$env:SONNET_ENCODER='nvenc'` selects hardware H.264. Picture density and encoder settings separate the reel caches. Rebuild the selection indexes at the intended settings before assembly.
 
 ```powershell
-$env:SONNET_HD='1'
+Remove-Item Env:SONNET_PREVIEW -ErrorAction SilentlyContinue
 yarn film
 node scripts/check-mix.mjs
 node scripts/feature.mjs zh plan
@@ -73,7 +75,7 @@ Run `node scripts/print-desk.mjs --inspect` during capture. Open `.renders/scree
 
 After both assemblies, run `node scripts/print-desk.mjs --inspect --complete`. This requires 22 current reports across the two shorts, 18 chapter prints and two long films. The companion `.renders/screening-desk.json` includes the timeline and stereo comparisons. Keep both files local.
 
-For a continuous mux check without project footage, set `$env:RUN_CHAPTER_FFMPEG='1'` and run `node --test tests/series-opening.ffmpeg.test.mjs`. The test reads every frame of synthetic 720p and 1080p outputs with an in-camera series mark. Check the real title, the first and last card frames and the following shot again on each finished cut.
+For a continuous mux check without project footage, set `$env:RUN_CHAPTER_FFMPEG='1'` and run `node --test tests/series-opening.ffmpeg.test.mjs`. The test reads every frame of synthetic 720p, 1080p and 2160p outputs with an in-camera series mark. Check the real title, the first and last card frames and the following shot again on each finished cut.
 
 To check a single chapter against its original silent reels, run `node scripts/check-picture.mjs en 4` or use `zh` and any chapter from 1 to 9. After assembly omit the chapter number to compare the whole feature, including the opening, against the nine chapter prints. The checker normalizes H.264 framing to Annex B before comparing every video packet and its presentation timestamp. It can detect a different picture at the same timecode. The soundtrack is mixed across the complete film and requires a separate listening pass.
 

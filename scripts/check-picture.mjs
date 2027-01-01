@@ -6,6 +6,7 @@ import {readFileSync,statSync} from 'node:fs';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
 import {localFile} from './chapter-files.mjs';
+import {picture} from '../src/lib/film-format.mjs';
 import {comparePackets} from '../src/lib/print-packets.mjs';
 
 const root=resolve(import.meta.dirname,'..');
@@ -24,7 +25,7 @@ async function* packets(file) {
     child.once('close',resolve);
   });
   const reader=createInterface({input:child.stdout,crlfDelay:Infinity});
-  const required=new Set(['#tb 0: 1/90000','#codec_id 0: h264','#hash: SHA256','#dimensions 0: 1920x1080']);
+  const required=new Set(['#tb 0: 1/90000','#codec_id 0: h264','#hash: SHA256','#dimensions 0: '+picture.width+'x'+picture.height]);
   try {
     for await (const line of reader) {
       if (line.startsWith('#')) {required.delete(line.trim()); continue}

@@ -34,6 +34,7 @@ for (const [lang, iso, titles] of [
     const sheet = chapterSheet(titles.map((id, i) => ({id, ms: i * 200})), 400, 30);
     const captions = asVtt(titles.map((text, i) => ({start: i * 200, end: (i + 1) * 200, text})));
     const {report} = await muxChapter(work, {
+      format: {width:1280, height:720},
       request: cutRequest([lang, 'schoolhouse', 'teacher']), reelCount: 1, sheet, captions, pcm: [silence],
     });
 

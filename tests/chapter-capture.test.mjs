@@ -7,6 +7,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {openStudio, checkState, stageReader} from '../scripts/chapter-studio.mjs';
+import {picture} from '../src/lib/film-format.mjs';
 import {encode, probe} from '../scripts/chapter-media.mjs';
 
 test('studio stages only the exact reader bytes at a private file: URL', () => {
@@ -80,11 +81,11 @@ function checkLimitedLuma(file) {
   const decoded = spawnSync('ffmpeg', ['-nostdin', '-v', 'error', '-protocol_whitelist', 'file',
     '-f', 'mov', '-i', file, '-frames:v', '1', '-threads', '1', '-pix_fmt', 'yuv420p',
     '-f', 'rawvideo', 'pipe:1'], {shell: false, windowsHide: true, timeout: 15_000,
-    killSignal: 'SIGKILL', maxBuffer: 2 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore']});
+    killSignal: 'SIGKILL', maxBuffer: 16 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore']});
   assert.equal(decoded.status, 0);
-  assert.equal(decoded.stdout.length, 1280 * 720 * 3 / 2);
+  assert.equal(decoded.stdout.length, picture.width * picture.height * 3 / 2);
   for (const [x, expected] of [[200, 16], [600, 126], [1000, 235]]) {
-    const value = decoded.stdout[600 * 1280 + x];
+    const value = decoded.stdout[(600 * picture.width + x) * picture.scale];
     assert.ok(Math.abs(value - expected) <= 4, `Expected Y near ${expected}, got ${value}`);
   }
 }

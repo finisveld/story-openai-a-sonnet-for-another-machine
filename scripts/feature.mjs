@@ -25,7 +25,7 @@ const before=fingerprint();
 function run(script,...args){
   assert.equal(fingerprint(),before,'Reader or preflight changed, rerun on one consistent revision');
   execFileSync(process.execPath,['scripts/'+script+'.mjs',lang,...args],{
-    cwd:root,env:{...process.env,SONNET_HD:'1'},windowsHide:true,stdio:'inherit'
+    cwd:root,windowsHide:true,stdio:'inherit'
   });
 }
 for(const [i,{file,chapters,frames}] of parts.entries()){

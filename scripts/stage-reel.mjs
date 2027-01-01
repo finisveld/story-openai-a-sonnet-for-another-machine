@@ -2,9 +2,9 @@ import {closeSync,constants,copyFileSync,linkSync,openSync,readSync} from 'node:
 import {join} from 'node:path';
 import {localFile} from './chapter-files.mjs';
 const root=join(import.meta.dirname,'..');
-export function stageReel(cwd, path, i) {
+export function stageReel(cwd, path, i, sourceRoot=root) {
   // The concat parser sees only generated portable basenames, never JSON.
-  const src = localFile(root, path);
+  const src = localFile(sourceRoot, path);
   const name = `reel-${i}.mp4`;
   const dest = join(cwd, name);
   try {

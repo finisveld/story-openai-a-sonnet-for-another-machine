@@ -5,7 +5,8 @@ import {closeSync, fstatSync, lstatSync, mkdtempSync, openSync, readFileSync, re
 import {tmpdir} from 'node:os';
 import {isAbsolute, join, relative} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {CutError, fps, timingOf, viewport, captureScale} from '../src/lib/chapter-record.mjs';
+import {CutError, fps, timingOf, viewport} from '../src/lib/chapter-record.mjs';
+import {captureOptions,prepareCanvas,studioDensity} from '../src/lib/film-format.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -119,7 +120,7 @@ async function direct({ms, check, width, height, scale}) {
   // before taking the same immediate sample as every other frame.
   if (check) await window.sonnetDirectorFrame(ms);
   await window.sonnetDirectorFrame(ms, true);
-  if (!check) return;
+  if (!check) return {y:scrollY};
   await new Promise(resolve => requestAnimationFrame(resolve));
   if (innerWidth !== width || innerHeight !== height || devicePixelRatio !== scale) throw new RangeError();
   const camera = [[scrollX, scrollY, visualViewport?.scale, visualViewport?.offsetLeft, visualViewport?.offsetTop]];
@@ -158,7 +159,7 @@ async function direct({ms, check, width, height, scale}) {
     const data = new TextEncoder().encode(JSON.stringify(state));
     return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', data))).join('.');
   }
-  return {camera: await digest(camera), controls: await digest(controls)};
+  return {camera: await digest(camera), controls: await digest(controls), y:scrollY};
 }
 
 export function checkState(expected, actual, frame) {
@@ -225,7 +226,7 @@ export async function openStudio(file, html, signal, stop) {
     browser = await chromium.launch({
       headless: true, channel: 'chrome', chromiumSandbox: true,
       handleSIGINT: false, handleSIGTERM: false, handleSIGHUP: false,
-      args: ['--disable-background-networking', '--disable-component-update', '--disable-sync',
+      args: [studioDensity, '--disable-background-networking', '--disable-component-update', '--disable-sync',
         '--host-resolver-rules=MAP * ~NOTFOUND', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
         '--disable-background-timer-throttling', '--disable-renderer-backgrounding',
         '--disable-backgrounding-occluded-windows'],
@@ -236,10 +237,10 @@ export async function openStudio(file, html, signal, stop) {
     async function visit(label) {
       signal.throwIfAborted();
       // Isolate form restoration, cookies and local storage between workers.
-      // CDP resets emulated DPR after each clipped capture. Scale the capture only.
       const context = await browser.newContext({viewport, deviceScaleFactor: 1, offline: true,
         serviceWorkers: 'block', acceptDownloads: false});
       const page = await context.newPage();
+      await prepareCanvas(page);
       let stage = `${label} init`;
       page.on('pageerror', error => stop(jsError(error, stage)));
       page.on('crash', () => stop(new CutError(`Studio crashed (${stage})`)));
@@ -252,19 +253,19 @@ export async function openStudio(file, html, signal, stop) {
       const cdp = await context.newCDPSession(page);
       await loadSnapshot(context, page, cdp, snapshot);
       const timing = timingOf(await evaluate(page, stage, initialise));
+      let y = 0;
       return {
         timing,
-        seek(frame, check = false) {
+        async seek(frame, check = false) {
           signal.throwIfAborted();
           stage = `${label} frame ${frame}`;
-          return evaluate(page, stage, direct, {ms: frame * 1000 / fps, check, scale:1, ...viewport});
+          const state = await evaluate(page, stage, direct, {ms: frame * 1000 / fps, check, scale:1, ...viewport});
+          y = state.y;
+          if (check) return {camera:state.camera,controls:state.controls};
         },
         async capture() {
           signal.throwIfAborted();
-          const {data} = await bounded(cdp.send('Page.captureScreenshot', {
-            format: 'jpeg', quality: 95, fromSurface: true, optimizeForSpeed: true,
-            ...(captureScale===1?{}:{clip:{...viewport,x:0,y:await page.evaluate(()=>scrollY),scale:captureScale}}),
-          }), stage);
+          const {data} = await bounded(cdp.send('Page.captureScreenshot',captureOptions(y)),stage);
           return Buffer.from(data, 'base64');
         },
         close: () => context.close(),

@@ -1,6 +1,7 @@
 import {spawn} from 'node:child_process';
 import {checkJpeg} from '../src/lib/reel-size.mjs';
-import {CutError, fps, captureScale, matchesProbe} from '../src/lib/chapter-record.mjs';
+import {CutError, fps, matchesProbe} from '../src/lib/chapter-record.mjs';
+import {picture,pictureEncoder} from '../src/lib/film-format.mjs';
 import {checkState} from './chapter-studio.mjs';
 
 // Always observe close (including spawn failure), consume diagnostics without logging
@@ -71,19 +72,14 @@ export async function encode(file, chunk, page, references, job) {
   const child = start('ffmpeg', ['-nostdin', '-loglevel', 'error', '-xerror', '-n',
     '-protocol_whitelist', 'pipe', '-threads', '1', '-f', 'image2pipe', '-framerate', String(fps),
     '-vcodec', 'mjpeg', '-i', 'pipe:0', '-an',
-    // Chrome JPEG uses full-range JPEG/601 samples. Convert the samples, not just
-    // the range flag, then signal the matching HD matrix and range in the bitstream.
-    '-vf', 'scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p',
-    '-c:v', 'libx264', '-threads', '2', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p',
-    '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
-    '-video_track_timescale', '90000',
+    ...pictureEncoder,
     '-f', 'mp4', file], job);
   try {
     for (const {frame, repeat} of chunk.runs) {
       job.signal.throwIfAborted();
       await seekForCapture(page, frame, references.get(frame));
       const bytes = await page.capture();
-      checkJpeg(bytes,1280*captureScale,720*captureScale);
+      checkJpeg(bytes,picture.width,picture.height);
       for (let i = 0; i < repeat; i++) {
         job.signal.throwIfAborted();
         // One outstanding write: backpressure with no drain/exit race.

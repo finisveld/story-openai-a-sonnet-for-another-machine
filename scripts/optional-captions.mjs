@@ -25,7 +25,7 @@ function checkFile(fd, expected) {
   }
 }
 
-function subtitleFlag(fd, fileEnd) {
+function subtitleFlags(fd, fileEnd, expected) {
   // Only box headers, the handler type and the track flags are ever read.
   // In particular, never allocate a buffer proportional to moov or mdat.
   const bytes = Buffer.alloc(12);
@@ -74,7 +74,7 @@ function subtitleFlag(fd, fileEnd) {
   }
 
   const {moov} = required({start: 0, end: fileEnd}, 'moov');
-  let flag;
+  const flags = [];
   for (const track of children(moov)) {
     if (track.type !== 'trak') continue;
     const {mdia, tkhd} = required(track, 'mdia', 'tkhd');
@@ -86,28 +86,31 @@ function subtitleFlag(fd, fileEnd) {
     if (bytes[0] > 1) throw Error('Unsupported MP4 tkhd version');
     if (kind === 'subt' || kind === 'clcp' || kind === 'subp') throw Error('Unexpected additional caption type');
     if (kind !== 'sbtl') continue;
-    if (flag) throw Error('Multiple MP4 subtitle tracks');
-    flag = {pos: tkhd.start + 3, value: bytes[3]};
+    flags.push({pos: tkhd.start + 3, value: bytes[3]});
   }
-  if (!flag) throw Error('Expected one optional caption track');
-  return flag;
+  if (flags.length !== expected) throw Error('Unexpected number of optional caption tracks');
+  return flags;
 }
 
-// FFmpeg's MOV muxer enables a sole subtitle track even with -disposition:s 0.
-// Clear only track_enabled for our sbtl track. Leave the chapter text track alone.
-export function optionalCaptions(path) {
+// Clear only track_enabled for the expected subtitle tracks. Leave the chapter text track alone.
+export function optionalCaptions(path, expected=1) {
+  if (![1,2].includes(expected)) throw Error('Invalid caption track count');
   const stat = regularFile(path);
   if (stat.size > BigInt(Number.MAX_SAFE_INTEGER)) throw Error('Unsafe MP4 file offset');
   const fd = fs.openSync(path, fs.constants.O_RDWR | (fs.constants.O_NOFOLLOW ?? 0));
   try {
     checkFile(fd, stat);
-    const {pos, value} = subtitleFlag(fd, Number(stat.size));
-    if (!(value & 1)) return;
+    const flags = subtitleFlags(fd, Number(stat.size), expected).filter(f=>f.value & 1);
+    if (!flags.length) return;
     checkFile(fd, stat);
     const byte = Buffer.alloc(1);
-    if (fs.readSync(fd, byte, 0, 1, pos) !== 1 || byte[0] !== value) throw Error('MP4 track flags changed');
-    byte[0] &= 0xfe;
-    if (fs.writeSync(fd, byte, 0, 1, pos) !== 1) throw Error('Incomplete MP4 flag write');
+    for (const {pos,value} of flags) {
+      if (fs.readSync(fd, byte, 0, 1, pos) !== 1 || byte[0] !== value) throw Error('MP4 track flags changed');
+    }
+    for (const {pos,value} of flags) {
+      byte[0] = value & 0xfe;
+      if (fs.writeSync(fd, byte, 0, 1, pos) !== 1) throw Error('Incomplete MP4 flag write');
+    }
   } finally {
     fs.closeSync(fd);
   }

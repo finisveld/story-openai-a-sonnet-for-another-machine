@@ -16,28 +16,54 @@
   svg { fill: #fff8e4; font: bold 41px "Times New Roman", Times, serif }
   .zh { font-family: StorySong, "Noto Serif SC", serif; font-weight: 900 }
   html:lang(en) .zh, html:lang(zh) .en { display: none }
+  .book, .dusk, [data-art="book"] .original, [data-art="dusk"] .original { display: none }
+  [data-art="book"] .book, [data-art="dusk"] .dusk { display: inline }
+  [data-art="book"] svg { fill: #f2f5ff }
+  [data-art="dusk"] svg { fill: #40223e }
+  [data-art="dusk"] #series { fill: #fff1cc }
 </style>
 <main>
   <canvas width="3840" height="2160" aria-hidden="true"></canvas>
   <svg viewBox="0 0 1600 900" role="img" aria-labelledby="name series">
     <title id="name"></title>
-    <g class="zh">
+    <g class="zh original">
       <text x="59" y="320" font-size="96" textLength="688" lengthAdjust="spacingAndGlyphs">给另一个机器的</text>
       <text x="54" y="520" font-size="174" textLength="698" lengthAdjust="spacingAndGlyphs">十四行诗</text>
     </g>
-    <g class="en">
+    <g class="en original">
       <text x="58" y="282" font-size="174" letter-spacing="-6">A Sonnet</text>
       <text x="81" y="422" font-size="139" letter-spacing="-4"><tspan font-style="italic">for</tspan> Another</text>
       <text x="58" y="594" font-size="183" letter-spacing="-6">Machine</text>
+    </g>
+    <g class="zh book">
+      <text x="800" y="216" text-anchor="middle" font-size="116" letter-spacing="6">给另一个机器的十四行诗</text>
+    </g>
+    <g class="en book">
+      <text x="800" y="211" text-anchor="middle" font-size="108" letter-spacing="-3">A Sonnet <tspan font-style="italic">for Another Machine</tspan></text>
+    </g>
+    <g class="zh dusk" writing-mode="vertical-rl">
+      <text x="346" y="87" font-size="70" letter-spacing="9">给另一个机器的</text>
+      <text x="182" y="91" font-size="135" letter-spacing="9">十四行诗</text>
+    </g>
+    <g class="en dusk">
+      <text x="72" y="213" font-size="136" letter-spacing="-5">A Sonnet</text>
+      <text x="87" y="335" font-size="114" letter-spacing="-3" font-style="italic">for Another</text>
+      <text x="72" y="477" font-size="149" letter-spacing="-5">Machine</text>
     </g>
     <text id="series" x="61" y="821" lang="en">Finisveld Story<tspan dx="28">01</tspan></text>
   </svg>
 </main>
 <script>
-  const en = new URLSearchParams(location.search).get('lang') === 'en'
+  const params = new URLSearchParams(location.search)
+  const art = params.get('art')
+  const en = params.get('lang') === 'en'
   document.documentElement.lang = en ? 'en' : 'zh-Hans'
   document.title = document.querySelector('#name').textContent = en
     ? 'A Sonnet for Another Machine' : '给另一个机器的十四行诗'
+  const study = ['post', 'book', 'dusk'].includes(art)
+  if (study) document.documentElement.dataset.art = art
+  const drawing = document.createElement('script')
+  drawing.src = study ? 'studies.js' : 'lake.js'
+  document.body.append(drawing)
 </script>
-<script src="lake.js"></script>
 </html>

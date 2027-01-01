@@ -10,3 +10,15 @@ Run `node cover/render.mjs` from the story root with the project's Playwright Co
 | English | `.renders/covers/sonnet-en.png` | `.renders/covers/sonnet-en.jpg` |
 
 The Chinese type uses the reader's Noto Serif SC subset (SIL Open Font License, see `OFL.txt` beside `reader.woff2`). The cover looks in the episode's press directory first and also supports the earlier `public/press/` layout. Use system Times New Roman for the English title and series credit to match these renders. Keep renders local under the [story's production terms](../NOTICE.md).
+
+## Alternate cover studies
+
+Open the same page with an art parameter. Add `&lang=en` for English.
+
+| URL suffix | Illustration | Palette |
+| --- | --- | --- |
+| `?art=post` | A stamp pairs the reader’s [opening engravings](../opening/web_plates.py) with a 77-year cancellation. | Vermilion, ivory and ink |
+| `?art=book` | Two luminous sets of pages meet at a single spine. | Midnight blue, cyan and violet |
+| `?art=dusk` | A red sail crosses the lake below the setting sun. The Chinese title reads vertically from the right column. | Apricot, rose and plum |
+
+Run `node cover/render.mjs --studies` to render all three designs in both languages. Find `sonnet-<art>-<lang>.png`, the matching JPEGs and `comparison.jpg` under `.renders/covers/studies/`. The sheet follows the table from top to bottom, Chinese on the left and English on the right. These studies leave the original swan exports in place.
